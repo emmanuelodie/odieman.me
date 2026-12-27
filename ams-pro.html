@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,7 +30,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / AMS Pro</p>
 
   <section class="page-hero">
-    <span class="tag sans">v5.10 &middot; ~2.9 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v5.11 &middot; ~2.9 MB &middot; single file &middot; offline</span>
     <h1>AMS Pro</h1>
     <p class="lede">Turn the exports your hospital system already produces — pharmacy dispensing, admissions, laboratory and culture results — into a working antimicrobial stewardship programme: AWaRe and consumption analysis, an antibiogram, statistically sound trend charts, patient-level review lists, CRFs, and reports ready for the AMS committee.</p>
     <div class="cta-row">
@@ -95,6 +95,23 @@
     <div class="module-row">
       <h4>Saving</h4>
       <p><strong>Data folder</strong> — choose a folder once and everything is saved there automatically: the database, a daily backup, a safety copy before any reset or restore, and every export and report. Nothing in the folder is overwritten without being read first.</p>
+    </div>
+  </section>
+
+  <section id="new511">
+    <h2>New in 5.11</h2>
+    <p class="section-note">December 2026. Corrections to figures a committee reads. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+    <div class="module-row">
+      <h4>WHO DDD for Reserve, Watch and combinations</h4>
+      <p>The built-in WHO ATC/DDD table now holds linezolid, colistin, tigecycline and daptomycin (Reserve), ceftazidime, cefepime and ertapenem (Watch), and the endorsed combinations amoxicillin-clavulanate (J01CR02), piperacillin-tazobactam and ampicillin-sulbactam. Reserve DDD share is counted from those values instead of falling out as 0%.</p>
+    </div>
+    <div class="module-row">
+      <h4>Amoxiclav, paediatric suspensions, monthly bed-days</h4>
+      <p><b>Amoxiclav</b> is read as amoxicillin-clavulanate, and the DDD uses the amoxicillin content (625&nbsp;mg tablet = 500&nbsp;mg amoxicillin). A suspension written as 125&nbsp;mg/5&nbsp;ml with a bottle volume now contributes DDD. The Watch &amp; Reserve per 1,000 patient-days trend divides each month by that month&rsquo;s bed-days. Small-sample trend bands use the exact two-tailed Student&rsquo;s <i>t</i> value for n&nbsp;&minus;&nbsp;2 degrees of freedom.</p>
+    </div>
+    <div class="module-row">
+      <h4>Antibiogram blank IDs, and phones</h4>
+      <p>Culture rows with no patient ID are no longer collapsed into one isolate. Each is kept, and the page says that deduplication could not be checked. On a 390&nbsp;px phone the tables scroll inside the page.</p>
     </div>
   </section>
 
