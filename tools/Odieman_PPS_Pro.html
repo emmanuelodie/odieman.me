@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#13737a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#13737a"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <!-- Odieman PPS Pro v4.1 - DEMO VERSION. Runs on simulated sample data only.
      (c) 2024-2026 Emmanuel Thomas. All rights reserved.
      The full version is licensed to named holders only; copying or modifying this file is not permitted. -->
@@ -25695,6 +25695,18 @@ Object.entries({
     "Majina {0} hayatambuliki ({1}): hayahesabiwi katika sehemu yoyote hadi kurekebishwa.",
   "“{n}” is not on the medicine list: it counts in no share until it is corrected": "“{n}” haipo kwenye orodha ya dawa: haihesabiwi katika sehemu yoyote hadi irekebishwe",
   "Name or team, for example AMS committee": "Jina au timu, kwa mfano kamati ya AMS",
+  "New in v4.1": "Mapya katika v4.1",
+  "Five changes after the review of v4.0.": "Mabadiliko matano baada ya mapitio ya v4.0.",
+  "When the form says not on antibiotics but an antibiotic is recorded, that antibiotic counts in no share until it is corrected on the Cleaning desk.":
+    "Fomu inaposema hatumii antibiotiki lakini antibiotiki imeandikwa, antibiotiki hiyo haihesabiwi katika sehemu yoyote hadi irekebishwe kwenye Dawati la Usafishaji.",
+  "A medicine name that is not recognised counts in no share until it is corrected. The page says so in one line.":
+    "Jina la dawa lisilotambulika halihesabiwi katika sehemu yoyote hadi lirekebishwe. Ukurasa unasema hivyo kwa mstari mmoja.",
+  "“Prepared by” is your own team, typed in Settings, and starts empty. The maker of the tool is named separately.":
+    "“Imeandaliwa na” ni timu yako, inaandikwa kwenye Mipangilio, na huanza ikiwa tupu. Mtengenezaji wa zana anatajwa peke yake.",
+  "Watch antibiotics have a triangle and Access a circle, so the picture reads on a black-and-white print.":
+    "Antibiotiki za Watch zina pembetatu na za Access duara, hivyo picha inasomeka hata ikichapishwa kwa rangi nyeusi na nyeupe.",
+  "While points are open on the Cleaning desk, the headline of Survey results says DRAFT.":
+    "Wakati mambo bado yako wazi kwenye Dawati la Usafishaji, kichwa cha Matokeo ya utafiti kinasema RASIMU.",
 }).forEach(([k, v]) => {
   if (!(k in SW)) SW[k] = v;
 });
@@ -46625,6 +46637,14 @@ const GUIDE = (() => {
     const grid = `<div class="gd-n">${NEW.map(([a, b, c, d]) => `<div><h4>${tr(a)}</h4><p>${tr(b)}</p><ul><li>${tr(c)}</li><li>${tr(d)}</li></ul></div>`).join("")}</div>`;
     return `<p>${tr("Press a name to open its place. Without a survey of your own, open the sample hospital first.")}</p><ul class="gd-w">${WAYS.map(([k, t, d]) => `<li><button type="button" class="st-link" data-gopen="${k}">${tr(t)}</button><span>${tr(d)}</span></li>`).join("")}</ul><p>${tr("Surveys made with earlier versions open as they are, and a restore point is kept before the change. Do not go back to an older version with the same data.")}</p>${more("Every change in v4.0, in full", grid + ul(FULL))}${more("Earlier versions", old)}`;
   };
+  /* v4.1: what changed after the review of v4.0 */
+  const NEW41 = [
+    "When the form says not on antibiotics but an antibiotic is recorded, that antibiotic counts in no share until it is corrected on the Cleaning desk.",
+    "A medicine name that is not recognised counts in no share until it is corrected. The page says so in one line.",
+    "“Prepared by” is your own team, typed in Settings, and starts empty. The maker of the tool is named separately.",
+    "Watch antibiotics have a triangle and Access a circle, so the picture reads on a black-and-white print.",
+    "While points are open on the Cleaning desk, the headline of Survey results says DRAFT.",
+  ];
   /* id, title, one line about it, content */
   const PARTS = [
     [
@@ -46669,13 +46689,14 @@ const GUIDE = (() => {
     ["g8", "Every page", "What each page is for, and what to press first.", every],
     ["g9", "Codes in the files", "The short codes in CSV, REDCap and Stata files.", codes],
     ["g10", "What this tool is, and is not", "Where the method comes from, and its limits.", () => ul(ISNOT)],
+    ["g13", "New in v4.1", "Five changes after the review of v4.0.", () => ul(NEW41)],
     ["g12", "Known faults of v3.24", "Seven points: what goes wrong, what to do, and what v4.0 does.", faults],
     ["g11", "New in v4.0", "Twelve changes, each with its place, and the history of earlier versions.", news],
   ];
   function view() {
     const G = (UI.gd = UI.gd || { g1: 1 }),
       all = PARTS.every((p) => G[p[0]]);
-    return `<!--What's new in v4.0--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
+    return `<!--What's new in v4.1--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
   ${PARTS.map(([id, t, s, b], i) => `<details class="gd-s" id="${id}" ${G[id] ? "open" : ""}><summary><i>${i + 1}</i><b>${tr(t)}</b><span>${tr(s)}</span></summary><div class="gd-b">${b()}</div></details>`).join("")}</div>`;
   }
   document.addEventListener(
@@ -49947,7 +49968,8 @@ const APP = (() => {
     toast("PPS Pro installed");
     render();
   });
-  if (web && "serviceWorker" in navigator)
+  /* v4.1: the live demo on the website is not installed and keeps no service worker */
+  if (web && !DEMO && "serviceWorker" in navigator)
     navigator.serviceWorker
       .register("sw.js")
       .then((r) => {
@@ -49972,8 +49994,8 @@ const APP = (() => {
   }
   function card() {
     const off = web && "serviceWorker" in navigator && navigator.serviceWorker.controller;
-    return `<div class="card section"><h3>Install as an app</h3><p>${standalone() ? "You are using the installed app." : web ? (ev ? "Install PPS Pro on this device. It opens in its own window and works without internet." : "Use the browser menu: Install app (Chrome or Edge), or Add to Home screen on a phone.") : "This copy is opened from a file. To install it as an app, open it from the web address your team uses."}</p>
-  <p class="muted">Works offline: <b>${off ? "yes" : web ? "after the first full load" : "yes, from the file"}</b>. Patient data stays in this browser on this device and is never sent to the web server. Clearing the browser's site data erases it, so keep your backups.</p>${ev ? '<button class="btn" onclick="APP.install()">Install PPS Pro</button>' : ""}</div>`;
+    return `<div class="card section"><h3>Install as an app</h3><p>${DEMO ? "The live demo cannot be installed. Install your own copy from the web address your team uses." : standalone() ? "You are using the installed app." : web ? (ev ? "Install PPS Pro on this device. It opens in its own window and works without internet." : "Use the browser menu: Install app (Chrome or Edge), or Add to Home screen on a phone.") : "This copy is opened from a file. To install it as an app, open it from the web address your team uses."}</p>
+  ${DEMO ? "" : `<p class="muted">Works offline: <b>${off ? "yes" : web ? "after the first full load" : "yes, from the file"}</b>. Patient data stays in this browser on this device and is never sent to the web server. Clearing the browser's site data erases it, so keep your backups.</p>`}${ev ? '<button class="btn" onclick="APP.install()">Install PPS Pro</button>' : ""}</div>`;
   }
   const vs3 = vSettings;
   vSettings = function () {
