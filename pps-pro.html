@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -82,6 +82,10 @@
       <h4>Your team prepares the report <span class="kv">(4.1)</span></h4>
       <p>&ldquo;Prepared by&rdquo; is the hospital&rsquo;s own team, typed in Settings. Watch and Access antibiotics have different shapes, so the picture reads on a black-and-white print.</p>
     </div>
+    <div class="module-row">
+      <h4>WHO, Stata and REDCap exports <span class="kv">(4.1)</span></h4>
+      <p>The WHO PPS export fills <code>AntibioticINNName_1</code> (and the combination names). The Stata patients file and the REDCap file keep every indication and every antimicrobial, and the Stata antimicrobials file marks <code>is_antibiotic</code>. The validation kit is the <a href="validation/PPS_Pro_4.1_WHO_Validation_Protocol.pdf">WHO validation protocol (PDF)</a> and the <a href="validation/pps_pro_who_validation.do">Stata do-file</a>.</p>
+    </div>
   </section>
 
   <section id="new">
@@ -129,8 +133,8 @@
       <p>Collect in REDCap and analyse here: PPS Pro writes the REDCap data dictionary from its own code lists, so a project built from it always matches the tool, and the project's export as CSV (raw data) opens in PPS Pro as it is. Or move a survey from PPS Pro into REDCap: PPS Pro writes a file for REDCap's Data Import Tool, one record per inpatient. Tested so far with simulated REDCap files; a test in a live REDCap project comes next.</p>
     </div>
     <div class="module-row">
-      <h4>Four antimicrobials on the REDCap form</h4>
-      <p>PPS Pro keeps every antimicrobial a patient has. The REDCap form holds four, so a patient on more keeps only the first four in REDCap. The REDCap page warns about this before you write the file.</p>
+      <h4>Every antimicrobial on the REDCap form <span class="kv">(4.1)</span></h4>
+      <p>PPS Pro keeps every antimicrobial a patient has. From 4.1 the REDCap form and its data dictionary do the same, with as many antimicrobial columns as the busiest patient needs.</p>
     </div>
     <div class="module-row">
       <h4>Data dictionary corrected</h4>
