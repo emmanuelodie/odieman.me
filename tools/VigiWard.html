@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  VigiWard — Hospital Pharmacovigilance · v3.16 (Active PV / Signal Detection)
+  VigiWard — Hospital Pharmacovigilance · v3.17 (Active PV / Signal Detection)
   © 2024–2026 Emmanuel Thomas. All rights reserved.
   Sole author & developer: Emmanuel Thomas · Tanga RRH, Tanzania
   emmanuelodie94@gmail.com · "VigiWard" is an unregistered trademark (™) of the author.
@@ -547,7 +547,7 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
       <button class="btn sm" onclick="downloadE2B()">⬇ ICH E2B drafts (XML)</button>
       <button class="btn sm" onclick="downloadMedDRA()">⬇ MedDRA mapping worksheet (CSV)</button>
     </div>
-    <p class="sub" style="margin-top:12px">The E2B file is a <strong>draft skeleton</strong>, not a validated ICH E2B(R3) submission — it needs completion and licensed MedDRA / WHODrug coding before it could enter VigiFlow. The MedDRA worksheet lists your reaction descriptors with blank code columns for a licensed coder to fill.</p>
+    <p class="sub" style="margin-top:12px">The E2B file is a <strong>draft skeleton</strong> in ICH E2B(R2) v2.1, not a validated submission — it needs completion and licensed MedDRA / WHODrug coding before it could enter VigiFlow. The MedDRA worksheet lists your reaction descriptors with blank code columns for a licensed coder to fill.</p>
   </div>
 </section>
 
@@ -801,9 +801,9 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
   <div class="card"><h2>Preview</h2><div id="rep-preview" class="empty">Import dispensing (and ideally lab) data in the Hub, then Generate.</div></div>
   <div class="card">
     <h2>Report to TMDA / VigiFlow</h2>
-    <div class="sub">Export confirmed/serious signals as an E2B(R3)-aligned ICH-ICSR draft, plus a worksheet keyed to the official E2B element codes for fast VigiFlow data entry. Reaction terms need licensed MedDRA coding and each field needs review before submission.</div>
+    <div class="sub">Export confirmed/serious signals as an ICH E2B(R2) v2.1 ICSR draft, plus a worksheet keyed to the official E2B element codes for fast VigiFlow data entry. Reaction terms need licensed MedDRA coding and each field needs review before submission. VigiFlow accepts E2B(R2) and converts it on import.</div>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
-      <button class="btn" onclick="downloadICSR()">⭳ E2B(R3) ICSR draft (.xml)</button>
+      <button class="btn" onclick="downloadICSR()">⭳ E2B(R2) ICSR draft (.xml)</button>
       <button class="btn" onclick="vigiflowWorksheet()">⭳ VigiFlow entry worksheet (.csv)</button>
     </div>
   </div>
@@ -853,6 +853,11 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
     </div>
   </div>
 
+  <div class="card" id="g-new317"><h2>What's new in v3.17 (December 2026)</h2><ul>
+    <li><b>ICH E2B(R2) ICSR draft.</b> The XML export now uses the E2B(R2) v2.1 tags that match its filename and labels, with seriousness on the safety report (not inside the reaction) and XML comments sanitised so a narrative containing <code>--</code> still parses.</li>
+    <li><b>Seriousness criteria are no longer invented.</b> Hospitalisation and “other medically important” are filled only from a reviewer’s TMDA or REDCap assessment. A death is linked only when it falls inside the configured outcome window after the suspected reaction.</li>
+    <li><b>Spike alerts.</b> The Poisson p-value stays accurate for large expected counts, each tested period now also carries a Benjamini–Hochberg q-value, and the period is taken from the reaction date (falling back to the medicine start date).</li>
+  </ul></div>
   <div class="card" id="g-new316"><h2>What's new in v3.16 (November 2026)</h2><ul><li><b>Manual entry saves as you type.</b> Every record on the list, and the one being filled in, is kept on this computer within a second (and in the data folder when one is open), so it comes back after a closed tab, a crash or a power cut. Save now (Ctrl+S), save a copy as a file, open a saved copy, or start fresh. Switching form or loading another dictionary asks first and saves a copy of the records before clearing them. The first click on <i>Add this record</i> after typing now always counts.</li></ul></div>
 <div class="card" id="g-new315"><h2>What's new in v3.15 (November 2026)</h2><ul>
     <li><b>Showcase</b> (&#9733; Showcase in the top bar): a stage for a talk. VigiWard opens empty, the sample hospital's exports go in one by one, each figure turns from red to green when the file it needs arrives, and it ends on decisions for the PV team and for management and on one-click outputs (TMDA, ICH E2B, VigiFlow, REDCap, Stata). Keys: &rarr; next, &larr; back, 1&ndash;8 outputs, F full screen, Esc open the tool. Memory only; nothing is saved. The stage can also run on the data loaded now. It replaces the Present tour on the top bar.</li>
@@ -954,7 +959,7 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
       <li><b>A signal is not a diagnosis.</b> It is a pattern in dispensing that suggests a reaction. Confidence (possible / probable / certain) reflects the pattern; a matching lab result is the strongest support.</li>
       <li><b>Prescribing cascades</b> — a new drug started soon after another to treat what may be its side-effect — are the most common signal type. Many are expected (e.g. an acid suppressant with an NSAID); review them, don't assume harm.</li>
       <li><b>Premedication patterns</b> — a steroid or antihistamine dispensed with or just before an antibiotic — are not counted as ADRs. They mark where reactions are most likely to be hidden and go unreported.</li>
-      <li><b>Spike alerts</b> are hypotheses. With hundreds of tests, about 1 in 100 will reach p &lt; 0.01 by chance — the page states how many to expect. A very small p with a large rate ratio, as in the sample's August 2025 ceftriaxone cluster, deserves action.</li>
+      <li><b>Spike alerts</b> are hypotheses. With hundreds of tests, about 1 in 100 will reach p &lt; 0.01 by chance — the page states how many to expect, and also shows a Benjamini–Hochberg q-value so the false-discovery rate can be read beside the raw p. A very small p with a large rate ratio, as in the sample's August 2025 ceftriaxone cluster, deserves action.</li>
       <li><b>Deaths</b> flag temporal association only.</li>
       <li><b>Rates</b> in the report are per 1,000 patients exposed, with 95% intervals; small departments give wide intervals.</li>
     </ul>
@@ -1013,7 +1018,7 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
       <li><b>Known biases.</b> Dispensing is not administration; outpatients may not take or may buy medicines elsewhere; rescue drugs have other indications; incomplete exports (departments missing in some months) distort rates; "first dose" means first in the data, not first ever.</li>
     </ul>
     <p style="font-size:12.5px;color:var(--ink-faint)"><strong>© 2024–2026 Emmanuel Thomas. All rights reserved.</strong> “VigiWard” is an unregistered trademark (™) of the author.</p>
-    <div class="ref">Cite as: Odindo, E. T. (2026). VigiWard: Hospital Pharmacovigilance (Version 3.16) [Computer software]. Tanga, Tanzania.</div>
+    <div class="ref">Cite as: Odindo, E. T. (2026). VigiWard: Hospital Pharmacovigilance (Version 3.17) [Computer software]. Tanga, Tanzania.</div>
   </div>
 </section>
 
@@ -2441,15 +2446,51 @@ function exportHuddle(){const r=huddleList();if(!r||!r.rows.length){toast('Nothi
 const SP={gran:'month',alpha:0.01,minObs:3,minRR:2,adjust:true};
 function _wkStart(d){const t=new Date(d+'T00:00:00Z');const w=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-w);return t.toISOString().slice(0,10);}
 function spPeriod(d){return SP.gran==='week'?_wkStart(d):d.slice(0,7);}
-/* exact upper-tail Poisson: P(X >= k | lambda) */
-function poissonUpper(k,lam){if(k<=0)return 1;if(lam<=0)return 0;let term=Math.exp(-lam),cdf=term;for(let i=1;i<k;i++){term*=lam/i;cdf+=term;}return Math.max(0,1-cdf);}
+/* exact upper-tail Poisson: P(X >= k | lambda)
+   Computed in log-space (log-sum-exp of the PMF) so Math.exp(-lambda) never
+   underflows for lambda > 745. Lower tail is used when k <= lambda; otherwise
+   the upper tail is summed directly so 1-CDF cancellation cannot inflate p. */
+const _POIS_LF=[0,0];
+function _poisLogFact(n){n=n|0;for(let i=_POIS_LF.length;i<=n;i++)_POIS_LF[i]=_POIS_LF[i-1]+Math.log(i);return _POIS_LF[n];}
+function _poisLogAdd(a,b){if(a===-Infinity)return b;if(b===-Infinity)return a;if(a<b){const t=a;a=b;b=t;}return a+Math.log1p(Math.exp(b-a));}
+function _poisLogPmf(i,lam,logLam){return -lam+i*logLam-_poisLogFact(i);}
+function poissonUpper(k,lam){
+  k=Math.floor(+k);lam=+lam;
+  if(!(k>0))return 1;
+  if(!(lam>0)||!isFinite(lam))return 0;
+  const logLam=Math.log(lam);
+  if(k<=lam){
+    let logCdf=-Infinity;
+    for(let i=0;i<k;i++)logCdf=_poisLogAdd(logCdf,_poisLogPmf(i,lam,logLam));
+    return Math.max(0,Math.min(1,1-Math.exp(logCdf)));
+  }
+  let logTerm=_poisLogPmf(k,lam,logLam),logSum=logTerm;
+  const stop=Math.max(k+20,Math.ceil(lam+14*Math.sqrt(Math.max(lam,1))+40));
+  for(let i=k+1;i<=stop;i++){
+    logTerm+=logLam-Math.log(i);
+    logSum=_poisLogAdd(logSum,logTerm);
+    if(i>lam&&logTerm<logSum-40)break;
+  }
+  return Math.max(0,Math.min(1,Math.exp(logSum)));
+}
+/* Benjamini–Hochberg FDR q-values; input order is preserved. */
+function bhFdr(pvals){
+  const m=pvals.length;if(!m)return[];
+  const idx=pvals.map((p,i)=>[+p||0,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const q=new Array(m);let prev=1;
+  for(let i=m-1;i>=0;i--){
+    const rank=i+1,val=Math.min(prev,Math.min(1,idx[i][0]*m/rank));
+    q[idx[i][1]]=val;prev=val;
+  }
+  return q;
+}
 function spReaction(s){return s.type==='Stop/switch'?'Switched away within days (possible failure or intolerance)':s.pt;}
 function spikeAnalysis(){
   const ph=DB.pharmacy||[];if(!ph.length)return null;
   const periods=[...new Set(ph.filter(r=>r.date).map(r=>spPeriod(r.date)))].sort();
   const expo={},expoD={},ptDept={};ph.forEach(r=>{if(r.topical||!r.date)return;const p=spPeriod(r.date);const e=expo[r.ing]=expo[r.ing]||{};(e[p]=e[p]||new Set()).add(r.pid);
     const dp=r.dept||'?';ptDept[r.pid+'|'+r.ing+'|'+p]=dp;const ed=expoD[r.ing]=expoD[r.ing]||{};const ep=ed[p]=ed[p]||{};(ep[dp]=ep[dp]||new Set()).add(r.pid);});
-  const ev={},evD={};(DB.signals||[]).forEach(s=>{if(s.type==='Premedication'||statusOf(s)==='dismissed'||!s.culprit)return;const d=(s.ev.match(/\d{4}-\d{2}-\d{2}/)||[''])[0];if(!d)return;
+  const ev={},evD={};(DB.signals||[]).forEach(s=>{if(s.type==='Premedication'||statusOf(s)==='dismissed'||!s.culprit)return;const ds=String(s.ev||'').match(/\d{4}-\d{2}-\d{2}/g)||[];const d=ds.length?(ds[ds.length-1]||ds[0]):'';if(!d)return;
     const p=spPeriod(d);const dp=ptDept[s.pid+'|'+s.culprit+'|'+p]||s.dept||'?';[spReaction(s),'Any reaction signal'].forEach(rx=>{const k=s.culprit+'||'+rx;const e=ev[k]=ev[k]||{};(e[p]=e[p]||new Set()).add(s.pid);
       const ed=evD[k]=evD[k]||{};const epd=ed[p]=ed[p]||{};(epd[dp]=epd[dp]||new Set()).add(s.pid);});});
   const series=[],alerts=[];let tests=0;
@@ -2460,9 +2501,12 @@ function spikeAnalysis(){
     const tot=(src,d,skip)=>periods.reduce((a,p,j)=>a+(j===skip?0:((src[p]||{})[d]||new Set()).size),0);
     const pts=periods.map((p,i)=>{const restO=O-obs[i],restN=N-exp[i];let lam=restN>0?restO/restN*exp[i]:0;
       if(SP.adjust){let l2=0;depts.forEach(d=>{const nd=((ED[p]||{})[d]||new Set()).size;if(!nd)return;const Od=tot(VD,d,i),Nd=tot(ED,d,i);l2+=nd*(Nd>0?Od/Nd:(restN>0?restO/restN:0));});lam=l2;}const pv=obs[i]>=SP.minObs&&exp[i]>0?poissonUpper(obs[i],lam):1;if(obs[i]>=SP.minObs)tests++;
-      return {p,obs:obs[i],n:exp[i],rate:exp[i]?obs[i]/exp[i]*1000:0,lam,rr:lam>0?obs[i]/lam:(obs[i]?Infinity:0),pv};});
+      return {p,obs:obs[i],n:exp[i],rate:exp[i]?obs[i]/exp[i]*1000:0,lam,rr:lam>0?obs[i]/lam:(obs[i]?Infinity:0),pv,qv:1};});
     const s={ing,rx,O,N,base:O/N*1000,pts};series.push(s);
     pts.forEach(x=>{if(x.obs>=SP.minObs&&x.rr>=SP.minRR&&x.pv<SP.alpha)alerts.push({s,x});});});
+  /* BH-FDR across every tested period-cell (obs >= minObs), stored beside the raw p. */
+  const tested=[];series.forEach(s=>s.pts.forEach(x=>{if(x.obs>=SP.minObs)tested.push(x);}));
+  const qv=bhFdr(tested.map(x=>x.pv));tested.forEach((x,i)=>{x.qv=qv[i];});
   alerts.sort((a,b)=>a.x.pv-b.x.pv);
   /* keep the specific reaction when both it and "Any" fire for the same medicine/period */
   const seen=new Set(),out=[];alerts.forEach(a=>{const k=a.s.ing+'|'+a.x.p;if(a.s.rx==='Any reaction signal'&&alerts.some(b=>b!==a&&b.s.ing===a.s.ing&&b.x.p===a.x.p&&b.s.rx!=='Any reaction signal'))return;if(seen.has(k+'|'+a.s.rx))return;seen.add(k+'|'+a.s.rx);out.push(a);});
@@ -2486,13 +2530,13 @@ function renderSpikes(){const el=document.getElementById('spike-body');if(!el)re
     <button class="btn" style="margin-left:auto" onclick="exportSpikes()">⬇ Alerts (.csv)</button></div>
     ${a.shifts.length?`<div class="privacy" style="margin-top:12px;border-color:var(--moderate)"><strong>Data capture changes between ${SP.gran}s.</strong> These departments' patient numbers swing by 3× or more, which suggests the export did not cover them consistently: ${a.shifts.slice(0,6).map(z=>`${esc(z.d)} (${z.v.join(' / ')})`).join('; ')}. Keep "Department mix: Adjusted" on, and confirm any alert against stock and batch records before acting.</div>`:''}
     <div class="kpis" style="margin-top:12px"><div class="kpi"><div class="v num" style="color:${a.alerts.length?'var(--severe)':'var(--accent-2)'}">${a.alerts.length}</div><div class="l">Spike alerts</div></div><div class="kpi"><div class="v num">${a.series.length}</div><div class="l">Medicine × reaction series tested</div></div><div class="kpi"><div class="v num">${a.periods.length}</div><div class="l">${SP.gran==='week'?'Weeks':'Months'} of data</div></div><div class="kpi"><div class="v num">${a.tests}</div><div class="l">Period tests run</div></div></div></div>
-  <div class="card"><h2>Alerts — investigate the product</h2><div class="sub">Patients with the reaction signal per patients who received the medicine in that ${SP.gran}, compared with all other ${SP.gran}s. A spike is a hypothesis, not evidence of a defective product. It is a reason to <b>check batch numbers and the supplier/delivery for that period</b>, quarantine suspect stock, and report a suspected product-quality problem to TMDA (alongside the ADR reports). It can also reflect a change in patients or prescribing — check before concluding. With ${a.tests} tests, roughly ${(a.tests*SP.alpha).toFixed(1)} alert(s) could appear by chance at this threshold.</div>
-  ${a.alerts.length?`<div style="overflow:auto"><table class="adsm-tbl"><tr><th>Medicine</th><th>Reaction signal</th><th>${SP.gran==='week'?'Week of':'Month'}</th><th class="num">Patients (exposed)</th><th class="num">Expected</th><th class="num">Rate ratio</th><th class="num">p</th><th>Trend (per 1,000 exposed)</th></tr>
-    ${a.alerts.map(({s,x})=>`<tr><td><b>${esc(cap(s.ing))}</b></td><td>${esc(s.rx)}</td><td>${esc(x.p)}</td><td class="num">${x.obs} (${x.n})</td><td class="num">${x.lam.toFixed(1)}</td><td class="num">${x.rr===Infinity?'∞':x.rr.toFixed(1)}</td><td class="num">${fmtP(x.pv)}</td><td>${spSpark(s,x.p)}</td></tr>`).join('')}</table></div>`:'<div class="ref">No spikes at this threshold — reaction signals for each medicine stay close to their usual rate across the period.</div>'}</div>
+  <div class="card"><h2>Alerts — investigate the product</h2><div class="sub">Patients with the reaction signal per patients who received the medicine in that ${SP.gran}, compared with all other ${SP.gran}s. A spike is a hypothesis, not evidence of a defective product. It is a reason to <b>check batch numbers and the supplier/delivery for that period</b>, quarantine suspect stock, and report a suspected product-quality problem to TMDA (alongside the ADR reports). It can also reflect a change in patients or prescribing — check before concluding. With ${a.tests} tests, roughly ${(a.tests*SP.alpha).toFixed(1)} alert(s) could appear by chance at this threshold. The q column is the Benjamini–Hochberg false-discovery rate across those tests; alerts are still listed from the raw p threshold so a borderline cluster is not hidden.</div>
+  ${a.alerts.length?`<div style="overflow:auto"><table class="adsm-tbl"><tr><th>Medicine</th><th>Reaction signal</th><th>${SP.gran==='week'?'Week of':'Month'}</th><th class="num">Patients (exposed)</th><th class="num">Expected</th><th class="num">Rate ratio</th><th class="num">p</th><th class="num">q</th><th>Trend (per 1,000 exposed)</th></tr>
+    ${a.alerts.map(({s,x})=>`<tr><td><b>${esc(cap(s.ing))}</b></td><td>${esc(s.rx)}</td><td>${esc(x.p)}</td><td class="num">${x.obs} (${x.n})</td><td class="num">${x.lam.toFixed(1)}</td><td class="num">${x.rr===Infinity?'∞':x.rr.toFixed(1)}</td><td class="num">${fmtP(x.pv)}</td><td class="num">${fmtP(x.qv==null?1:x.qv)}</td><td>${spSpark(s,x.p)}</td></tr>`).join('')}</table></div>`:'<div class="ref">No spikes at this threshold — reaction signals for each medicine stay close to their usual rate across the period.</div>'}</div>
   <div class="card"><h2>Watch board — the 12 medicines with most reaction signals</h2><div class="sub">Rate of any reaction signal per 1,000 patients exposed, by ${SP.gran}. Dashed line = the medicine's overall rate; red dot = flagged period.</div>
   <div style="overflow:auto"><table class="adsm-tbl"><tr><th>Medicine</th><th class="num">Patients with a signal / exposed</th><th class="num">Overall per 1,000</th><th>Trend</th></tr>${top.map(s=>{const al=a.alerts.find(z=>z.s===s);return `<tr><td>${esc(cap(s.ing))}</td><td class="num">${s.O} / ${s.N.toLocaleString()}</td><td class="num">${s.base.toFixed(1)}</td><td>${spSpark(s,al?al.x.p:null)}</td></tr>`;}).join('')}</table></div></div>`;}
 function exportSpikes(){const a=spikeAnalysis();if(!a||!a.alerts.length){toast('No alerts to export');return;}
-  dlFile('vigiward_spike_alerts_'+dateStamp()+'.csv',csvFrom(a.alerts.map(({s,x})=>({Medicine:s.ing,Reaction_signal:s.rx,Period:x.p,Patients_with_signal:x.obs,Patients_exposed:x.n,Expected:x.lam.toFixed(2),Rate_ratio:x.rr===Infinity?'inf':x.rr.toFixed(2),P_value:x.pv.toExponential(2),Overall_rate_per_1000:s.base.toFixed(2),Action:'Check batch/supplier for the period; quarantine if suspect; report product-quality concern to TMDA'}))),'text/csv');}
+  dlFile('vigiward_spike_alerts_'+dateStamp()+'.csv',csvFrom(a.alerts.map(({s,x})=>({Medicine:s.ing,Reaction_signal:s.rx,Period:x.p,Patients_with_signal:x.obs,Patients_exposed:x.n,Expected:x.lam.toFixed(2),Rate_ratio:x.rr===Infinity?'inf':x.rr.toFixed(2),P_value:x.pv.toExponential(2),Q_value:(x.qv==null?1:x.qv).toExponential(2),Overall_rate_per_1000:s.base.toFixed(2),Action:'Check batch/supplier for the period; quarantine if suspect; report product-quality concern to TMDA'}))),'text/csv');}
 
 /* ============================================================
    PV INDICATORS & REPORTING FUNNEL — measures what matters in
@@ -2875,48 +2919,84 @@ function downloadMedDRA(){
   dlFile('VigiWard_MedDRA_worksheet_'+dateStamp()+'.csv',hdr+csvFrom(rows),'text/csv');toast('MedDRA worksheet downloaded');
 }
 function e2bDates(ev){return (ev.match(/\d{4}-\d{2}-\d{2}/g)||[]).map(d=>d.replace(/-/g,''))}
+function xmlCmt(s){let t=String(s==null?'':s);while(t.indexOf('--')>=0)t=t.replace(/--/g,'- -');if(/-$/.test(t))t+=' ';return t;}
 function downloadE2B(){
   const s=DB.signals||[];if(!s.length){toast('No signals');return}
   const now=dateStamp().replace(/-/g,'');
   let body='';
   s.forEach(x=>{const key=x.key||sigKey(x);const d=e2bDates(x.ev);const start=d[0]||'',onset=d[d.length-1]||'';
+    const sc=typeof _seriousCriteria==='function'?_seriousCriteria(x):{death:'',lifeThreat:'',hosp:'',disab:'',congenital:'',other:''};
+    const serious=(x.serious||sc.death==='1')?'1':'2';
     body+=`  <safetyreport>
     <safetyreportid>VW-${esc(key)}</safetyreportid>
     <primarysourcecountry>TZ</primarysourcecountry>
+    <occurcountry>TZ</occurcountry>
+    <transmissiondateformat>102</transmissiondateformat>
+    <transmissiondate>${now}</transmissiondate>
+    <reporttype>1</reporttype>
+    <serious>${serious}</serious>
+    ${sc.death!==''?`<seriousnessdeath>${sc.death}</seriousnessdeath>`:''}
+    ${sc.lifeThreat!==''?`<seriousnesslifethreatening>${sc.lifeThreat}</seriousnesslifethreatening>`:''}
+    ${sc.hosp!==''?`<seriousnesshospitalization>${sc.hosp}</seriousnesshospitalization>`:''}
+    ${sc.disab!==''?`<seriousnessdisabling>${sc.disab}</seriousnessdisabling>`:''}
+    ${sc.congenital!==''?`<seriousnesscongenitalanomali>${sc.congenital}</seriousnesscongenitalanomali>`:''}
+    ${sc.other!==''?`<seriousnessother>${sc.other}</seriousnessother>`:''}
+    <receivedateformat>102</receivedateformat>
+    <receivedate>${now}</receivedate>
+    <receiptdateformat>102</receiptdateformat>
+    <receiptdate>${now}</receiptdate>
+    <fulfillexpeditecriteria>${serious}</fulfillexpeditecriteria>
+    <companynumb>VW-${esc(key)}</companynumb>
+    <primarysource>
+      <reportercountry>TZ</reportercountry>
+      <qualification>3</qualification>
+    </primarysource>
+    <sender>
+      <sendertype>3</sendertype>
+      <senderorganization>Facility pharmacovigilance unit</senderorganization>
+    </sender>
+    <receiver>
+      <receivertype>2</receivertype>
+      <receiverorganization>TMDA</receiverorganization>
+    </receiver>
     <patient>
       <patientinitial>${esc((DB._idmap[x.pid]&&DB._idmap[x.pid].initials)||'')}</patientinitial>
-      <!-- internal trace code: ${esc(x.pid)}${DB._idmap[x.pid]&&DB._idmap[x.pid].id?' · facility ID '+esc(DB._idmap[x.pid].id):''} -->
+      <!-- internal trace code: ${xmlCmt(esc(x.pid))}${DB._idmap[x.pid]&&DB._idmap[x.pid].id?' · facility ID '+xmlCmt(esc(DB._idmap[x.pid].id)):''} -->
       <reaction>
         <primarysourcereaction>${esc(x.pt)}</primarysourcereaction>
-        <reactionmeddrapt><!-- requires licensed MedDRA coding --></reactionmeddrapt>
-        ${onset?'<reactionstartdate>'+esc(onset)+'</reactionstartdate>':''}
-        <seriousness>${x.serious?'1':'2'}</seriousness>
+        <reactionmeddrapt></reactionmeddrapt>
+        ${onset?'<reactionstartdateformat>102</reactionstartdateformat><reactionstartdate>'+esc(onset)+'</reactionstartdate>':''}
       </reaction>
       <drug>
         <drugcharacterization>1</drugcharacterization>
         <medicinalproduct>${esc(x.drug)}</medicinalproduct>
-        ${start?'<drugstartdate>'+esc(start)+'</drugstartdate>':''}
-        <drugindication><!-- complete before submission --></drugindication>
+        ${start?'<drugstartdateformat>102</drugstartdateformat><drugstartdate>'+esc(start)+'</drugstartdate>':''}
+        <drugindication></drugindication>
       </drug>
     </patient>
-    <!-- Detection: ${esc(x.type)} | automatic signal strength ${esc(sigStrength(x.confidence))} (not causality) -->
-    <!-- Basis (verify against record): ${esc(x.verify||x.why)} -->
+    <!-- Detection: ${xmlCmt(esc(x.type))} | automatic signal strength ${xmlCmt(esc(sigStrength(x.confidence)))} (not causality) -->
+    <!-- Basis (verify against record): ${xmlCmt(esc(x.verify||x.why))} -->
   </safetyreport>
 `;});
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n'+
 '<!-- ====================================================================\n'+
-'  VigiWard DRAFT ICH E2B-style export — generated '+now+'\n'+
-'  THIS IS A DRAFT SKELETON, NOT a validated ICH E2B(R3) M2 file.\n'+
+'  VigiWard DRAFT ICH E2B(R2) v2.1 export, generated '+now+'\n'+
+'  THIS IS A DRAFT SKELETON, NOT a validated ICH E2B submission.\n'+
 '  Reaction terms need licensed MedDRA coding; drugs need WHODrug coding;\n'+
 '  reporter, patient and outcome fields must be completed by a person\n'+
-'  before any submission to VigiFlow / TMDA. Structure is illustrative.\n'+
+'  before any submission to VigiFlow / TMDA. Structure follows E2B(R2).\n'+
 '==================================================================== -->\n'+
-'<ichicsr>\n'+
-'  <messageheader>\n'+
+'<ichicsr lang="en">\n'+
+'  <ichicsrmessageheader>\n'+
 '    <messagetype>ichicsr</messagetype>\n'+
-'    <messagedate>'+now+'</messagedate>\n'+
+'    <messageformatversion>2.1</messageformatversion>\n'+
+'    <messageformatrelease>2.0</messageformatrelease>\n'+
+'    <messagenumb>VW-'+now+'</messagenumb>\n'+
 '    <messagesenderidentifier>VigiWard</messagesenderidentifier>\n'+
-'  </messageheader>\n'+body+'</ichicsr>\n';
+'    <messagereceiveridentifier>TMDA</messagereceiveridentifier>\n'+
+'    <messagedateformat>102</messagedateformat>\n'+
+'    <messagedate>'+now+'</messagedate>\n'+
+'  </ichicsrmessageheader>\n'+body+'</ichicsr>\n';
   dlFile('VigiWard_E2B_draft_'+dateStamp()+'.xml',xml,'application/xml');toast('E2B draft (XML) downloaded');
 }
 
@@ -5080,64 +5160,105 @@ function renderReport(){
 }
 
 /* =====================================================================
-   E2B(R3) / VigiFlow BRIDGE  (#3)
-   Turns a confirmed signal into a structured ICH-ICSR (E2B R3) draft and a
-   data-entry worksheet keyed to the official E2B element identifiers, so a
-   detected case becomes a VigiFlow report with minimal re-keying — the
-   mechanism by which proactive facility detection feeds the national system.
+   E2B(R2) / VigiFlow BRIDGE  (#3)
+   Turns a confirmed signal into a structured ICH-ICSR E2B(R2) v2.1 draft
+   and a data-entry worksheet keyed to the official E2B element identifiers,
+   so a detected case becomes a VigiFlow report with minimal re-keying.
+   VigiFlow accepts E2B(R2) XML and converts it to R3 on import. The
+   worksheet keeps the R3 field numbers used on the VigiFlow screens.
    Runs in ward scope (DB, esc, dlFile, dateStamp, e2bDates, sigKey).
    ===================================================================== */
 function _ed(s){return (e2bDates(s||'')[0]||'');}
 function _edLast(s){const d=e2bDates(s||'');return d[d.length-1]||'';}
+function _deathInWindow(x){
+  if(!x)return false;
+  if(x.fatal)return true;
+  const deaths=DB.deaths||[];if(!deaths.length)return false;
+  const dWin=(DB.settings&&DB.settings.deathWin!=null)?DB.settings.deathWin:DEFAULTS.deathWin;
+  const ref=lastDate(x.ev||'')||((String(x.ev||'').match(/\d{4}-\d{2}-\d{2}/)||[''])[0]);
+  if(!ref)return false;
+  return deaths.some(d=>{
+    if(!d||d.pid!==x.pid||!d.date)return false;
+    const gap=days(ref,d.date);
+    return gap>=0&&gap<=dWin;
+  });
+}
 function _seriousCriteria(x){
-  // returns E2B E.i.3.2 sub-criteria flags
-  const died=(DB.deaths||[]).some(d=>d.pid===x.pid);
-  return {death:died?'1':'2',lifeThreat:'2',hosp: x.serious&&!died?'1':'2',disab:'2',congenital:'2',other:x.serious&&!died?'1':'2'};
+  /* E2B(R2) seriousness sub-criteria: 1=yes, 2=no. Unverified criteria stay
+     blank rather than being invented from the automatic serious flag. */
+  const key=x.key||sigKey(x);
+  const tr=(DB.triage&&DB.triage[key])||{};
+  let rev=null;try{rev=typeof vrcReviewOf==='function'?vrcReviewOf(x):null;}catch(e){rev=null;}
+  const rc=Array.isArray(rev&&rev.seriousness)?rev.seriousness:[];
+  const tmda=String(tr.seriousness||'');
+  const reviewed=!!(tmda||rc.length);
+  const died=_deathInWindow(x)||tmda===SQRT.seriousness[0]||rc.indexOf('DEATH')>=0;
+  const yn=yes=>yes?'1':(reviewed?'2':'');
+  return {
+    death:died?'1':((DB.deaths&&DB.deaths.length)||reviewed?'2':''),
+    lifeThreat:yn(tmda===SQRT.seriousness[1]||rc.indexOf('LIFE')>=0),
+    hosp:yn(tmda===SQRT.seriousness[2]||rc.indexOf('HOSP')>=0),
+    disab:yn(tmda===SQRT.seriousness[3]||rc.indexOf('DISAB')>=0),
+    congenital:yn(tmda===SQRT.seriousness[4]||rc.indexOf('CONGEN')>=0),
+    other:yn(tmda===SQRT.seriousness[5]||rc.indexOf('OTHER')>=0)
+  };
 }
 function icsrR3(x){
   const id='VW-'+(x.key||sigKey(x));const created=dateStamp().replace(/-/g,'');
   const onset=_edLast(x.ev), start=_ed(x.ev);
   const idm=(DB._idmap&&DB._idmap[x.pid])||{};
   const sc=_seriousCriteria(x);
+  const serious=(x.serious||sc.death==='1')?'1':'2';
+  const t=(DB.triage&&DB.triage[x.key||sigKey(x)])||{};
+  const narr=((x.why||'')+' '+(x.verify||'')).trim();
   return `  <safetyreport>
-    <!-- C.1.1 Sender's safety report unique id -->        <safetyreportid>${esc(id)}</safetyreportid>
-    <!-- C.1.2 Date of creation (CCYYMMDD) -->             <safetyreportdate>${created}</safetyreportdate>
-    <!-- C.1.3 Type of report (1=spontaneous) -->          <reporttype>1</reporttype>
-    <!-- C.1.8.1 Worldwide unique case id -->              <companynumb>${esc(id)}</companynumb>
-    <!-- C.1.9.1 Other case ids / source -->               <sourceofinformation>VigiWard active surveillance (dispensing/lab)</sourceofinformation>
-    <!-- C.2.r Primary source -->
+    <safetyreportid>${esc(id)}</safetyreportid>
+    <primarysourcecountry>TZ</primarysourcecountry>
+    <occurcountry>TZ</occurcountry>
+    <transmissiondateformat>102</transmissiondateformat>
+    <transmissiondate>${created}</transmissiondate>
+    <reporttype>1</reporttype>
+    <serious>${serious}</serious>
+    ${sc.death!==''?`<seriousnessdeath>${sc.death}</seriousnessdeath>`:''}
+    ${sc.lifeThreat!==''?`<seriousnesslifethreatening>${sc.lifeThreat}</seriousnesslifethreatening>`:''}
+    ${sc.hosp!==''?`<seriousnesshospitalization>${sc.hosp}</seriousnesshospitalization>`:''}
+    ${sc.disab!==''?`<seriousnessdisabling>${sc.disab}</seriousnessdisabling>`:''}
+    ${sc.congenital!==''?`<seriousnesscongenitalanomali>${sc.congenital}</seriousnesscongenitalanomali>`:''}
+    ${sc.other!==''?`<seriousnessother>${sc.other}</seriousnessother>`:''}
+    <receivedateformat>102</receivedateformat>
+    <receivedate>${created}</receivedate>
+    <receiptdateformat>102</receiptdateformat>
+    <receiptdate>${created}</receiptdate>
+    <fulfillexpeditecriteria>${serious}</fulfillexpeditecriteria>
+    <companynumb>${esc(id)}</companynumb>
     <primarysource>
-      <!-- C.2.r.4 Qualification (3=other health professional) --><qualification>3</qualification>
       <reportercountry>TZ</reportercountry>
+      <qualification>3</qualification>
     </primarysource>
-    <!-- C.3 Sender -->
     <sender><sendertype>3</sendertype><senderorganization>Facility pharmacovigilance unit</senderorganization></sender>
+    <receiver><receivertype>2</receivertype><receiverorganization>TMDA</receiverorganization></receiver>
     <patient>
-      <!-- D.1 Patient (de-identified trace) --><patientinitial>${esc(idm.initials||'')}</patientinitial>
-      <!-- internal de-identified key: ${esc(x.pid)} -->
-      <!-- D.2.1 Age / D.5 Sex (complete from record) --><patientsex>${idm.sex==='Female'?'2':idm.sex==='Male'?'1':'0'}</patientsex>
+      <patientinitial>${esc(idm.initials||'')}</patientinitial>
+      <!-- internal de-identified key: ${xmlCmt(esc(x.pid))} -->
+      <patientsex>${idm.sex==='Female'?'2':idm.sex==='Male'?'1':'0'}</patientsex>
       <reaction>
-        <!-- E.i.1.1a Reaction as reported --><primarysourcereaction>${esc(x.pt||x.inferred||'')}</primarysourcereaction>
-        <!-- E.i.2.1b MedDRA PT code (requires licensed MedDRA) --><reactionmeddrapt><!-- code --></reactionmeddrapt>
-        <!-- E.i.4-6 reaction SOC --><reactionsoc>${esc(x.soc||'')}</reactionsoc>
-        ${onset?`<!-- E.i.4 onset --><reactionstartdate>${onset}</reactionstartdate>`:''}
-        <!-- E.i.3.1 serious --><serious>${x.serious?'1':'2'}</serious>
-        <!-- E.i.3.2 seriousness criteria --><seriousnessdeath>${sc.death}</seriousnessdeath><seriousnesshospitalization>${sc.hosp}</seriousnesshospitalization><seriousnesslifethreatening>${sc.lifeThreat}</seriousnesslifethreatening><seriousnessother>${sc.other}</seriousnessother>
-        <!-- E.i.7 outcome (complete: 1 recovered..6 unknown) --><reactionoutcome></reactionoutcome>
+        <primarysourcereaction>${esc(x.pt||x.inferred||'')}</primarysourcereaction>
+        <reactionmeddrapt></reactionmeddrapt>
+        ${onset?`<reactionstartdateformat>102</reactionstartdateformat><reactionstartdate>${onset}</reactionstartdate>`:''}
+        <reactionoutcome></reactionoutcome>
       </reaction>
       <drug>
-        <!-- G.k.1 characterisation (1=suspect) --><drugcharacterization>1</drugcharacterization>
-        <!-- G.k.2.2 medicinal product --><medicinalproduct>${esc(x.drug||x.culprit||'')}</medicinalproduct>
-        <!-- G.k.2.3.r WHODrug code (requires licensed WHODrug) --><drugauthorizationnumb></drugauthorizationnumb>
-        ${start?`<!-- G.k.4.r therapy start --><drugstartdate>${start}</drugstartdate>`:''}
-        <!-- G.k.7 indication (complete before submission) --><drugindication></drugindication>
-        <!-- G.k.9.i causality: filled only from a reviewer's recorded assessment; never from the automatic signal strength -->${(()=>{const t=DB.triage[x.key||sigKey(x)]||{};return t.naranjo?`<drugassessmentmethod>Naranjo</drugassessmentmethod><drugresult>${esc(t.naranjo.cat+' (score '+t.naranjo.score+')')}</drugresult>`:'<drugassessmentmethod></drugassessmentmethod><drugresult><!-- not yet assessed --></drugresult>';})()}
+        <drugcharacterization>1</drugcharacterization>
+        <medicinalproduct>${esc(x.drug||x.culprit||'')}</medicinalproduct>
+        ${start?`<drugstartdateformat>102</drugstartdateformat><drugstartdate>${start}</drugstartdate>`:''}
+        <drugindication></drugindication>
+        ${t.naranjo?`<drugassessmentmethod>Naranjo</drugassessmentmethod><drugresult>${esc(t.naranjo.cat+' (score '+t.naranjo.score+')')}</drugresult>`:''}
       </drug>
       <summary>
-        <!-- H.1 case narrative --><narrativeincludeclinical>${esc(x.why||'')} ${esc(x.verify||'')}</narrativeincludeclinical>
+        <narrativeincludeclinical>${esc(narr)}</narrativeincludeclinical>
       </summary>
     </patient>
-    <!-- VigiWard detection: ${esc(x.type)} | automatic signal strength ${esc(sigStrength(x.confidence))} (not causality) -->
+    <!-- VigiWard detection: ${xmlCmt(esc(x.type))} | automatic signal strength ${xmlCmt(esc(sigStrength(x.confidence)))} (not causality) -->
   </safetyreport>`;
 }
 function _icsrPool(){
@@ -5151,22 +5272,28 @@ function downloadICSR(){
   const now=dateStamp().replace(/-/g,'');
   const xml=`<?xml version="1.0" encoding="UTF-8"?>
 <!-- =====================================================================
-  VigiWard E2B(R3)-aligned ICH-ICSR draft — generated ${now}
-  Element identifiers follow ICH E2B(R3). THIS IS A REVIEWED-BEFORE-SUBMISSION
-  DRAFT: reaction terms need licensed MedDRA coding (E.i.2.1b), medicines need
-  WHODrug coding (G.k.2.3), and outcome/indication/age must be completed from
+  VigiWard ICH E2B(R2) v2.1 ICH-ICSR draft, generated ${now}
+  Tags follow the ICH E2B(R2) DTD. THIS IS A REVIEWED-BEFORE-SUBMISSION
+  DRAFT: reaction terms need licensed MedDRA coding, medicines need
+  WHODrug coding, and outcome/indication/age must be completed from
   the clinical record. Import into VigiFlow, then verify each field.
   ${pool.length} case(s) included (serious / confirmed prioritised).
 ===================================================================== -->
 <ichicsr lang="en">
   <ichicsrmessageheader>
-    <messagetype>ichicsr</messagetype><messageformatversion>2.1</messageformatversion>
-    <messagedate>${now}</messagedate><messagesenderidentifier>VigiWard</messagesenderidentifier>
+    <messagetype>ichicsr</messagetype>
+    <messageformatversion>2.1</messageformatversion>
+    <messageformatrelease>2.0</messageformatrelease>
+    <messagenumb>VW-${now}</messagenumb>
+    <messagesenderidentifier>VigiWard</messagesenderidentifier>
+    <messagereceiveridentifier>TMDA</messagereceiveridentifier>
+    <messagedateformat>102</messagedateformat>
+    <messagedate>${now}</messagedate>
   </ichicsrmessageheader>
 ${pool.map(icsrR3).join('\n')}
 </ichicsr>`;
-  dlFile('vigiward_E2B_R3_'+now+'.xml',xml,'application/xml');
-  toast(pool.length+' case(s) exported (E2B R3 draft)');
+  dlFile('vigiward_E2B_R2_'+now+'.xml',xml,'application/xml');
+  toast(pool.length+' case(s) exported (E2B R2 draft)');
 }
 function vigiflowWorksheet(){
   const pool=_icsrPool();
@@ -5345,7 +5472,7 @@ function vmdReportLines(){const ph=DB.pharmacy||[],M=vmdMonths(ph),q=DB.qa||{},L
  if(lim.length){L.push({p:"Limits found by VigiWard's data check (Minimum data):"});lim.forEach(x=>L.push({b:`${x.name}: ${String(x.detail).replace(/<[^>]+>/g,'')}`}));}
  else L.push({p:"VigiWard's data check (Minimum data) found no limits."});
  return L}
-const VW_VER='3.16', VRC_FORM='adr_case_review';
+const VW_VER='3.17', VRC_FORM='adr_case_review';
 const VRC_METHOD=[['LAB','Lab-supported'],['DDI','Drug interaction'],['CLUSTER','Cluster'],['CASCADE','Cascade'],['STOPSWITCH','Stop/switch']];
 const VRC_STRENGTH=[['WEAK','Possible'],['MODERATE','Probable'],['STRONG','Certain']].map(([c,k])=>[c,SIG_STRENGTH[k],k]);
 const VRC_SEV=[['MILD','Mild','mild'],['MODERATE','Moderate','moderate'],['SEVERE','Severe','severe']];
@@ -6894,7 +7021,7 @@ ESAFE.main(()=>save());
   function lc1(t){ t=String(t||""); return /^[A-Z][a-z]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t; }
 
   ODM_SHOW.init({
-    tool:"vw", name:"VigiWard", version:"3.16", mark:"VW", sampleTool:"vigiward",
+    tool:"vw", name:"VigiWard", version:"3.17", mark:"VW", sampleTool:"vigiward",
     accent:"#0f766e", accent2:"#5eead4", soft:"rgba(20,184,166,.24)", soft2:"rgba(20,184,166,.08)",
     kicker:"Hospital pharmacovigilance",
     tagline:"Suspected drug reactions, found in the pharmacy's own dispensing data.",
@@ -7038,7 +7165,7 @@ ESAFE.main(()=>save());
           var ow=window.open, got=null; window.open=function(){ got=ow.apply(window,arguments); return got; };
           try{ tmdaYellowForm(); } finally { window.open=ow; closeTmda(); }
           if(!got) throw new Error("allow pop-ups to open the form"); return "Opened in a new tab, ready to print"; } },
-      { fmt:"XML", color:"#8250df", title:"ICH E2B(R3) case reports", std:"ICSR draft, serious and confirmed cases first; imports into VigiFlow",
+      { fmt:"XML", color:"#8250df", title:"ICH E2B(R2) case reports", std:"ICSR draft, serious and confirmed cases first; imports into VigiFlow",
         run:async function(){ downloadICSR(); } },
       { fmt:"CSV", color:"#1f6feb", title:"WHO VigiFlow worksheet", std:"One row per case with the E2B field numbers, for VigiFlow entry",
         run:async function(){ vigiflowWorksheet(); } },
