@@ -30,12 +30,37 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / PPS Pro</p>
 
   <section class="page-hero">
-    <span class="tag sans">v3.11 &middot; ~1.4 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v4.1 &middot; ~3.3 MB &middot; single file &middot; offline</span>
     <h1>PPS Pro</h1>
     <p class="lede">A WHO-methodology point prevalence survey tool that works with the data Tanzanian hospitals really have: type patients in at the bedside, or start from the pharmacy and admission exports and the WHO PPS tables — then check every prescription against the Tanzania STG, give each ward its own feedback, and follow every indicator across survey rounds with formal trend tests.</p>
     <div class="cta-row">
       <a href="tools/Odieman_PPS_Pro.html?demo=1" target="_blank" rel="noopener" class="btn primary sans">Open the live demo</a>
       <a href="index.html#download" class="btn ghost sans">Request PPS Pro</a>
+    </div>
+  </section>
+
+  <section id="new41">
+    <h2>New in versions 4.0 and 4.1</h2>
+    <p class="section-note">December 2026. Version 4.0 counts by the rules of the WHO method, and 4.1 settles the last points found when 4.0 was reviewed. Some figures of the sample hospital move because of this; they are shown below. All of it is in the live demo.</p>
+    <div class="module-row">
+      <h4>Counted the WHO way <span class="kv">(4.0)</span></h4>
+      <p>Only the antibiotics the WHO survey counts make a patient &ldquo;on an antibiotic&rdquo;. A patient with only fluconazole, a malaria or a TB medicine stays in the survey, counts as not on an antibiotic, and the page says so in one line. A missing answer is never a No: it stands beside the figure, and when fewer than 9 in 10 are answered you see the lowest and the highest possible share.</p>
+    </div>
+    <div class="module-row">
+      <h4>Where does this figure come from? <span class="kv">(4.0)</span></h4>
+      <p>Follow a figure of Survey results step by step back to its patients. One mark per patient, one row per ward, with shapes as well as colours.</p>
+    </div>
+    <div class="module-row">
+      <h4>Poster, ward leaf and a picture for the phone <span class="kv">(4.0)</span></h4>
+      <p>The result on one page for the notice board, one ward alone for its binder, and a picture to send. No ward and no patient is named on the poster.</p>
+    </div>
+    <div class="module-row">
+      <h4>Nothing counts until it is corrected <span class="kv">(4.1)</span></h4>
+      <p>When the form says &ldquo;not on antibiotics&rdquo; but an antibiotic is recorded, or a medicine name is not recognised, that record counts in no share until it is corrected on the Cleaning desk. The page says so in one line, and the headline reads &ldquo;Draft&rdquo; while points are open.</p>
+    </div>
+    <div class="module-row">
+      <h4>Your team prepares the report <span class="kv">(4.1)</span></h4>
+      <p>&ldquo;Prepared by&rdquo; is the hospital&rsquo;s own team, typed in Settings. Watch and Access antibiotics have different shapes, so the picture reads on a black-and-white print.</p>
     </div>
   </section>
 
@@ -169,9 +194,9 @@
     <table class="bench">
       <tr><th>Metric</th><th>Value</th></tr>
       <tr><td>Inpatients surveyed</td><td>247 (9 wards)</td></tr>
-      <tr><td>Antimicrobial prevalence</td><td>44.9% <span style="color:var(--ink-soft);font-weight:400;">(95% CI 38.9&ndash;51.2%)</span></td></tr>
-      <tr><td>AWaRe mix (162 prescriptions)</td><td><span class="badge access">Access 69.8%</span><span class="badge watch">Watch 25.9%</span><span class="badge reserve">Reserve 1.2%</span></td></tr>
-      <tr><td>Guideline compliance</td><td><span class="warn">58% (58/100)</span></td></tr>
+      <tr><td>Antibiotic prevalence</td><td>44.5% <span style="color:var(--ink-soft);font-weight:400;">(110 of 247; 95% CI 38.5&ndash;50.8%)</span></td></tr>
+      <tr><td>AWaRe mix (157 antibiotic prescriptions)</td><td><span class="badge access">Access 72.0%</span><span class="badge watch">Watch 26.8%</span><span class="badge reserve">Reserve 1.3%</span></td></tr>
+      <tr><td>Guideline followed</td><td><span class="warn">52% (74 of 142 prescriptions judged)</span></td></tr>
       <tr><td>Surgical prophylaxis &gt; 1 day</td><td><span class="warn">30% (6/20)</span> — above WHO single-dose best practice</td></tr>
     </table>
     <p style="font-size:14.5px;color:var(--ink-soft);">Open the live demo to see this survey's full report, ward feedback and trend tests. Real survey files are rarely clean: the same ward written several ways, day and month swapped, broken rows. PPS Pro's data-quality pass finds these and lists every correction for review, never making one silently.</p>
