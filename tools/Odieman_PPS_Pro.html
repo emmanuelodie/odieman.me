@@ -1540,6 +1540,7 @@ function rowToPatient(o) {
     surgery: YN(o.surgery_last_30d),
     line: YN(o.catheter_or_line),
     abs,
+    ...(xIndFromRow(o).length ? { xind: xIndFromRow(o) } : {}),
   };
 }
 /* v3.3.2: REDCap codes cannot hold "-", so SST_SSI is read as SST-SSI; a REDCap checkbox exports one column per choice (field___code = 1) */
@@ -3116,14 +3117,52 @@ function rcCell(v) {
   return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
 }
 const rcCode = (k) => String(k).replace(/-/g, "_"); /* REDCap codes hold letters, digits and _ only */
-function rcFields() {
+/* indications recorded for a patient, in counter order */
+function recInds(p) {
+  if (p && p.w && Array.isArray(p.w.inds) && p.w.inds.length) {
+    return p.w.inds
+      .slice()
+      .sort((a, b) => (parseFloat(a.IndicationCounter) || 0) - (parseFloat(b.IndicationCounter) || 0))
+      .map((i) => CORE.dInd(i));
+  }
+  if (p && Array.isArray(p.inds) && p.inds.length) return p.inds;
+  if (p && (p.ind || p.dx || p.reason || p.culture || p.stop))
+    return [{ ind: p.ind || "", dx: p.dx || "", reason: p.reason || "", culture: p.culture || "", stop: p.stop || "" }];
+  return [];
+}
+function nIndOf(S) {
+  const L = [].concat(S || []);
+  return Math.max(1, 0, ...L.flatMap((s) => (s.patients || []).map((p) => recInds(p).length)));
+}
+function nAbOf(S, min) {
+  const L = [].concat(S || []);
+  return Math.max(min == null ? 4 : min, 0, ...L.flatMap((s) => (s.patients || []).map((p) => namedRx(p.abs).length)));
+}
+function xIndFromRow(o) {
+  const n = Math.max(1, 0, ...Object.keys(o || {}).map((k) => +((String(k).match(/^indication_(\d+)$/) || [])[1] || 0)));
+  const L = [];
+  for (let i = 2; i <= n; i++) {
+    const ind = String(o[`indication_${i}`] || "")
+      .trim()
+      .toUpperCase();
+    const dx = dxCode(o[`diagnosis_${i}`]);
+    const reason = YN(o[`reason_in_notes_${i}`]);
+    const culture = YN(o[`culture_taken_${i}`]);
+    const stop = YN(o[`stop_review_date_${i}`]);
+    if (ind || dx || reason || culture || stop) L.push({ ind, dx, reason, culture, stop });
+  }
+  return L;
+}
+function rcFields(S) {
   const F = "pps_patient",
     ON = "[on_antimicrobial] = 'Y'",
     R = [],
     YN = [
       ["Y", "Yes"],
       ["N", "No"],
-    ];
+    ],
+    nAb = nAbOf(S || DB.surveys, 4),
+    nInd = nIndOf(S || DB.surveys);
   const ch = (pairs) => pairs.map(([k, l]) => `${rcCode(k)}, ${l}`).join(" | ");
   const add = (v, t, l, o = {}) =>
     R.push({
@@ -3180,12 +3219,28 @@ function rcFields() {
   add("diagnosis", "dropdown", "Diagnosis (site)", { c: Object.entries(DX), br: ON });
   add("indication", "dropdown", "Indication", { c: Object.entries(INDN), br: ON });
   add("reason_in_notes", "radio", "Reason in notes", { c: YN, br: ON });
+  add("n_indications", "text", "Number of indications", {
+    note: "Written by PPS Pro. The first indication stays in indication, diagnosis, reason_in_notes, culture_taken and stop_review_date.",
+    val: "integer",
+    min: "0",
+    br: ON,
+  });
+  add("reason_in_notes_1", "radio", "Indication 1: reason in notes", { c: YN, br: ON });
+  add("culture_taken_1", "radio", "Indication 1: culture taken", { c: YN, br: ON });
+  add("stop_review_date_1", "radio", "Indication 1: stop or review date documented", { c: YN, br: ON });
+  for (let n = 2; n <= nInd; n++) {
+    add(`indication_${n}`, "dropdown", `Indication ${n}`, { c: Object.entries(INDN), br: ON, sec: `Indication ${n}` });
+    add(`diagnosis_${n}`, "dropdown", `Indication ${n}: diagnosis (site)`, { c: Object.entries(DX), br: ON });
+    add(`reason_in_notes_${n}`, "radio", `Indication ${n}: reason in notes`, { c: YN, br: ON });
+    add(`culture_taken_${n}`, "radio", `Indication ${n}: culture taken`, { c: YN, br: ON });
+    add(`stop_review_date_${n}`, "radio", `Indication ${n}: stop or review date documented`, { c: YN, br: ON });
+  }
   add("guideline_compliant", "radio", "Guideline compliant", { c: [...YN, ["NA", "Not assessable"]], br: ON });
   add("culture_taken", "radio", "Culture taken", { c: YN, br: ON });
   add("stop_review_date", "radio", "Stop or review date documented", { c: YN, br: ON });
   add("treatment_type", "radio", "Empiric or targeted", { c: Object.entries(TXN), br: ON });
   add("biomarker", "dropdown", "Biomarker used", { c: Object.entries(BION), br: ON });
-  for (let n = 1; n <= 4; n++) {
+  for (let n = 1; n <= nAb; n++) {
     const b2 = `[ab${n}_name] <> ''`;
     add(`ab${n}_name`, "text", `Antimicrobial ${n}: name`, {
       note: "Generic (INN) name, e.g. ceftriaxone",
@@ -3210,12 +3265,17 @@ function rcFields() {
   });
   return R;
 }
+function rcScope(s) {
+  const L = [...(DB.surveys || [])];
+  if (s && !L.includes(s)) L.push(s);
+  return L;
+}
 function rcDictionary() {
-  return [RC_HDR, ...rcFields().map((f) => f.row)].map((r) => r.map(rcCell).join(",")).join("\r\n") + "\r\n";
+  return [RC_HDR, ...rcFields(DB.surveys).map((f) => f.row)].map((r) => r.map(rcCell).join(",")).join("\r\n") + "\r\n";
 }
 /* one record per inpatient; codes REDCap would refuse are left blank and counted, never altered */
 function rcImportFile(s) {
-  const F = rcFields(),
+  const F = rcFields(rcScope(s)),
     cols = [],
     st = { cut: 0, blank: {} };
   F.forEach((f) => {
@@ -3224,7 +3284,8 @@ function rcImportFile(s) {
   });
   KEY.keep(s);
   const rows = s.patients.map((p, i) => {
-    if (p.abs.length > 4) st.cut++;
+    const I = recInds(p),
+      i0 = I[0] || {};
     const o = {
       record_id: `${s.id}-${String(i + 1).padStart(3, "0")}`,
       survey_id: s.id,
@@ -3246,6 +3307,10 @@ function rcImportFile(s) {
       diagnosis: p.dx,
       indication: p.ind,
       reason_in_notes: p.reason,
+      n_indications: I.length,
+      reason_in_notes_1: i0.reason || "",
+      culture_taken_1: i0.culture || "",
+      stop_review_date_1: i0.stop || "",
       guideline_compliant: p.guide,
       culture_taken: p.culture,
       stop_review_date: p.stop,
@@ -3253,9 +3318,15 @@ function rcImportFile(s) {
       biomarker: p.bio,
       appropriateness: p.appr,
     };
-    namedRx(p.abs)
-      .slice(0, 4)
-      .forEach((a, j) => {
+    I.slice(1).forEach((ind, j) => {
+      const n = j + 2;
+      o[`indication_${n}`] = ind.ind || "";
+      o[`diagnosis_${n}`] = ind.dx || ind.dxw || "";
+      o[`reason_in_notes_${n}`] = ind.reason || "";
+      o[`culture_taken_${n}`] = ind.culture || "";
+      o[`stop_review_date_${n}`] = ind.stop || "";
+    });
+    namedRx(p.abs).forEach((a, j) => {
         const n = j + 1;
         Object.assign(o, {
           [`ab${n}_name`]: a.name,
@@ -3287,21 +3358,20 @@ function rcImportFile(s) {
   return { csv: [cols.join(","), ...rows].join("\r\n") + "\r\n", n: rows.length, cut: st.cut, blank: st.blank };
 }
 function vRedcap() {
-  const s = DB.surveys.length ? getS(UI.sid) : null,
-    over = s ? s.patients.filter((p) => p.abs.length > 4).length : 0;
+  const s = DB.surveys.length ? getS(UI.sid) : null;
   return `<div class="note section"><b>REDCap</b> is the web platform many research groups use to collect study data. PPS Pro and REDCap use the same variable names, so a survey can be collected in REDCap and analysed here, or moved from here into a REDCap project. The files are made on this computer; nothing is sent anywhere.</div>
  <div class="grid g2"><div class="card"><h3>Collect in REDCap, analyse here</h3><ol style="line-height:1.7;padding-left:20px;margin:6px 0 0">
   <li>In REDCap, create a project and open <b>Project Setup › Data Dictionary</b>. Upload the PPS Pro data dictionary (button below). The project gets one form, <i>PPS patient</i>, with every PPS Pro field and its codes.</li>
   <li>Surveyors enter one record per inpatient, on any computer or phone REDCap runs on.</li>
   <li>In REDCap, <b>Data Exports</b>, choose <i>CSV (raw data)</i>. Bring the file here with <b>Import CSV / Excel</b>. Records are grouped into surveys by <span class="mono">survey_id</span>.</li></ol>
   <div class="row" style="margin-top:12px"><button class="btn" data-act="rcdict">Download the REDCap data dictionary</button></div>
-  <p class="muted" style="margin-top:10px">These files hold one row per patient: the first indication, and up to four antibiotics. To keep every answer (second indications, prescriber, missed doses), use the full workbook on the WHO workbook page.</p><p class="muted">Use the raw-data export, not labels. REDCap cannot keep “-” in a code, so SST-SSI, SST-O, BJ-SSI and BJ-O are written SST_SSI and so on there; PPS Pro reads them back. REDCap writes the appropriateness reasons as one column per reason, which PPS Pro also reads.</p></div>
+  <p class="muted" style="margin-top:10px">These files hold one row per patient. Every indication is kept (<span class="mono">indication</span> and <span class="mono">indication_2</span> onwards) and every antimicrobial is kept (<span class="mono">ab1_…</span>, <span class="mono">ab2_…</span>, as many as the busiest patient needs). Prescriber and missed doses stay on the full workbook on the WHO workbook page.</p><p class="muted">Use the raw-data export, not labels. REDCap cannot keep “-” in a code, so SST-SSI, SST-O, BJ-SSI and BJ-O are written SST_SSI and so on there; PPS Pro reads them back. REDCap writes the appropriateness reasons as one column per reason, which PPS Pro also reads.</p></div>
  <div class="card"><h3>Move a survey from here into REDCap</h3>${
    s
      ? `<div class="row" style="margin-bottom:8px">Survey ${surveySelect()} <span class="muted">${s.patients.length} inpatients</span></div>
   <p>Writes a REDCap <b>data import</b> file for this survey: one record per inpatient, record IDs <span class="mono">${esc(s.id)}-001</span> onwards. The REDCap project must be built from the data dictionary on the left. In REDCap, open the <b>Data Import Tool</b>, upload the file, check the preview, then import.</p>
   <p class="muted">${tr("The fields record_key and hospital_no are new. A project made with an earlier data dictionary needs the new one before this file can be imported.")}</p>
-  ${over ? `<p class="warn">${over === 1 ? "1 patient in this survey has" : over + " patients in this survey have"} more than four antimicrobials. The REDCap form holds four, so only the first four are written.</p>` : ""}
+  <p class="muted">Download the data dictionary again after this version: it now holds every indication and every antimicrobial of the surveys loaded here.</p>
   <div class="row" style="margin-top:12px"><button class="btn" data-act="rcexport">Download REDCap import file</button></div>`
      : `<p class="muted">Add or import a survey first.</p>`
  }</div></div>`;
@@ -3363,7 +3433,8 @@ function stVars(kind, S) {
   const v = [],
     add = (name, label, k, get, list) => v.push({ name, label, k, get, list }),
     P = kind === "patients";
-  const nAb = Math.max(4, ...S.flatMap((s) => s.patients.map((p) => p.abs.length)));
+  const nAb = nAbOf(S, 4),
+    nInd = nIndOf(S);
   add("record_id", "Record ID (survey ID and patient number)", "str", (p, s, i) => `${s.id}-${String(i + 1).padStart(3, "0")}`);
   add("survey_id", "Survey ID", "str", (p, s) => s.id);
   add("survey_date", "Survey date", "date", (p, s) => s.date);
@@ -3396,6 +3467,7 @@ function stVars(kind, S) {
     add("catheter_or_line", "Catheter or line in place", "cat", (p) => p.line, "yesno");
     add("on_antimicrobial", "On antimicrobial on survey day", "cat", (p) => p.on, "yesno");
     add("n_antimicrobials", "Number of antimicrobials", "num", (p) => namedRx(p.abs).length);
+    add("n_indications", "Number of indications", "num", (p) => recInds(p).length);
   }
   add("diagnosis", "Diagnosis (site)", "cat", (p) => p.dx, "diagnosis");
   add("indication", "Indication", "cat", (p) => p.ind, "indication");
@@ -3410,6 +3482,17 @@ function stVars(kind, S) {
   if (P) {
     add("culture_taken", "Culture taken", "cat", (p) => p.culture, "yesno");
     add("stop_review_date", "Stop or review date documented", "cat", (p) => p.stop, "yesno");
+    add("reason_in_notes_1", "Indication 1: reason in notes", "cat", (p) => (recInds(p)[0] || {}).reason || "", "yesno");
+    add("culture_taken_1", "Indication 1: culture taken", "cat", (p) => (recInds(p)[0] || {}).culture || "", "yesno");
+    add("stop_review_date_1", "Indication 1: stop or review date documented", "cat", (p) => (recInds(p)[0] || {}).stop || "", "yesno");
+    for (let n = 2; n <= nInd; n++) {
+      const ind = (p) => recInds(p)[n - 1] || {};
+      add(`indication_${n}`, `Indication ${n}`, "cat", (p) => ind(p).ind || "", "indication");
+      add(`diagnosis_${n}`, `Indication ${n}: diagnosis (site)`, "cat", (p) => ind(p).dx || ind(p).dxw || "", "diagnosis");
+      add(`reason_in_notes_${n}`, `Indication ${n}: reason in notes`, "cat", (p) => ind(p).reason || "", "yesno");
+      add(`culture_taken_${n}`, `Indication ${n}: culture taken`, "cat", (p) => ind(p).culture || "", "yesno");
+      add(`stop_review_date_${n}`, `Indication ${n}: stop or review date documented`, "cat", (p) => ind(p).stop || "", "yesno");
+    }
   }
   add("treatment_type", "Empirical or directed", "cat", (p, s, i, a) => (a ? txOf(a, p) : p.tx), "treatment");
   if (P) add("biomarker", "Biomarker used", "cat", (p) => p.bio, "biomarker");
@@ -3444,6 +3527,7 @@ function stVars(kind, S) {
     add("antimicrobial", "Antimicrobial (generic name)", "str", (p, s, i, a) => a.name);
     add("atc", "ATC code", "str", (p, s, i, a) => a.atc);
     add("aware", "AWaRe group", "cat", (p, s, i, a) => a.aware, "aware");
+    add("is_antibiotic", "Counted as an antibiotic in PPS Pro (1 = yes, 0 = other antimicrobial)", "cat", (p, s, i, a) => (isAB(a) ? "Y" : "N"), "yesno");
     add("route", "Route", "cat", (p, s, i, a) => a.route, "route");
     add("dose_mg", "Dose (mg)", "num", (p, s, i, a) => a.dose);
     add("doses_per_day", "Doses per day", "num", (p, s, i, a) => a.freq);
@@ -3826,17 +3910,18 @@ function stListFor(n) {
   if (/^ab\d+_route$/.test(n)) return "route";
   if (/^ab\d+_guideline_compliant$/.test(n)) return "guideline";
   if (/^ab\d+_aware$/.test(n)) return "aware";
+  if (/^indication(_\d+)?$/.test(n)) return "indication";
+  if (/^diagnosis(_\d+)?$/.test(n)) return "diagnosis";
   if (
     /^why_/.test(n) ||
-    ["surgery_last_30d", "catheter_or_line", "on_antimicrobial", "reason_in_notes", "culture_taken", "stop_review_date"].includes(n)
+    /^(reason_in_notes|culture_taken|stop_review_date)(_\d+)?$/.test(n) ||
+    ["surgery_last_30d", "catheter_or_line", "on_antimicrobial", "is_antibiotic"].includes(n)
   )
     return "yesno";
   return (
     {
       ward_type: "ward_type",
       sex: "sex",
-      diagnosis: "diagnosis",
-      indication: "indication",
       treatment_type: "treatment",
       biomarker: "biomarker",
       appropriateness: "appropriateness",
@@ -3933,8 +4018,8 @@ function vStata() {
     .map((s) => `<option value="${esc(s.id)}"${S.length === 1 && UI.stSid === s.id ? " selected" : ""}>${esc(s.id)} · ${fmtDate(s.date)}</option>`)
     .join("")}</select> <span class="muted">${np} inpatients · ${na} antimicrobials</span></div>
   <ul style="line-height:1.7;padding-left:20px;margin:6px 0 0">
-   <li><b>Patients file</b>: one row per inpatient, with the first indication. Antimicrobials sit in <span class="mono">ab1_…</span>, <span class="mono">ab2_…</span> columns, as many as the busiest patient needs.</li>
-   <li><b>Antimicrobials file</b>: one row per antimicrobial, with the patient's ward, age group, diagnosis and indication beside it, for AWaRe and drug tables. <span class="mono">record_id</span> links the two files.</li></ul>
+   <li><b>Patients file</b>: one row per inpatient. The first indication stays in <span class="mono">indication</span>; further indications sit in <span class="mono">indication_2</span> onwards, with <span class="mono">n_indications</span>. Antimicrobials sit in <span class="mono">ab1_…</span>, <span class="mono">ab2_…</span> columns, as many as the busiest patient needs.</li>
+   <li><b>Antimicrobials file</b>: one row per antimicrobial, with the patient's ward, age group, diagnosis and indication beside it, for AWaRe and drug tables. <span class="mono">is_antibiotic</span> is 1 when PPS Pro counts the row in the antibiotic denominators, and 0 for other antimicrobials such as fluconazole or artesunate. <span class="mono">record_id</span> links the two files.</li></ul>
   <div class="row" style="margin-top:12px"><button class="btn" data-act="dtapat">Download patients file (.dta)</button><button class="btn" data-act="dtaab">Download antimicrobials file (.dta)</button></div>
   <p class="muted" style="margin-top:10px">For Stata 14 or later. Yes/No fields are 1/0, so a mean is a proportion. “Not assessable” is Stata's missing value <span class="mono">.a</span>, so it drops out of percentages but keeps its label. Dates are Stata dates. Codes show as words (“Obs &amp; Gyn”); <span class="mono">label list</span> in Stata shows the numbers behind them.</p></div>
  <div class="card"><h3>Bring a Stata file here</h3>
@@ -4585,7 +4670,7 @@ function vGuide() {
   ${page("report", "Trend report", "A complete report: summary, surveys included, indicator table with trend p-values, charts and a methods note.", "Print / Save as PDF, or save the HTML into the data folder.")}
   ${page("feedback", "Ward feedback", "A one-page sheet per ward: its results against the hospital and its previous survey, what stands out, what is going well, and space for agreed actions.", "Give each ward in-charge their own sheet at the ward meeting.")}
   ${page("who", "WHO PPS export", "One survey in the WHO PPS structure: Hospital, Ward, Patient, Indication and Antibiotic sheets with WHO variable names and codes, as an Excel workbook or CSV files. An About sheet explains every conversion; a Check sheet lists values to confirm.", "Fill in the hospital form and ward types once; read the Check list before sending the file to a survey coordinator.")}
-  ${page("redcap", "REDCap", "The REDCap data dictionary, written by PPS Pro from its own code lists; how to bring a REDCap raw-data export in with Import; and any survey as a REDCap data import file.", "Use the raw-data export, not labels. The REDCap form holds four antimicrobials per patient; the page warns when a survey has patients with more.")}
+  ${page("redcap", "REDCap", "The REDCap data dictionary, written by PPS Pro from its own code lists; how to bring a REDCap raw-data export in with Import; and any survey as a REDCap data import file.", "Use the raw-data export, not labels. The REDCap form holds every indication and every antimicrobial of the surveys loaded here.")}
   ${page("stata", "Stata", "One survey, or all surveys together, as Stata data files (.dta, Stata 14 or later): a patients file and an antimicrobials file, with every variable and every code labelled.", "Import reads .dta files back (Stata 13 or later); labelled values come back as PPS Pro codes.")}
   ${page("mentry", "Manual entry (any form)", "PPS Pro&rsquo;s own form, or any REDCap project&rsquo;s form loaded from its data dictionary, with its branching logic.", "Send the entries to a plain CSV, a REDCap import CSV, a labelled Stata file, WHONET format (where the form has isolate columns) or, with PPS Pro&rsquo;s own form, straight into PPS Pro&rsquo;s surveys.")}
   ${page("folder", "Data folder", "Connection status, what is kept in the folder, backup and restore, activity log.", "Reconnect here after restarting the browser.")}
@@ -5944,10 +6029,9 @@ async function act(a) {
       SAFE.out(s, `REDCap_import_${String(s.id).replace(/[^\w.-]+/g, "_")}.csv`, r.csv, "text/csv");
       log(
         `REDCap import file for ${s.id}: ${r.n} records` +
-          (r.cut ? `, ${r.cut} with more than four antimicrobials (first four written)` : "") +
           (b.length ? `, codes REDCap would refuse left blank: ${b.map(([k, n]) => k + " ×" + n).join(", ")}` : ""),
       );
-      if (r.cut || b.length) toast("Written. Some values could not go into REDCap: see the log on the Data folder page.");
+      if (b.length) toast("Written. Some values could not go into REDCap: see the log on the Data folder page.");
       return;
     }
     case "dtapat":
@@ -14987,6 +15071,13 @@ const CORE = (() => {
       unover(row, "aware");
       unover(row, "atc");
     });
+    /* CSV and short-form rows keep the name in AntibioticNotesName; write the generic name when the INN fields are still blank */
+    if (a.name && !T(row.AntibioticINNName_1) && !T(row.AntibioticINNName_2) && !T(row.AntibioticINNName_3)) {
+      const inn = splitName(a.name);
+      [1, 2, 3].forEach((n) => {
+        row["AntibioticINNName_" + n] = inn[n - 1] || "";
+      });
+    }
     chk("route", () => {
       row.AdministrationRoute = full("route", a.route === "I" ? "INH" : a.route);
     });
@@ -15204,6 +15295,27 @@ const CORE = (() => {
           o[k] = "No";
         });
     });
+    /* further indications from a REDCap, Stata or CSV row (indication_2, diagnosis_2, …) */
+    if (Array.isArray(p.xind) && p.xind.length) {
+      p.xind.forEach((x, j) => {
+        const n = String(j + 2);
+        let i = w.inds.find((z) => T(z.IndicationCounter) === n);
+        if (!i) {
+          i = { _id: uid(), _o: ord(), IndicationCounter: n };
+          w.inds.push(i);
+        }
+        if (x.ind) {
+          const [t, d] = indW(x.ind);
+          i.IndicationType = t ? full("indicationType", t) : "";
+          i.SurgicalProphylaxisDuration = d ? full("spDuration", d) : "";
+        }
+        if (x.dx) i.Diagnosis = full("diagnosis", x.dx);
+        if (x.reason) i.ReasonInNotes = ynW(x.reason);
+        if (x.culture) i.CultureSampleTaken = ynW(x.culture);
+        if (x.stop) i.StopReviewDate = ynW(x.stop);
+      });
+      delete p.xind;
+    }
     /* with one indication, an antibiotic added on such a form belongs to it */
     if (w.inds.length === 1)
       made.forEach((a) => {
@@ -21963,6 +22075,47 @@ const SELFCHECK = (() => {
       },
     ],
     ["Counts check is available", () => typeof CHK.card === "function" && typeof CHK.setBasis === "function"],
+    [
+      "WHO, Stata and REDCap exports keep every indication, every antimicrobial, and the generic name",
+      () => {
+        const s = s4(),
+          p = s.patients[0];
+        ["Gentamicin", "Ciprofloxacin", "Vancomycin"].forEach((n, i) => {
+          p.w.abx.push({
+            _id: "x" + i,
+            _o: 10 + i,
+            AntibioticCounter: String(3 + i),
+            AntibioticNotesName: n,
+            IndicationCounters: "1",
+            UnitDoseMeasureUnit: "MG",
+            UnitDose: "80",
+            UnitDoseFrequency: "1",
+            AdministrationRoute: "P Parenteral",
+            GuidelinesCompliance: "Yes",
+          });
+        });
+        CORE.refresh(p, s, CORE.ctx(s));
+        const who = whoBuild(s),
+          inn = WHO_LV.Antibiotic.indexOf("AntibioticINNName_1"),
+          parsed = parseCSV(rcImportFile(s).csv),
+          head = parsed[0],
+          row = parsed[1],
+          cell = (k) => row[head.indexOf(k)] || "";
+        const asBuf = (b) => (b instanceof ArrayBuffer ? b : b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)),
+          st = dtaRead(asBuf(stataFile("patients", [s]).bytes)),
+          ab = dtaRead(asBuf(stataFile("antimicrobials", [s]).bytes));
+        return (
+          who.L.Antibiotic.length === 6 &&
+          who.L.Antibiotic.every((x) => x[inn]) &&
+          who.L.Indication.length === 3 &&
+          cell("indication_2") === "SP3" &&
+          cell("ab5_name") === "Vancomycin" &&
+          st.names.includes("indication_2") &&
+          st.names.includes("n_indications") &&
+          ab.names.includes("is_antibiotic")
+        );
+      },
+    ],
   ];
   function run() {
     const out = [];
@@ -43204,17 +43357,28 @@ whoBuild = function (s) {
           }),
         ),
       );
-    keep.forEach(([r, a], j) =>
+    keep.forEach(([r, a], j) => {
+      const inn = {};
+      if (!T(r.AntibioticINNName_1) && !T(r.AntibioticINNName_2) && !T(r.AntibioticINNName_3)) {
+        const name = T(a && a.name) || CORE.inns(r);
+        if (name) {
+          const parts = CORE.splitName(name);
+          inn.AntibioticINNName_1 = parts[0] || name;
+          if (parts[1]) inn.AntibioticINNName_2 = parts[1];
+          if (parts[2]) inn.AntibioticINNName_3 = parts[2];
+        }
+      }
       L.Antibiotic.push(
         row("Antibiotic", r, {
           ...lk,
+          ...inn,
           AntibioticCounter: +r.AntibioticCounter || j + 1,
           ATCCode: a.atc || "",
           AWaReGroup: a.aware || "",
           ...(c.anon && !c.notes ? { Comments: "" } : {}),
         }),
-      ),
-    );
+      );
+    });
   });
   const LVN = { Error: "Error", Warning: "Check" };
   const DESK = CLEAN.build(s),
