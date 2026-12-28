@@ -74,7 +74,7 @@
 
   <section id="what" class="what-is" aria-labelledby="what-heading">
     <div class="what-is-top">
-      <p class="what-is-kicker sans">What is this all about?</p>
+      <p class="what-is-kicker sans" data-kicker-en="What is this all about?" data-kicker-sw="Hii yote inahusu nini?">What is this all about?</p>
       <div class="lang-switch sans" role="group" aria-label="Language / Lugha">
         <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button>
         <button type="button" data-lang="sw" aria-pressed="false" lang="sw">Kiswahili</button>
@@ -343,6 +343,8 @@
     buttons.forEach(function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-lang')===lang ? 'true' : 'false');
     });
+    var kicker=root.querySelector('.what-is-kicker');
+    if(kicker)kicker.textContent=kicker.getAttribute(lang==='sw'?'data-kicker-sw':'data-kicker-en');
     panels.forEach(function(p){
       var on=p.getAttribute('data-panel')===lang;
       p.hidden=!on;
