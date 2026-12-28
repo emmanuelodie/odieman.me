@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Emmanuel Thomas">
-<meta name="description" content="From data collection to data-driven decisions. AMS Pro, PPS Pro and VigiWard — offline, single-file tools for antimicrobial stewardship, WHO point prevalence surveys and pharmacovigilance, built and tested on real hospital data in Tanzania. Try them live in your browser.">
+<meta name="description" content="Free, offline-first browser tools for hospital pharmacovigilance (VigiWard), WHO Point Prevalence Surveys (PPS Pro), and antimicrobial stewardship (AMS Pro).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://emmanuelodie.github.io/odieman.me/">
+<meta property="og:title" content="Odieman Health Tools — VigiWard, PPS Pro and AMS Pro">
+<meta property="og:description" content="Free, offline-first browser tools for hospital pharmacovigilance (VigiWard), WHO Point Prevalence Surveys (PPS Pro), and antimicrobial stewardship (AMS Pro).">
+<meta property="og:image" content="https://emmanuelodie.github.io/odieman.me/brand/odieman-profile-picture.png">
+<meta property="og:image:alt" content="Odieman Health Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Odieman Health Tools — VigiWard, PPS Pro and AMS Pro">
+<meta name="twitter:description" content="Free, offline-first browser tools for hospital pharmacovigilance (VigiWard), WHO Point Prevalence Surveys (PPS Pro), and antimicrobial stewardship (AMS Pro).">
+<meta name="twitter:image" content="https://emmanuelodie.github.io/odieman.me/brand/odieman-profile-picture.png">
 <title>Odieman Health Tools — AMS, PPS &amp; pharmacovigilance tools for African hospitals</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -60,6 +70,40 @@
       <a href="#demo" class="btn primary sans">Try a live demo</a>
       <a href="#download" class="btn ghost sans">Get the tools</a>
     </div>
+  </section>
+
+  <section id="what" class="what-is" aria-labelledby="what-heading">
+    <div class="what-is-top">
+      <p class="what-is-kicker sans" data-kicker-en="What is this all about?" data-kicker-sw="Hii yote inahusu nini?">What is this all about?</p>
+      <div class="lang-switch sans" role="group" aria-label="Language / Lugha">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button>
+        <button type="button" data-lang="sw" aria-pressed="false" lang="sw">Kiswahili</button>
+      </div>
+    </div>
+    <div class="what-panel" data-panel="en" lang="en">
+      <h2 id="what-heading">What is Odieman Health Tools?</h2>
+      <p class="what-lead">A suite of free, offline-first browser tools built to help hospital pharmacists, clinicians, and health teams track drug safety, run antibiotic audits, and strengthen antimicrobial stewardship — with no constant internet required.</p>
+      <ul class="what-tools">
+        <li><b>VigiWard</b> — hospital pharmacovigilance and adverse drug reaction (ADR) reporting.</li>
+        <li><b>PPS Pro</b> — WHO Point Prevalence Survey (PPS) and ward-level antibiotic audits.</li>
+        <li><b>AMS Pro</b> — antimicrobial stewardship dashboard (DDD, DOT, antibiograms, and WHO AWaRe metrics).</li>
+      </ul>
+    </div>
+    <div class="what-panel" data-panel="sw" lang="sw" hidden>
+      <h2>Odieman Health Tools ni nini?</h2>
+      <p class="what-lead">Ni mfumo wa zana za kidijitali zinazofanya kazi bila intaneti (offline-first) kwa ajili ya wafamasia wa hospitali, madaktari, na timu za afya — kusaidia kufuatilia usalama wa dawa, kufanya ukaguzi wa antibiotiki, na kuimarisha matumizi sahihi ya dawa.</p>
+      <ul class="what-tools">
+        <li><b>VigiWard</b> — kurekodi na kuripoti madhara ya dawa (ADR) hospitalini.</li>
+        <li><b>PPS Pro</b> — kufanya tafiti za matumizi ya antibiotiki wodini kwa viwango vya WHO (Point Prevalence Survey).</li>
+        <li><b>AMS Pro</b> — dashibodi ya kufuatilia matumizi sahihi ya antibiotiki (DDD, DOT, antibiogram, na vipimo vya WHO AWaRe).</li>
+      </ul>
+    </div>
+    <noscript>
+      <style>
+        .what-is .lang-switch{display:none;}
+        .what-is .what-panel[hidden]{display:block;margin-top:22px;padding-top:18px;border-top:1px solid var(--paper-line,#E4E0D6);}
+      </style>
+    </noscript>
   </section>
 
   <div class="stats sans">
@@ -289,6 +333,32 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var root=document.getElementById('what');
+  if(!root)return;
+  var buttons=[].slice.call(root.querySelectorAll('.lang-switch [data-lang]'));
+  var panels=[].slice.call(root.querySelectorAll('.what-panel'));
+  function setLang(lang){
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang')===lang ? 'true' : 'false');
+    });
+    var kicker=root.querySelector('.what-is-kicker');
+    if(kicker)kicker.textContent=kicker.getAttribute(lang==='sw'?'data-kicker-sw':'data-kicker-en');
+    panels.forEach(function(p){
+      var on=p.getAttribute('data-panel')===lang;
+      p.hidden=!on;
+      var h=p.querySelector('h2');
+      if(!h)return;
+      if(on)h.id='what-heading';
+      else h.removeAttribute('id');
+    });
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});
+  });
+})();
+</script>
 <script>
 /* Visit counting: GoatCounter, no cookies, no personal data. Events record only which demo or tool was opened. */
 window.odmEvent=function(path,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:true});}catch(e){}};
