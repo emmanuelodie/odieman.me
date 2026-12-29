@@ -25,4 +25,4 @@ SVG files stay sharp at any size: use them for posters, banners, T-shirts and pr
 
 Lettering: Space Grotesk (free font), drawn as shapes in the SVG files.
 
-© 2026 Emmanuel Odie
+© 2026 Emmanuel Thomas

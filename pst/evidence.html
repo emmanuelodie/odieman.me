@@ -47,7 +47,7 @@ ol.refs li{margin:0 0 6px;}
     <p class="event">56th PST Scientific Conference &amp; AGM &middot; Mwanza, November 2026 &middot; The evidence behind the tools</p>
     <h1>From the world to our wards: the evidence, and where the tools stand</h1>
     <p class="lede">What the studies say about antibiotic use, resistance and medicine safety, first for the world, then for Africa, then for Tanzania. How those trends meet what the three tools were built to do. How the tools stand beside the systems the world already uses, where those systems are stronger, and why ours still fit where the global prescriptions do not. And why the statistics inside the tools are the ones they are.</p>
-    <p class="toc"><a href="#short">In short</a> <a href="#world">The world</a> <a href="#africa">Africa</a> <a href="#tanzania">Tanzania</a> <a href="#meet">Where the trends meet the tools</a> <a href="#field">Beside the world&rsquo;s tools</a> <a href="#fit">Why ours still fit</a> <a href="#stats">Statistics</a> <a href="#future">At scale</a> <a href="#limits">Honest limits</a></p>
+    <p class="toc"><a href="#short">In short</a> <a href="#world">The world</a> <a href="#africa">Africa</a> <a href="#tanzania">Tanzania</a> <a href="#meet">Where the trends meet the tools</a> <a href="#field">Beside the world&rsquo;s tools</a> <a href="#fit">Why ours still fit</a> <a href="#stats">Statistics</a> <a href="#future">At scale</a> <a href="#limits">Limits</a></p>
   </section>
 
   <section id="short">
@@ -100,7 +100,7 @@ ol.refs li{margin:0 0 6px;}
       <tr><th>The trend</th><th>What it asks of a hospital</th><th>What the tools do</th></tr>
       <tr><td>Resistance is rising fastest where systems are weakest [1&ndash;3]</td><td>Know your own use and your own resistance, not only national averages.</td><td><b>AMS Pro</b> turns the hospital&rsquo;s own dispensing, admissions and culture exports into DDD and DOT per 1,000 patient-days, AWaRe shares and a cumulative antibiogram.</td></tr>
       <tr><td>Watch antibiotics, ceftriaxone above all, carry our wards; the world asks for 70% Access [4, 12&ndash;15]</td><td>Watch the Access and Watch shares against the target, month by month, and act when they move.</td><td><b>AMS Pro</b> shows AWaRe by the WHO list and by Tanzania&rsquo;s STG/NEMLIT 2026, with control charts that separate a real change from an ordinary month.</td></tr>
-      <tr><td>Laboratories are scarce and cultures rare [6, 15]</td><td>Use the cultures that exist, without pretending they are enough.</td><td><b>AMS Pro</b> uses culture results where they exist and says plainly when there are too few for an antibiogram; it leans on the dispensing record, which every hospital has.</td></tr>
+      <tr><td>Laboratories are scarce and cultures rare [6, 15]</td><td>Use the cultures that exist, without pretending they are enough.</td><td><b>AMS Pro</b> uses culture results where they exist and says when there are too few for an antibiogram; it leans on the dispensing record, which every hospital has.</td></tr>
       <tr><td>Point prevalence surveys are done once and rarely repeated; repeating them is how impact is seen [7]</td><td>Make a survey cheap enough to repeat.</td><td><b>PPS Pro</b> follows the WHO method, works offline, and produces the report the day the data is in, with the WHO PPS files, REDCap and Stata outputs.</td></tr>
       <tr><td>Most reactions are never reported; looking for them in a structured way multiplies what is found [9, 10, 16, 26]</td><td>Look for reactions actively, ward by ward, instead of waiting.</td><td><b>VigiWard</b> reads the dispensing record for rescue medicines, prescribing cascades, early stops and switches and, with laboratory data, supporting results, and gives the ward a list to review. Every flag is reviewed by a person, and confirmed reactions go to TMDA.</td></tr>
       <tr><td>Data is collected but not analysed; paper runs alongside the electronic record [8, 18, 19]</td><td>Turn what is already exported into decisions, without a second round of data entry.</td><td><b>All three</b> read the exports a hospital already has and draft the reports. They are semi-automated on purpose: people still enter ward forms, score causality and correct every report.</td></tr>
@@ -121,7 +121,7 @@ ol.refs li{margin:0 0 6px;}
       <tr><td>IHI Global Trigger Tool<small>A method: trained reviewers read charts looking for triggers [26].</small></td><td>A rigorous measure of harm in a sample of records, done by people.</td><td>VigiWard applies the trigger idea (rescue medicines, abnormal results) to every patient in the dispensing record automatically, then hands the list to people to review.</td></tr>
     </table>
 
-    <h3 class="sub">Our advice, honestly</h3>
+    <h3 class="sub">Our advice</h3>
     <ul>
       <li>If your laboratory runs susceptibility testing, keep WHONET in the laboratory. AMS Pro will read its results or send them on.</li>
       <li>Take part in Global-PPS rounds when you can, for the comparison with the world. Use PPS Pro to survey more often in between.</li>
@@ -132,7 +132,7 @@ ol.refs li{margin:0 0 6px;}
     <h3 class="sub" id="fit">Why these tools still fit where the global prescriptions do not</h3>
     <table class="bench">
       <tr><th>The global prescription assumes</th><th>What many of our facilities have</th><th>What these tools do instead</th></tr>
-      <tr><td>A connected electronic record with medication administration data</td><td>Dispensing records and admission registers in eHMS or GoTHoMIS exports, often with paper alongside [18, 19]</td><td>Read Afya eHMS exports as they are (GoTHoMIS is in progress: see <a href="#limits">Honest limits</a>); measure use from dispensing and label it as such.</td></tr>
+      <tr><td>A connected electronic record with medication administration data</td><td>Dispensing records and admission registers in eHMS or GoTHoMIS exports, often with paper alongside [18, 19]</td><td>Read Afya eHMS exports as they are (GoTHoMIS is in progress: see <a href="#limits">Limits</a>); measure use from dispensing and label it as such.</td></tr>
       <tr><td>A microbiology laboratory on site</td><td>Bacteriology in 1.3% of laboratories in 14 countries [6]; 2.4% of prescriptions backed by a culture at one Tanzanian regional hospital [15]</td><td>Use cultures where they exist, warn when there are too few, and lean on AWaRe and consumption.</td></tr>
       <tr><td>Steady internet and power</td><td>Neither can be taken for granted</td><td>One file that runs offline in a browser and saves to a folder on the computer.</td></tr>
       <tr><td>Very large numbers, for signal detection</td><td>One hospital at a time</td><td>Statistics built for small numbers (next section).</td></tr>
@@ -146,7 +146,7 @@ ol.refs li{margin:0 0 6px;}
     <p class="section-note">Each method answers a question a hospital actually asks, with the numbers one hospital has. A test that answers a different question adds p-values, not decisions, so it was left out on purpose. The formulas are on the <a href="../methodology.html">methodology page</a>.</p>
     <table class="bench">
       <tr><th>Chosen</th><th>The question it answers</th><th>Where</th></tr>
-      <tr><td>Wilson 95% intervals</td><td>How sure is this percentage? It stays honest with small denominators and near 0% or 100%, where the common &plusmn; interval breaks down.</td><td>All three tools</td></tr>
+      <tr><td>Wilson 95% intervals</td><td>How sure is this percentage? It stays reliable with small denominators and near 0% or 100%, where the common &plusmn; interval breaks down.</td><td>All three tools</td></tr>
       <tr><td>Laney p&prime; control charts with run rules [28]</td><td>Did something change, or is this an ordinary month? A point outside the limits, 8 in a row on one side, or 6 rising or falling.</td><td>AMS Pro</td></tr>
       <tr><td>Interrupted time series (segmented regression) [29]</td><td>Did an intervention change the level or the trend, beyond the trend already under way? Standard errors allow for months that follow each other, and that is checked. It is one of the study designs Cochrane&rsquo;s EPOC group accepts when a trial is not possible [30].</td><td>AMS Pro</td></tr>
       <tr><td>Chi-square or Fisher&rsquo;s exact; Welch t; Mann&ndash;Whitney</td><td>For a planned before-and-after comparison on a ward project, with patients as the units.</td><td>AMS Pro ward projects</td></tr>
@@ -165,7 +165,7 @@ ol.refs li{margin:0 0 6px;}
     </ul>
 
     <h3 class="sub">What we gain by these choices</h3>
-    <p>Fewer false alarms. Every figure carries its uncertainty. A committee gets results it can act on, in methods a reviewer recognises. And the tools say plainly when a change cannot be claimed, for example when the fall was already under way before the intervention.</p>
+    <p>Fewer false alarms. Every figure carries its uncertainty. A committee gets results it can act on, in methods a reviewer recognises. And the tools say when a change cannot be claimed, for example when the fall was already under way before the intervention.</p>
 
     <h3 class="sub">What can still be noise</h3>
     <ul>
@@ -203,7 +203,7 @@ ol.refs li{margin:0 0 6px;}
   </section>
 
   <section id="limits">
-    <h2>8. Honest limits</h2>
+    <h2>8. Limits</h2>
     <ul>
       <li>The tools have not been formally validated yet. Every release is checked figure by figure against the one before, but a proper validation in several hospitals is still to come.</li>
       <li>They see only what a hospital exports. A poor export gives a poor analysis, and the tools can only warn about what they can detect.</li>

@@ -41,7 +41,8 @@
   <section class="page-hero">
     <span class="tag sans">v4.3 &middot; ~3.4 MB &middot; single file &middot; offline</span>
     <h1>PPS Pro</h1>
-    <p class="lede">A WHO-methodology point prevalence survey tool that works with the data Tanzanian hospitals really have: type patients in at the bedside, or start from the pharmacy and admission exports and the WHO PPS tables — then check every prescription against the Tanzania STG, give each ward its own feedback, and follow every indicator across survey rounds with formal trend tests.</p>
+    <p class="lede">The WHO point prevalence survey is the right method, and every hospital should use it. Done by hand, it means typing in every patient, looking up every code and counting every total. A team spends days on that before anyone sees a result.</p>
+    <p class="lede">PPS Pro follows the same WHO method, with the data Tanzanian hospitals actually have. Type patients in at the bedside, or start from the pharmacy and admission exports and the WHO PPS tables. It checks every prescription against the Tanzania STG, gives each ward its own feedback, and follows every indicator across survey rounds with formal trend tests. When collection ends, one click writes the WHO worksheet and drafts the report for the team to check.</p>
     <div class="cta-row">
       <a href="tools/Odieman_PPS_Pro.html?demo=1" target="_blank" rel="noopener" class="btn primary sans">Open the live demo</a>
       <a href="index.html#download" class="btn ghost sans">Request PPS Pro</a>
@@ -211,21 +212,21 @@
   
     <section>
       <h2>New in version 3.3</h2>
-      <p class="section-note">Built after a review of the leading survey tools — WHO PPS, Global-PPS and Australia's NAPS — keeping what fits a Tanzanian hospital and leaving out what needs an IT department.</p>
+      <p class="section-note">Built after a review of the leading survey tools (WHO PPS, Global-PPS and Australia's NAPS), keeping what fits a Tanzanian hospital and leaving out what needs an IT department.</p>
       <div class="module-row">
         <h4>Reads real hospital files</h4>
-        <p>Excel as well as CSV; the WHO PPS data-entry tables (Patient, Indication, Antibiotic — as separate files or one workbook, several surveys split automatically); and Afya eHMS pharmacy and admission reports, even when the patient columns have no headings. Only what a survey can use is kept — non-antimicrobial items, eye and skin preparations, broken rows, names and insurance numbers are dropped — and every correction (swapped day and month, merged ward-code spellings) is listed for review, never made silently.</p>
+        <p>Excel as well as CSV; the WHO PPS data-entry tables (Patient, Indication, Antibiotic, as separate files or one workbook, several surveys split automatically); and Afya eHMS pharmacy and admission reports, even when the patient columns have no headings. Only what a survey can use is kept: non-antimicrobial items, eye and skin preparations, broken rows, names and insurance numbers are dropped. Every correction (swapped day and month, merged ward-code spellings) is listed for review, never made silently.</p>
       </div>
       <div class="module-row">
         <h4>Optional pre-fill from pharmacy and admissions</h4>
-        <p>From the exports, PPS Pro adds the inpatients present at 08:00 on survey day with their antimicrobials, dose, route and frequency, and prints a bedside worklist for what only the chart shows. A readiness check says plainly what the files can and cannot give a survey. Patients not on an antimicrobial are kept only as a count for the denominator. Typing patients in by hand works exactly as before.</p>
+        <p>From the exports, PPS Pro adds the inpatients present at 08:00 on survey day with their antimicrobials, dose, route and frequency, and prints a bedside worklist for what only the chart shows. A readiness check says what the files can and cannot give a survey. Patients not on an antimicrobial are kept only as a count for the denominator. Typing patients in by hand works exactly as before.</p>
       </div>
       <div class="module-row">
         <h4>Guideline check against the Tanzania STG</h4>
-        <p>Each patient's antimicrobials are compared with the regimens in the STG/NEMLIT 2021 for the diagnosis, age group and indication — 56 rules, each citing its section and page. Treatment rules are from the 2021 edition; review against the 7th edition (2026) is pending. Where the STG gives no regimen (neonatal sepsis and meningitis, surgical prophylaxis outside obstetrics), clearly labelled WHO rules are used instead. It is a suggestion: the surveyor decides. A newer STG edition can be loaded as a rules file.</p>
+        <p>Each patient's antimicrobials are compared with the regimens in the STG/NEMLIT 2021 for the diagnosis, age group and indication: 56 rules, each citing its section and page. Treatment rules are from the 2021 edition; review against the 7th edition (2026) is pending. Where the STG gives no regimen (neonatal sepsis and meningitis, surgical prophylaxis outside obstetrics), clearly labelled WHO rules are used instead. It is a suggestion: the surveyor decides. A newer STG edition can be loaded as a rules file.</p>
       </div>
       <div class="module-row">
-        <h4>Type the drug, the tool does the rest</h4>
+        <h4>Type the drug as it is written</h4>
         <p>Write the name as it appears on the chart or pharmacy list (&ldquo;Ceftriaxone 1g IV&rdquo;, &ldquo;amoxyclav&rdquo;, &ldquo;metronidazol&rdquo;). PPS Pro fills in the ATC code, the WHO DDD and the AWaRe group, and asks &ldquo;Did you mean&hellip;?&rdquo; when it is not sure. AWaRe is shown both ways, WHO and the Tanzania STG/NEMLIT 7th Edition, 2026 list, checked against each other. The national group is followed where it is stricter and the book's own level of care supports it (meropenem, imipenem, amikacin and vancomycin as Reserve). Where the book contradicts itself (gentamicin printed as Watch, yet stocked at every dispensary) or is less strict than WHO, WHO wins, and the tool shows the page and the reason. The 2026 national targets (Access more than 60%, Watch 28% or less, Reserve 12% or less) are shown beside the WHO target. The WHO export always uses WHO.</p>
       </div>
       <div class="module-row">
@@ -256,11 +257,11 @@
     </div>
     <div class="module-row">
       <h4>3. Data quality</h4>
-      <p>Duplicate codes, missing ward or age, admission after the survey date, hospital-acquired infection within 48 hours, prophylaxis without surgery, targeted treatment without a culture, unchecked pre-filled patients, and every correction made on import — checked automatically. A 10% re-survey list and the agreement report show how reliable the data are.</p>
+      <p>Duplicate codes, missing ward or age, admission after the survey date, hospital-acquired infection within 48 hours, prophylaxis without surgery, targeted treatment without a culture, unchecked pre-filled patients, and every correction made on import are all checked by the tool. A 10% re-survey list and the agreement report show how reliable the data are.</p>
     </div>
     <div class="module-row">
       <h4>4. Results</h4>
-      <p>Prevalence with a Wilson 95% confidence interval, AWaRe mix, the new analyses above, ward-by-ward results, and every indicator across rounds with a Cochran&ndash;Armitage test for trend — in a printable trend report, the WHO PPS export format, and one feedback sheet per ward.</p>
+      <p>Prevalence with a Wilson 95% confidence interval, AWaRe mix, the new analyses above, ward-by-ward results, and every indicator across rounds with a Cochran&ndash;Armitage test for trend, in a printable trend report, the WHO PPS export format, and one feedback sheet per ward.</p>
     </div>
   </section>
 
@@ -273,7 +274,7 @@
       <tr><td>Antibiotic prevalence</td><td>44.5% <span style="color:var(--ink-soft);font-weight:400;">(110 of 247; 95% CI 38.5&ndash;50.8%)</span></td></tr>
       <tr><td>AWaRe mix (157 antibiotic prescriptions)</td><td><span class="badge access">Access 72.0%</span><span class="badge watch">Watch 26.8%</span><span class="badge reserve">Reserve 1.3%</span></td></tr>
       <tr><td>Guideline followed</td><td><span class="warn">52% (74 of 142 prescriptions judged)</span></td></tr>
-      <tr><td>Surgical prophylaxis &gt; 1 day</td><td><span class="warn">30% (6/20)</span> — above WHO single-dose best practice</td></tr>
+      <tr><td>Surgical prophylaxis &gt; 1 day</td><td><span class="warn">30% (6/20)</span>, above WHO single-dose best practice</td></tr>
     </table>
     <p style="font-size:14.5px;color:var(--ink-soft);">Open the live demo to see this survey's full report, ward feedback and trend tests. Real survey files are rarely clean: the same ward written several ways, day and month swapped, broken rows. PPS Pro's data-quality pass finds these and lists every correction for review, never making one silently.</p>
   </section>

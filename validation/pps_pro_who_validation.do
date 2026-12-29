@@ -23,7 +23,7 @@
 * PPS Pro settings: WHO AWaRe view and default guideline basis (assessed
 * antibiotic prescriptions). Resolve Cleaning desk errors before export.
 *
-* PPS Pro writes native Stata 118 .dta files, not a generated Stata .do file.
+* PPS Pro exports Stata 118 .dta data files; it does not write a .do file.
 * .dta codes:
 *   Yes/No: 1 = Yes, 0 = No, . = unanswered
 *   guideline_compliant: 1 = Yes, 0 = No, .a = not assessable, . = unanswered

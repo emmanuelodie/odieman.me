@@ -124,12 +124,12 @@
   <!-- ============================== DATA IN ============================== -->
   <section id="data">
     <h2>Data the tools read</h2>
-    <p class="section-note">The minimum each tool needs, and what more data unlocks. Only the pharmacy dispensing export is essential for AMS Pro and VigiWard; every other file adds analyses. The same tables are in each tool's built-in user guide.</p>
+    <p class="section-note">The minimum each tool needs, and what more data adds. Only the pharmacy dispensing export is essential for AMS Pro and VigiWard; every other file adds analyses. The same tables are in each tool's built-in user guide.</p>
 
     <h3 class="sub">AMS Pro</h3>
     <p class="section-note" style="margin-bottom:0">Several files per type are merged automatically (for example one export per year), and any single import can be undone. CSV reads much faster than Excel for very large files.</p>
     <div class="tscroll"><table class="bench">
-      <tr><th>Import</th><th>Minimum columns</th><th>Recommended extra columns</th><th>What it unlocks</th></tr>
+      <tr><th>Import</th><th>Minimum columns</th><th>Recommended extra columns</th><th>What it adds</th></tr>
       <tr><td>Pharmacy dispensing<br><span style="font-weight:400;font-size:12.5px;color:var(--ochre)">the one essential file</span></td><td>Item Name, Quantity, Date</td><td>Patient ID, Department/Ward, Dosage text (route; frequency; duration), Price, Prescriber, Age, Gender, Payment Type</td><td>AWaRe shares, DDD (strength in the item name &times; quantity), DOT (from &ldquo;Duration: 5 /7&rdquo;), consumption, cost, run charts, time-out flags, prescriber recognition</td></tr>
       <tr><td>Admissions / ward</td><td>Patient ID or Ward</td><td>Ward, Date Admitted, Date Discharged, Bed Days, Diagnosis, Procedure, Caesarean Section, SSI Confirmed, Receiving Antibiotic</td><td>Bed-days denominator for DDD and DOT per 1,000 patient-days, ward scope, CRF02 (SSI after caesarean section), CRF03 roster, diagnosis profile</td></tr>
       <tr><td>Laboratory</td><td>Test name, with turnaround timestamps or flag columns</td><td>Patient Number, Sample Collected Time, Submission Time, TAT Expected (e.g. &ldquo;72Hrs&rdquo;)</td><td>Turnaround-time indicator, laboratory activity, culture use, the Reserve-without-culture check</td></tr>
@@ -204,7 +204,7 @@
     <h3 class="sub">VigiWard</h3>
     <p class="section-note" style="margin-bottom:0">One file per type: export the whole period (for example three years) as a single file. Columns are found by their content. Patient names are removed on import.</p>
     <div class="tscroll"><table class="bench">
-      <tr><th>File</th><th>Columns it needs</th><th>Helpful extras</th><th>What it unlocks</th></tr>
+      <tr><th>File</th><th>Columns it needs</th><th>Helpful extras</th><th>What it adds</th></tr>
       <tr><td>Pharmacy dispensing<br><span style="font-weight:400;font-size:12.5px;color:var(--ochre)">essential</span></td><td>Patient ID, Item Name, Date</td><td>Dosage text, Department, Age, Gender, Patient Name (used only for the TMDA initials, never saved)</td><td>All ADR signals, Watch-list, Spike alerts, Interactions, Ward huddle, Cardiometabolic audit, aDSM cohort</td></tr>
       <tr><td>Lab results</td><td>Patient ID, test name, numeric value, date</td><td>Creatinine, ALT/AST, potassium, glucose, neutrophils and INR are the tests used</td><td>Lab-supported signals, monitoring gaps (e.g. an aminoglycoside without a creatinine), aDSM monitoring</td></tr>
       <tr><td>Deaths register</td><td>Patient ID, date of death</td><td>Cause of death</td><td>Flags suspected reactions in patients who later died (a time link, not a cause)</td></tr>

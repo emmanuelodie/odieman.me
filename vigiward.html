@@ -41,7 +41,8 @@
   <section class="page-hero">
     <span class="tag sans">v3.19 &middot; ~1.7 MB &middot; single file &middot; offline</span>
     <h1>VigiWard</h1>
-    <p class="lede">Pharmacovigilance from ordinary pharmacy, laboratory and mortality data — finding the suspected adverse reactions nobody reported, ranking the patients most worth a chart review, and turning confirmed cases into TMDA reports. Named for where the gap is biggest: pharmacovigilance in the wards.</p>
+    <p class="lede">At one referral hospital, most adverse drug reaction forms came from a single window: the CTC pharmacy, where one pharmaceutical technician collected most of them. When that technician was busy, reporting stopped. The wards, where most reactions happen, sent very few.</p>
+    <p class="lede">VigiWard looks for those missing reactions in data the hospital already keeps: pharmacy dispensing, laboratory results and the deaths register. It ranks the patients most worth a chart review and turns the cases a pharmacist confirms into draft TMDA reports. The name says where the gap is biggest: pharmacovigilance in the wards.</p>
     <div class="cta-row">
       <a href="tools/VigiWard.html?demo=1" target="_blank" rel="noopener" class="btn primary sans">Open the live demo</a>
       <a href="index.html#download" class="btn ghost sans">Request VigiWard</a>
@@ -79,31 +80,31 @@
 
 
   <section>
-    <h2>Why this exists</h2>
-    <p style="max-width:64ch;color:var(--ink-soft);font-size:15.5px;">Formal adverse-drug-reaction reporting depends on someone noticing a reaction and filling out a form — and spontaneous reports are thought to capture no more than 5&ndash;10% of adverse drug events; in Tanzania, even a structured reporting programme in seven tertiary hospitals reached 85 reports per million inhabitants a year (<a href="pst/evidence.html">sources</a>). VigiWard works the other direction: it looks for prescribing patterns in data hospitals already generate — pharmacy dispensing sequences, lab result timing — that suggest a reaction occurred even when nobody filed a report.</p>
+    <h2>Why reactions go unreported</h2>
+    <p style="max-width:64ch;color:var(--ink-soft);font-size:15.5px;">Formal adverse-drug-reaction reporting depends on someone noticing a reaction and filling in a form. Spontaneous reports are thought to capture no more than 5&ndash;10% of adverse drug events; in Tanzania, even a structured reporting programme in seven tertiary hospitals reached 85 reports per million inhabitants a year (<a href="pst/evidence.html">sources</a>). VigiWard works the other way round. It looks in data hospitals already keep (the order of pharmacy dispensings, the timing of lab results) for patterns that suggest a reaction happened, even when nobody filed a report.</p>
   </section>
 
   <section>
     <h2>What it does</h2>
     <div class="module-row">
       <h4>Sequence symmetry analysis</h4>
-      <p>For drug pairs where one commonly follows the other as a treatment for a side effect (the classic example: a laxative prescribed shortly after starting an opioid), the tool counts how often the sequence runs forward versus backward and flags pairs where that asymmetry is statistically unlikely to be chance — with a proper Wilson-derived confidence interval, not a raw ratio.</p>
+      <p>For drug pairs where one commonly follows the other as a treatment for a side effect (the classic example: a laxative prescribed shortly after starting an opioid), the tool counts how often the sequence runs forward versus backward and flags pairs where that imbalance is unlikely to be chance. Each ratio carries a confidence interval derived from the Wilson method, rather than a bare ratio.</p>
     </div>
     <div class="module-row">
       <h4>Lab-anchored signal detection</h4>
-      <p>Cross-references pharmacy dispensing against lab result timing and mortality data to surface concerning temporal associations — always labeled as hypothesis-generating, never as a causal finding, since that determination needs clinical adjudication VigiWard doesn't replace.</p>
+      <p>Lays pharmacy dispensing beside the timing of lab results and deaths, to find a medicine followed by a worrying result. Each one is labelled hypothesis-generating, never a causal finding: deciding cause needs a clinician&rsquo;s review of the chart, which VigiWard does not replace.</p>
     </div>
     <div class="module-row">
       <h4>Watch-list &amp; ward huddle</h4>
-      <p>Instead of thousands of dispensing lines, the team starts from a ranked list of the patients most likely to have had a reaction — and a printable ward huddle sheet (English or Kiswahili) of who is on a high-risk medicine today and what to watch for.</p>
+      <p>Instead of thousands of dispensing lines, the team starts from a ranked list of the patients most likely to have had a reaction, and a printable ward huddle sheet (English or Kiswahili) of who is on a high-risk medicine today and what to watch for.</p>
     </div>
     <div class="module-row">
       <h4>Spike alerts</h4>
-      <p>A sudden rise in reactions to one medicine in one month, tested against the rest of the data with an exact Poisson test adjusted for department mix — the pattern a bad batch, a new supplier or a substandard product would leave.</p>
+      <p>A sudden rise in reactions to one medicine in one month, tested against the rest of the data with an exact Poisson test adjusted for department mix. It is the pattern a bad batch, a new supplier or a substandard product would leave.</p>
     </div>
     <div class="module-row">
       <h4>NCD audit &amp; aDSM</h4>
-      <p>From the same dispensing feed: a cardiometabolic prescribing audit against WHO HEARTS, KDIGO and the national guideline, and active drug-safety monitoring for TB and HIV medicines — were the scheduled liver, blood-count and kidney tests actually done?</p>
+      <p>From the same dispensing feed: a cardiometabolic prescribing audit against WHO HEARTS, KDIGO and the national guideline, and active drug-safety monitoring for TB and HIV medicines: were the scheduled liver, blood-count and kidney tests actually done?</p>
     </div>
     <div class="module-row">
       <h4>Case review in REDCap: how often is each rule right?</h4>
@@ -111,7 +112,7 @@
     </div>
     <div class="module-row">
       <h4>TMDA-aligned draft reports</h4>
-      <p>Flagged signals can be exported into a draft aligned with TMDA's yellow-form pharmacovigilance reporting structure — a head start for the person who still has to review the chart and make the clinical call, not a replacement for them.</p>
+      <p>Flagged signals can be exported into a draft that follows the layout of TMDA's yellow form. It gives a head start to the person who still has to review the chart and make the clinical call. It does not replace them.</p>
     </div>
   </section>
 
@@ -214,12 +215,12 @@
 
   <section>
     <h2>Built-in caution</h2>
-    <p class="section-note">Every signal VigiWard surfaces carries the same three qualifiers, deliberately, every time:</p>
+    <p class="section-note">Every prescribing-cascade signal (sequence symmetry analysis above) carries the same three safeguards:</p>
     <table class="bench">
       <tr><th>Qualifier</th><th>What it means in practice</th></tr>
-      <tr><td>Crude and trend-adjusted</td><td>The crude sequence ratio is shown next to a null-effect (trend-adjusted) ratio, which corrects for drugs simply becoming more or less common over the period</td></tr>
-      <tr><td>Minimum-power gated</td><td>A signal only fires with &ge; 5 discordant pairs <em>and</em> a lower CI bound above 1 — sparse data doesn't get to trigger a flag</td></tr>
-      <tr><td>Hypothesis-generating</td><td>Points a reviewer at a chart worth pulling — it is not itself a diagnosis or a causality determination</td></tr>
+      <tr><td>Crude and trend-adjusted</td><td>The crude sequence ratio is shown next to a trend-adjusted (null-effect) ratio, which corrects for drugs becoming more or less common over the period</td></tr>
+      <tr><td>Minimum-power gated</td><td>A signal needs &ge; 5 discordant pairs <em>and</em> a lower confidence bound above 1, so sparse data cannot raise a flag</td></tr>
+      <tr><td>Hypothesis-generating</td><td>Points a reviewer at a chart worth pulling. It is not a diagnosis, and not a causality assessment</td></tr>
     </table>
   </section>
 

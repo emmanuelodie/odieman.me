@@ -72,7 +72,7 @@
   .btn.ghost{border:1px solid var(--navy-deep);color:var(--navy-deep);}
   .btn.ghost:hover{background:var(--navy-deep);color:#fff;}
 
-  /* stat strip — real numbers, not decoration */
+  /* stat strip */
   .stats{
     display:flex;flex-wrap:wrap;
     border-top:1px solid var(--paper-line);
@@ -95,7 +95,7 @@
   }
   .section-note{color:var(--ink-soft);max-width:64ch;margin:0 0 32px;font-size:16px;}
 
-  /* tool listing — deliberately NOT identical cards */
+  /* tool listing */
   .tool{
     display:grid;grid-template-columns:120px 1fr;gap:26px;
     padding:26px 0;border-top:1px solid var(--paper-line);

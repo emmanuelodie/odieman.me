@@ -32,7 +32,7 @@
   <section class="page-hero">
     <span class="tag">Reviewer's page &middot; updated for AMS Pro 5.12, PPS Pro 4.2 and VigiWard 3.18 &middot; December 2026</span>
     <h1>Every number traces to a named method.</h1>
-    <p class="lede">This page exists for the person whose job is to be skeptical: a biostatistician, an AMS committee chair, a TMDA or MOH reviewer. Below is the exact arithmetic behind the figures the tools produce — written from the tools' source code, not from a marketing description of it. Where a method is a simplification, it says so. Data formats, storage and outputs are on the <a href="technical.html">technical documentation</a> page.</p>
+    <p class="lede">This page exists for the person whose job is to be sceptical: a biostatistician, an AMS committee chair, a TMDA or MOH reviewer. Below is the exact arithmetic behind the figures the tools produce, written from the tools' source code rather than from a description of it. Where a method is a simplification, it says so. Data formats, storage and outputs are on the <a href="technical.html">technical documentation</a> page.</p>
     <p class="sans" style="font-size:14px;color:var(--ink-soft);">Jump to:
       <a href="#wilson">Wilson CI</a> &middot; <a href="#ppsquality">PPS guideline check &amp; agreement</a> &middot; <a href="#aware">AWaRe</a> &middot; <a href="#ddd">DDD &amp; DOT</a> &middot; <a href="#spc">Run charts</a> &middot; <a href="#trend">Trends over time</a> &middot; <a href="#projection">Projections</a> &middot; <a href="#antibiogram">Antibiogram</a> &middot; <a href="#review">Review rules</a> &middot; <a href="#ssa">Sequence symmetry</a> &middot; <a href="#spike">Spike alerts</a> &middot; <a href="#ipc">IPC indicators</a></p>
   </section>
@@ -46,7 +46,7 @@ d = 1 + z&sup2;/n
 center = (p&#770; + z&sup2;/2n) / d
 half-width = z &middot; &radic;(p&#770;(1&minus;p&#770;)/n + z&sup2;/4n&sup2;) / d
 95% CI = [center &minus; half-width, center + half-width], clamped to [0, 1]</div>
-    <p>This is the textbook Wilson score interval — it behaves correctly at small sample sizes and near 0%/100%, where the more common normal-approximation (Wald) interval breaks down. PPS Pro marks any estimate whose denominator is below 20 with &#9888; rather than letting a wide interval pass unnoticed.</p>
+    <p>This is the textbook Wilson score interval. It behaves correctly at small sample sizes and near 0%/100%, where the more common normal-approximation (Wald) interval breaks down. PPS Pro marks any estimate whose denominator is below 20 with &#9888; rather than letting a wide interval pass unnoticed.</p>
     <div class="citebox"><b>Applies in:</b> PPS Pro (all 14 survey indicators, ward and statistics tables) &middot; VigiWard (sequence-symmetry proportions; signal rates per 1,000 patients exposed in the facility report)</div>
   </section>
 
@@ -85,7 +85,7 @@ DOT   = planned days of therapy read from the dosage text ("Duration: 5 /7" &rar
 
 DDD per 1,000 patient-days = &Sigma; DDD &divide; patient-days &times; 1,000
 DOT per 1,000 patient-days = &Sigma; DOT &divide; patient-days &times; 1,000</div>
-    <p>The route is taken from the item's form (injection, infusion, vial &rarr; parenteral; tablet, capsule, suspension &rarr; oral) or, failing that, from the dosage text. For amoxicillin-clavulanate the WHO DDD refers to the amoxicillin content, so labelled totals (625 mg, 1.2 g &hellip;) are converted to their amoxicillin content. A line gets <em>no</em> DDD — rather than a guessed one — when the strength is missing from the item name, when it is an oral liquid whose bottle volume is unknown, or when WHO assigns no DDD to the combination; the tool reports the share of lines covered. A unit strength can be supplied on the Dose Reference page, and lines computed that way are counted as &ldquo;assumed&rdquo;.</p>
+    <p>The route is taken from the item's form (injection, infusion, vial &rarr; parenteral; tablet, capsule, suspension &rarr; oral) or, failing that, from the dosage text. For amoxicillin-clavulanate the WHO DDD refers to the amoxicillin content, so labelled totals (625 mg, 1.2 g &hellip;) are converted to their amoxicillin content. A line gets <em>no</em> DDD, rather than a guessed one, when the strength is missing from the item name, when it is an oral liquid whose bottle volume is unknown, or when WHO assigns no DDD to the combination; the tool reports the share of lines covered. A unit strength can be supplied on the Dose Reference page, and lines computed that way are counted as &ldquo;assumed&rdquo;.</p>
     <p><strong>Patient-days</strong> are <strong>measured</strong> when an admissions file with bed-days or admission dates is imported (always preferred), or <strong>estimated</strong> from beds &times; occupancy &times; days entered on Setup — and the label on every figure says which. Without either, totals are still shown, but no per-1,000 rate is computed.</p>
     <p>PPS Pro reports a survey-day figure instead: &Sigma;(dose &times; doses per day &divide; WHO DDD) for all patients on the survey day, per 100 inpatients surveyed.</p>
     <div class="citebox"><b>No &ldquo;acceptable range&rdquo;:</b> WHO publishes no target value for hospital DDD or DOT rates. Compare against your own baseline over time, and against published facilities of similar type, with the same denominator. <b>Applies in:</b> AMS Pro (Dashboard, Consumption, Analytics) &middot; PPS Pro (DDD per 100 inpatients)</div>
@@ -93,7 +93,7 @@ DOT per 1,000 patient-days = &Sigma; DOT &divide; patient-days &times; 1,000</di
 
   <section id="spc">
     <h2>Run charts with control limits (Laney p&prime;)</h2>
-    <p class="section-note">Answers the committee's real question — &ldquo;did something change, or is this ordinary variation?&rdquo; — for weekly or monthly shares.</p>
+    <p class="section-note">Answers the committee's real question for weekly or monthly shares: &ldquo;did something change, or is this ordinary variation?&rdquo;</p>
     <div class="formula"><span class="cm">// each point i = one week or month; x_i of n_i antibiotic lines meet the criterion</span>
 p&#772;   = &Sigma;x_i / &Sigma;n_i                     <span class="cm">// centre line</span>
 &sigma;_i  = &radic;( p&#772;(1&minus;p&#772;) / n_i )
@@ -171,7 +171,7 @@ empirical therapy review: an antibiotic in use is flagged when its overall %S ac
     <h2>Sequence symmetry analysis (prescribing cascades)</h2>
     <p class="section-note">Used for flagging potential adverse-drug-reaction signals and prescribing-cascade patterns from pharmacy dispensing sequences alone, without a causality-coded dataset.</p>
     <p>For each drug pair (A, B), the tool counts patients whose first A preceded their first B versus the reverse, applies a Wilson confidence interval to the forward/total proportion and transforms it into a ratio interval via <code>p / (1&minus;p)</code> — valid because the transform is monotonic.</p>
-    <p>A signal is only flagged when the lower confidence bound clears a ratio of 1 <em>and</em> there are at least 5 discordant pairs — a deliberate minimum-power guard against false positives on sparse data. Each ratio is reported both <strong>crude</strong> and <strong>adjusted for prescribing trends</strong> (divided by the null-effect sequence ratio expected from how the two drugs' use changed over the period), and every flagged signal is labeled <strong>hypothesis-generating, not proof of causation</strong> — it tells a pharmacist where to look, not what the answer is.</p>
+    <p>A signal is only flagged when the lower confidence bound clears a ratio of 1 <em>and</em> there are at least 5 discordant pairs, a minimum-power guard against false positives on sparse data. Each ratio is reported both <strong>crude</strong> and <strong>adjusted for prescribing trends</strong> (divided by the null-effect sequence ratio expected from how the two drugs' use changed over the period), and every flagged signal is labelled <strong>hypothesis-generating, not proof of causation</strong>: it tells a pharmacist where to look, not what the answer is.</p>
     <div class="citebox"><b>Applies in:</b> VigiWard Overview (sequence symmetry) alongside its patient-level cascade signals</div>
   </section>
 
