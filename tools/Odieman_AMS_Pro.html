@@ -110,7 +110,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Odieman AMS Pro v5.11 (demo)</title>
+<title>Odieman AMS Pro v5.12 (demo)</title>
 <style>
 :root{
   --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --line:#2b3340;
@@ -426,7 +426,7 @@ html.odm-present #v-hub .panel table{display:block;overflow-x:auto;max-width:100
 <body>
 <header>
   <div class="logo">Odieman <b>AMS&nbsp;Pro</b></div>
-  <div class="tag">Offline Antimicrobial Stewardship Suite &mdash; Data Entry, Bulk Ingestion &amp; Reporting&nbsp;&middot;&nbsp;v5.11</div>
+  <div class="tag">Offline Antimicrobial Stewardship Suite &mdash; Data Entry, Bulk Ingestion &amp; Reporting&nbsp;&middot;&nbsp;v5.12</div>
   <div class="spacer"></div>
   <button id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation" title="Toggle navigation">&#9776;</button>
   <div id="backup-badge" class="bbadge" onclick="backupBadgeClick()" title="Backup status — click to manage">&#9211; No backup yet</div>
@@ -23674,6 +23674,8 @@ const DEMO=true;
 /* ============================= WHO INN antibiotic list (229, verbatim — shared reference used across the Odieman Suite) ============================= */
 const INN = ["amikacin","amoxicillin","ampicillin","arbekacin","aspoxicillin","avibactam","azanidazole","azidocillin","azithromycin","azlocillin","aztreonam","bacampicillin","bacitracin","bekanamycin","benzathine benzylpenicillin","benzathine phenoxymethylpenicillin","benzylpenicillin","biapenem","brodimoprim","carbenicillin","carindacillin","carumonam","catamoxef","cefacetrile","cefaclor","cefadroxil","cefalexin","cefaloridine","cefalotin","cefamandole","cefapirin","cefatrizine","cefazedone","cefazolin","cefbuperazone","cefcapene","cefdinir","cefditoren","cefepime","cefetamet","cefixime","cefmenoxime","cefmetazole","cefminox","cefodizime","cefoperazone","ceforanide","cefotaxime","cefotetan","cefotiam","cefoxitin","cefozopran","cefpiramide","cefpirome","cefpodoxime","cefprozil","cefradine","cefroxadine","cefsulodin","ceftaroline fosamil","ceftazidime","ceftezole","ceftibuten","ceftizoxime","ceftobiprole medocaril","ceftolozane","ceftriaxone","cefuroxime","chloramphenicol","chlortetracycline","cilastatin","cinoxacin","ciprofloxacin","clarithromycin","clavulanic acid","clindamycin","clofoctol","clometocillin","clomocycline","cloxacillin","colistin","dalbavancin","dalfopristin","daptomycin","demeclocycline","dibekacin","dicloxacillin","dirithromycin","doripenem","doxycycline","efonicide","enoxacin","epicillin","ertapenem","erythromycin","faropenem","fleroxacin","flomoxef","flucloxacillin","flumequine","flurithromycin","fosfomycin","furazidin","fusidic acid","garenoxacin","gatifloxacin","gemifloxacin","gentamicin","grepafloxacin","hetacillin","iclaprim","imipenem","isepamicin","josamycin","kanamycin","levofloxacin","lincomycin","linezolid","lomefloxacin","loracarbef","lymecycline","mandelic acid","mecillinam","meropenem","metacycline","metampicillin","methenamine","meticillin","metronidazole","mezlocillin","midecamycin","minocycline","miocamycin","moxifloxacin","nafcillin","nalidixic acid","nemonoxacin","neomycin","netilmicin","nifurtoinol","nimorazole","nitrofurantoin","nitroxoline","norfloxacin","ofloxacin","oleandomycin","oritavancin","ornidazole","oxacillin","oxolinic acid","oxytetracycline","panipenem","pazufloxacin","pefloxacin","penamecillin","penimepicycline","pheneticillin","phenoxymethylpenicillin","pipemidic acid","piperacillin","piromidic acid","pivampicillin","pivmecillinam","polymyxin b","popicillin","pristinamycin","procaine benzylpenicillin","propenidazole","prulifloxacin","quinupristin","ribostamycin","rokitamycin","rolitetracycline","rosoxacin","roxithromycin","rufloxacin","secnidazole","sisomicin","sitafloxacin","solithromycin","sparfloxacin","spectinomycin","spiramycin","streptoduocin","streptomycin","sulbactam","sulbenicillin","sulfadiazine","sulfadimethoxine","sulfadimidine","sulfafurazole","sulfaisodimidine","sulfalene","sulfamazone","sulfamerazine","sulfamethizole","sulfamethoxazole","sulfamethoxypyridazine","sulfametomidine","sulfametoxydiazine","sulfametrole","sulfamoxole","sulfanilamide","sulfaperin","sulfaphenazole","sulfapyridine","sulfathiazole","sulfathiourea","talampicillin","tazobactam","tedizolid","teicoplanin","telavancin","telithromycin","temafloxacin","temocillin","tetracycline","tetroxoprim","thiamphenicol","ticarcillin","tigecycline","tinidazole","tobramycin","trimethoprim","troleandomycin","trovafloxacin","vaborbactam","vancomycin","xibornol"];
 const INN_SET=new Set(INN);
+/* v5.12: systemic antibiotics added by the Odieman reference list 2026.2 (WHO AWaRe 2025) */
+["cefiderocol","cefonicid","cefoselis","ceftaroline","cefteram","ceftobiprole","relebactam","delafloxacin","eravacycline","gepotidacin","lascufloxacin","latamoxef","lefamulin","levonadifloxacin","micronomicin","omadacycline","plazomicin","propicillin","sarecycline","sultamicillin","tebipenem","tosufloxacin"].forEach(n=>{ if(!INN_SET.has(n)){ INN.push(n); INN_SET.add(n); } });
 
 /* Sensible starting basket for the WHO/INRUD F2 "key/tracer drug availability" facility check —
    editable per facility on the WHO/INRUD Indicators tab, since the right tracer list depends on a
@@ -24177,7 +24179,7 @@ const AWARE_REF={
   "amoxicillin":"Access","ampicillin":"Access","benzylpenicillin":"Access","phenoxymethylpenicillin":"Access",
   "gentamicin":"Access","metronidazole":"Access","nitrofurantoin":"Access","doxycycline":"Access","cloxacillin":"Access","flucloxacillin":"Access",
   "trimethoprim":"Access","sulfamethoxazole":"Access","cefazolin":"Access","chloramphenicol":"Access","clindamycin":"Access","cefalexin":"Access",
-  "tetracycline":"Access","streptomycin":"Access","kanamycin":"Access","amikacin":"Access","procaine benzylpenicillin":"Access","benzathine benzylpenicillin":"Access",
+  "tetracycline":"Access","streptomycin":"Watch","kanamycin":"Watch","amikacin":"Access","procaine benzylpenicillin":"Access","benzathine benzylpenicillin":"Access",
   "azithromycin":"Watch","erythromycin":"Watch","clarithromycin":"Watch","ciprofloxacin":"Watch","levofloxacin":"Watch","norfloxacin":"Watch","ofloxacin":"Watch","moxifloxacin":"Watch","tobramycin":"Watch",
   "ceftriaxone":"Watch","cefuroxime":"Watch","cefixime":"Watch","cefotaxime":"Watch","ceftazidime":"Watch",
   "piperacillin":"Watch","vancomycin":"Watch","fosfomycin":"Watch","rifampicin":"Watch","cefepime":"Watch",
@@ -24203,6 +24205,88 @@ const AWARE_REF={
   "avibactam + ceftazidime":"Reserve","ceftolozane + tazobactam":"Reserve","meropenem + vaborbactam":"Reserve",
   "sulfamethoxazole + trimethoprim":"Access"
 };
+/* v5.12: the rest of the WHO AWaRe 2025 list, as published in the Odieman reference list 2026.2 (aware-ddd.json),
+   so a copy that never checks for updates classifies the same way as one that applied 2026.2. */
+Object.assign(AWARE_REF,{
+  "amoxicillin + sulbactam":"Access","ampicillin + sulbactam":"Access","arbekacin":"Watch","aspoxicillin":"Watch","avibactam + aztreonam":"Reserve",
+  "azanidazole":"Access","azidocillin":"Access","azlocillin":"Watch","aztreonam":"Reserve","bacampicillin":"Access","bekanamycin":"Watch",
+  "benzathine phenoxymethylpenicillin":"Access","biapenem":"Watch","brodimoprim":"Access","capreomycin":"Access","carbenicillin":"Watch",
+  "carindacillin":"Watch","carumonam":"Reserve","cefacetrile":"Access","cefaclor":"Watch","cefadroxil":"Access","cefaloridine":"Access",
+  "cefalotin":"Access","cefamandole":"Watch","cefapirin":"Access","cefatrizine":"Access","cefazedone":"Access","cefbuperazone":"Watch",
+  "cefcapene":"Watch","cefdinir":"Watch","cefditoren":"Watch","cefetamet":"Watch","cefiderocol":"Reserve","cefmenoxime":"Watch","cefmetazole":"Watch",
+  "cefminox":"Watch","cefodizime":"Watch","cefonicid":"Watch","cefoperazone":"Watch","ceforanide":"Watch","cefoselis":"Watch","cefotetan":"Watch",
+  "cefotiam":"Watch","cefoxitin":"Watch","cefozopran":"Watch","cefpiramide":"Watch","cefpirome":"Watch","cefpodoxime":"Watch","cefprozil":"Watch",
+  "cefradine":"Access","cefroxadine":"Access","cefsulodin":"Watch","ceftaroline":"Reserve","cefteram":"Watch","ceftezole":"Access","ceftibuten":"Watch",
+  "ceftizoxime":"Watch","ceftobiprole":"Reserve","chlortetracycline":"Watch","cilastatin + imipenem + relebactam":"Reserve","cinoxacin":"Watch",
+  "clavulanic acid + ticarcillin":"Watch","clofoctol":"Watch","clometocillin":"Access","clomocycline":"Watch","dalbavancin":"Reserve",
+  "dalfopristin + quinupristin":"Reserve","delafloxacin":"Watch","demeclocycline":"Watch","dibekacin":"Watch","dicloxacillin":"Access",
+  "dirithromycin":"Watch","doripenem":"Watch","enoxacin":"Watch","epicillin":"Access","eravacycline":"Reserve","faropenem":"Reserve",
+  "fidaxomicin":"Watch","fleroxacin":"Watch","flomoxef":"Watch","flumequine":"Watch","flurithromycin":"Watch","furazidin":"Access","fusidic acid":"Watch",
+  "garenoxacin":"Watch","gatifloxacin":"Watch","gemifloxacin":"Watch","gepotidacin":"Watch","grepafloxacin":"Watch","hetacillin":"Access",
+  "iclaprim":"Reserve","isepamicin":"Watch","josamycin":"Watch","lascufloxacin":"Watch","latamoxef":"Watch","lefamulin":"Reserve",
+  "levonadifloxacin":"Watch","lincomycin":"Watch","lomefloxacin":"Watch","loracarbef":"Watch","lymecycline":"Watch","mecillinam":"Access",
+  "metacycline":"Watch","metampicillin":"Access","meticillin":"Access","mezlocillin":"Watch","micronomicin":"Watch","midecamycin":"Watch",
+  "minocycline":"Watch","miocamycin":"Watch","nafcillin":"Access","nalidixic acid":"Watch","nemonoxacin":"Watch","neomycin":"Watch","netilmicin":"Watch",
+  "nifurtoinol":"Access","nimorazole":"Access","oleandomycin":"Watch","omadacycline":"Reserve","oritavancin":"Reserve","ornidazole":"Access",
+  "oxacillin":"Access","oxolinic acid":"Watch","oxytetracycline":"Watch","panipenem":"Watch","paromomycin":"Watch","pazufloxacin":"Watch",
+  "pefloxacin":"Watch","penamecillin":"Access","penimepicycline":"Watch","pheneticillin":"Watch","pipemidic acid":"Watch","piromidic acid":"Watch",
+  "pivampicillin":"Access","pivmecillinam":"Access","plazomicin":"Reserve","pristinamycin":"Watch","propenidazole":"Access","propicillin":"Access",
+  "prulifloxacin":"Watch","ribostamycin":"Watch","rifabutin":"Watch","rifamycin":"Watch","rifaximin":"Watch","rokitamycin":"Watch",
+  "rolitetracycline":"Watch","rosoxacin":"Watch","roxithromycin":"Watch","rufloxacin":"Watch","sarecycline":"Watch","satranidazole":"Access",
+  "secnidazole":"Access","sisomicin":"Watch","sitafloxacin":"Watch","solithromycin":"Watch","sparfloxacin":"Watch","spectinomycin":"Access",
+  "spiramycin":"Watch","streptoduocin":"Watch","sulbactam":"Access","sulbenicillin":"Watch","sulfadiazine":"Access","sulfadiazine + tetroxoprim":"Access",
+  "sulfadiazine + trimethoprim":"Access","sulfadimethoxine":"Access","sulfadimidine":"Access","sulfadimidine + trimethoprim":"Access",
+  "sulfafurazole":"Access","sulfaisodimidine":"Access","sulfalene":"Access","sulfamazone":"Access","sulfamerazine":"Access",
+  "sulfamerazine + trimethoprim":"Access","sulfamethizole":"Access","sulfamethizole + trimethoprim":"Access","sulfamethoxypyridazine":"Access",
+  "sulfametomidine":"Access","sulfametoxydiazine":"Access","sulfametrole + trimethoprim":"Access","sulfamoxole":"Access",
+  "sulfamoxole + trimethoprim":"Access","sulfanilamide":"Access","sulfaperin":"Access","sulfaphenazole":"Access","sulfapyridine":"Access",
+  "sulfathiazole":"Access","sulfathiourea":"Access","sultamicillin":"Access","talampicillin":"Access","tazobactam":"Watch","tebipenem":"Watch",
+  "tedizolid":"Reserve","teicoplanin":"Watch","telavancin":"Reserve","telithromycin":"Watch","temafloxacin":"Watch","temocillin":"Watch",
+  "thiamphenicol":"Access","ticarcillin":"Watch","tinidazole":"Access","tosufloxacin":"Watch","troleandomycin":"Watch","trovafloxacin":"Watch",
+  "acetylspiramycin + metronidazole":"Not recommended","amikacin + cefepime":"Not recommended",
+  "amoxicillin + bacillus coagulans + cloxacillin":"Not recommended","amoxicillin + bacillus coagulans + dicloxacillin":"Not recommended",
+  "amoxicillin + clavulanic acid + lactic ferments":"Not recommended","amoxicillin + clavulanic acid + lactobacillus acidophilus":"Not recommended",
+  "amoxicillin + clavulanic acid + nimesulide":"Not recommended","amoxicillin + cloxacillin + lactic acid":"Not recommended",
+  "amoxicillin + cloxacillin + lactobacillus acidophilus + serrapeptase":"Not recommended",
+  "amoxicillin + cloxacillin + lactobacillus lactis":"Not recommended","amoxicillin + cloxacillin + serrapeptase":"Not recommended",
+  "amoxicillin + dicloxacillin":"Not recommended","amoxicillin + dicloxacillin + saccharomyces boulardii":"Not recommended",
+  "amoxicillin + flucloxacillin + lactobacillus acidophilus":"Not recommended","amoxicillin + metronidazole":"Not recommended",
+  "amoxicillin + pivsulbactam":"Not recommended","ampicillin + cloxacillin + lactobacillus acidophilus":"Not recommended",
+  "ampicillin + cloxacillin + saccharomyces boulardii":"Not recommended","ampicillin + dicloxacillin":"Not recommended",
+  "ampicillin + dicloxacillin + lactobacillus acidophilus":"Not recommended","ampicillin + flucloxacillin":"Not recommended",
+  "ampicillin + oxacillin":"Not recommended","ampicillin + sultamicillin":"Not recommended",
+  "ascorbic acid + benzylpenicillin + metamizole sodium + streptomycin":"Not recommended","azithromycin + cefixime":"Not recommended",
+  "azithromycin + cefixime + lactobacillus acidophilus":"Not recommended","azithromycin + cefpodoxime":"Not recommended",
+  "azithromycin + fluconazole + secnidazole":"Not recommended","azithromycin + levofloxacin":"Not recommended",
+  "azithromycin + ofloxacin":"Not recommended","benzathine benzylpenicillin + benzylpenicillin + procaine benzylpenicillin":"Not recommended",
+  "benzylpenicillin + kanamycin":"Not recommended","benzylpenicillin + streptomycin":"Not recommended",
+  "bromelains + doxycycline + lactobacillus reuteri + lactobacillus rhamnosus + ornidazole":"Not recommended",
+  "bromhexine + sulfamethoxazole + trimethoprim":"Not recommended","cefaclor + clavulanic acid":"Not recommended",
+  "cefadroxil + clavulanic acid":"Not recommended","cefadroxil + trimethoprim":"Not recommended","cefalexin + trimethoprim":"Not recommended",
+  "cefdinir + clavulanic acid":"Not recommended","cefepime + sulbactam":"Not recommended","cefepime + tazobactam":"Not recommended",
+  "cefixime + cefpodoxime":"Not recommended","cefixime + clavulanic acid":"Not recommended",
+  "cefixime + clavulanic acid + lactobacillus acidophilus":"Not recommended","cefixime + cloxacillin + lactobacillus acidophilus":"Not recommended",
+  "cefixime + dicloxacillin":"Not recommended","cefixime + lactobacillus acidophilus + ofloxacin":"Not recommended",
+  "cefixime + levofloxacin":"Not recommended","cefixime + linezolid":"Not recommended","cefixime + moxifloxacin":"Not recommended",
+  "cefixime + ornidazole":"Not recommended","cefoperazone + sulbactam":"Not recommended","cefoperazone + tazobactam":"Not recommended",
+  "cefotaxime + sulbactam":"Not recommended","cefpodoxime + clavulanic acid":"Not recommended",
+  "cefpodoxime + cloxacillin + lactobacillus acidophilus":"Not recommended","cefpodoxime + dicloxacillin":"Not recommended",
+  "cefpodoxime + dicloxacillin + lactobacillus acidophilus":"Not recommended","cefpodoxime + levofloxacin":"Not recommended",
+  "cefpodoxime + ofloxacin":"Not recommended","cefpodoxime + sulbactam":"Not recommended","ceftazidime + sulbactam":"Not recommended",
+  "ceftazidime + tazobactam":"Not recommended","ceftibuten + clavulanic acid":"Not recommended","ceftriaxone + tazobactam":"Not recommended",
+  "ceftriaxone + vancomycin":"Not recommended","cefuroxime + clavulanic acid":"Not recommended","cefuroxime + linezolid":"Not recommended",
+  "cefuroxime + metronidazole":"Not recommended","chloramphenicol + tetracycline":"Not recommended",
+  "chlortetracycline + demeclocycline + tetracycline":"Not recommended","ciprofloxacin + metronidazole":"Not recommended",
+  "ciprofloxacin + ornidazole":"Not recommended","diloxanide + metronidazole":"Not recommended","diloxanide + tinidazole":"Not recommended",
+  "doxycycline + tinidazole":"Not recommended","erythromycin + sulfamethoxazole + trimethoprim":"Not recommended",
+  "erythromycin + trimethoprim":"Not recommended","fosfomycin + trimethoprim":"Not recommended","furazolidone + metronidazole":"Not recommended",
+  "gatifloxacin + ornidazole":"Not recommended","levofloxacin + metronidazole":"Not recommended","levofloxacin + ornidazole":"Not recommended",
+  "meropenem + sulbactam":"Not recommended","metronidazole + spiramycin":"Not recommended","metronidazole + tetracycline":"Not recommended",
+  "mezlocillin + sulbactam":"Not recommended","nitazoxanide + ofloxacin":"Not recommended","norfloxacin + tinidazole":"Not recommended",
+  "nystatin + tetracycline":"Not recommended","ofloxacin + tinidazole":"Not recommended","oleandomycin + tetracycline":"Not recommended",
+  "piperacillin + sulbactam":"Not recommended","pivampicillin + pivmecillinam":"Not recommended",
+  "sulfacarbamide + sulfadiazine + sulfadimidine":"Not recommended","sulfadiazine + sulfamethoxazole + trimethoprim":"Not recommended"
+});
 /* Tanzania STG/NEMLIT 7th Edition, 2026 groups antibiotics nationally (NEMLIT 6.2.1 Access, printed pages 8-9;
    6.2.2 Watch, page 9; 6.2.3 Reserve, pages 9-10). WHO AWaRe stays the default scheme. The Tanzania view (as in
    PPS Pro) uses the national group where it is the same as WHO or stricter and the book's own level of care
@@ -24235,8 +24319,9 @@ const TZ_AWARE_TARGETS="Access more than 60%, Watch 28% or less, Reserve 12% or 
 /* v4.8: filled only by a reference-list update (Setup > Reference lists). AWARE_ROUTE holds WHO groups
    that differ by route (e.g. fosfomycin: oral Watch, injection Reserve); DDD_REFERS names the component
    a new combination's WHO DDD refers to (e.g. piperacillin in piperacillin + tazobactam). */
-const AWARE_ROUTE={};
-const DDD_REFERS={};
+/* v5.12: built in from reference list 2026.2; an update file can still add to them. */
+const AWARE_ROUTE={"fosfomycin":{"O":"Watch","P":"Reserve"},"minocycline":{"O":"Watch","P":"Reserve"}};
+const DDD_REFERS=Object.assign({"amoxicillin + sulbactam":"amoxicillin","ampicillin + sulbactam":"ampicillin","avibactam + aztreonam":"aztreonam","avibactam + ceftazidime":"ceftazidime","ceftolozane + tazobactam":"ceftolozane","cilastatin + imipenem + relebactam":"imipenem","clavulanic acid + ticarcillin":"ticarcillin","meropenem + vaborbactam":"meropenem","piperacillin + tazobactam":"piperacillin"},{"ceftriaxone + sulbactam":"ceftriaxone"});
 function tzAwareMap(){ const u=(typeof DB!=="undefined"&&DB&&DB.facility&&DB.facility.tzAware)||null; return u?u:TANZANIA_AWARE_OVERRIDES; }
 /* Common alternate spellings seen in East African pharmacy/EMR exports that don't match the WHO
    INN spelling exactly — resolved to the INN term before INN_SET lookup so these aren't silently
@@ -24886,6 +24971,29 @@ function inWardScope(department){
   return scope.some(w=>{ const nw=normH(w); return nd===nw||nd.indexOf(nw)>=0||nw.indexOf(nd)>=0; });
 }
 let __pharmScopeMemo=null; /* set only while compileReport runs; never outlives it */
+/* v5.12: the dispensing lines that go over inpatient bed-days (DDD/DOT per 1000 patient-days; DDD per 100 bed-days on
+   Intervention Impact and Did It Work? with no single ward chosen). With a ward scope (set on Setup, or found because the
+   ward names in the two files match): the wards in scope, as before. With no scope: the inpatient lines of the
+   OPD vs Inpatients split, when patient numbers link the two files (the same check as that page) and nearly every
+   admission has a patient number and an admission date. Otherwise every line,
+   as before. */
+function densityLines(){ const sc=DB.facility&&DB.facility.wardScope;
+  if((sc&&sc.length)||!(DB.admitTx&&DB.admitTx.length)) return {tx:scopedPharmacyTx(),basis:""};
+  try{ let R=oiSplit(); if(R.ipd.length&&DB.pharmacyTx.indexOf(R.ipd[0])<0){ window._oi=null; R=oiSplit(); }
+    const prim=DB.admitTx.filter(t=>t._primary).length;
+    if(R.hasAdm&&R.ipd.length&&R.nStays>=0.9*prim&&!(R.admittedIds>=20&&R.admittedSeen/R.admittedIds<0.2)){
+      /* lines the split cannot place (no patient number, or outside every recorded stay) but dispensed under a ward name
+         within the months of the admission file stay in, as before */
+      const wardNamed=R.unclear.filter(t=>{ const dep=(t.department||"").trim(), d=oiDay(t.date); return dep&&!OI_CLINIC_RE.test(dep)&&d!=null&&d>=R.from-1&&d<=R.to+1; });
+      return {tx:R.ipd.concat(wardNamed),basis:"inpatient"}; } }catch(e){ console.error(e); }
+  return {tx:scopedPharmacyTx(),basis:""}; }
+/* v5.12: days of therapy count each patient, antibiotic and day once (a course re-dispensed with its duration
+   repeated is not counted twice). Lines without a patient number or a date keep their own duration. */
+function dotDistinct(L){ const seen=new Set(); let s=0;
+  L.forEach(t=>{ if(!t.drugMatched||!t.days) return; const d=num(t.days)||0, n=Math.round(d), d0=oiDay(t.date), pid=oiId(t.patientId);
+    if(!pid||d0==null){ s+=d; return; }
+    for(let k=0;k<n;k++){ const key=pid+"|"+normH(t.drugMatched)+"|"+(d0+k); if(!seen.has(key)){ seen.add(key); s++; } } });
+  return s; }
 function scopedPharmacyTx(){ if(__pharmScopeMemo) return __pharmScopeMemo.slice(); return DB.pharmacyTx.filter(t=>inWardScope(t.department)); }
 /* Lab data often carries no ward/department field at all (many lab exports are facility-wide with
    no ward column, e.g. a test-order log). Only apply ward scoping to lab records when the dataset
@@ -24938,13 +25046,54 @@ const WHO_DDD={
   "meropenem":{P:3},"ertapenem":{P:1},"cilastatin + imipenem":{P:2},"vancomycin":{O:2,P:2},"clindamycin":{O:1.2,P:1.8},"chloramphenicol":{O:3,P:3},
   "fosfomycin":{O:3,P:8},"linezolid":{O:1.2,P:1.2},"daptomycin":{P:0.28},"colistin":{P:9}
 };
+/* v5.12: WHO ATC/DDD Index 2026 values from reference list 2026.2, plus the WHO DDDs for combined products that are
+   given in unit doses, written here as grams of both components: co-trimoxazole 4 UD of 400+80 mg = 1.92 g (J01EE01);
+   ampicillin + cloxacillin (Ampiclox) and amoxicillin + cloxacillin 4 UD of 250+250 mg = 2 g; ceftriaxone + sulbactam
+   2 g, referring to ceftriaxone (J01DD63). */
+Object.assign(WHO_DDD,{
+  "amoxicillin + sulbactam":{O:1.5,P:3},"ampicillin + sulbactam":{P:6},"arbekacin":{P:0.2},"aspoxicillin":{P:4},"avibactam + aztreonam":{P:6},
+  "avibactam + ceftazidime":{P:6},"azidocillin":{O:1.5},"azlocillin":{P:12},"aztreonam":{P:4},"bacampicillin":{O:1.2},"bekanamycin":{P:0.6},
+  "benzathine phenoxymethylpenicillin":{O:2},"biapenem":{P:1.2},"brodimoprim":{O:0.2},"capreomycin":{P:1},"carbenicillin":{P:12},"carindacillin":{O:4},
+  "carumonam":{P:2},"cefaclor":{O:1},"cefadroxil":{O:2},"cefaloridine":{P:3},"cefalotin":{P:4},"cefamandole":{P:6},"cefapirin":{P:4},"cefatrizine":{O:1},
+  "cefazedone":{P:3},"cefbuperazone":{P:2},"cefcapene":{O:0.45},"cefdinir":{O:0.6},"cefditoren":{O:0.4},"cefepime":{P:4},"cefetamet":{O:1},
+  "cefiderocol":{P:6},"cefmenoxime":{P:2},"cefmetazole":{P:4},"cefminox":{P:4},"cefodizime":{P:2},"cefonicid":{P:1},"cefoperazone":{P:4},
+  "ceforanide":{P:4},"cefotetan":{P:4},"cefotiam":{O:1.2,P:4},"cefoxitin":{P:6},"cefozopran":{P:4},"cefpiramide":{P:2},"cefpirome":{P:4},
+  "cefpodoxime":{O:0.4},"cefprozil":{O:1},"cefradine":{O:2,P:2},"cefroxadine":{O:2.1},"cefsulodin":{P:4},"ceftaroline":{P:1.2},"ceftazidime":{P:4},
+  "cefteram":{O:0.4},"ceftezole":{P:3},"ceftibuten":{O:0.4},"ceftizoxime":{P:4},"ceftobiprole":{P:1.5},"ceftolozane + tazobactam":{P:3},
+  "chlortetracycline":{O:1},"cilastatin + imipenem + relebactam":{P:2},"cinoxacin":{O:1},"clavulanic acid + ticarcillin":{P:15},"clometocillin":{O:1},
+  "clomocycline":{O:1},"daptomycin":{P:0.28},"delafloxacin":{O:0.9,P:0.6},"demeclocycline":{O:0.6},"dibekacin":{P:0.14},"dicloxacillin":{O:2,P:2},
+  "dirithromycin":{O:0.5},"doripenem":{P:1.5},"enoxacin":{O:0.8},"epicillin":{O:2,P:2},"eravacycline":{P:0.14},"ertapenem":{P:1},"faropenem":{O:0.75},
+  "fidaxomicin":{O:0.4},"fleroxacin":{O:0.4,P:0.4},"flomoxef":{P:2},"flumequine":{O:1.2},"flurithromycin":{O:0.75},"fosfomycin":{O:3,P:8},
+  "furazidin":{O:0.3},"fusidic acid":{O:1.5,P:1.5},"garenoxacin":{O:0.4},"gatifloxacin":{O:0.4,P:0.4},"gemifloxacin":{O:0.32,P:0.2},
+  "grepafloxacin":{O:0.4},"hetacillin":{O:2},"isepamicin":{P:0.4},"josamycin":{O:2},"kanamycin":{O:3,P:1},"lascufloxacin":{O:0.075},"latamoxef":{P:4},
+  "lincomycin":{O:1.8,P:1.8},"linezolid":{O:1.2,P:1.2},"lomefloxacin":{O:0.4},"loracarbef":{O:0.6},"lymecycline":{O:0.6,P:0.6},"mecillinam":{P:1.2},
+  "meropenem + vaborbactam":{P:3},"metacycline":{O:0.6},"metampicillin":{O:1.5,P:1.5},"meticillin":{P:4},"mezlocillin":{P:6},"midecamycin":{O:1.2,P:1},
+  "minocycline":{O:0.2,P:0.2},"miocamycin":{O:1.2},"nafcillin":{P:3},"nalidixic acid":{O:4},"neomycin":{O:5,P:1},"netilmicin":{O:0.35,P:0.35},
+  "nifurtoinol":{O:0.16},"nimorazole":{O:2},"oleandomycin":{O:1},"omadacycline":{O:0.3,P:0.1},"ornidazole":{O:1.5,P:1},"oxacillin":{O:2,P:2},
+  "oxolinic acid":{O:1},"oxytetracycline":{O:1,P:1},"panipenem":{P:2},"paromomycin":{O:3},"pazufloxacin":{P:1},"pefloxacin":{O:0.8,P:0.8},
+  "penamecillin":{O:1.05},"pheneticillin":{O:1},"pipemidic acid":{O:0.8},"piperacillin":{P:14},"piperacillin + tazobactam":{P:14},"piromidic acid":{O:2},
+  "pivampicillin":{O:1.05},"pivmecillinam":{O:0.6},"polymyxin b":{P:0.15},"pristinamycin":{O:2},"propicillin":{O:0.9},"prulifloxacin":{O:0.6},
+  "ribostamycin":{P:1},"rifabutin":{O:0.15},"rifampicin":{O:0.6,P:0.6},"rifamycin":{O:0.8,P:0.6},"rifaximin":{O:0.6},"rokitamycin":{O:0.8},
+  "rolitetracycline":{P:0.35},"rosoxacin":{O:0.3},"roxithromycin":{O:0.3},"rufloxacin":{O:0.2},"sarecycline":{O:0.1},"secnidazole":{O:2},
+  "sisomicin":{P:0.24},"sitafloxacin":{O:0.1},"sparfloxacin":{O:0.2},"spectinomycin":{P:3},"spiramycin":{O:3},"streptoduocin":{P:1},"streptomycin":{P:1},
+  "sulbactam":{P:1},"sulbenicillin":{P:15},"sulfadiazine":{O:0.6},"sulfadimethoxine":{O:0.5},"sulfadimidine":{O:4},"sulfafurazole":{O:4,P:4},
+  "sulfaisodimidine":{O:4,P:4},"sulfalene":{O:0.1},"sulfamazone":{O:1.5},"sulfamerazine":{O:3},"sulfamethizole":{O:4},"sulfamethoxazole":{O:2},
+  "sulfamethoxypyridazine":{O:0.5},"sulfametoxydiazine":{O:0.5},"sulfamoxole":{O:1,P:1},"sulfaperin":{O:0.5},"sulfaphenazole":{O:1},"sulfapyridine":{O:1},
+  "sulfathiourea":{O:6},"sultamicillin":{O:1.5},"talampicillin":{O:2},"tebipenem":{O:0.56},"tedizolid":{O:0.2,P:0.2},"teicoplanin":{P:0.4},
+  "telithromycin":{O:0.8},"temafloxacin":{O:0.8},"temocillin":{P:4},"thiamphenicol":{O:1.5,P:1.5},"ticarcillin":{P:15},"tigecycline":{P:0.1},
+  "tobramycin":{P:0.24},"tosufloxacin":{O:0.45},"trimethoprim":{O:0.4,P:0.4},"troleandomycin":{O:1},"trovafloxacin":{O:0.2,P:0.2}
+},{"ceftriaxone + sulbactam":{P:2},"sulfamethoxazole + trimethoprim":{O:1.92,P:1.92},"ampicillin + cloxacillin":{O:2,P:2},"amoxicillin + cloxacillin":{O:2}});
 const WHO_DDD_NOTE="WHO ATC/DDD Index (route-specific values) applied to the strength read from each item name";
 /* Amoxicillin-clavulanate: WHO DDD refers to the amoxicillin content. Total-strength labels map
    to their amoxicillin content; anything else is left uncomputed rather than guessed. */
 const AMOXCLAV_TOTAL_TO_AMOX={1200:1000,600:500,625:500,375:250,1000:875,457:400,312:250,228:200,156:125};
 /* WHO DDD for these combinations refers to the penicillin component. Common labelled totals map
    to that component; a separately written component strength is preferred when present. */
-const PIPTAZO_TOTAL_TO_PIP={4500:4000,2250:2000,450:400};
+const PIPTAZO_TOTAL_TO_PIP={4500:4000,3375:3000,2250:2000,450:400};
+/* v5.12: ceftriaxone + sulbactam (J01DD63): the WHO DDD refers to ceftriaxone; a single total strength maps 2:1. */
+const COMBO_TOTAL_TO_MAIN={"ceftriaxone + sulbactam":{3000:2000,1500:1000,750:500,375:250}};
+/* v5.12: WHO DDDs in grams of both components (co-trimoxazole, Ampiclox): when both strengths are written, they are added. */
+const COMBO_SUM={"sulfamethoxazole + trimethoprim":1,"ampicillin + cloxacillin":1,"amoxicillin + cloxacillin":1};
 const AMPSUL_TOTAL_TO_AMP={3000:2000,1500:1000,750:500,375:250};
 function dddRoute(t){
   const s=(t.itemRaw||"").toLowerCase();
@@ -24986,7 +25135,7 @@ function whoDddFor(t,refMap){
   const key=normH(t.drugMatched||"").replace(/ /g," ");
   const gen=(t.drugMatched||"").toLowerCase();
   let tbl=WHO_DDD[gen];
-  if(!tbl && gen.indexOf(" + ")>=0) return {ddd:null,why:gen==="sulfamethoxazole + trimethoprim"?"co-trimoxazole: WHO ATC/DDD Index currently assigns no DDD — not computed":"WHO assigns no DDD to this combination"};
+  if(!tbl && gen.indexOf(" + ")>=0) return {ddd:null,why:gen==="sulfamethoxazole + trimethoprim"?"co-trimoxazole: WHO DDD is in unit doses, not grams — not computed":"WHO assigns no DDD to this combination"};
   const route=dddRoute(t);
   let st=itemStrengthMg(t.itemRaw);
   let assumed=false;
@@ -24995,7 +25144,10 @@ function whoDddFor(t,refMap){
      4.5 g piperacillin-tazobactam = 4 g piperacillin). */
   if(gen==="amoxicillin + clavulanic acid"){
     const named=namedStrengthMg(t.itemRaw,"amoxicillin");
-    if(named!=null) st={mg:named,count:2};
+    /* v5.12: a suspension with a bottle volume: amoxicillin per 5 mL (written, or mapped from the total) times the bottle;
+       without a bottle volume the per-5 mL strength is not used as if it were the whole item. */
+    if(st.bottleMl){ const per=named!=null?named:AMOXCLAV_TOTAL_TO_AMOX[Math.round(st.per5)]; st=per!=null?{mg:per*st.bottleMl/5,count:2}:{mg:null,why:"amoxicillin content of this co-amoxiclav suspension not recognised"}; }
+    else if(named!=null&&!(st.why||"").startsWith("oral liquid")) st={mg:named,count:2};
   } else if(gen==="piperacillin + tazobactam"){
     const named=namedStrengthMg(t.itemRaw,"piperacillin");
     if(named!=null) st={mg:named,count:2};
@@ -25005,7 +25157,8 @@ function whoDddFor(t,refMap){
   }
   if(tbl&&DDD_REFERS[gen]&&st.mg!=null && gen!=="amoxicillin + clavulanic acid" && gen!=="piperacillin + tazobactam" && gen!=="ampicillin + sulbactam"){ const main=DDD_REFERS[gen], s=(""+(t.itemRaw||"")).toLowerCase(), at=s.indexOf(main);
     const others=gen.split(" + ").filter(c=>c!==main).map(c=>s.indexOf(c)).filter(j=>j>=0);
-    if((st.count||1)<2||at<0||others.some(j=>j<at)) return {ddd:null,why:"combination: the "+main+" strength is not written separately in the item name"};
+    if((st.count||1)<2&&COMBO_TOTAL_TO_MAIN[gen]){ const a=COMBO_TOTAL_TO_MAIN[gen][Math.round(st.mg)]; if(a==null) return {ddd:null,why:"combination: the "+main+" content of this total strength is not recognised"}; st=Object.assign({},st,{mg:a}); }
+    else if((st.count||1)<2||at<0||others.some(j=>j<at)) return {ddd:null,why:"combination: the "+main+" strength is not written separately in the item name"};
   }
   if(gen==="colistin"){
     const mu=st.mu!=null?st.mu:null;
@@ -25036,6 +25189,8 @@ function whoDddFor(t,refMap){
     if(a==null) return {ddd:null,why:"ampicillin content of this ampicillin-sulbactam strength not recognised"};
     mg=a;
   }
+  if(COMBO_SUM[gen]){ const v=[...(""+(t.itemRaw||"")).toLowerCase().replace(/(\d),(\d)/g,"$1$2").matchAll(/(\d+(?:\.\d+)?)\s*(mg|gm|g|grams?)\b/g)].slice(0,2).map(x=>x[2]==="mg"?+x[1]:+x[1]*1000);
+    if(v.length===2){ if(st.bottleMl) mg=(v[0]+v[1])*st.bottleMl/5; else if((st.count||1)>=2) mg=v[0]+v[1]; } }
   let g=null, usedRoute=route;
   if(tbl){
     if(route && tbl[route]) g=tbl[route];
@@ -26101,11 +26256,30 @@ function compileAdmission(){
   /* DOT: sum, across matched pharmacy transactions IN SCOPE, of each instance's own planned
      duration (Route/Duration parsed from its dosage text) — one instance's contribution is just
      its own days figure, never multiplied or repeated. */
-  const dotSum=scopedPharmacyTx().filter(t=>t.drugMatched&&t.days).reduce((s,t)=>s+(num(t.days)||0),0);
+  const dotSum=dotDistinct(scopedPharmacyTx());
   DB.metrics.dotTotal = dotSum>0 ? dotSum : "";
-  DB.metrics.dotSource = dotSum>0 ? "auto — planned days-of-therapy parsed from dispensing records, per instance" : "";
-  DB.metrics.dddPer1000 = (totalBD && DB.metrics.dddTotal!=="") ? ((DB.metrics.dddTotal/totalBD)*1000).toFixed(1) : "";
-  DB.metrics.dotPer1000 = (totalBD && DB.metrics.dotTotal!=="") ? ((DB.metrics.dotTotal/totalBD)*1000).toFixed(1) : "";
+  DB.metrics.dotSource = dotSum>0 ? "auto — planned days of therapy parsed from dispensing records, one count per patient, antibiotic and day" : "";
+  /* v5.12: a rate per 1000 patient-days needs the same patients and the same months on both sides. Numerator: inpatient
+     dispensing (densityLines). When admission and dispensing dates are known, only the months present in both files
+     count, for dispensing and for bed-days alike. The DDD and DOT totals above are not changed by this. */
+  { const D=densityLines(), mk=s=>dayOf(s).slice(0,7), okM=k=>/^\d{4}-\d{2}$/.test(k), notes=[];
+    let L=D.tx, rateBD=totalBD;
+    if(D.basis) notes.push("inpatient dispensing only (matched to admissions by patient number)");
+    if((DB.metrics.bedDaysSource||"").indexOf("measured")===0){
+      const bdRows=rows.filter(r=>r.bedDays!==""&&r.bedDays!=null), am=new Set(rows.map(r=>mk(r.dateAdmitted||r.date)).filter(okM)),
+        dm=new Set(DB.pharmacyTx.map(t=>mk(t.date)).filter(okM)), both=[...am].filter(k=>dm.has(k)),
+        datedBD=bdRows.filter(r=>okM(mk(r.dateAdmitted||r.date))).length, datedTx=DB.pharmacyTx.filter(t=>okM(mk(t.date))).length;
+      if(both.length&&(both.length<am.size||both.length<dm.size)&&datedBD>=0.9*bdRows.length&&datedTx>=0.9*DB.pharmacyTx.length){
+        const B=new Set(both); L=L.filter(t=>B.has(mk(t.date)));
+        rateBD=bdRows.filter(r=>B.has(mk(r.dateAdmitted||r.date))).reduce((s,r)=>s+(num(r.bedDays)||0),0);
+        notes.push("only the "+both.length+" month"+(both.length>1?"s":"")+" present in both the dispensing and the admission files"); } }
+    const autoD=(DB.metrics.dddSource||"").indexOf("auto")===0;
+    const rateDDD=autoD?L.filter(t=>t.dddContribution!=null).reduce((s,t)=>s+t.dddContribution,0):DB.metrics.dddTotal;
+    const rateDOT=DB.metrics.dotTotal!==""?dotDistinct(L):"";
+    DB.metrics.dddPer1000 = (rateBD && DB.metrics.dddTotal!=="") ? ((rateDDD/rateBD)*1000).toFixed(1) : "";
+    DB.metrics.dotPer1000 = (rateBD && DB.metrics.dotTotal!=="") ? ((rateDOT/rateBD)*1000).toFixed(1) : "";
+    DB.metrics.rateNote=notes.join("; ");
+    if(notes.length&&autoD) DB.metrics.dddSource+="; per 1000 patient-days: "+DB.metrics.rateNote; }
 }
 /* ---- Dose Reference engine: for every matched pharmacy transaction, compute (a) its DDD
    contribution using the WHO ATC/DDD standard, and (b) its STG-expected quantity (dose units per
@@ -27226,14 +27400,17 @@ function wrtBedDaysByMonth(ward){
   if(ward && ward!=="__ALL__"){
     const nw=normH(ward);
     const hit=admit.filter(w=>{ const a=normH(w); return a&&nw&&(a===nw||a.indexOf(nw)>=0||nw.indexOf(a)>=0); });
-    if(hit.length) wards=hit;
+    if(!hit.length) return null; /* v5.12: no admission ward of that name: not the whole hospital */
+    wards=hit;
   }
   if(wards.length && typeof itsBedDays==="function") return itsBedDays(wards).by||{};
   return {};
 }
 function wrtMonthly(metric,ward){
-  let tx=scopedPharmacyTx().filter(t=>t.drugMatched && t.date);
-  if(ward && ward!=="__ALL__") tx=tx.filter(t=>(t.department||"")===ward);
+  const one=!!(ward && ward!=="__ALL__");
+  /* v5.12: per patient-days with all wards: inpatient dispensing only, as for the headline rate */
+  let tx=(metric==="ptdays"&&!one?densityLines().tx:scopedPharmacyTx()).filter(t=>t.drugMatched && t.date);
+  if(one) tx=tx.filter(t=>(t.department||"")===ward);
   const byM={};
   tx.forEach(t=>{ const mk=(t.date||"").slice(0,7); if(!mk) return;
     if(!byM[mk]) byM[mk]={lines:0,wr:0,wrSpend:0};
@@ -27241,27 +27418,34 @@ function wrtMonthly(metric,ward){
     const bucket=awareBucket(t.awareCls);
     if(bucket==="Watch"||bucket==="Reserve"){ byM[mk].wr++; byM[mk].wrSpend+=(t.price!=null&&t.qty!=null)?t.price*t.qty:0; }
   });
-  const months=Object.keys(byM).sort(); if(!months.length) return null;
-  const byBd=metric==="ptdays"?wrtBedDaysByMonth(ward):{};
+  let months=Object.keys(byM).sort(); if(!months.length) return null;
+  const byBd0=metric==="ptdays"?wrtBedDaysByMonth(ward):{};
+  if(metric==="ptdays" && byBd0===null) return {noPd:true,reason:`No ward in the admissions file matches “${ward}”, so this ward&rsquo;s own patient-days are not known. Choose All wards, or write the ward name the same way in both files.`};
+  const byBd=byBd0||{};
   const totalBd=num(DB.metrics.bedDaysTotal)||0;
-  const fallback=months.length&&totalBd>0?totalBd/months.length:0;
-  if(metric==="ptdays" && !months.some(m=>(byBd[m]||0)>0) && fallback<=0) return {noPd:true};
+  /* v5.12: months come from the admissions file; the bed-days total from Setup is spread over the months only when the
+     admissions file gives no months at all, and never for one ward. Months without bed-days are left out. */
+  const hasBy=months.some(m=>(byBd[m]||0)>0);
+  const fallback=metric==="ptdays"&&!one&&!hasBy&&months.length&&totalBd>0?totalBd/months.length:0;
+  const all=months.length;
+  if(metric==="ptdays") months=months.filter(m=>(byBd[m]||0)>0||fallback>0);
+  if(metric==="ptdays" && !months.length) return {noPd:true,reason:one?`No bed-days for “${ward}” in the admissions file in the months of its dispensing.`:undefined};
   const values=months.map(m=>{ const b=byM[m];
     if(metric==="spend") return b.wrSpend;
     if(metric==="ptdays"){ const pd=(byBd[m]||0)>0?byBd[m]:fallback; return pd>0?b.wr/(pd/1000):0; }
     return b.lines>0?(b.wr/b.lines*100):0;
   });
-  return {months,values,bedDaysByMonth:byBd,bedDaysFallback:fallback};
+  return {months,values,bedDaysByMonth:byBd,bedDaysFallback:fallback,skipped:metric==="ptdays"?all-months.length:0};
 }
 function wrtFit(metric,ward){
   const s=wrtMonthly(metric,ward);
   if(!s) return {ok:false,reason:"No dated antibiotic lines for this selection."};
-  if(s.noPd) return {ok:false,reason:"Set facility bed-days on Setup to compute patient-days."};
+  if(s.noPd) return {ok:false,reason:s.reason||"Set facility bed-days on Setup to compute patient-days."};
   if(s.values.length<3) return {ok:false,reason:`Need at least 3 months of dated data (${s.values.length} found).`};
   const fit=linFit(s.values); if(!fit) return {ok:false,reason:"Could not fit a trend."};
   const denom=Math.abs(fit.mean)||1, t=(typeof ITS!=="undefined"&&ITS.tInv)?ITS.tInv(0.975,Math.max(1,fit.n-2)):(fit.n>30?1.959963984540054:2.45);
   const pctPerYr=fit.slope*12/denom*100, ciHalf=t*fit.se*12/denom*100;
-  return {ok:true,n:fit.n,months:s.months,values:s.values,slope:fit.slope,intercept:fit.intercept,r2:fit.r2,mean:fit.mean,pctPerYr,pctLo:pctPerYr-ciHalf,pctHi:pctPerYr+ciHalf,se:fit.se,t};
+  return {ok:true,n:fit.n,months:s.months,values:s.values,slope:fit.slope,intercept:fit.intercept,r2:fit.r2,mean:fit.mean,pctPerYr,pctLo:pctPerYr-ciHalf,pctHi:pctPerYr+ciHalf,se:fit.se,t,skipped:s.skipped||0};
 }
 function wrtMeta(metric){ if(metric==="ptdays") return {unit:"per 1,000 patient-days",short:"W/R per 1,000 PD"}; if(metric==="spend") return {unit:"TZS",short:"W/R spend"}; return {unit:"%",short:"W/R share of lines"}; }
 function renderWrtChart(fit,metric){
@@ -27312,7 +27496,7 @@ function renderWrTrend(){
       <div class="kpi"><div class="v">${(fit.r2*100).toFixed(0)}%</div><div class="l">R&sup2; — how well a straight line fits</div></div>
     </div>
     <div style="position:relative;height:320px;width:100%;margin-top:12px"><canvas id="wrt-canvas"></canvas></div>
-    <div class="hint" style="margin-top:8px">The dashed line and shaded band are a statistical projection of the recent trend, not a forecast guarantee — treat a wide band or low R&sup2; as "too noisy to call", not as confirmation of a real trend.</div>
+    <div class="hint" style="margin-top:8px">The dashed line and shaded band are a statistical projection of the recent trend, not a forecast guarantee — treat a wide band or low R&sup2; as "too noisy to call", not as confirmation of a real trend.${fit.skipped?` ${fit.skipped} month(s) with no bed-days in the admissions file are left out.`:""}</div>
     `:`<div class="notice warn">${fit.reason}</div>`}
   </div>`;
   setTimeout(()=>renderWrtChart(fit,metric),0);
@@ -27550,8 +27734,8 @@ function itsBuildDisp(S){
   if(S.outcome==="drug"&&!S.drug) return {ok:false,reason:"Choose the antibiotic whose share you want to follow."};
   if(S.outcome==="ddd100bd"&&!itsAdmitWards().length) return {ok:false,reason:"DDD per 100 bed-days needs an admissions export (Import Hub › Admissions) for the same months. Choose another outcome, or import admissions first."};
   if(S.outcome==="ddd100bd"&&!itsAdmitChoice(S).length) return {ok:false,reason:"No admission ward name matches the ward chosen. Open “Bed-days from” and tick the admission ward(s) that are the same ward."};
-  const by={}; let n=0;
-  (DB.pharmacyTx||[]).forEach(t=>{ if(!t.drugMatched||dayNum(t.date)==null) return; if(W.size&&!W.has(t.department||"(unspecified)")) return;
+  const by={}; let n=0; const inp=S.outcome==="ddd100bd"&&!W.size?new Set(densityLines().tx):null; /* v5.12: all wards = inpatient dispensing only */
+  (DB.pharmacyTx||[]).forEach(t=>{ if(!t.drugMatched||dayNum(t.date)==null) return; if(W.size&&!W.has(t.department||"(unspecified)")) return; if(inp&&!inp.has(t)) return;
     const m=dayOf(t.date).slice(0,7); const o=by[m]||(by[m]={lines:0,hit:0,ddd:0,dddLines:0,pts:new Set()}); n++;
     o.lines++; if(hit&&hit(t)) o.hit++; if(t.dddContribution!=null){ o.ddd+=t.dddContribution; o.dddLines++; } if(t.patientId) o.pts.add((""+t.patientId).trim()); });
   const keys=Object.keys(by).sort(); if(!keys.length) return {ok:false,reason:W.size?"No dated antibiotic lines for the ward(s) chosen.":"No dated antibiotic dispensing lines yet. Import a pharmacy export in the Import Hub first."};
@@ -27616,7 +27800,7 @@ function itsAnalyse(S){
     if(low.length) chk("warn",`Unusually few ${B.volLabel} for this ${S.source==="adm"?"ward":"selection"} in ${low.map(i=>`${itsMon(rows[i].m)} (${Math.round(rows[i].lines)})`).join(", ")}, under 60% of a typical month (${Math.round(med)}). Check that the ${S.source==="ward"?"table":"export"} is complete for ${low.length>1?"those months":"that month"}${S.source==="disp"?" — a dispensing point or a department name may be missing":S.source==="adm"?" — an admissions export may be partial":""}.`); } const lp=mean(pre.map(i=>rows[i].lines)), lq=mean(post.map(i=>rows[i].lines));
   if(lp>0&&S.source!=="ward"&&(lq/lp>1.5||lq/lp<0.67)) chk("warn",`${B.volLabel[0].toUpperCase()+B.volLabel.slice(1)} per month changed from about ${Math.round(lp)} before to ${Math.round(lq)} after (${lq>lp?"+":"−"}${Math.abs(Math.round((lq/lp-1)*100))}%). Check that the ${S.source==="adm"?"admissions and dispensing exports":"export"} captured this ward the same way in both periods before crediting the intervention.`);
   if(/^ddd/.test(S.outcome)&&S.source!=="adm"){ const cp=mean(pre.map(i=>rows[i].dddCov||0))*100, cq=mean(post.map(i=>rows[i].dddCov||0))*100;
-    if(Math.abs(cp-cq)>10) chk("warn",`The share of ${S.source==="ward"?"units":"lines"} with a WHO DDD changed from ${cp.toFixed(0)}% before to ${cq.toFixed(0)}% after (WHO gives combinations such as Ampiclox, and some liquids, no DDD). Part of any DDD change may come from that, so read units and the drug-by-drug figures as well.`); }
+    if(Math.abs(cp-cq)>10) chk("warn",`The share of ${S.source==="ward"?"units":"lines"} with a WHO DDD changed from ${cp.toFixed(0)}% before to ${cq.toFixed(0)}% after (some combinations and oral liquids have no WHO DDD). Part of any DDD change may come from that, so read units and the drug-by-drug figures as well.`); }
   { const cf=post.map(i=>fit.predict({t:i,after:1,since:i-ps,mo:+rows[i].m.slice(5,7)},false)), lo=Math.min(...cf), hi=Math.max(...cf);
     A.cfImpossible=lo<0||(O.kind==="share"&&hi>100);
     if(A.cfImpossible) chk("warn",`The earlier trend, carried forward, reaches an impossible value (${itsF(lo<0?lo:hi,dp)}${O.kind==="share"?"%":""} by ${itsMon(rows[lo<0?post[cf.indexOf(lo)]:post[cf.indexOf(hi)]].m)}). A straight line cannot continue for ever${pre.length<8?`, and ${pre.length} months before are too few to fix the earlier trend`:""}, so no “difference from expected” is given. Read the change at the start, the quarter comparison and the monthly values instead.`); }
@@ -27643,7 +27827,7 @@ function itsSourceChecks(A,S,chk){ const B=A.B;
     const nm=new Set(B.rows.filter(r=>r.excl==="no admissions imported for this month").map(r=>r.m)); if(nm.size) chk("warn",`No admissions imported for ${itsRanges([...nm].sort())}. Patients of this ward cannot be found for those months without the Admission Report.`); }
   if(S.source==="ward"){ const recs=(DB.wardUse||[]).filter(x=>x.ward===S.wardTbl); const noD=[...new Set(recs.filter(x=>x.dddPerUnit==null).map(x=>x.itemRaw))];
     chk("info",`Consumption table for “${S.wardTbl}”: ${new Set(recs.map(x=>x.itemRaw)).size} antibiotics, ${itsRanges([...new Set(recs.map(x=>x.m))].sort())}. Units are as written in the table (tablets, capsules, vials); oral unless the name says injection.`);
-    if(/^ddd/.test(S.outcome)&&noD.length) chk("info",`No DDD for: ${noD.map(n=>{ const x=recs.find(r=>r.itemRaw===n); return n+(x&&x.dddWhy?" ("+x.dddWhy+")":""); }).join("; ")} — left out of DDD totals. WHO gives fixed-dose combinations such as Ampiclox no DDD; for a single drug, write the strength in the name.`);
+    if(/^ddd/.test(S.outcome)&&noD.length) chk("info",`No DDD for: ${noD.map(n=>{ const x=recs.find(r=>r.itemRaw===n); return n+(x&&x.dddWhy?" ("+x.dddWhy+")":""); }).join("; ")} — left out of DDD totals. Most fixed-dose combinations have no WHO DDD; for a single drug, write the strength in the name.`);
     const fromT=[...new Set(recs.filter(x=>x.dddSrc==="table").map(x=>`${x.itemRaw} (${(+x.dddPerUnit).toFixed(3)})`))]; if(/^ddd/.test(S.outcome)&&fromT.length) chk("info",`Strength not in the name, so the DDD per unit was taken from the table's own column: ${fromT.join(", ")}.`);
     if(S.outcome==="ddd100"){ const src=[...new Set(B.rows.filter(r=>r.denSrc).map(r=>r.denSrc))]; if(src.length>1) chk("warn","Patient numbers come partly from what was typed and partly from admissions; check they count the same thing (admissions to this ward per month)."); } }
 }
@@ -30568,6 +30752,49 @@ const ATC_CODES={
   "linezolid":"J01XX08","daptomycin":"J01XX09","colistin":"J01XB01","teicoplanin":"J01XA02",
   "vancomycin":{O:"A07AA09",P:"J01XA01"},"metronidazole":{O:"P01AB01",P:"J01XD01"},"tinidazole":{O:"P01AB02",P:"J01XD02"}
 };
+/* v5.12: ATC codes from reference list 2026.2 */
+Object.assign(ATC_CODES,{
+  "amoxicillin + sulbactam":"J01CR02","arbekacin":"J01GB12","aspoxicillin":"J01CA19","avibactam + aztreonam":"J01DF51",
+  "avibactam + ceftazidime":"J01DD52","azanidazole":"P01AB04","azidocillin":"J01CE04","azlocillin":"J01CA09","aztreonam":"J01DF01",
+  "bacampicillin":"J01CA06","bekanamycin":"J01GB13","benzathine phenoxymethylpenicillin":"J01CE10","biapenem":"J01DH05","brodimoprim":"J01EA02",
+  "capreomycin":"J04AB30","carbenicillin":"J01CA03","carindacillin":"J01CA05","carumonam":"J01DF02","cefacetrile":"J01DB10","cefaclor":"J01DC04",
+  "cefadroxil":"J01DB05","cefaloridine":"J01DB02","cefalotin":"J01DB03","cefamandole":"J01DC03","cefapirin":"J01DB08","cefatrizine":"J01DB07",
+  "cefazedone":"J01DB06","cefbuperazone":"J01DC13","cefcapene":"J01DD17","cefdinir":"J01DD15","cefditoren":"J01DD16","cefetamet":"J01DD10",
+  "cefiderocol":"J01DI04","cefmenoxime":"J01DD05","cefmetazole":"J01DC09","cefminox":"J01DC12","cefodizime":"J01DD09","cefonicid":"J01DC06",
+  "cefoperazone":"J01DD12","ceforanide":"J01DC11","cefotetan":"J01DC05","cefotiam":"J01DC07","cefoxitin":"J01DC01","cefozopran":"J01DE03",
+  "cefpiramide":"J01DD11","cefpirome":"J01DE02","cefprozil":"J01DC10","cefradine":"J01DB09","cefroxadine":"J01DB11","cefsulodin":"J01DD03",
+  "ceftaroline":"J01DI02","cefteram":"J01DD18","ceftezole":"J01DB12","ceftibuten":"J01DD14","ceftizoxime":"J01DD07","ceftobiprole":"J01DI01",
+  "ceftolozane + tazobactam":"J01DI54","chlortetracycline":"J01AA03","cilastatin + imipenem + relebactam":"J01DH56","cinoxacin":"J01MB06",
+  "clavulanic acid + ticarcillin":"J01CR03","clofoctol":"J01XX03","clometocillin":"J01CE07","clomocycline":"J01AA11","colistin":{O:"A07AA10",P:"J01XB01"},
+  "dalbavancin":"J01XA04","dalfopristin + quinupristin":"J01FG02","daptomycin":"J01XX09","delafloxacin":"J01MA23","demeclocycline":"J01AA01",
+  "dibekacin":"J01GB09","dicloxacillin":"J01CF01","dirithromycin":"J01FA13","doripenem":"J01DH04","enoxacin":"J01MA04","epicillin":"J01CA07",
+  "eravacycline":"J01AA13","faropenem":"J01DI03","fidaxomicin":"A07AA12","fleroxacin":"J01MA08","flomoxef":"J01DC14","flumequine":"J01MB07",
+  "flurithromycin":"J01FA14","furazidin":"J01XE03","fusidic acid":"J01XC01","garenoxacin":"J01MA19","gatifloxacin":"J01MA16","gemifloxacin":"J01MA15",
+  "gepotidacin":"J01XX13","grepafloxacin":"J01MA11","hetacillin":"J01CA18","iclaprim":"J01EA03","isepamicin":"J01GB11","josamycin":"J01FA07",
+  "kanamycin":{O:"A07AA08",P:"J01GB04"},"lascufloxacin":"J01MA25","latamoxef":"J01DD06","lefamulin":"J01XX12","levonadifloxacin":"J01MA24",
+  "lincomycin":"J01FF02","lomefloxacin":"J01MA07","loracarbef":"J01DC08","lymecycline":"J01AA04","mecillinam":"J01CA11",
+  "meropenem + vaborbactam":"J01DH52","metacycline":"J01AA05","metampicillin":"J01CA14","meticillin":"J01CF03","mezlocillin":"J01CA10",
+  "midecamycin":"J01FA03","minocycline":"J01AA08","miocamycin":"J01FA11","nafcillin":"J01CF06","nemonoxacin":"J01MB08",
+  "neomycin":{O:"A07AA01",P:"J01GB05"},"netilmicin":"J01GB07","nifurtoinol":"J01XE02","nimorazole":"P01AB06","oleandomycin":"J01FA05",
+  "omadacycline":"J01AA15","oritavancin":"J01XA05","ornidazole":{O:"P01AB03",P:"J01XD03"},"oxacillin":"J01CF04","oxolinic acid":"J01MB05",
+  "oxytetracycline":"J01AA06","panipenem":"J01DH55","paromomycin":"A07AA06","pazufloxacin":"J01MA18","pefloxacin":"J01MA03","penamecillin":"J01CE06",
+  "penimepicycline":"J01AA10","pheneticillin":"J01CE05","pipemidic acid":"J01MB04","piperacillin":"J01CA12","piromidic acid":"J01MB03",
+  "pivampicillin":"J01CA02","pivmecillinam":"J01CA08","plazomicin":"J01GB14","polymyxin b":{O:"A07AA05",P:"J01XB02"},"pristinamycin":"J01FG01",
+  "propenidazole":"P01AB05","propicillin":"J01CE03","prulifloxacin":"J01MA17","ribostamycin":"J01GB10","rifabutin":"J04AB04","rifampicin":"J04AB02",
+  "rifamycin":{O:"A07AA13",P:"J04AB03"},"rifaximin":"A07AA11","rokitamycin":"J01FA12","rolitetracycline":"J01AA09","rosoxacin":"J01MB01",
+  "roxithromycin":"J01FA06","rufloxacin":"J01MA10","sarecycline":"J01AA14","satranidazole":"P01AB08","secnidazole":"P01AB07","sisomicin":"J01GB08",
+  "sitafloxacin":"J01MA21","solithromycin":"J01FA16","sparfloxacin":"J01MA09","spectinomycin":"J01XX04","spiramycin":"J01FA02","streptoduocin":"J01GA02",
+  "streptomycin":{O:"A07AA04",P:"J01GA01"},"sulbactam":"J01CG01","sulbenicillin":"J01CA16","sulfadiazine":"J01EC02",
+  "sulfadiazine + tetroxoprim":"J01EE06","sulfadiazine + trimethoprim":"J01EE02","sulfadimethoxine":"J01ED01","sulfadimidine":"J01EB03",
+  "sulfadimidine + trimethoprim":"J01EE05","sulfafurazole":"J01EB05","sulfaisodimidine":"J01EB01","sulfalene":"J01ED02","sulfamazone":"J01ED09",
+  "sulfamerazine":"J01ED07","sulfamerazine + trimethoprim":"J01EE07","sulfamethizole":"J01EB02","sulfamethoxazole":"J01EC01",
+  "sulfamethoxypyridazine":"J01ED05","sulfametomidine":"J01ED03","sulfametoxydiazine":"J01ED04","sulfametrole + trimethoprim":"J01EE03",
+  "sulfamoxole":"J01EC03","sulfamoxole + trimethoprim":"J01EE04","sulfanilamide":"J01EB06","sulfaperin":"J01ED06","sulfaphenazole":"J01ED08",
+  "sulfapyridine":"J01EB04","sulfathiazole":"J01EB07","sulfathiourea":"J01EB08","sultamicillin":"J01CR04","talampicillin":"J01CA15",
+  "tazobactam":"J01CG02","tebipenem":"J01DH06","tedizolid":"J01XX11","telavancin":"J01XA03","telithromycin":"J01FA15","temafloxacin":"J01MA05",
+  "temocillin":"J01CA17","thiamphenicol":"J01BA02","ticarcillin":"J01CA13","tobramycin":"J01GB01","tosufloxacin":"J01MA22","troleandomycin":"J01FA08",
+  "trovafloxacin":"J01MA13"
+});
 function atcFor(gen,route){
   const a=ATC_CODES[(gen||"").toLowerCase()];
   if(!a) return "";
@@ -30786,7 +31013,9 @@ function renderGuide(){
       <tr><td><b>Procedures / services</b></td><td>Product Name / Procedure</td><td>Patient ID, Sub Department Name, Ordered Date, Price</td><td>Surgical prophylaxis continued beyond 24&nbsp;h (Time-out), Patient Master</td></tr>
     </tbody></table></div>
     <div class="notice" style="margin-top:12px"><b>Most important rule:</b> the ward names in the admissions file must be written exactly as the <i>Department</i> names in the dispensing file. That is how AMS Pro links bed-days to dispensing and decides which wards are in scope.</div>
-    <div class="notice good" style="margin-top:10px">New in 5.11: WHO DDD values now cover Reserve agents (linezolid, colistin, tigecycline, daptomycin), Watch agents (ceftazidime, cefepime, ertapenem) and endorsed combinations (amoxicillin-clavulanate J01CR02, piperacillin-tazobactam, ampicillin-sulbactam), so the Reserve DDD share is no longer stuck at 0%. <b>Amoxiclav</b> maps to amoxicillin-clavulanate, not plain amoxicillin. Paediatric suspensions written as 125mg/5ml with a bottle volume now contribute DDD. The Watch &amp; Reserve per 1,000 patient-days trend divides each month by that month&rsquo;s bed-days. Small-sample trend bands use the exact Student&rsquo;s <i>t</i> value. Isolates with a blank patient ID are no longer collapsed into one antibiogram row. Phone screens keep tables inside the page. New in 5.10: the list of <b>inpatients to complete on CRF 03</b> (OPD vs Inpatients) can be filtered by ward, month admitted, admission and discharge dates, bed-days, reason, status and patient ID, and sorted by any column. Each admission carries a status (To do, On CRF 03, In progress, Done), with progress by ward, a button that sends every admission still to do to CRF 03, a printable worklist grouped by ward, and an export of what is shown. The Inpatients tab links each ward to its own list. New in 5.9: <b>OPD vs Inpatients</b> (AMS Operations) &mdash; the pharmacy log split into outpatients and inpatients by matching patient numbers and dates with the admission register, each analysed on its own (OPD visits with an antibiotic by clinic and month; admissions on antibiotics, DDD per 100 bed-days and Watch share by ward), with unclear inpatients listed for CRF 03. Manual entry and Data Entry now keep what you type until it is saved or added (Save now, Ctrl+S). Tanzania view updated to STG/NEMLIT 7th Edition, 2026. New in 5.8: a <b>Quick answer</b> on the Dashboard (how much of one antibiotic was used in the last few months, in DDD and DDD per 100 bed-days) and <b>Ward AMS Projects</b> (AMS Operations) &mdash; a project on any ward chosen from a list, with the AMS secretary&rsquo;s CRF 03 as the standard source where eHMS does not hold the ward&rsquo;s data, the ward&rsquo;s consumption sheet, integrity checks and reports. New in 5.7: <b>Showcase</b> (&#9733; in the top bar, in place of the Present tour) and <b>Print antibiogram (A4)</b> on the Antibiogram page. New in 5.3: <b>Minimum Data</b> (Getting Started) lists every heading the importer recognises, gives blank templates, and checks the data loaded now. <button class="btn sm ghost" onclick="go('mindata')">Open &rarr;</button></div>`)}
+    <div class="notice good" style="margin-top:10px">New in 5.12 (December 2026): <b>DDD and DOT per 1,000 patient-days</b> count inpatient dispensing only (also on Intervention Impact, Did It Work? and the Watch &amp; Reserve trend), in the months that both the dispensing and the admission files cover, and DOT counts each patient&rsquo;s antibiotic day once. The built-in AWaRe groups now follow WHO AWaRe 2025 (reference list 2026.2), so streptomycin and kanamycin are Watch. WHO DDDs now also cover co-trimoxazole, Ampiclox, ceftriaxone-sulbactam and co-amoxiclav suspensions with a bottle volume. Did It Work? gives no verdict when the earlier trend, carried forward, becomes impossible, and its confidence intervals are never narrower than the ordinary ones. The Watch &amp; Reserve trend for one ward uses that ward&rsquo;s own bed-days, and says so when the ward is not in the admissions file. The printed antibiogram needs 30 isolates tested with each antibiotic.</div>
+    <div class="notice good" style="margin-top:10px">New in 5.11: Calmer pages: long pages open on one section with a Show bar to open only what you want; a one-minute Quick start now opens the User Guide; release notes are folded away. WHO DDD values now cover Reserve agents (linezolid, colistin, tigecycline, daptomycin), Watch agents (ceftazidime, cefepime, ertapenem) and endorsed combinations (amoxicillin-clavulanate J01CR02, piperacillin-tazobactam, ampicillin-sulbactam), so the Reserve DDD share is no longer stuck at 0%. <b>Amoxiclav</b> maps to amoxicillin-clavulanate, not plain amoxicillin. Paediatric suspensions written as 125mg/5ml with a bottle volume now contribute DDD. The Watch &amp; Reserve per 1,000 patient-days trend divides each month by that month&rsquo;s bed-days. Small-sample trend bands use the exact Student&rsquo;s <i>t</i> value. Isolates with a blank patient ID are no longer collapsed into one antibiogram row. Phone screens keep tables inside the page.</div>
+    <div class="notice good" style="margin-top:10px">New in 5.10: the list of <b>inpatients to complete on CRF 03</b> (OPD vs Inpatients) can be filtered by ward, month admitted, admission and discharge dates, bed-days, reason, status and patient ID, and sorted by any column. Each admission carries a status (To do, On CRF 03, In progress, Done), with progress by ward, a button that sends every admission still to do to CRF 03, a printable worklist grouped by ward, and an export of what is shown. The Inpatients tab links each ward to its own list. New in 5.9: <b>OPD vs Inpatients</b> (AMS Operations) &mdash; the pharmacy log split into outpatients and inpatients by matching patient numbers and dates with the admission register, each analysed on its own (OPD visits with an antibiotic by clinic and month; admissions on antibiotics, DDD per 100 bed-days and Watch share by ward), with unclear inpatients listed for CRF 03. Manual entry and Data Entry now keep what you type until it is saved or added (Save now, Ctrl+S). Tanzania view updated to STG/NEMLIT 7th Edition, 2026. New in 5.8: a <b>Quick answer</b> on the Dashboard (how much of one antibiotic was used in the last few months, in DDD and DDD per 100 bed-days) and <b>Ward AMS Projects</b> (AMS Operations) &mdash; a project on any ward chosen from a list, with the AMS secretary&rsquo;s CRF 03 as the standard source where eHMS does not hold the ward&rsquo;s data, the ward&rsquo;s consumption sheet, integrity checks and reports. New in 5.7: <b>Showcase</b> (&#9733; in the top bar, in place of the Present tour) and <b>Print antibiogram (A4)</b> on the Antibiogram page. New in 5.3: <b>Minimum Data</b> (Getting Started) lists every heading the importer recognises, gives blank templates, and checks the data loaded now. <button class="btn sm ghost" onclick="go('mindata')">Open &rarr;</button></div>`)}
 
   ${sec("modules","3. What each module shows",`
     <div class="tablewrap"><table><thead><tr><th>Module</th><th>What it shows</th><th>How to read / use it</th><th></th></tr></thead><tbody>
@@ -31353,10 +31582,10 @@ const AMS_REF_BASE={};
     tool:"AMS Pro", demo:DEMO,
     cls:{btn:"btn sm",ghost:"btn sm ghost",note:"notice",good:"notice good",warn:"notice warn",row:"row",thBg:"var(--panel)"},
     snapshot(){ AMS_REF_BASE.aware=deep(AWARE_REF); AMS_REF_BASE.ddd=deep(WHO_DDD); AMS_REF_BASE.atc=deep(ATC_CODES);
-      AMS_REF_BASE.tz=deep(TANZANIA_AWARE_OVERRIDES); AMS_REF_BASE.tzSrc=deep(TZ_AWARE_SOURCE); AMS_REF_BASE.inn=INN.slice(); },
+      AMS_REF_BASE.tz=deep(TANZANIA_AWARE_OVERRIDES); AMS_REF_BASE.route=deep(AWARE_ROUTE); AMS_REF_BASE.refers=deep(DDD_REFERS); AMS_REF_BASE.tzSrc=deep(TZ_AWARE_SOURCE); AMS_REF_BASE.inn=INN.slice(); },
     restore(){ reset(AWARE_REF,AMS_REF_BASE.aware); reset(WHO_DDD,AMS_REF_BASE.ddd); reset(ATC_CODES,AMS_REF_BASE.atc);
       reset(TANZANIA_AWARE_OVERRIDES,AMS_REF_BASE.tz); reset(TZ_AWARE_SOURCE,AMS_REF_BASE.tzSrc);
-      Object.keys(AWARE_ROUTE).forEach(k=>delete AWARE_ROUTE[k]); Object.keys(DDD_REFERS).forEach(k=>delete DDD_REFERS[k]);
+      reset(AWARE_ROUTE,AMS_REF_BASE.route||{}); reset(DDD_REFERS,AMS_REF_BASE.refers||{});
       INN.length=0; AMS_REF_BASE.inn.forEach(x=>INN.push(x)); INN_SET.clear(); INN.forEach(x=>INN_SET.add(x)); },
     applyPack(p){
       const addName=n=>{ if(n&&!INN_SET.has(n)){ INN.push(n); INN_SET.add(n); } };
@@ -31396,7 +31625,7 @@ const AMS_REF_BASE={};
     getStore(){ return (typeof DB!=="undefined"&&DB&&DB.refPack)||null; },
     setStore(s,quiet){ DB.refPack=s||null; if(!quiet) save(); },
     builtinLabel(){ const n=Object.values(AMS_REF_BASE.aware||{}).filter(c=>c!=="Not recommended").length;
-      return "WHO AWaRe 2023 groups for "+n+" antibiotics and the most-used fixed-dose combinations; WHO DDDs for "+Object.keys(AMS_REF_BASE.ddd||{}).length+"."; },
+      return "WHO AWaRe 2025 groups (Odieman list 2026.2) for "+n+" antibiotics and the most-used fixed-dose combinations; WHO DDDs for "+Object.keys(AMS_REF_BASE.ddd||{}).length+"."; },
     applyNote:"Every dispensing line is reclassified straight away and the report is recompiled; the list in use is saved with your data and named on the ATC/DDD export.",
     afterText:"Every dispensing line has been reclassified and the report recompiled.",
     listNote:"Your own Tanzania differences (below) and Dose Reference values are not changed by an update."
@@ -33349,7 +33578,7 @@ function wapIntegTab(P){ const K=wapChecks(P); const rows=K.rows; const X=wapCro
 /* ---------- Reports ---------- */
 function wapStudyCode(pid){ let h=2166136261>>>0; const s="wap|"+pid; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return "W-"+h.toString(36).toUpperCase().padStart(7,"0").slice(-7); }
 function wapStamp(P){ const rows=wapRows(P); const ms=wapMonths(rows); const C=wapCons(P);
-  return `Project: ${wapName(P)} · ward ${P.ward||"—"} · phases ${wapPhases(P).map(p=>p.name+(p.start!=null?" from "+cspFmtD(p.start):"")).join("; ")}. Source: ${wapSourceText(P)}; ${rows.length} record(s)${ms.length?", "+itsMon(ms[0])+" – "+itsMon(ms[ms.length-1]):""}. Consumption: ${C.basis}. Data source rule: ${WAP_RULE} Generated ${wapToday()} with AMS Pro v5.11.`; }
+  return `Project: ${wapName(P)} · ward ${P.ward||"—"} · phases ${wapPhases(P).map(p=>p.name+(p.start!=null?" from "+cspFmtD(p.start):"")).join("; ")}. Source: ${wapSourceText(P)}; ${rows.length} record(s)${ms.length?", "+itsMon(ms[0])+" – "+itsMon(ms[ms.length-1]):""}. Consumption: ${C.basis}. Data source rule: ${WAP_RULE} Generated ${wapToday()} with AMS Pro v5.12.`; }
 function wapMonthlyCSV(){ const P=wapCur(); const rows=wapRows(P); const ms=wapMonths(rows); if(!ms.length) return toast("No months with data yet"); const C=wapCons(P);
   const head=["month","phase","records"].concat(WAP_IND.flatMap(d=>d.kind==="m"?[d.k+"_mean",d.k+"_n"]:[d.k+"_num",d.k+"_den",d.k+"_pct"])).concat(["DDD","bed_days","DDD_per_100_bed_days","bed_days_source"]);
   const out=ms.map(m=>{ const L=rows.filter(r=>r.m===m); const ph=wapPhases(P)[wapMonthPhase(P,m)]; const c=C.rows.find(r=>r.m===m);
@@ -34166,7 +34395,7 @@ function dwBetter(S){ return S.better||(DW_METRICS[S.metric]||DW_METRICS.access)
 /* monthly numerator/denominator for the chosen indicator and ward */
 function dwSeries(S){
   const M=DW_METRICS[S.metric]||DW_METRICS.access, ward=S.ward;
-  const tx=scopedPharmacyTx().filter(t=>t.drugMatched&&/^\d{4}-\d{2}/.test(t.date||"")&&(!ward||(t.department||"(unspecified)")===ward));
+  const tx=(M.kind==="rate"&&!ward?densityLines().tx:scopedPharmacyTx()).filter(t=>t.drugMatched&&/^\d{4}-\d{2}/.test(t.date||"")&&(!ward||(t.department||"(unspecified)")===ward));
   const oneDrug=/^(drug|drugPerPt|drugDddAdm)$/.test(S.metric);
   const by={}; let dddLines=0, drugLines=0, drugDdd=0, noPid=0;
   tx.forEach(t=>{ const k=t.date.slice(0,7); const o=by[k]||(by[k]={lines:0,x:0,ddd:0,pids:new Set()}); o.lines++;
@@ -34222,10 +34451,11 @@ function dwAnalyse(S){
   const X=use.map(r=>[1,r.T,r.phase==="post"?1:0,r.phase==="post"?r.T-firstPost:0]), y=use.map(r=>r.v);
   const L=Math.min(+S.lag||0,use.length-5); const m=ITSX.ols(X,y,Math.max(0,L)); if(!m){ R.msg="The model could not be fitted (the months do not vary enough)."; return R; }
   R.m=m; R.lag=Math.max(0,L); const crit=ITSX.tq(0.025,m.df);
-  const lin=(c)=>{ let est=0,v=0; for(let i=0;i<4;i++){ est+=c[i]*m.b[i]; for(let j=0;j<4;j++) v+=c[i]*c[j]*m.V[i][j]; } const se=Math.sqrt(Math.max(v,0)), t=se>0?est/se:0;
+  const lin=(c)=>{ let est=0,v=0,vo=0; for(let i=0;i<4;i++){ est+=c[i]*m.b[i]; for(let j=0;j<4;j++){ v+=c[i]*c[j]*m.V[i][j]; vo+=c[i]*c[j]*m.Vols[i][j]; } } const se=Math.sqrt(Math.max(v,vo,0)), t=se>0?est/se:0;
     return {est,se,lo:est-crit*se,hi:est+crit*se,p:se>0?ITSX.tp2(t,m.df):1}; };
   const lastT=post[post.length-1].T, kEnd=lastT-firstPost;
   R.c={base:lin([1,firstPost-1,0,0]),preTrend:lin([0,1,0,0]),level:lin([0,0,1,0]),slope:lin([0,0,0,1]),postTrend:lin([0,1,0,1]),end:lin([0,0,1,kEnd])};
+  R.cfImpossible=post.some(r=>{ const v=m.b[0]+m.b[1]*r.T; return v<0||((DW_METRICS[S.metric]||{}).kind==="prop"&&v>100); });
   R.cfEnd=m.b[0]+m.b[1]*lastT; R.obsEnd=R.cfEnd+R.c.end.est; R.lastK=post[post.length-1].k; R.monthsAfter=kEnd+1;
   rows.forEach(r=>{ r.cf=m.b[0]+m.b[1]*r.T; r.fit=r.phase==="post"?m.b[0]+m.b[1]*r.T+m.b[2]+m.b[3]*(r.T-firstPost):r.phase==="pre"?m.b[0]+m.b[1]*r.T:null; });
   return R;
@@ -34252,9 +34482,11 @@ function dwVerdict(S,R){
   const sig=E.p<0.05, good=better==="up"?E.est>0:E.est<0;
   const pre=R.c.preTrend, preGood=pre.p<0.05&&(better==="up"?pre.est>0:pre.est<0);
   let head, cls;
-  if(sig&&good){ head="Yes — a change beyond the existing trend, in the right direction."; cls="good"; }
+  if(R.cfImpossible){ head="The earlier trend cannot be carried forward (it reaches an impossible value), so the time series cannot judge this change."; cls="warn"; }
+  else if(sig&&good){ head="Yes — a change beyond the existing trend, in the right direction."; cls="good"; }
   else if(sig&&!good){ head="A change beyond the existing trend — but in the wrong direction."; cls="bad"; }
   else { head="No clear change beyond the trend that was already there."; cls="warn"; }
+  if(R.cfImpossible) return {head,body:"A straight line fitted to the months before the intervention, carried forward, goes below zero"+(DW_METRICS[S.metric].kind==="prop"?" or above 100%":"")+", so no difference from an expected value is given. Read the before vs after comparison and the monthly values instead.",cls};
   const dv=Math.max(1,dwDp(S));
   let body=`By ${dwMonthLabel(R.lastK)}, ${dwIndicatorText(S)} was ${dwFmt(Math.abs(E.est),dv)} ${u} ${E.est>=0?"higher":"lower"} than expected had the pre-intervention trend continued (95% CI ${dwFmt(E.lo,dv)} to ${dwFmt(E.hi,dv)}; ${dwPtxt(E.p)}).`;
   const L=R.c.level, Sl=R.c.slope;
@@ -34615,7 +34847,7 @@ function dwMethodsText(S,R){
   let t=`Pharmacy dispensing records for ${ward} from ${dwMonthLabel(R.rows[0].k)} to ${dwMonthLabel(R.rows[R.rows.length-1].k)} were aggregated by month. The outcome was ${ind}. `;
   t+=`The effect of ${S.name?S.name.trim():"the intervention"}, introduced in ${dwMonthLabel(dwMonthKey(R.start))}, was assessed with an interrupted time series using segmented linear regression${R.trans?`, excluding ${R.trans} transition month${R.trans>1?"s":""}`:""} (${R.pre.length} pre-intervention and ${R.post.length} post-intervention monthly observations) [1,2]. `;
   t+=`The model estimated the pre-intervention trend, the immediate change in level at the first post-intervention month and the change in trend after the intervention; the effect at the end of follow-up was estimated as the difference between the fitted value and the counterfactual projected from the pre-intervention trend. `;
-  t+=`Newey–West standard errors with ${R.lag} lag${R.lag===1?"":"s"} were used to allow for autocorrelation and heteroscedasticity [3]${R.m?` (Durbin–Watson statistic ${R.m.dw.toFixed(2)})`:""}. `;
+  t+=`Newey–West standard errors with ${R.lag} lag${R.lag===1?"":"s"} were used to allow for autocorrelation and heteroscedasticity [3], never smaller than the ordinary least-squares standard error of the same estimate${R.m?` (Durbin–Watson statistic ${R.m.dw.toFixed(2)})`:""}. `;
   t+=`Mean monthly values before and after the intervention were compared with Welch's t-test${M.kind==="prop"?", and pooled proportions are reported with Wilson 95% confidence intervals":""}. Analyses were performed in Odieman AMS Pro${v?" version "+v:""} [4]; two-sided p<0.05 was considered statistically significant.`;
   const refs=["1. Wagner AK, Soumerai SB, Zhang F, Ross-Degnan D. Segmented regression analysis of interrupted time series studies in medication use research. J Clin Pharm Ther. 2002;27(4):299-309.",
     "2. Bernal JL, Cummins S, Gasparrini A. Interrupted time series regression for the evaluation of public health interventions: a tutorial. Int J Epidemiol. 2017;46(1):348-355.",
@@ -34632,7 +34864,7 @@ function dwResultsText(S,R){
   if(isP&&R.pool) t+=`Pooled, ${R.pool.pre.x.toLocaleString()} of ${R.pool.pre.n.toLocaleString()} ${S.metric==="spLong"?"operated patients":"lines"} (${f(R.pool.pre.p*100)}%, 95% CI ${f(R.pool.pre.lo*100)}–${f(R.pool.pre.hi*100)}%) before and ${R.pool.post.x.toLocaleString()} of ${R.pool.post.n.toLocaleString()} (${f(R.pool.post.p*100)}%, 95% CI ${f(R.pool.post.lo*100)}–${f(R.pool.post.hi*100)}%) after. `;
   if(c){ t+=`In the segmented regression, the pre-intervention trend in ${S.metric==="spLong"?"this proportion":ind} was ${f(c.preTrend.est,2)} ${u} per month (95% CI ${f(c.preTrend.lo,2)} to ${f(c.preTrend.hi,2)}; ${dwPtxt(c.preTrend.p)}). `;
     t+=`The intervention was followed by an immediate change in level of ${f(c.level.est)} ${u} (${ci(c.level)}; ${dwPtxt(c.level.p)}) and a change in trend of ${f(c.slope.est,2)} ${u} per month (95% CI ${f(c.slope.lo,2)} to ${f(c.slope.hi,2)}; ${dwPtxt(c.slope.p)}). `;
-    t+=`By ${dwMonthLabel(R.lastK)}, ${R.monthsAfter} month${R.monthsAfter>1?"s":""} after the start, the observed level was ${f(R.obsEnd)}${isP?"%":""} against ${f(R.cfEnd)}${isP?"%":""} expected from the pre-intervention trend, an absolute difference of ${f(c.end.est)} ${u} (${ci(c.end)}; ${dwPtxt(c.end.p)})${R.cfEnd?` and a relative difference of ${dwFmt(100*c.end.est/R.cfEnd,0)}%`:""}.`; }
+    if(R.cfImpossible) t+=`The pre-intervention trend, carried forward, reaches an impossible value, so no comparison with an expected level is reported.`; else t+=`By ${dwMonthLabel(R.lastK)}, ${R.monthsAfter} month${R.monthsAfter>1?"s":""} after the start, the observed level was ${f(R.obsEnd)}${isP?"%":""} against ${f(R.cfEnd)}${isP?"%":""} expected from the pre-intervention trend, an absolute difference of ${f(c.end.est)} ${u} (${ci(c.end)}; ${dwPtxt(c.end.p)})${R.cfEnd?` and a relative difference of ${dwFmt(100*c.end.est/R.cfEnd,0)}%`:""}.`; }
   return t;
 }
 function dwCopy(id){ const el=document.getElementById(id); if(!el) return; const txt=el.value;
@@ -34718,7 +34950,7 @@ function renderIts(){
       ${coefRow("Immediate change (level)",R.c.level,dp,`${u}, at the first month after the start`)}
       ${coefRow("Change in trend",R.c.slope,2,`${u} per month, after vs before`)}
       ${coefRow("Trend after",R.c.postTrend,2,`${u} per month`)}
-      ${coefRow(`Effect by ${dwMonthLabel(R.lastK)}`,R.c.end,dp,`${u}: observed ${dwFmt(R.obsEnd,dp)} vs expected ${dwFmt(R.cfEnd,dp)} without the intervention`)}
+      ${R.cfImpossible?`<tr><td>Effect by ${dwMonthLabel(R.lastK)}</td><td colspan="3" class="hint">not given — the earlier trend carried forward reaches an impossible value</td></tr>`:coefRow(`Effect by ${dwMonthLabel(R.lastK)}`,R.c.end,dp,`${u}: observed ${dwFmt(R.obsEnd,dp)} vs expected ${dwFmt(R.cfEnd,dp)} without the intervention`)}
     </tbody></table></div>
     <div class="hint" style="margin-top:8px">${R.m.n} months in the model · R² ${R.m.r2.toFixed(2)} · Durbin–Watson ${R.m.dw.toFixed(2)} (2 = no autocorrelation; below 1.5 or above 2.5 suggests raising the lag) · Newey–West lag ${R.lag} · t on ${R.m.df} df.</div>
   </div>
@@ -36037,7 +36269,7 @@ ESAFE.main(()=>save());
         if(unreportable(org,d,{urineOnly:urine||/urine/i.test(spec)}))return{k:"na"};
         if(!t)return{k:"none"};
         var s=tested.filter(function(x){return x.results[d]==="S";}).length;
-        return{k:n<30?"low":"ok",n:t,s:s,pct:Math.round(100*s/t)};});
+        return{k:t<30?"low":"ok",n:t,s:s,pct:Math.round(100*s/t)};});
       return{org:org,n:n,group:orgGroup(org).g,cells:cells,specimens:(function(){var c={};L.forEach(function(x){var s=x.specimenType||"?";c[s]=(c[s]||0)+1;});return Object.keys(c).sort(function(a,b){return c[b]-c[a];}).map(function(s){return s+" "+c[s];}).join(", ");})()};});
     /* headline markers */
     function pctR(orgKey,drugFrag){var r=rows.find(function(x){return low(x.org).indexOf(orgKey)>=0;});if(!r)return null;var i=drugs.findIndex(function(d){return low(d).indexOf(drugFrag)>=0;});if(i<0)return null;var c=r.cells[i];return c&&c.n?{pct:100-c.pct,n:c.n,low:r.n<30}:null;}
@@ -36095,7 +36327,7 @@ ESAFE.main(()=>save());
   function tzs(n){return n==null?"—":"TZS "+fmt(n);}
 
   ODM_SHOW.init({
-    tool:"ams",name:"AMS Pro",version:"5.11",mark:"AMS",sampleTool:"ams",
+    tool:"ams",name:"AMS Pro",version:"5.12",mark:"AMS",sampleTool:"ams",
     accent:"#2f81f7",accent2:"#79b8ff",soft:"rgba(47,129,247,.20)",soft2:"rgba(47,129,247,.08)",
     kicker:"Antimicrobial stewardship",tagline:"Three years of a hospital's own exports, read in minutes: how much, which antibiotics, where, at what cost, and what the laboratory sees.",
     hospital:"Demo Regional Referral Hospital",layout:"Afya eHMS export layout",hospitalName:function(){return (DB.facility&&DB.facility.name)||"";},hasData:function(){return scopedPharmacyTx().length>0;},
@@ -36168,6 +36400,152 @@ ESAFE.main(()=>save());
     closing:"Every number you saw was worked out on this laptop, offline, from the hospital's own exports.",
     reveal:function(){ try{ go("dash"); }catch(e){} }
   });
+})();
+
+</script>
+<script>
+/* ===== Odieman Focus (v1) =====
+   Calmer pages: long pages get a "Show" bar so the user opens only the sections they want, and the
+   guide opens with a one-screen Quick start. Display only: no data, calculation, saving or export
+   code is touched. Printing always shows every section. */
+(function(){
+  if(window.__ofx)return; window.__ofx=1;
+  var CFG={"name": "AMS Pro", "accent": "#2f81f7", "containers": [".view.on"], "cardSel": ".card,.panel", "cardCls": "panel", "sampleId": "guide-sample", "what": "AMS Pro helps a hospital’s antimicrobial stewardship team see how antibiotics are used: how much, which ones, in which wards and for whom, and whether resistance and cost are changing. You bring the hospital’s own exports (or type records in), and it turns them into charts, indicators, ward projects and reports. It works offline and your data stays on this computer.", "steps": [{"t": "Look at an example first.", "d": "Open three years of simulated data from a fictional hospital.", "act": "sample", "label": "Try the sample hospital"}, {"t": "Put in your own data.", "d": "Import the hospital exports, or type records in one at a time.", "go": "hub", "label": "Import Hub"}, {"t": "Or type records in.", "d": "Pharmacy, laboratory and admission records, one at a time.", "go": "entry", "label": "Data Entry"}, {"t": "Check what the tool needs.", "d": "See the minimum data for a valid analysis and what you are missing.", "go": "mindata", "label": "Minimum Data"}, {"t": "Read the results.", "d": "Consumption, trends, indicators and ward projects.", "go": "dash", "label": "Dashboard"}, {"t": "Take it away.", "d": "Reports, presentations and exports.", "go": "reports", "label": "Reports"}], "note": "Tip: on every page, click a section title (or a button in the “Show” bar) to open only what you want to see."};
+  var state={}; var busy=false, timer=null;
+  var css='\
+.ofx-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;margin:0 0 14px;padding:8px 10px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:13px}\
+.ofx-bar .ofx-lbl{font-weight:700;opacity:.75;margin-right:2px;padding-top:4px}\
+.ofx-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 280px;max-height:92px;overflow:auto}\
+.ofx-b{font:inherit;font-size:12.5px;padding:4px 10px;border:1px solid var(--line,#ccd);border-radius:999px;background:transparent;color:inherit;cursor:pointer;line-height:1.3}\
+.ofx-b:hover{border-color:var(--ofx-ac,currentColor)}\
+.ofx-b.on{background:var(--ofx-ac,#0f766e);border-color:var(--ofx-ac,#0f766e);color:#fff}\
+.ofx-b.act{font-weight:700}\
+.ofx-h{cursor:pointer;position:relative;padding-left:20px!important;user-select:none}\
+.ofx-h:before{content:"\\25B8";position:absolute;left:2px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.7;transition:transform .12s}\
+.ofx-open>.ofx-h:before{transform:translateY(-50%) rotate(90deg)}\
+.ofx-closed>*:not(.ofx-h){display:none!important}\
+.ofx-closed>.ofx-h{margin-bottom:0!important;border-bottom:0!important}\
+.ofx-qs{border-left:4px solid var(--ofx-ac,#0f766e)!important}\
+.ofx-qs p{margin:6px 0 10px;line-height:1.55}\
+.ofx-steps{margin:8px 0 4px;padding-left:22px;line-height:1.55}\
+.ofx-steps li{margin:6px 0}\
+.ofx-note{opacity:.8;font-size:13px;margin-top:8px}\
+.ofx-news{margin:0 0 14px;border:1px solid var(--line,#ccd);border-radius:10px;padding:8px 12px}\
+.ofx-news>summary{cursor:pointer;font-weight:700}\
+.ofx-news>.card,.ofx-news>.panel{margin-top:10px}\
+@media print{.ofx-bar,.ofx-qs{display:none!important}.ofx-news>*{display:block!important}}';
+  var st=document.createElement('style'); st.id='ofx-css'; st.textContent=css; document.head.appendChild(st);
+  document.documentElement.style.setProperty('--ofx-ac',CFG.accent);
+
+  function vis(e){return !!(e&&e.offsetParent!==null)}
+  function txt(e){return (e.textContent||'').replace(/\s+/g,' ').trim()}
+  function headOf(card){
+    var hd=card.querySelector('h2,h3,h4'); if(!hd)return null;
+    var h=hd; while(h.parentElement&&h.parentElement!==card)h=h.parentElement;
+    if(h.parentElement!==card)return null;
+    var idx=Array.prototype.indexOf.call(card.children,h); if(idx>1)return null;
+    return {h:h,title:txt(hd)};
+  }
+  function formFields(c){var n=0,f=c.querySelectorAll('input,select,textarea');for(var i=0;i<f.length;i++){var t=(f[i].type||'').toLowerCase();if(t!=='hidden'&&t!=='file'&&t!=='button'&&t!=='checkbox'&&t!=='radio')n++}return n}
+  function containers(){var out=[];CFG.containers.forEach(function(s){document.querySelectorAll(s).forEach(function(e){if(vis(e)&&out.indexOf(e)<0)out.push(e)})});return out}
+  function isGuide(c){var h=c.querySelector('h1,h2,h3');return !!(h&&/user guide/i.test(txt(h)))}
+
+  function groupNews(c){
+    if(c.querySelector('.ofx-news'))return;
+    var cards=[].filter.call(c.querySelectorAll(CFG.cardSel),function(e){var h=e.querySelector('h2,h3,h4');return h&&/^what.s new/i.test(txt(h))&&!e.querySelector(CFG.cardSel)});
+    if(!cards.length)return;
+    var d=document.createElement('details'); d.className='ofx-news';
+    d.innerHTML='<summary>Release notes &mdash; what\u2019s new in recent versions ('+cards.length+')</summary>';
+    cards[0].parentNode.insertBefore(d,cards[0]);
+    cards.forEach(function(e){d.appendChild(e)});
+  }
+  function quickStart(c){
+    if(c.querySelector('.ofx-qs'))return;
+    var cards=[].filter.call(c.querySelectorAll(CFG.cardSel),function(e){return !e.closest('.ofx-news')&&!e.querySelector(CFG.cardSel)&&headOf(e)});
+    var anchor=cards[0]; if(!anchor)return;
+    var q=document.createElement('div'); q.className=CFG.cardCls+' ofx-qs'; q.setAttribute('data-ofx-open','1');
+    var li=CFG.steps.map(function(s){
+      var b=s.go?'<button type="button" class="ofx-b act" data-ofx-go="'+s.go+'">'+s.label+'</button>':s.act?'<button type="button" class="ofx-b act" data-ofx-act="'+s.act+'">'+s.label+'</button>':'';
+      return '<li><b>'+s.t+'</b> '+s.d+(b?' '+b:'')+'</li>';}).join('');
+    q.innerHTML='<h3>Quick start (one minute)</h3><p>'+CFG.what+'</p><ol class="ofx-steps">'+li+'</ol><div class="ofx-note">'+CFG.note+'</div>';
+    anchor.parentNode.insertBefore(q,anchor);
+  }
+  function enhance(c){
+    if(isGuide(c)){groupNews(c);quickStart(c)}
+    else if(formFields(c)>=5||c.querySelectorAll('input[type=file]').length>=2){var ob=c.querySelector(':scope > .ofx-bar');if(ob)ob.remove();return}
+    var cards=[].filter.call(c.querySelectorAll(CFG.cardSel),function(e){
+      if(e.closest('.ofx-news')||e.querySelector(CFG.cardSel))return false;
+      var hh=headOf(e); if(!hh)return false;
+      return txt(e).length>90||e.querySelector('table,svg,canvas');
+    });
+    var oldBar=c.querySelector(':scope > .ofx-bar');
+    var sig=cards.map(function(e){return headOf(e).title}).join('|');
+    if(cards.length<4){if(oldBar)oldBar.remove();return}
+    if(!oldBar&&cards.length<8&&c.scrollHeight<1500)return;
+    if(oldBar&&oldBar.getAttribute('data-sig')===sig&&cards[0].classList.contains('ofx-h-done'))return;
+    if(oldBar)oldBar.remove();
+    var cid=c.id||'view', keys=[];
+    cards.forEach(function(card,i){
+      var hh=headOf(card), key=cid+'|'+hh.title; keys.push(key);
+      hh.h.classList.add('ofx-h'); hh.h.setAttribute('role','button'); hh.h.setAttribute('tabindex','0');
+      card.classList.add('ofx-h-done');
+      if(!(key in state))state[key]=(i===0||card.hasAttribute('data-ofx-open'));
+      setOpen(card,state[key]);
+      card._ofxKey=key;
+    });
+    var bar=document.createElement('div'); bar.className='ofx-bar'; bar.setAttribute('data-sig',sig);
+    var chips=cards.map(function(card,i){return '<button type="button" class="ofx-b" data-ofx-chip="'+i+'">'+headOf(card).title.replace(/^[0-9]+[\.\)]\s*/,'').replace(/</g,'&lt;').replace(/^(.{38}).{3,}$/,'$1\u2026')+'</button>'}).join('');
+    bar.innerHTML='<span class="ofx-lbl">Show:</span><span class="ofx-chips">'+chips+'</span><button type="button" class="ofx-b act" data-ofx-all="1">Show all</button><button type="button" class="ofx-b" data-ofx-all="0">Collapse all</button>';
+    var first=cards[0], top=first; while(top.parentElement&&top.parentElement!==c)top=top.parentElement;
+    c.insertBefore(bar,top);
+    bar._cards=cards; syncChips(bar);
+  }
+  function setOpen(card,open){
+    card.classList.toggle('ofx-open',!!open); card.classList.toggle('ofx-closed',!open);
+    var h=card.querySelector(':scope > .ofx-h'); if(h)h.setAttribute('aria-expanded',open?'true':'false');
+  }
+  function syncChips(bar){
+    var cs=bar.querySelectorAll('[data-ofx-chip]');
+    cs.forEach(function(b){var card=bar._cards[+b.getAttribute('data-ofx-chip')];b.classList.toggle('on',card.classList.contains('ofx-open'))});
+  }
+  function barOf(card){var c=card.parentElement;while(c&&!c.querySelector(':scope > .ofx-bar'))c=c.parentElement;return c?c.querySelector(':scope > .ofx-bar'):null}
+  function toggle(card,open){
+    var o=(open===undefined)?!card.classList.contains('ofx-open'):open;
+    state[card._ofxKey]=o; setOpen(card,o);
+    if(o){try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+    var b=barOf(card); if(b)syncChips(b);
+  }
+  document.addEventListener('click',function(ev){
+    var t=ev.target; if(!t.closest)return;
+    var g=t.closest('[data-ofx-go]'); if(g){try{go(g.getAttribute('data-ofx-go'));window.scrollTo(0,0)}catch(e){}return}
+    var a=t.closest('[data-ofx-act]'); if(a){var s=document.getElementById('odm-sample');if(s)s.click();else{var el=document.getElementById(CFG.sampleId);if(el)el.scrollIntoView({behavior:'smooth'})}return}
+    var ch=t.closest('[data-ofx-chip]'); if(ch){var bar=ch.closest('.ofx-bar'),i=+ch.getAttribute('data-ofx-chip');
+      bar._cards.forEach(function(c,j){toggle(c,j===i)}); var tgt=bar._cards[i]; try{tgt.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){} return}
+    var al=t.closest('[data-ofx-all]'); if(al){var bar2=al.closest('.ofx-bar'),on=al.getAttribute('data-ofx-all')==='1';bar2._cards.forEach(function(c){toggle(c,on)});return}
+    var h=t.closest('.ofx-h'); if(h&&!t.closest('button,a,input,select,textarea,label')){var card=h.parentElement;if(card&&card._ofxKey)toggle(card)}
+  });
+  document.addEventListener('keydown',function(ev){
+    if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('ofx-h')){ev.preventDefault();var card=ev.target.parentElement;if(card&&card._ofxKey)toggle(card)}
+  });
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('[data-scroll],[onclick*="getElementById"]'); if(!b)return;
+    var id=b.getAttribute('data-scroll'); if(!id){var m=/getElementById\(['"]([^'"]+)['"]\)/.exec(b.getAttribute('onclick')||'');id=m&&m[1]}
+    if(!id)return; var el=document.getElementById(id); if(el&&el._ofxKey&&el.classList.contains('ofx-closed'))toggle(el,true);
+  },true);
+  var wasClosed=[];
+  window.addEventListener('beforeprint',function(){wasClosed=[].slice.call(document.querySelectorAll('.ofx-closed'));wasClosed.forEach(function(c){setOpen(c,true)});document.querySelectorAll('details.ofx-news').forEach(function(d){d.open=true})});
+  window.addEventListener('afterprint',function(){wasClosed.forEach(function(c){setOpen(c,!!state[c._ofxKey])});wasClosed=[]});
+
+  function run(){
+    if(busy)return; busy=true;
+    try{obs.disconnect()}catch(e){}
+    try{containers().forEach(function(c){try{enhance(c)}catch(e){}})}catch(e){}
+    try{obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}catch(e){}
+    busy=false;
+  }
+  var obs=new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(run,220)});
+  run();
+  window.__ofxRun=run;
 })();
 
 </script>

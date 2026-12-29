@@ -30,7 +30,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Methodology</p>
 
   <section class="page-hero">
-    <span class="tag">Reviewer's page &middot; checked against AMS Pro 4.6, PPS Pro 3.0 and VigiWard 3.6, with the PPS Pro 3.3 survey-quality features added &middot; October 2026</span>
+    <span class="tag">Reviewer's page &middot; updated for AMS Pro 5.12, PPS Pro 4.2 and VigiWard 3.18 &middot; December 2026</span>
     <h1>Every number traces to a named method.</h1>
     <p class="lede">This page exists for the person whose job is to be skeptical: a biostatistician, an AMS committee chair, a TMDA or MOH reviewer. Below is the exact arithmetic behind the figures the tools produce — written from the tools' source code, not from a marketing description of it. Where a method is a simplification, it says so. Data formats, storage and outputs are on the <a href="technical.html">technical documentation</a> page.</p>
     <p class="sans" style="font-size:14px;color:var(--ink-soft);">Jump to:
@@ -111,7 +111,7 @@ limits_i = p&#772; &plusmn; 3 &middot; &sigma;_i &middot; &sigma;_z, clamped to 
     <div class="formula">x = month index 0, 1, 2 &hellip;   y = monthly Watch+Reserve share (or other chosen measure)
 slope = &Sigma;(x&minus;x&#772;)(y&minus;y&#772;) / &Sigma;(x&minus;x&#772;)&sup2;      R&sup2; = goodness of fit
 change per year = slope &times; 12 &divide; mean(y) &times; 100%
-95% band = slope &plusmn; t &middot; SE(slope), with t &asymp; 1.96 (n &gt; 30), 2.16 (n 10&ndash;30), 2.45 (n &lt; 10)</div>
+95% band = slope &plusmn; t &middot; SE(slope), with t the exact two-tailed Student&rsquo;s t value for n &minus; 2 degrees of freedom</div>
     <p>At least 3 months are required. The band is built from the uncertainty of the slope only, and the t-values are a rounded approximation — adequate for &ldquo;is this falling or not&rdquo;, not for a publication-grade interval. The line is a proxy for resistance-driving prescribing pressure, not a measured resistance rate (that comes from the antibiogram).</p>
     <h4 class="sans" style="color:var(--navy-deep);">Survey rounds (PPS Pro) — tests for proportions</h4>
     <div class="formula"><span class="cm">// Cochran&ndash;Armitage test for trend; scores s_i = time of survey i in years</span>
@@ -119,7 +119,7 @@ p&#772; = &Sigma;x_i / &Sigma;n_i
 T = &Sigma; s_i (x_i &minus; n_i p&#772;)
 Var(T) = p&#772;(1&minus;p&#772;) [ &Sigma; n_i s_i&sup2; &minus; (&Sigma; n_i s_i)&sup2; / &Sigma; n_i ]
 Z = T / &radic;Var(T),  two-sided p from the normal distribution</div>
-    <p>Alongside it: a chi-square test across all rounds (any difference, no direction assumed); first-versus-latest difference in percentage points with a 95% Wald interval and a pooled two-proportion z-test; and a straight-line change per year in percentage points (descriptive only, as a few rounds give little power for a slope).</p>
+    <p>Alongside it: a chi-square test across all rounds (any difference, no direction assumed); first-versus-latest difference in percentage points with a 95% Newcombe (1998, method 10) interval on the effective numbers, so antibiotics clustered in the same patient are not counted as independent, and the chance that the share really rose (two Jeffreys Beta posteriors); and a straight-line change per year in percentage points (descriptive only, as a few rounds give little power for a slope).</p>
     <div class="citebox"><b>Applies in:</b> AMS Pro Resistance Trend &middot; PPS Pro Trends and Statistics pages, Overview key messages and the trend report</div>
   </section>
 

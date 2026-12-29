@@ -1,5 +1,5 @@
 * =============================================================================
-* PPS Pro 4.1 - verification of WHO PPS indicators
+* PPS Pro 4.1 and 4.2 - verification of WHO PPS indicators
 * Tanga Regional Referral Hospital
 * Stata 14 or later. All processing is local.
 *
@@ -60,7 +60,7 @@ cd "`folder'"
 capture log close ppsval
 log using "pps_validation.log", text replace name(ppsval)
 
-display as text "PPS Pro 4.1 - WHO PPS verification"
+display as text "PPS Pro 4.1/4.2 - WHO PPS verification"
 display as text "Run: `c(current_date)' `c(current_time)'"
 display as text "Confirm these are the intended hospital files and not simulated demo data."
 
@@ -73,8 +73,8 @@ tempfile pat abx ind units results wardresults trends
 use "`patients'", clear
 local pf : char _dta[pps_file]
 local pv : char _dta[pps_version]
-if "`pf'" != "patients" | "`pv'" != "4.1" {
-    display as error "`patients' must be the patients file exported by PPS Pro 4.1."
+if "`pf'" != "patients" | !inlist("`pv'","4.1","4.2") {
+    display as error "`patients' must be the patients file exported by PPS Pro 4.1 or 4.2."
     exit 459
 }
 confirm variable record_id survey_id survey_date ward record_key patient_code ///
@@ -164,8 +164,8 @@ save `pat'
 use "`antimicrobials'", clear
 local af : char _dta[pps_file]
 local av : char _dta[pps_version]
-if "`af'" != "antimicrobials" | "`av'" != "4.1" {
-    display as error "`antimicrobials' must be the antimicrobials file exported by PPS Pro 4.1."
+if "`af'" != "antimicrobials" | !inlist("`av'","4.1","4.2") {
+    display as error "`antimicrobials' must be the antimicrobials file exported by PPS Pro 4.1 or 4.2."
     exit 459
 }
 confirm variable record_id survey_id ab_no antimicrobial atc aware route guideline_compliant treatment_type

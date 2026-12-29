@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AMS Pro — Odieman Health Tools</title>
 <meta name="author" content="Emmanuel Thomas">
+<meta name="description" content="AMS Pro: offline antimicrobial stewardship from hospital exports. WHO AWaRe, DDD and DOT per 1,000 patient-days, antibiogram, run charts and committee reports, in one HTML file.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://emmanuelodie.github.io/odieman.me/ams-pro.html">
+<meta property="og:title" content="AMS Pro — offline antimicrobial stewardship">
+<meta property="og:description" content="AMS Pro: offline antimicrobial stewardship from hospital exports. WHO AWaRe, DDD and DOT per 1,000 patient-days, antibiogram, run charts and committee reports, in one HTML file.">
+<meta property="og:image" content="https://emmanuelodie.github.io/odieman.me/videos/ams-pro-5.11-showcase.jpg">
+<meta property="og:image:alt" content="A screen of the tool on simulated hospital data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://emmanuelodie.github.io/odieman.me/videos/ams-pro-5.11-showcase.jpg">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -30,7 +39,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / AMS Pro</p>
 
   <section class="page-hero">
-    <span class="tag sans">v5.11 &middot; ~2.9 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v5.12 &middot; ~2.9 MB &middot; single file &middot; offline</span>
     <h1>AMS Pro</h1>
     <p class="lede">Turn the exports your hospital system already produces — pharmacy dispensing, admissions, laboratory and culture results — into a working antimicrobial stewardship programme: AWaRe and consumption analysis, an antibiogram, statistically sound trend charts, patient-level review lists, CRFs, and reports ready for the AMS committee.</p>
     <div class="cta-row">
@@ -41,27 +50,30 @@
 
   <section class="watch" id="watch">
     <h2>See it work</h2>
-    <p class="section-note">Three short videos, recorded from the live demo. Every figure comes from the demo&rsquo;s simulated hospital, not a real one.</p>
+    <p class="section-note">Recorded from the live demo. Every figure comes from the demo&rsquo;s simulated hospital, not a real one.</p>
     <figure class="video-featured">
       <video controls playsinline preload="metadata" poster="videos/ams-pro-5.11-showcase.jpg" aria-label="AMS Pro 5.11: offline antimicrobial stewardship">
         <source src="videos/ams-pro-5.11-showcase.mp4" type="video/mp4">
       </video>
       <figcaption><b>AMS Pro 5.11: offline antimicrobial stewardship</b> &middot; 49 s</figcaption>
     </figure>
-    <div class="video-row">
-      <figure>
-        <video controls preload="none" playsinline poster="videos/ams-pro-story.jpg">
-          <source src="videos/ams-pro-story.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>The problem, and how AMS Pro answers it</b> &middot; 1 min 14 s</figcaption>
-      </figure>
-      <figure>
-        <video controls preload="none" playsinline poster="videos/ams-pro-one-question.jpg">
-          <source src="videos/ams-pro-one-question.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>One question, one line: how much ceftriaxone?</b> &middot; 40 s</figcaption>
-      </figure>
-    </div>
+    <details class="more-videos">
+      <summary>More short videos</summary>
+      <div class="video-row">
+        <figure>
+          <video controls preload="none" playsinline poster="videos/ams-ask-anything.jpg" aria-label="Ask it anything: how much, where, when">
+            <source src="videos/ams-ask-anything.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Ask it anything: how much, where, when</b> &middot; 37 s</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" playsinline poster="videos/ams-time-out.jpg" aria-label="Today&rsquo;s patients worth a second look">
+            <source src="videos/ams-time-out.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Today&rsquo;s patients worth a second look</b> &middot; 33 s</figcaption>
+        </figure>
+      </div>
+    </details>
   </section>
 
 
@@ -104,112 +116,134 @@
     </div>
   </section>
 
-  <section id="new511">
-    <h2>New in 5.11</h2>
-    <p class="section-note">December 2026. Corrections to figures a committee reads. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+  <section id="new512">
+    <h2>New in 5.12</h2>
+    <p class="section-note">December 2026. Corrections to figures a committee acts on; 5.12 also carries every 5.11 fix. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
     <div class="module-row">
-      <h4>WHO DDD for Reserve, Watch and combinations</h4>
-      <p>The built-in WHO ATC/DDD table now holds linezolid, colistin, tigecycline and daptomycin (Reserve), ceftazidime, cefepime and ertapenem (Watch), and the endorsed combinations amoxicillin-clavulanate (J01CR02), piperacillin-tazobactam and ampicillin-sulbactam. Reserve DDD share is counted from those values instead of falling out as 0%.</p>
+      <h4><i>Did It Work?</i> no longer mistakes chance for change</h4>
+      <p>Its standard error is never allowed below the ordinary one, so on months with no real change it says &ldquo;yes&rdquo; about 5 times in 100, as a 95% test should. Before, short series could give a false &ldquo;yes&rdquo; 10 to 16 times in 100.</p>
     </div>
     <div class="module-row">
-      <h4>Amoxiclav, paediatric suspensions, monthly bed-days</h4>
-      <p><b>Amoxiclav</b> is read as amoxicillin-clavulanate, and the DDD uses the amoxicillin content (625&nbsp;mg tablet = 500&nbsp;mg amoxicillin). A suspension written as 125&nbsp;mg/5&nbsp;ml with a bottle volume now contributes DDD. The Watch &amp; Reserve per 1,000 patient-days trend divides each month by that month&rsquo;s bed-days. Small-sample trend bands use the exact two-tailed Student&rsquo;s <i>t</i> value for n&nbsp;&minus;&nbsp;2 degrees of freedom.</p>
+      <h4>Rates count what they say</h4>
+      <p>DDD and DOT per 1,000 patient-days count inpatient medicines only, over the months both files cover, and DOT counts each antibiotic once per patient per day. A ward whose name is not in the admissions file gets a warning instead of the whole hospital&rsquo;s bed-days.</p>
     </div>
     <div class="module-row">
-      <h4>Antibiogram blank IDs, and phones</h4>
-      <p>Culture rows with no patient ID are no longer collapsed into one isolate. Each is kept, and the page says that deduplication could not be checked. On a 390&nbsp;px phone the tables scroll inside the page.</p>
-    </div>
-  </section>
-
-  <section id="new">
-    <h2>New in 5.2 to 5.10</h2>
-    <p class="section-note">November 2026. Each version was checked against the one before it: every figure, export and page the change was not meant to touch stays the same (<a href="checks.html">how</a>). All of it is in the live demo.</p>
-    <div class="module-row">
-      <h4>CRF 03 worklist <span class="kv">(5.10)</span></h4>
-      <p>The inpatients whose pharmacy record is unclear (OPD vs Inpatients) now form a worklist for the AMS secretary. Filter by ward, month admitted, admission or discharge dates, whether a discharge date is recorded, bed-days, reason, status or patient number, each choice showing how many patients it holds; click a reason or a ward in the summary tables to see only those patients; sort by any column, 100 rows to a page. Each admission carries a status: To do, On CRF 03 once sent, In progress as soon as anything is typed on its CRF 03 row, and Done when ticked, with a progress bar and a done count for each ward. One button sends every admission still to do to CRF 03 with its reason in the flag. The worklist prints in landscape, grouped by ward, with blank columns for the antibiotics from the review notes, the review or stop date and initials, so it can go onto the ward; what is shown exports with its status and dates. On the Inpatients tab, each ward&rsquo;s count opens its own list. In the live demo the statuses last until the page is closed; in a full copy they are saved with the data.</p>
-    </div>
-    <div class="module-row">
-      <h4>OPD vs Inpatients <span class="kv">(5.9)</span></h4>
-      <p>A pharmacy log holds outpatients and inpatients together. AMS Pro now matches each dispensing line to the admission register by patient number and date: a line dispensed during an admission is inpatient; a patient who was never admitted, or was seen at a clinic outside every admission, is OPD. Lines that cannot be placed (no patient number, no date, months the register does not cover) are counted and shown, never guessed. Each group is then analysed on its own: OPD visits with an antibiotic by clinic and month, Watch share and injections; admissions on antibiotics, DDD per 100 bed-days and Watch share by ward, from inpatient lines only, so OPD antibiotics are not counted against beds they never used. Inpatients whose pharmacy record is unclear are listed, and one click opens their row on CRF 03 for the AMS secretary to complete by hand.</p>
-    </div>
-    <div class="module-row">
-      <h4>Manual entry that saves as you type <span class="kv">(5.9)</span></h4>
-      <p>In all three tools, manual entry keeps every record and the one being typed on the computer within a second, and in the data folder when one is open, so nothing is lost to a closed tab or a power cut. Save now (Ctrl+S), a saved copy as a file, and a warning before anything is cleared. In AMS Pro&rsquo;s Data Entry, boxes typed but not yet added are kept too.</p>
-    </div>
-    <div class="module-row">
-      <h4>Quick answer <span class="kv">(5.8)</span></h4>
-      <p>At the top of the Dashboard, the question an AMS committee asks most, answered in one line: how much of one antibiotic was used in the last 1, 2, 3, 6 or 12 months, on all wards in scope or on one ward. It gives the DDD, DDD per 100 bed-days (bed-days from the Admission Report), units and dispensing lines, month by month, from the same matched dispensing lines and WHO DDDs as Consumption and Prescriptions, and says when a line has no WHO DDD or a month looks incomplete in the export.</p>
-    </div>
-    <div class="module-row">
-      <h4>Ward AMS Projects <span class="kv">(5.8)</span></h4>
-      <p>An AMS project can now run on any ward, chosen from a list of the wards in the Admission Report; several wards can run projects at the same time, each with its own phases. A data source rule is printed on every page and report: where a ward&rsquo;s key data, such as antibiotic consumption, cannot be found reliably in the eHMS exports, the standard source is the CRF 03 filled in by the AMS secretary from the doctors&rsquo; and nurses&rsquo; review notes; eHMS is used for that ward only when the AMS secretary confirms its integrity, and the confirmation is printed too. AMS Pro reads the CRF files as they come (any sheet, header row or AB1&ndash;AB4 layout), lists each month&rsquo;s admissions on a prefilled CRF for the secretary to complete, and checks the records: missing or impossible dates, duplicates, &ldquo;Receiving AB: No&rdquo; with antibiotics listed, adherence marked Yes with prophylaxis beyond 24 hours, readmissions within 30 days, and a totals row against the rows above it. It measures how much of the CRF&rsquo;s antibiotic use eHMS actually holds for the ward. The ward&rsquo;s consumption sheet gives DDD per 100 bed-days from WHO DDDs, and the sheet&rsquo;s own DDD and per-100 figures are checked line by line. Indicators W1&ndash;W11, run charts, interrupted time series, before&ndash;after tests on any two phases or months, and a Word or printable report. The caesarean-section analysis stays one click away as the C/S eHMS cohort engine. In the live demo: <i>Ward AMS Projects</i>.</p>
-    </div>
-    <div class="module-row">
-      <h4>Showcase <span class="kv">(5.7)</span></h4>
-      <p>A stage for a talk (<b>&#9733; Showcase</b> in the top bar, in the live demo too). AMS Pro opens empty; the sample hospital's exports go in one by one, pharmacy, admissions, laboratory, cultures, procedures and stock issues, the counts rise on an assembly line, and a ledger shows that rows in = rows used + rows set aside. Each headline figure starts red, naming the file it still needs, and turns green when that file arrives. Then <i>Reports, one click</i> writes real files from the data just loaded: the full report in Word, the committee slides in PowerPoint, the printable antibiogram, the WHONET isolate file, the WHO GLASS summary, the WHO ATC/DDD consumption table, the REDCap data dictionary and the Stata data with its do-file. It ends on decisions for the AMS committee and for management. Keys: &rarr; next, &larr; back, 1&ndash;8 the outputs, F full screen, Esc opens the tool; a presentation clicker works. It runs fully offline with <code>Odieman_Sample_Hospital.js</code> beside the tool, and in a full copy it can also run on the data loaded now (your own, nothing saved) or on files dragged onto the stage.</p>
-    </div>
-    <div class="module-row">
-      <h4>Print antibiogram (A4) <span class="kv">(5.7)</span></h4>
-      <p>On the Antibiogram page: one page for the wards, built by the rules a laboratory would use. The first isolate per patient per organism (CLSI M39); organisms with fewer than 30 isolates greyed and not reported; intrinsic resistance printed as R* rather than counted (CLSI M100 Appendix B and the EUCAST expected resistant phenotypes); agents not reported for an organism or a specimen left blank, so nitrofurantoin appears for urine only; the AWaRe group on every column; the headline resistance figures (MRSA, third-generation-cephalosporin-resistant <i>E. coli</i> and <i>Klebsiella</i>, carbapenem resistance); the most used antibiotics next to their overall susceptibility; footnotes on the biases of a hospital antibiogram; signature lines for the laboratory and the AMS committee; and a pocket card to carry on the round.</p>
-    </div>
-    <div class="module-row">
-      <h4>Minimum Data and Check my data <span class="kv">(5.3)</span></h4>
-      <p>What AMS Pro needs for each analysis, file by file: the essential and recommended columns, the headings it recognises, and blank templates. <i>Check my data</i> reads the data loaded now and marks each analysis ready, limited, optional or not yet possible, with the reason and what to add. The reports carry the same check. <a href="minimum-data.html#ams">The minimum data for AMS Pro</a>.</p>
-    </div>
-    <div class="module-row">
-      <h4>Did It Work? in Stata <span class="kv">(5.2)</span></h4>
-      <p>Beside the figure and the monthly CSV: the months as a labelled Stata data file, and a Stata command file that re-runs exactly the model on the page (segmented regression with Newey&ndash;West standard errors, same lag) and stops if any estimate differs from AMS Pro's. Re-run outside Stata from the same files, the model matches AMS Pro to about 1 part in 10<sup>13</sup>; running the command file in Stata itself is still to come.</p>
-    </div>
-    <div class="module-row">
-      <h4>Manual entry on any form <span class="kv">(5.5)</span></h4>
-      <p>Fill in AMS Pro's own form, or load any REDCap project's data dictionary and fill in that form, with its branching logic. Send the entries to a plain CSV, a REDCap import file, a labelled Stata file, a WHONET-ready file where the form has culture results, or straight into AMS Pro's analysis.</p>
-    </div>
-    <div class="module-row">
-      <h4>Decision brief <span class="kv">(5.6)</span></h4>
-      <p>One printable page for the AMS committee: the headline figures exactly as the tool shows them (dispensing lines, Access, Watch and Reserve shares), whether the data meet the minimum, what it means in plain words, and a question for the committee to decide, never an instruction.</p>
-    </div>
-    <div class="module-row">
-      <h4>Sample hospital, Present and a talk deck <span class="kv">(5.4)</span></h4>
-      <p>One click opens the simulated hospital in memory, with its improvement projects, ward rounds, stock issues and a larger antibiogram. <i>Present</i> runs a seven-stop guided tour in a light, large-text theme for a projector. Reports adds an 8-slide talk deck with the same figures as the full deck. The dashboard now shows one headline Access figure and &ldquo;not recorded yet&rdquo; instead of a red zero. From 5.7 the Showcase takes the place of <i>Present</i> on the top bar.</p>
-    </div>
-    <div class="module-row">
-      <h4>The exact 95% value</h4>
-      <p>Every confidence interval now uses z = 1.959963984540054, where two slightly different values were used before. No figure on screen changes at the precision shown.</p>
+      <h4>One drug list, WHO AWaRe 2025</h4>
+      <p>The built-in list is WHO AWaRe 2025 (Odieman list 2026.2), the same as PPS Pro and VigiWard. Co-trimoxazole (1.92&nbsp;g), Ampiclox and ceftriaxone-sulbactam now carry WHO DDDs, and the printed antibiogram flags each drug tested on fewer than 30 isolates.</p>
     </div>
   </section>
 
-  <section id="new-5-1">
-    <h2>New in 5.1</h2>
-    <p class="section-note">October 2026. Version 5.1 joins the two lines of AMS Pro: the new evaluation page from 5.0, and the 4.14 line with its views and one-drop upload. All of it is in the live demo, on the sample hospital&rsquo;s data.</p>
-    <div class="module-row">
-      <h4>Did It Work?</h4>
-      <p>Pick the indicator, the ward and the month an intervention started (a new guideline, an antibiotic time-out, prescriber training, a restriction). AMS Pro compares the months before and after and fits an interrupted time series: it carries the trend that was already there forward and says whether the change after the start goes beyond it. It gives a 300-dpi figure, the monthly values as CSV, and methods and results text for a report or paper.</p>
-    </div>
-    <div class="module-row">
-      <h4>Intervention Impact, beside it</h4>
-      <p>Kept for what Did It Work? does not do: patients admitted to a ward the dispensing export does not name, ward consumption tables, and results quarter by quarter. Each page links to the other.</p>
-    </div>
-    <div class="module-row">
-      <h4>A menu for each user</h4>
-      <p><i>View &middot; Change</i>, at the top of the menu, asks who uses this computer (AMS team, clinician, IPC, laboratory and others) and shows the modules they need.</p>
-    </div>
-    <div class="module-row">
-      <h4>One drop for every file</h4>
-      <p>Pharmacy, admissions, laboratory, procedures, the theatre list, culture results (WHONET or S/I/R sheets), store issues, completed ward-round forms and a project&rsquo;s phase plan can be dropped together, in any order. AMS Pro reads the columns of each file and puts it in its place.</p>
-    </div>
-  </section>
-
-  <section id="new-4-14">
-    <h2>New in 4.14</h2>
-    <p class="section-note">October 2026. Both pages are in the live demo, filled with the sample hospital&rsquo;s data.</p>
-    <div class="module-row">
-      <h4>C/S Prophylaxis Project</h4>
-      <p>A caesarean-section antibiotic prophylaxis project carried from baseline to the end-term report. Every C/S in the theatre list is linked to the woman&rsquo;s admission and dispensing. Women already on antibiotics for an infection before surgery are set aside (n &minus; a); each remaining woman gets a prophylaxis length (a single dose, one day, or longer) and, kept separate, a flag for a possible infection after surgery. Indicators by phase and by month, weekly or monthly interrupted time series (a run-in period can be left out), before&ndash;after tests, a file review that checks the labels against patient files (Cohen&rsquo;s kappa), ward audits, and ward, committee, management and end-term reports in Word and PowerPoint. <a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=csp" target="_blank" rel="noopener">Open it in the demo &nearr;</a></p>
-    </div>
-    <div class="module-row">
-      <h4>AMS Ward Rounds</h4>
-      <p>A one-page round form for any ward, printed from the dispensing export with every patient on antibiotics, the day of treatment, and what to look at first: no culture, resistance to the current drug, no change since the start (the 48&ndash;72&nbsp;h review), injections that could go oral, long courses, antibiotics after an operation, duplicate cover. At the bedside the team ticks its findings and advice and whether the clinician agreed; the secretary types the form in afterwards. Each month the page shows findings per 10 patients reviewed, how much advice was agreed and carried out by the next round, how often each printed prompt was right, the teaching points, and the most common findings as topics for the next CME. <a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=wr" target="_blank" rel="noopener">Open it in the demo &nearr;</a></p>
-    </div>
+  <section id="earlier">
+    <details class="history">
+      <summary>Earlier versions: what changed in 5.11 and before</summary>
+    <section id="new511">
+      <h2>New in 5.11</h2>
+      <p class="section-note">December 2026. Corrections to figures a committee reads. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+      <div class="module-row">
+        <h4>WHO DDD for Reserve, Watch and combinations</h4>
+        <p>The built-in WHO ATC/DDD table now holds linezolid, colistin, tigecycline and daptomycin (Reserve), ceftazidime, cefepime and ertapenem (Watch), and the endorsed combinations amoxicillin-clavulanate (J01CR02), piperacillin-tazobactam and ampicillin-sulbactam. Reserve DDD share is counted from those values instead of falling out as 0%.</p>
+      </div>
+      <div class="module-row">
+        <h4>Amoxiclav, paediatric suspensions, monthly bed-days</h4>
+        <p><b>Amoxiclav</b> is read as amoxicillin-clavulanate, and the DDD uses the amoxicillin content (625&nbsp;mg tablet = 500&nbsp;mg amoxicillin). A suspension written as 125&nbsp;mg/5&nbsp;ml with a bottle volume now contributes DDD. The Watch &amp; Reserve per 1,000 patient-days trend divides each month by that month&rsquo;s bed-days. Small-sample trend bands use the exact two-tailed Student&rsquo;s <i>t</i> value for n&nbsp;&minus;&nbsp;2 degrees of freedom.</p>
+      </div>
+      <div class="module-row">
+        <h4>Antibiogram blank IDs, and phones</h4>
+        <p>Culture rows with no patient ID are no longer collapsed into one isolate. Each is kept, and the page says that deduplication could not be checked. On a 390&nbsp;px phone the tables scroll inside the page.</p>
+      </div>
+    </section>
+  
+    <section id="new">
+      <h2>New in 5.2 to 5.10</h2>
+      <p class="section-note">November 2026. Each version was checked against the one before it: every figure, export and page the change was not meant to touch stays the same (<a href="checks.html">how</a>). All of it is in the live demo.</p>
+      <div class="module-row">
+        <h4>CRF 03 worklist <span class="kv">(5.10)</span></h4>
+        <p>The inpatients whose pharmacy record is unclear (OPD vs Inpatients) now form a worklist for the AMS secretary. Filter by ward, month admitted, admission or discharge dates, whether a discharge date is recorded, bed-days, reason, status or patient number, each choice showing how many patients it holds; click a reason or a ward in the summary tables to see only those patients; sort by any column, 100 rows to a page. Each admission carries a status: To do, On CRF 03 once sent, In progress as soon as anything is typed on its CRF 03 row, and Done when ticked, with a progress bar and a done count for each ward. One button sends every admission still to do to CRF 03 with its reason in the flag. The worklist prints in landscape, grouped by ward, with blank columns for the antibiotics from the review notes, the review or stop date and initials, so it can go onto the ward; what is shown exports with its status and dates. On the Inpatients tab, each ward&rsquo;s count opens its own list. In the live demo the statuses last until the page is closed; in a full copy they are saved with the data.</p>
+      </div>
+      <div class="module-row">
+        <h4>OPD vs Inpatients <span class="kv">(5.9)</span></h4>
+        <p>A pharmacy log holds outpatients and inpatients together. AMS Pro now matches each dispensing line to the admission register by patient number and date: a line dispensed during an admission is inpatient; a patient who was never admitted, or was seen at a clinic outside every admission, is OPD. Lines that cannot be placed (no patient number, no date, months the register does not cover) are counted and shown, never guessed. Each group is then analysed on its own: OPD visits with an antibiotic by clinic and month, Watch share and injections; admissions on antibiotics, DDD per 100 bed-days and Watch share by ward, from inpatient lines only, so OPD antibiotics are not counted against beds they never used. Inpatients whose pharmacy record is unclear are listed, and one click opens their row on CRF 03 for the AMS secretary to complete by hand.</p>
+      </div>
+      <div class="module-row">
+        <h4>Manual entry that saves as you type <span class="kv">(5.9)</span></h4>
+        <p>In all three tools, manual entry keeps every record and the one being typed on the computer within a second, and in the data folder when one is open, so nothing is lost to a closed tab or a power cut. Save now (Ctrl+S), a saved copy as a file, and a warning before anything is cleared. In AMS Pro&rsquo;s Data Entry, boxes typed but not yet added are kept too.</p>
+      </div>
+      <div class="module-row">
+        <h4>Quick answer <span class="kv">(5.8)</span></h4>
+        <p>At the top of the Dashboard, the question an AMS committee asks most, answered in one line: how much of one antibiotic was used in the last 1, 2, 3, 6 or 12 months, on all wards in scope or on one ward. It gives the DDD, DDD per 100 bed-days (bed-days from the Admission Report), units and dispensing lines, month by month, from the same matched dispensing lines and WHO DDDs as Consumption and Prescriptions, and says when a line has no WHO DDD or a month looks incomplete in the export.</p>
+      </div>
+      <div class="module-row">
+        <h4>Ward AMS Projects <span class="kv">(5.8)</span></h4>
+        <p>An AMS project can now run on any ward, chosen from a list of the wards in the Admission Report; several wards can run projects at the same time, each with its own phases. A data source rule is printed on every page and report: where a ward&rsquo;s key data, such as antibiotic consumption, cannot be found reliably in the eHMS exports, the standard source is the CRF 03 filled in by the AMS secretary from the doctors&rsquo; and nurses&rsquo; review notes; eHMS is used for that ward only when the AMS secretary confirms its integrity, and the confirmation is printed too. AMS Pro reads the CRF files as they come (any sheet, header row or AB1&ndash;AB4 layout), lists each month&rsquo;s admissions on a prefilled CRF for the secretary to complete, and checks the records: missing or impossible dates, duplicates, &ldquo;Receiving AB: No&rdquo; with antibiotics listed, adherence marked Yes with prophylaxis beyond 24 hours, readmissions within 30 days, and a totals row against the rows above it. It measures how much of the CRF&rsquo;s antibiotic use eHMS actually holds for the ward. The ward&rsquo;s consumption sheet gives DDD per 100 bed-days from WHO DDDs, and the sheet&rsquo;s own DDD and per-100 figures are checked line by line. Indicators W1&ndash;W11, run charts, interrupted time series, before&ndash;after tests on any two phases or months, and a Word or printable report. The caesarean-section analysis stays one click away as the C/S eHMS cohort engine. In the live demo: <i>Ward AMS Projects</i>.</p>
+      </div>
+      <div class="module-row">
+        <h4>Showcase <span class="kv">(5.7)</span></h4>
+        <p>A stage for a talk (<b>&#9733; Showcase</b> in the top bar, in the live demo too). AMS Pro opens empty; the sample hospital's exports go in one by one, pharmacy, admissions, laboratory, cultures, procedures and stock issues, the counts rise on an assembly line, and a ledger shows that rows in = rows used + rows set aside. Each headline figure starts red, naming the file it still needs, and turns green when that file arrives. Then <i>Reports, one click</i> writes real files from the data just loaded: the full report in Word, the committee slides in PowerPoint, the printable antibiogram, the WHONET isolate file, the WHO GLASS summary, the WHO ATC/DDD consumption table, the REDCap data dictionary and the Stata data with its do-file. It ends on decisions for the AMS committee and for management. Keys: &rarr; next, &larr; back, 1&ndash;8 the outputs, F full screen, Esc opens the tool; a presentation clicker works. It runs fully offline with <code>Odieman_Sample_Hospital.js</code> beside the tool, and in a full copy it can also run on the data loaded now (your own, nothing saved) or on files dragged onto the stage.</p>
+      </div>
+      <div class="module-row">
+        <h4>Print antibiogram (A4) <span class="kv">(5.7)</span></h4>
+        <p>On the Antibiogram page: one page for the wards, built by the rules a laboratory would use. The first isolate per patient per organism (CLSI M39); organisms with fewer than 30 isolates greyed and not reported; intrinsic resistance printed as R* rather than counted (CLSI M100 Appendix B and the EUCAST expected resistant phenotypes); agents not reported for an organism or a specimen left blank, so nitrofurantoin appears for urine only; the AWaRe group on every column; the headline resistance figures (MRSA, third-generation-cephalosporin-resistant <i>E. coli</i> and <i>Klebsiella</i>, carbapenem resistance); the most used antibiotics next to their overall susceptibility; footnotes on the biases of a hospital antibiogram; signature lines for the laboratory and the AMS committee; and a pocket card to carry on the round.</p>
+      </div>
+      <div class="module-row">
+        <h4>Minimum Data and Check my data <span class="kv">(5.3)</span></h4>
+        <p>What AMS Pro needs for each analysis, file by file: the essential and recommended columns, the headings it recognises, and blank templates. <i>Check my data</i> reads the data loaded now and marks each analysis ready, limited, optional or not yet possible, with the reason and what to add. The reports carry the same check. <a href="minimum-data.html#ams">The minimum data for AMS Pro</a>.</p>
+      </div>
+      <div class="module-row">
+        <h4>Did It Work? in Stata <span class="kv">(5.2)</span></h4>
+        <p>Beside the figure and the monthly CSV: the months as a labelled Stata data file, and a Stata command file that re-runs exactly the model on the page (segmented regression with Newey&ndash;West standard errors, same lag) and stops if any estimate differs from AMS Pro's. Re-run outside Stata from the same files, the model matches AMS Pro to about 1 part in 10<sup>13</sup>; running the command file in Stata itself is still to come.</p>
+      </div>
+      <div class="module-row">
+        <h4>Manual entry on any form <span class="kv">(5.5)</span></h4>
+        <p>Fill in AMS Pro's own form, or load any REDCap project's data dictionary and fill in that form, with its branching logic. Send the entries to a plain CSV, a REDCap import file, a labelled Stata file, a WHONET-ready file where the form has culture results, or straight into AMS Pro's analysis.</p>
+      </div>
+      <div class="module-row">
+        <h4>Decision brief <span class="kv">(5.6)</span></h4>
+        <p>One printable page for the AMS committee: the headline figures exactly as the tool shows them (dispensing lines, Access, Watch and Reserve shares), whether the data meet the minimum, what it means in plain words, and a question for the committee to decide, never an instruction.</p>
+      </div>
+      <div class="module-row">
+        <h4>Sample hospital, Present and a talk deck <span class="kv">(5.4)</span></h4>
+        <p>One click opens the simulated hospital in memory, with its improvement projects, ward rounds, stock issues and a larger antibiogram. <i>Present</i> runs a seven-stop guided tour in a light, large-text theme for a projector. Reports adds an 8-slide talk deck with the same figures as the full deck. The dashboard now shows one headline Access figure and &ldquo;not recorded yet&rdquo; instead of a red zero. From 5.7 the Showcase takes the place of <i>Present</i> on the top bar.</p>
+      </div>
+      <div class="module-row">
+        <h4>The exact 95% value</h4>
+        <p>Every confidence interval now uses z = 1.959963984540054, where two slightly different values were used before. No figure on screen changes at the precision shown.</p>
+      </div>
+    </section>
+  
+    <section id="new-5-1">
+      <h2>New in 5.1</h2>
+      <p class="section-note">October 2026. Version 5.1 joins the two lines of AMS Pro: the new evaluation page from 5.0, and the 4.14 line with its views and one-drop upload. All of it is in the live demo, on the sample hospital&rsquo;s data.</p>
+      <div class="module-row">
+        <h4>Did It Work?</h4>
+        <p>Pick the indicator, the ward and the month an intervention started (a new guideline, an antibiotic time-out, prescriber training, a restriction). AMS Pro compares the months before and after and fits an interrupted time series: it carries the trend that was already there forward and says whether the change after the start goes beyond it. It gives a 300-dpi figure, the monthly values as CSV, and methods and results text for a report or paper.</p>
+      </div>
+      <div class="module-row">
+        <h4>Intervention Impact, beside it</h4>
+        <p>Kept for what Did It Work? does not do: patients admitted to a ward the dispensing export does not name, ward consumption tables, and results quarter by quarter. Each page links to the other.</p>
+      </div>
+      <div class="module-row">
+        <h4>A menu for each user</h4>
+        <p><i>View &middot; Change</i>, at the top of the menu, asks who uses this computer (AMS team, clinician, IPC, laboratory and others) and shows the modules they need.</p>
+      </div>
+      <div class="module-row">
+        <h4>One drop for every file</h4>
+        <p>Pharmacy, admissions, laboratory, procedures, the theatre list, culture results (WHONET or S/I/R sheets), store issues, completed ward-round forms and a project&rsquo;s phase plan can be dropped together, in any order. AMS Pro reads the columns of each file and puts it in its place.</p>
+      </div>
+    </section>
+  
+    <section id="new-4-14">
+      <h2>New in 4.14</h2>
+      <p class="section-note">October 2026. Both pages are in the live demo, filled with the sample hospital&rsquo;s data.</p>
+      <div class="module-row">
+        <h4>C/S Prophylaxis Project</h4>
+        <p>A caesarean-section antibiotic prophylaxis project carried from baseline to the end-term report. Every C/S in the theatre list is linked to the woman&rsquo;s admission and dispensing. Women already on antibiotics for an infection before surgery are set aside (n &minus; a); each remaining woman gets a prophylaxis length (a single dose, one day, or longer) and, kept separate, a flag for a possible infection after surgery. Indicators by phase and by month, weekly or monthly interrupted time series (a run-in period can be left out), before&ndash;after tests, a file review that checks the labels against patient files (Cohen&rsquo;s kappa), ward audits, and ward, committee, management and end-term reports in Word and PowerPoint. <a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=csp" target="_blank" rel="noopener">Open it in the demo &nearr;</a></p>
+      </div>
+      <div class="module-row">
+        <h4>AMS Ward Rounds</h4>
+        <p>A one-page round form for any ward, printed from the dispensing export with every patient on antibiotics, the day of treatment, and what to look at first: no culture, resistance to the current drug, no change since the start (the 48&ndash;72&nbsp;h review), injections that could go oral, long courses, antibiotics after an operation, duplicate cover. At the bedside the team ticks its findings and advice and whether the clinician agreed; the secretary types the form in afterwards. Each month the page shows findings per 10 patients reviewed, how much advice was agreed and carried out by the next round, how often each printed prompt was right, the teaching points, and the most common findings as topics for the next CME. <a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=wr" target="_blank" rel="noopener">Open it in the demo &nearr;</a></p>
+      </div>
+    </section>
+    </details>
   </section>
 
   <section>

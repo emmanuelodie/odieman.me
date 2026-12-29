@@ -38,7 +38,7 @@
   <p class="crumb"><a href="index.html">Home</a> / How every release is checked</p>
 
   <section class="page-hero">
-    <span class="tag sans">AMS Pro 5.11 &middot; PPS Pro 4.1 &middot; VigiWard 3.17 &middot; December 2026</span>
+    <span class="tag sans">AMS Pro 5.12 &middot; PPS Pro 4.2 &middot; VigiWard 3.18 &middot; December 2026</span>
     <h1>How every release is checked</h1>
     <p class="lede">A tool that a committee acts on has to give the same answer tomorrow that it gave today, and a new feature must not quietly change an old figure. So no version is released on the strength of its own output. Each one is compared with the version before it, and every new calculation is worked out a second time, separately. What has not been tested yet is said plainly.</p>
   </section>
@@ -65,12 +65,15 @@
 
   <section>
     <h2>This round, December 2026</h2>
-    <p class="section-note">AMS Pro 5.11, VigiWard 3.17 and PPS Pro 4.1. The live demos were opened in a browser and the figures below were read from those demos.</p>
+    <p class="section-note">AMS Pro 5.12, PPS Pro 4.2 and VigiWard 3.18, each built on the 5.11, 4.1 and 3.17 releases below. Each was run on the sample hospital with its own code, page by page, and every figure the change was not meant to touch was compared with the release before it.</p>
     <div class="tscroll"><table class="bench">
       <tr><th>Release</th><th>What changed</th><th>What was checked</th></tr>
+      <tr><td>AMS Pro 5.12</td><td><i>Did It Work?</i> standard error never below the ordinary one; inpatient-only numerators over months both files cover; DOT once per patient per day; WHO AWaRe 2025 built in; co-trimoxazole, Ampiclox and ceftriaxone-sulbactam DDDs; unmatched-ward warning; antibiogram 30-isolate flag per drug</td><td>4,000 simulated series per case with no real change: a false &ldquo;yes&rdquo; 4.6&ndash;5.5 times in 100 (before: 10&ndash;16). All 33 pages open on the sample hospital with no errors; AWaRe shares, antibiogram and Watch &amp; Reserve trend unchanged.</td></tr>
+      <tr><td>PPS Pro 4.2</td><td>ATC code decides first what is an antibiotic; minocycline DDD; Check for updates from a file; exports keep every indication and antimicrobial</td><td>Self-check 133 of 133. On the five sample surveys every figure, ward page and export table is identical to 4.1, except the intended changes (for example a fluconazole line labelled Access: Access 114/158 &rarr; 113/157).</td></tr>
+      <tr><td>VigiWard 3.18</td><td>Live demo loads again; lab and rescue evidence must follow the medicine; fasting glucose; TMDA and E2B(R2) seriousness</td><td>Sample hospital loads (49,021 dispensing lines); 974 suspected reactions; all 19 pages open with no errors; 13 of 13 built edge cases pass; both XML files parse; the August 2025 ceftriaxone cluster is still flagged.</td></tr>
       <tr><td>AMS Pro 5.11</td><td>WHO DDD for Reserve, Watch and endorsed combinations; amoxiclav mapped to J01CR02; monthly bed-days in the Watch &amp; Reserve trend; exact small-sample <i>t</i>; paediatric /5&nbsp;ml parsing; blank patient IDs on the antibiogram; phone layout</td><td>Live demo, 27 December 2026: 33 of 33 views, 0 JavaScript errors, 0 NaN, 0 undefined. Reserve DDD share 0.3% from 68 linezolid lines. Monthly Watch &amp; Reserve rates 95&ndash;431 per 1,000 patient-days. Amoxiclav maps to J01CR02 and 500&nbsp;mg amoxicillin. 125&nbsp;mg/5&nbsp;ml &times; 100&nbsp;ml bottle = 2,500&nbsp;mg. Two blank-ID isolates stayed two rows. 390&nbsp;px: scroll width 390 on all 33 views</td></tr>
       <tr><td>VigiWard 3.17</td><td>ICH E2B(R2) v2.1 XML draft; seriousness from the reviewer and a timed death window; log-space Poisson spike alerts with Benjamini&ndash;Hochberg q</td><td>Live demo after the 3.17 release: XML parses, seriousness is not invented, the August 2025 ceftriaxone cluster is still flagged</td></tr>
-      <tr><td>PPS Pro 4.1</td><td>WHO counting rules already on this site; WHO, Stata and REDCap exports now keep every indication and every antimicrobial. <a href="validation/PPS_Pro_4.1_WHO_Validation_Protocol.pdf">Validation protocol (PDF)</a> &middot; <a href="validation/pps_pro_who_validation.do">Stata do-file</a></td><td>Live demo self-check after the 4.1 export release; the Stata do-file is published for a later run in Stata itself</td></tr>
+      <tr><td>PPS Pro 4.1</td><td>WHO counting rules already on this site; WHO, Stata and REDCap exports now keep every indication and every antimicrobial. <a href="validation/pps_pro_who_validation.do">Stata do-file</a></td><td>Live demo self-check after the 4.1 export release; the Stata do-file is published for a later run in Stata itself</td></tr>
     </table></div>
   </section>
 

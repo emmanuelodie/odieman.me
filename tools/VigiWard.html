@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  VigiWard — Hospital Pharmacovigilance · v3.17 (Active PV / Signal Detection)
+  VigiWard — Hospital Pharmacovigilance · v3.18 (Active PV / Signal Detection)
   © 2024–2026 Emmanuel Thomas. All rights reserved.
   Sole author & developer: Emmanuel Thomas · Tanga RRH, Tanzania
   emmanuelodie94@gmail.com · "VigiWard" is an unregistered trademark (™) of the author.
@@ -106,7 +106,7 @@
     if(!f)return new Response("",{status:404});
     var bytes=b64(f);
     if(gz)return new Response(bytes,{status:200});
-    var txt=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).blob();
+    var txt=await new Response(new Response(bytes).body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
     return new Response(txt,{status:200});
   }
   function note(msg){try{var d=document.getElementById("odm-sample-msg");if(!d){d=document.createElement("div");d.id="odm-sample-msg";
@@ -801,7 +801,7 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
   <div class="card"><h2>Preview</h2><div id="rep-preview" class="empty">Import dispensing (and ideally lab) data in the Hub, then Generate.</div></div>
   <div class="card">
     <h2>Report to TMDA / VigiFlow</h2>
-    <div class="sub">Export confirmed/serious signals as an ICH E2B(R2) v2.1 ICSR draft, plus a worksheet keyed to the official E2B element codes for fast VigiFlow data entry. Reaction terms need licensed MedDRA coding and each field needs review before submission. VigiFlow accepts E2B(R2) and converts it on import.</div>
+    <div class="sub">Export confirmed/serious signals as an ICH E2B(R2) v2.1 ICSR draft, plus a worksheet with the E2B field numbers of the VigiFlow entry screens, for fast data entry. Reaction terms need licensed MedDRA coding and each field needs review before submission. VigiFlow accepts E2B(R2) and converts it on import.</div>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
       <button class="btn" onclick="downloadICSR()">⭳ E2B(R2) ICSR draft (.xml)</button>
       <button class="btn" onclick="vigiflowWorksheet()">⭳ VigiFlow entry worksheet (.csv)</button>
@@ -853,7 +853,9 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
     </div>
   </div>
 
+  <div class="card" id="g-new318"><h2>What's new in v3.18 (December 2026)</h2><ul><li><b>Strong signals now follow the medicine in time.</b> A lab result supports a signal only if it was taken after the medicine started (on a later day; for glucose also the same day, if the sample was taken at least 4 hours after the dispensing time), within 30 days of the last dispensing (60 days for ALT/AST), and was not already abnormal before that course, unless it then clearly worsened (rose to 1.5 times the earlier value; a high potassium rose by 1 mmol/L or reached 6.5; a low result fell by 15% or more). For a drug interaction it counts from the day both medicines had been dispensed, while both were still being dispensed. Results taken before the medicine, or months later, no longer make a signal Strong. Review decisions saved for a signal that is no longer found are kept, but are not shown.</li><li><b>Lab names.</b> Fasting Blood Glucose and FBS are read as glucose (they were read as AST). Creatine kinase (CK) is no longer read as creatinine, and G6PD is no longer read as glucose.</li><li><b>Death in the TMDA draft</b> is filled in only when the patient died within the outcome window after the reaction, as the E2B file already does. An earlier death, or one long after, is left for the reporter.</li><li><b>E2B file.</b> A case is marked serious when the automatic flag or any seriousness criterion a reviewer recorded says so, so the file never lists a criterion under a case marked not serious. All labels say E2B(R2), the format the file is written in; the VigiFlow worksheet keeps the field numbers of the VigiFlow entry screens, and its seriousness column now shows only what a reviewer recorded.</li><li><b>Line list.</b> <i>Export line list</i> asks before adding hospital numbers and initials (for finding charts inside the hospital). Patient codes can be traced back to the hospital number, so keep the data folder and any file with codes inside the hospital.</li><li><b>NCD control.</b> <i>BP controlled</i> now counts patients on blood-pressure medicines (below 140/90, the WHO HEARTS measure), and <i>Glycaemia at target</i> counts patients on diabetes medicines.</li><li><b>Allergy flags</b> (adrenaline the same day; an antihistamine or hydrocortisone in the next days) now also look at meropenem, piperacillin-tazobactam, vancomycin, quinolones, macrolides, co-trimoxazole and other antibiotics.</li><li>A sequence ratio with no reverse pairs shows its upper limit as &infin; instead of a very long number.</li><li><b>Sample hospital.</b> The sample files are now read straight into memory; some browsers could not hold the largest one (10.5 MB) the old way, and the demo stopped. If a file still cannot be read, the message names the file and the reason, and a missing laboratory, deaths or readings file no longer stops the rest from loading.</li></ul></div>
   <div class="card" id="g-new317"><h2>What's new in v3.17 (December 2026)</h2><ul>
+    <li>Calmer pages: long pages open on one section with a Show bar to open only what you want; a one-minute Quick start now opens the User Guide; release notes are folded away.</li>
     <li><b>ICH E2B(R2) ICSR draft.</b> The XML export now uses the E2B(R2) v2.1 tags that match its filename and labels, with seriousness on the safety report (not inside the reaction) and XML comments sanitised so a narrative containing <code>--</code> still parses.</li>
     <li><b>Seriousness criteria are no longer invented.</b> Hospitalisation and “other medically important” are filled only from a reviewer’s TMDA or REDCap assessment. A death is linked only when it falls inside the configured outcome window after the suspected reaction.</li>
     <li><b>Spike alerts.</b> The Poisson p-value stays accurate for large expected counts, each tested period now also carries a Benjamini–Hochberg q-value, and the period is taken from the reaction date (falling back to the medicine start date).</li>
@@ -1018,7 +1020,7 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
       <li><b>Known biases.</b> Dispensing is not administration; outpatients may not take or may buy medicines elsewhere; rescue drugs have other indications; incomplete exports (departments missing in some months) distort rates; "first dose" means first in the data, not first ever.</li>
     </ul>
     <p style="font-size:12.5px;color:var(--ink-faint)"><strong>© 2024–2026 Emmanuel Thomas. All rights reserved.</strong> “VigiWard” is an unregistered trademark (™) of the author.</p>
-    <div class="ref">Cite as: Odindo, E. T. (2026). VigiWard: Hospital Pharmacovigilance (Version 3.17) [Computer software]. Tanga, Tanzania.</div>
+    <div class="ref">Cite as: Odindo, E. T. (2026). VigiWard: Hospital Pharmacovigilance (Version 3.18) [Computer software]. Tanga, Tanzania.</div>
   </div>
 </section>
 
@@ -1139,7 +1141,7 @@ This folder is managed by VigiWard. Everything is saved here automatically while
 open in Chrome or Microsoft Edge.
 
   ${VWF_FILE}    Signals, review decisions, settings and quality report. Do not edit by hand.
-  datasets/             De-identified imported datasets (patient codes only, never names or real IDs).
+  datasets/             Imported datasets with patient codes, no names. A code can be traced back to the hospital number: keep this folder inside the hospital.
                         Reloaded automatically, so detection re-runs without importing again.
   backups/              Daily copies (last ${VWF_DAILY_KEEP} days), safety copies, and the previous datasets
                         (backups/datasets/) kept before a new import replaced them.
@@ -1315,10 +1317,10 @@ const RE_DEVICE=/\b(syringes?|cannula|giving set|catheter|urine col+[ec]tion bag
 const RE_TOPICAL=/\b(gel|cream|ointment|lotion|eye|ear|eye\/ear|nasal|inhal\w*|spray|suppositor\w*|pessar\w*|vaginal|topical|mouth ?wash|shampoo|paint)\b/i;
 function ingredient(s){return String(s).toLowerCase().replace(/^["'\s\[]+/,'').split(/[:(0-9]/)[0].replace(/\s+(sodium|potassium|hydrochloride|hcl)\s*$/,'').trim()}
 function classifyRow(cells){
-  let date='',drug='',dosage='',sex='',age='',pid='',name='';
+  let date='',tm='',drug='',dosage='',sex='',age='',pid='',name='';
   for(const raw of cells){
     const c=(raw==null?'':String(raw)).trim();if(!c||c==='nan')continue;
-    if(!date&&c.length>=10&&RE_DATE.test(c))date=(c.match(RE_DATE)||[''])[0];
+    if(!date&&c.length>=10&&RE_DATE.test(c)){date=(c.match(RE_DATE)||[''])[0];tm=_tmOf(c);}
     if(!sex&&(c==='Male'||c==='Female'))sex=c;
     if(!age&&/^\d+\s*(year|month)/i.test(c))age=c;
     if(!pid&&/^\d{3,7}(\.0)?$/.test(c))pid=c.replace('.0','');
@@ -1327,7 +1329,7 @@ function classifyRow(cells){
     if(/Route:/.test(c)||/^Dosage:/.test(c))dosage=c;
     else if(!drug&&RE_FORM.test(c)&&!/Route:/.test(c)&&c.length<90)drug=c;
   }
-  return{date,drug,dosage,sex,age,pid,name};
+  return{date,tm,drug,dosage,sex,age,pid,name};
 }
 /* "Mbwana Omari Juma" -> "M.O.J." ; reporter can correct */
 function initialsOf(name){if(!name)return '';return name.trim().split(/\s+/).map(w=>w[0]?w[0].toUpperCase():'').join('.').replace(/\.$/,'')+'.'}
@@ -1367,7 +1369,7 @@ const HDR_ALIASES={pid:['patient id','patientid','patient_id','patient no','pati
   date:['date','dispensed date','date dispensed','dispense date','dispensing date','visit date','created at'],sex:['gender','sex'],age:['age'],dept:['department','dept','clinic','ward','unit','service'],name:['patient name','name','full name'],dosage:['dosage','dose','instructions']};
 function headerMap(row){const m={};(row||[]).forEach((h,i)=>{const k=String(h||'').trim().toLowerCase();for(const f in HDR_ALIASES){if(m[f]==null&&HDR_ALIASES[f].includes(k))m[f]=i;}});return (m.pid!=null&&m.drug!=null&&m.date!=null)?m:null;}
 function rowByHeader(row,m){const g=k=>m[k]==null?'':String(row[m[k]]==null?'':row[m[k]]).trim();let sx=g('sex').toLowerCase();sx=sx.startsWith('f')?'Female':sx.startsWith('m')?'Male':'';
-  const pid=g('pid').replace(/\.0$/,'');return {date:(g('date').match(RE_DATE)||[''])[0],drug:g('drug'),dosage:g('dosage'),sex:sx,age:g('age'),pid,name:g('name'),dept:g('dept')};}
+  const pid=g('pid').replace(/\.0$/,'');return {date:(g('date').match(RE_DATE)||[''])[0],tm:_tmOf(g('date')),drug:g('drug'),dosage:g('dosage'),sex:sx,age:g('age'),pid,name:g('name'),dept:g('dept')};}
 
 /* ============================= v4.9: dispensing records split over several rows =============================
    Some hospital exports (seen in Afya eHMS) break one dispensing record over two or more rows when the
@@ -1454,7 +1456,7 @@ function odieVWLayout(rows){
       const g=odieJoinSplitRows(rows,L); L.joined=g._joined||0; odieFixDepartment(g,L); L.rows=g; return L; } }
   return null; }
 function odieVWRow(row,L){ const c=L.colIndex, cell=k=>c[k]==null?'':String(row[c[k]]==null?'':row[c[k]]).trim();
-  const r=classifyRow(row); r.drug=cell('itemName'); const d=cell('date'); r.date=(d.match(RE_DATE)||[''])[0];
+  const r=classifyRow(row); r.drug=cell('itemName'); const d=cell('date'); r.date=(d.match(RE_DATE)||[''])[0];r.tm=_tmOf(d);
   if(c.dosage!=null) r.dosage=cell('dosage'); r.dept=cell('department');
   return r; }
 
@@ -1472,7 +1474,7 @@ function processPharmacy(rows){
     if(RE_DEVICE.test(r.drug)){devices++;continue;}
     if(!hm&&!RE_FORM.test(r.drug)){nodrug++;continue;}
     const code=pcode(r.pid);
-    recs.push({pid:code,ing:ingredient(r.drug),drugRaw:r.drug,dosage:r.dosage,date:r.date,sex:r.sex,age:r.age,dept:r.dept||'',topical:RE_TOPICAL.test(r.drug)||/Route:\s*(TOPICAL|NASAL|VAGINAL|EYE|EAR|INHAL)/i.test(r.dosage||'')});
+    recs.push({pid:code,ing:ingredient(r.drug),drugRaw:r.drug,dosage:r.dosage,date:r.date,tm:r.tm||'',sex:r.sex,age:r.age,dept:r.dept||'',topical:RE_TOPICAL.test(r.drug)||/Route:\s*(TOPICAL|NASAL|VAGINAL|EYE|EAR|INHAL)/i.test(r.dosage||'')});
     /* identity kept in memory only (never persisted) for one-click TMDA reporting */
     if(!idmap[code])idmap[code]={id:r.pid,initials:initialsOf(r.name),sex:r.sex,age:r.age};
     else{const m=idmap[code];if(!m.initials&&r.name)m.initials=initialsOf(r.name);if(!m.sex)m.sex=r.sex;if(!m.age)m.age=r.age}
@@ -1480,8 +1482,8 @@ function processPharmacy(rows){
   }
   DB._idmap=idmap;
   /* dedupe identical pid+drug+date */
-  const seen=new Set(),clean=[];
-  for(const x of recs){const k=x.pid+'|'+x.ing+'|'+x.date;if(seen.has(k))continue;seen.add(k);clean.push(x)}
+  const seen=new Map(),clean=[];
+  for(const x of recs){const k=x.pid+'|'+x.ing+'|'+x.date;const o=seen.get(k);if(o){if(x.tm&&(!o.tm||x.tm<o.tm))o.tm=x.tm;continue;}seen.set(k,x);clean.push(x)}
   DB.pharmacy=clean;
   computeQA(raw,recs.length,clean);
   save();
@@ -1491,7 +1493,7 @@ function processPharmacy(rows){
 }
 function processLab(rows){
   const recs=[];
-  const tests={creatinine:['creatinine','crea'],alt:['alt','sgpt','alanine'],ast:['ast','sgot','aspartate'],neutrophil:['neutrophil','anc'],potassium:['potassium','serum k','k+'],glucose:['glucose','blood sugar','rbg','fbg','rbs','fbs'],inr:['inr','prothrombin']};
+  const tests={creatinine:['creatinine','crea'],glucose:['glucose','blood sugar','rbg','fbg','rbs','fbs'],alt:['alt','sgpt','alanine'],ast:['ast','sgot','aspartate'],neutrophil:['neutrophil','anc'],potassium:['potassium','serum k','k+'],inr:['inr','prothrombin']};
   for(const row of rows){
     const cells=row.map(c=>(c==null?'':String(c)).trim());
     let pid='',date='',test='',val='';
@@ -1499,7 +1501,7 @@ function processLab(rows){
       if(!pid&&/^\d{3,7}(\.0)?$/.test(c))pid=c.replace('.0','');
       if(!date&&RE_DATE.test(c)&&c.length>=10)date=c;
       const lc=c.toLowerCase();
-      if(!test)for(const t in tests){if(tests[t].some(k=>lc.includes(k))){test=t;break}}
+      if(!test&&!/creatine kinase|\bcpk\b|\bck\b|g6pd|dehydrogenase/.test(lc))for(const t in tests){if(tests[t].some(k=>lc.includes(k))){test=t;break}}
       if(!val&&/^\d+(\.\d+)?$/.test(c)&&c!==pid)val=c;
     }
     if(pid&&test&&val)recs.push({pid:pcode(pid),test,val:parseFloat(val),date});
@@ -1581,6 +1583,8 @@ const GROUPS={
  NEPHROTOX:['gentamicin','amikacin','vancomycin','amphotericin'],
  HEPATOTOX:['rifampicin','isoniazid','pyrazinamide','methotrexate','nevirapine'],
  ANTIBIOTIC:['ceftriaxone','amoxycillin','amoxicillin','ampicillin','cloxacillin','cefotaxime','penicillin','ceftazidime','cefuroxime','metronidazole','gentamicin'],
+ /* other antibiotics: used only by the allergy rules (2a/2b), so stop/switch and premedication stay as before */
+ ABX_HSR:['piperacillin','meropenem','imipenem','ertapenem','cefazolin','cefalexin','cephalexin','cefixime','cefepime','flucloxacillin','vancomycin','ciprofloxacin','levofloxacin','moxifloxacin','azithromycin','erythromycin','clarithromycin','clindamycin','doxycycline','chloramphenicol','amikacin','nitrofurantoin','cotrimoxazole','co-trimoxazole','sulfamethoxazole'],
  RESCUE:['adrenaline','epinephrine','hydrocortisone'],
  ANTIHIST:['chlorpheniramine','chlorphenamine','cetirizine','promethazine','loratadine'],
  ACEI:['enalapril','lisinopril','captopril','ramipril','perindopril','benazepril'],
@@ -1729,11 +1733,51 @@ const INTERACTIONS=[
   effect:'Hyperkalaemia (K-sparing diuretic + K supplement)',soc:'Metabolism and nutrition disorders',pt:'Hyperkalaemia',rawlins:'A',sev:'severe',serious:true,
   confirm:{lab:'potassium',dir:'high',thrKey:'kHi'},rescue:['calcium gluconate','resonium'],ref:"Stockley's; BNF"}
 ];
+/* v3.17 — lab evidence must follow the medicine in time.
+   LABEV: how many days after the last dispensing before the sample a result still counts (30 = a monthly supply; 60 for ALT/AST
+   = a monthly supply plus the 30 days after stopping in which drug liver injury can still appear), and, for glucose only, that a
+   sample taken on the day the medicine started counts when it was taken at least 4 hours (lag, in minutes) after the dispensing
+   time: a corticosteroid raises glucose, and a sulfonylurea or insulin lowers it, within hours. Every other result must be from a later day. */
+const LABEV={creatinine:{win:30},alt:{win:60},ast:{win:60},potassium:{win:30},glucose:{win:30,lag:240},neutrophil:{win:30},inr:{win:30}};
+const _mn=t=>(+t.slice(0,2))*60+(+t.slice(3,5));
+function _tmOf(s){const m=String(s||'').match(/\d{4}-\d{2}-\d{2}[ T](\d{1,2}):(\d{2})/);return m?m[1].padStart(2,'0')+':'+m[2]:''}
+/* result l taken after dispensing r: a later day, or, when lag (minutes) is given, the same day at least lag minutes later */
+function _labAfterRx(l,r,lag){const d=String(l.date).slice(0,10);if(d!==r.date)return d>r.date;const t=_tmOf(l.date);return !!(lag&&t&&r.tm&&_mn(t)-_mn(r.tm)>=lag)}
+/* result b taken before dispensing r: an earlier day, or the same day at an earlier time */
+function _labBeforeRx(b,r){const d=String(b.date).slice(0,10);if(d!==r.date)return d<r.date;const t=_tmOf(b.date);return !!(t&&r.tm&&t<r.tm)}
+/* worse than an already-abnormal value before the course: risen to 1.5x (KDIGO counts a rise from baseline) or fallen by 15%;
+   a high potassium: risen by 1 mmol/L or reached 6.5 (1.5x would need 8+ mmol/L) */
+function _labWorse(v,b,dir,test){if(test==='potassium'&&dir==='high')return v-b>=1||(v>=6.5&&b<6.5);return dir==='high'?v>=1.5*b:v<=0.85*b}
+/* Start of the course of a medicine (its dispensings in arr) that is running at day d: the last dispensing before the evidence
+   (isBefore) must be at most win days earlier; dispensings no more than 2 x win apart are one course (monthly refills). */
+function _courseStart(arr,isBefore,d,win){
+  const ex=arr.filter(t=>t.date&&isBefore(t)).sort((a,b)=>{const x=a.date+' '+(a.tm||''),y=b.date+' '+(b.tm||'');return x<y?-1:x>y?1:0});
+  if(!ex.length)return null;let s=ex.length-1;if(days(ex[s].date,d)>win)return null;
+  while(s>0&&days(ex[s-1].date,ex[s].date)<=2*win)s--;return ex[s];}
+/* Single-medicine lab evidence: the most abnormal result taken after the start of a running course of the medicine and not
+   already abnormal before that course (unless worse, as above). Returns [course start, result]. */
+function labAfter(tagged,labs,grps,tests,dir,thr){
+  const bad=v=>dir==='high'?v>thr:v<thr,ex=tagged.filter(t=>t.date&&grps.some(g=>t.g.includes(g)));
+  let best=null,anchor=null;
+  for(const l of labs){if(!l.date||!tests.includes(l.test)||!bad(l.val))continue;
+    const o=LABEV[l.test]||{},s=_courseStart(ex,t=>_labAfterRx(l,t,1),String(l.date).slice(0,10),o.win||30);
+    if(!s||!_labAfterRx(l,s,o.lag))continue;
+    const pre=labs.filter(b=>b.date&&b.test===l.test&&_labBeforeRx(b,s)).sort((a,b)=>a.date<b.date?1:-1)[0];
+    if(pre&&bad(pre.val)&&!_labWorse(l.val,pre.val,dir,l.test))continue;
+    if(!best||(dir==='high'?l.val>best.val:l.val<best.val)){best=l;anchor=s;}}
+  return [anchor,best];}
 function rxThr(c,S){return c.thr!=null?c.thr:(S[c.thrKey]!=null?S[c.thrKey]:DEFAULTS[c.thrKey])}
-function confirmInteraction(ix,pid,startDate,S){
-  if(ix.confirm){const thr=rxThr(ix.confirm,S);const hit=(DB.lab||[]).find(l=>l.pid===pid&&l.test===ix.confirm.lab&&l.date&&l.date>=startDate&&(ix.confirm.dir==='high'?l.val>thr:l.val<thr));
+function confirmInteraction(ix,pid,co,S){
+  /* v3.17: evidence counts only after BOTH medicines were being dispensed (the later of the two courses' starts), while both
+     still were (last dispensing of each within the window before it), and, for a lab result, if not already abnormal before */
+  const startDate=co.late;
+  const both=(isBefore,d,win)=>{const a=_courseStart(co.A,isBefore,d,win),b=_courseStart(co.B,isBefore,d,win);return a&&b?((a.date+' '+(a.tm||''))>(b.date+' '+(b.tm||''))?a:b):null};
+  if(ix.confirm){const thr=rxThr(ix.confirm,S),dir=ix.confirm.dir,bad=v=>dir==='high'?v>thr:v<thr,win=(LABEV[ix.confirm.lab]||{}).win||30;
+    const mine=(DB.lab||[]).filter(l=>l.pid===pid&&l.test===ix.confirm.lab&&l.date);
+    const hit=mine.find(l=>{if(!bad(l.val))return false;const s=both(t=>_labAfterRx(l,t,1),String(l.date).slice(0,10),win);if(!s||!_labAfterRx(l,s,(LABEV[ix.confirm.lab]||{}).lag))return false;
+      const pre=mine.filter(b=>_labBeforeRx(b,s)).sort((a,b)=>a.date<b.date?1:-1)[0];return !(pre&&bad(pre.val)&&!_labWorse(l.val,pre.val,dir,ix.confirm.lab));});
     if(hit)return{conf:'Certain',basis:`observed ${ix.confirm.lab} ${hit.val} on ${hit.date} (after the co-prescription), consistent with ${ix.effect.toLowerCase()}`};}
-  if(ix.rescue&&ix.rescue.length){const r=(DB.pharmacy||[]).find(x=>x.pid===pid&&!x.topical&&x.date&&x.date>=startDate&&ix.rescue.some(n=>n.startsWith('re:')?new RegExp(n.slice(3),'i').test(x.drugRaw||''):(x.ing||'').toLowerCase().includes(n)));
+  if(ix.rescue&&ix.rescue.length){const r=(DB.pharmacy||[]).find(x=>x.pid===pid&&!x.topical&&x.date&&both(t=>t.date<x.date||(t.date===x.date&&!(x.tm&&t.tm&&x.tm<t.tm)),x.date,30)&&ix.rescue.some(n=>n.startsWith('re:')?new RegExp(n.slice(3),'i').test(x.drugRaw||''):(x.ing||'').toLowerCase().includes(n)));
     if(r)return{conf:'Probable',basis:`a treatment for the expected effect (${cap(r.ing)}) was dispensed on ${r.date}, after the co-prescription`};}
   if(DB.deaths&&DB.deaths.length){const dW=(S.deathWin!=null?S.deathWin:DEFAULTS.deathWin);const d=(DB.deaths).find(d=>d.pid===pid&&d.date&&d.date>=startDate&&days(startDate,d.date)<=dW);
     if(d)return{conf:'Probable',basis:`the patient died on ${d.date}, within ${dW} days of the co-prescription`};}
@@ -1754,7 +1798,7 @@ function detectInteractions(tagged,pid,sigs,rxExposures){
     }
     if(!co)continue;
     const pair=cap(co.a.ing)+' + '+cap(co.b.ing);
-    const prom=confirmInteraction(ix,pid,co.start,S);
+    const prom=confirmInteraction(ix,pid,{...co,A,B},S);
     rxExposures.push({pid,pair,effect:ix.effect,sev:ix.sev,confirmed:!!prom,start:co.start});
     if(prom){
       sigs.push({id:uid(),pid,type:'Drug interaction',drug:pair,culprit:co.a.ing,inferred:ix.effect,
@@ -2020,7 +2064,7 @@ function runDetection(){
     let anaFired=false;
     for(const day in byDay){
       const items=byDay[day];
-      const culprit=items.find(t=>t.g.includes('ANTIBIOTIC'));
+      const culprit=items.find(t=>t.g.includes('ANTIBIOTIC'))||items.find(t=>t.g.includes('ABX_HSR'));
       const adr=items.find(t=>!t.topical&&/^(adrenaline|epinephrine)\b/.test(t.ing));
       if(culprit&&adr){
         const rx=RX.ANA;
@@ -2044,7 +2088,7 @@ function runDetection(){
        later steroid is an innocent alternative — hence 'Possible' only, caveat carried. */
     if(!anaFired){
       const win=DB.settings.hsrWin||14;const pWin=DB.settings.premedWin!=null?DB.settings.premedWin:1;
-      const abxEv=tagged.filter(t=>t.g.includes('ANTIBIOTIC')).sort((a,b)=>a.date<b.date?-1:1);
+      const abxEv=tagged.filter(t=>t.g.includes('ANTIBIOTIC')||t.g.includes('ABX_HSR')).sort((a,b)=>a.date<b.date?-1:1);
       const markers=tagged.filter(t=>(!t.topical&&t.ing.startsWith('hydrocortisone'))||t.g.includes('ANTIHIST')).sort((a,b)=>a.date<b.date?-1:1);
       let hsrFired=false;
       for(const a of abxEv){if(hsrFired)break;
@@ -2130,9 +2174,8 @@ function runDetection(){
     /* 4. LAB-CONFIRMED nephro/hepatotoxicity */
     const labs=labByPt[pid]||[];
     if(labs.length){
-      const nephroDrug=tagged.find(t=>t.g.includes('NEPHROTOX'));
-      const crea=labs.filter(l=>l.test==='creatinine'&&l.date>(nephroDrug?nephroDrug.date:'')).sort((a,b)=>b.val-a.val)[0];
-      if(nephroDrug&&crea&&crea.val>(DB.settings.crea||120)){
+      const [nephroDrug,crea]=labAfter(tagged,labs,['NEPHROTOX'],['creatinine'],'high',(DB.settings.crea||120));
+      if(nephroDrug&&crea){
         const rx=RX.AKI;
         sigs.push({id:uid(),pid,type:'Lab-supported',drug:nephroDrug.drugRaw,culprit:nephroDrug.ing,inferred:rx.pt,
           soc:rx.soc,pt:rx.pt,rawlins:rx.type,serious:rx.serious,
@@ -2140,9 +2183,8 @@ function runDetection(){
           verify:`In patient ${pid}'s record, ${nephroDrug.ing} was dispensed on ${nephroDrug.date}; a serum creatinine of ${crea.val} µmol/L was then measured on ${crea.date}, above the ${(DB.settings.crea||120)} µmol/L confirmation threshold. A reporter can confirm by matching the dispensing row to the dated creatinine result in the source data.`,
           ev:`${nephroDrug.date} ${nephroDrug.ing} → creatinine ${crea.val} on ${crea.date}`,sev:'severe',confidence:'Certain'});
       }
-      const hepDrug=tagged.find(t=>t.g.includes('HEPATOTOX'));
-      const alt=labs.filter(l=>(l.test==='alt'||l.test==='ast')&&l.date>(hepDrug?hepDrug.date:'')).sort((a,b)=>b.val-a.val)[0];
-      if(hepDrug&&alt&&alt.val>(DB.settings.alt||120)){
+      const [hepDrug,alt]=labAfter(tagged,labs,['HEPATOTOX'],['alt','ast'],'high',(DB.settings.alt||120));
+      if(hepDrug&&alt){
         const rx=RX.DILI;
         sigs.push({id:uid(),pid,type:'Lab-supported',drug:hepDrug.drugRaw,culprit:hepDrug.ing,inferred:rx.pt,
           soc:rx.soc,pt:rx.pt,rawlins:rx.type,serious:rx.serious,
@@ -2151,9 +2193,8 @@ function runDetection(){
           ev:`${hepDrug.date} ${hepDrug.ing} → ${alt.test.toUpperCase()} ${alt.val} on ${alt.date}`,sev:'severe',confidence:'Certain'});
       }
       /* potassium confirms diuretic-induced hypokalaemia (lowest post-exposure value) */
-      const kDrug=tagged.find(t=>t.g.includes('LOOP')||t.g.includes('THIAZIDE'));
-      const kLab=labs.filter(l=>l.test==='potassium'&&l.date>(kDrug?kDrug.date:'')).sort((a,b)=>a.val-b.val)[0];
-      if(kDrug&&kLab&&kLab.val<(DB.settings.kLow||3.5)){
+      const [kDrug,kLab]=labAfter(tagged,labs,['LOOP','THIAZIDE'],['potassium'],'low',(DB.settings.kLow||3.5));
+      if(kDrug&&kLab){
         const rx=RX.HYPOK;
         sigs.push({id:uid(),pid,type:'Lab-supported',drug:kDrug.drugRaw,culprit:kDrug.ing,inferred:rx.pt,
           soc:rx.soc,pt:rx.pt,rawlins:rx.type,serious:rx.serious,
@@ -2162,9 +2203,8 @@ function runDetection(){
           ev:`${kDrug.date} ${kDrug.ing} → potassium ${kLab.val} on ${kLab.date}`,sev:'moderate',confidence:'Certain'});
       }
       /* glucose confirms corticosteroid-induced hyperglycaemia (highest post-exposure value) */
-      const gDrug=tagged.find(t=>t.g.includes('CORTICOSTEROID'));
-      const gLab=labs.filter(l=>l.test==='glucose'&&l.date>(gDrug?gDrug.date:'')).sort((a,b)=>b.val-a.val)[0];
-      if(gDrug&&gLab&&gLab.val>(DB.settings.gluHi||11)){
+      const [gDrug,gLab]=labAfter(tagged,labs,['CORTICOSTEROID'],['glucose'],'high',(DB.settings.gluHi||11));
+      if(gDrug&&gLab){
         const rx=RX.HYPERG;
         sigs.push({id:uid(),pid,type:'Lab-supported',drug:gDrug.drugRaw,culprit:gDrug.ing,inferred:rx.pt,
           soc:rx.soc,pt:rx.pt,rawlins:rx.type,serious:rx.serious,
@@ -2734,7 +2774,7 @@ function renderOverview(){
    version is not implemented and would temper the values.
    ============================================================ */
 function wilson(k,n){if(!n)return null;const z=1.959963984540054,p=k/n,d=1+z*z/n;const c=(p+z*z/(2*n))/d;const h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return{p,lo:Math.max(0,c-h),hi:Math.min(1,c+h)}}
-function ratioCI(ci){if(!ci)return[null,null];return[ci.lo>=1?Infinity:ci.lo/(1-ci.lo),ci.hi>=1?Infinity:ci.hi/(1-ci.hi)]}
+function ratioCI(ci){if(!ci)return[null,null];return[ci.lo>=1?Infinity:ci.lo/(1-ci.lo),ci.hi>=1-1e-9?Infinity:ci.hi/(1-ci.hi)]}
 /* ---- trend-adjusted sequence ratio (Hallas 1996 method) ----
    The crude sequence ratio can be driven purely by each drug's own prescribing trend over the study
    period rather than a real drug-drug effect — e.g. if class C's prescribing rose sharply mid-period
@@ -2926,7 +2966,7 @@ function downloadE2B(){
   let body='';
   s.forEach(x=>{const key=x.key||sigKey(x);const d=e2bDates(x.ev);const start=d[0]||'',onset=d[d.length-1]||'';
     const sc=typeof _seriousCriteria==='function'?_seriousCriteria(x):{death:'',lifeThreat:'',hosp:'',disab:'',congenital:'',other:''};
-    const serious=(x.serious||sc.death==='1')?'1':'2';
+    const serious=(x.serious||Object.values(sc).indexOf('1')>=0)?'1':'2';
     body+=`  <safetyreport>
     <safetyreportid>VW-${esc(key)}</safetyreportid>
     <primarysourcecountry>TZ</primarysourcecountry>
@@ -3005,9 +3045,10 @@ function downloadE2B(){
    ============================================================ */
 function exportLineList(fmt){
   const s=DB.signals;if(!s.length){toast('No signals to export');return}
+  const withId=!!DB._idmap&&s.some(x=>{const m=DB._idmap[x.pid];return m&&(m.id||m.initials)})&&confirm('Add hospital numbers and initials to this line list?\n\nOK = add them, to find the charts inside the hospital. Do not share that file.\nCancel = patient codes only.');
   const rows=s.map(x=>{
     const key=x.key||sigKey(x);const tr=DB.triage[key]||{};const idm=(DB._idmap&&DB._idmap[x.pid])||{};const cx=inferContext(x.pid);
-    return {Patient_code:x.pid,Facility_ID:idm.id||'',Initials:idm.initials||'',Suspected_drug:x.drug,
+    return {Patient_code:x.pid,Facility_ID:withId?(idm.id||''):'',Initials:withId?(idm.initials||''):'',Suspected_drug:x.drug,
       AWaRe:awareOf(x.culprit)||'',Reaction:x.pt,SOC:x.soc,Rawlins_type:x.rawlins,
       Seriousness:x.serious?'Serious':'Non-serious',Fatal_outcome:x.fatal?('Died +'+x.deathGap+'d'):'',Death_date:x.deathDate||'',Likely_context_inferred:cx?cx.ctx:'',Detection_method:x.type,Signal_strength:sigStrength(x.confidence),
       Evidence:x.ev,Justification:x.verify||x.why,Pharmacology_basis:(MONOGRAPHS[monoFor(x)]||MONOGRAPHS.generic).summary,Naranjo:tr.naranjo?tr.naranjo.score:'',Naranjo_category:tr.naranjo?tr.naranjo.cat:'',
@@ -3446,7 +3487,7 @@ function sqrtCase(s,reveal){
   const start=dates[0]||'', onset=dates[dates.length-1]||'';
   const rec=DB.pharmacy.find(r=>r.pid===s.pid&&r.drugRaw===s.drug);
   const dz=parseDosage(rec&&rec.dosage);
-  const died=(DB.deaths||[]).some(d=>d.pid===s.pid);
+  const died=!!s.fatal;
   const age=sqrtAge(idm.age||s.age||(rec&&rec.age));
   // Other medicines dispensed to the same patient from 30 days before the suspect started up to onset
   const from=start?new Date(new Date(start).getTime()-30*864e5).toISOString().slice(0,10):'';
@@ -4557,8 +4598,8 @@ function renderPop(){
   const k=document.getElementById('pop-kpis');
   if(!withRd.length){k.innerHTML='';['pop-bp','pop-gly','pop-risk'].forEach(id=>document.getElementById(id).innerHTML='<div class="empty">No clinical readings yet. Upload a file with BP/HbA1c columns, or add readings in the Hub.</div>');return}
   let bpCtrl=0,bpTot=0,glyCtrl=0,glyTot=0;const bpStage={},risk={low:0,moderate:0,high:0,very_high:0};
-  withRd.forEach(p=>{const b=bpControl(p.reading);if(b.status==='has_reading'){bpTot++;if(b.controlled)bpCtrl++;bpStage[b.stage]=(bpStage[b.stage]||0)+1;}
-    const g=glycaemic(p.reading);if(g.status!=='no_reading'){glyTot++;if(g.controlled)glyCtrl++;}
+  withRd.forEach(p=>{const b=bpControl(p.reading);if(b.status==='has_reading'){if(p.conditions.has('htn')){bpTot++;if(b.controlled)bpCtrl++;}bpStage[b.stage]=(bpStage[b.stage]||0)+1;}
+    const g=glycaemic(p.reading);if(g.status!=='no_reading'&&p.conditions.has('dm')){glyTot++;if(g.controlled)glyCtrl++;}
     const r=cvdRisk(Object.assign({diabetic:p.diabetic},p.reading,{age:p.age,sex:p.sex}));if(r.status==='scored')risk[r.band]++;});
   k.innerHTML=[
     {v:withRd.length,l:'Patients with readings'},
@@ -4654,8 +4695,8 @@ function advisoryModel(){
   const period=months();const per=period.length?period[0]+' to '+period[period.length-1]:'—';
   const c=condCounts();const res=runRules().filter(r=>r.hits.length);const a=renalAnalysis();
   const withRd=DB.patients.filter(p=>p.reading);let bpCtrl=0,bpTot=0,glyCtrl=0,glyTot=0,hi=0;
-  withRd.forEach(p=>{const b=bpControl(p.reading);if(b.status==='has_reading'){bpTot++;if(b.controlled)bpCtrl++;}
-    const g=glycaemic(p.reading);if(g.status!=='no_reading'){glyTot++;if(g.controlled)glyCtrl++;}
+  withRd.forEach(p=>{const b=bpControl(p.reading);if(b.status==='has_reading'&&p.conditions.has('htn')){bpTot++;if(b.controlled)bpCtrl++;}
+    const g=glycaemic(p.reading);if(g.status!=='no_reading'&&p.conditions.has('dm')){glyTot++;if(g.controlled)glyCtrl++;}
     const r=cvdRisk(Object.assign({diabetic:p.diabetic},p.reading,{age:p.age,sex:p.sex}));if(r.band==='high'||r.band==='very_high')hi++;});
   return{period:per,patients:DB.patients.length,cond:c,res,renal:a,withRd:withRd.length,bpCtrl,bpTot,glyCtrl,glyTot,hi};
 }
@@ -4674,7 +4715,7 @@ function buildAdvisoryLines(m){
   Object.keys(byMod).forEach(mod=>{P(mod+' —');byMod[mod].sort((a,b)=>b.hits.length-a.hits.length).forEach(r=>B('['+r.sev+'] '+r.title+': '+r.hits.length+' patient(s). '+r.desc+' ('+resolveCite(r.src)+')'));});
   if(!m.res.length)P('No concordance gaps identified.');
   H('3. Clinical control & cardiovascular risk');
-  if(m.withRd)P('From '+m.withRd+' patients with clinical readings: blood pressure controlled in '+(m.bpTot?Math.round(m.bpCtrl/m.bpTot*100):0)+'% ('+m.bpCtrl+'/'+m.bpTot+'); glycaemia at target in '+(m.glyTot?Math.round(m.glyCtrl/m.glyTot*100):0)+'% ('+m.glyCtrl+'/'+m.glyTot+'); '+m.hi+' patient(s) at high or very-high WHO/ISH cardiovascular risk.');
+  if(m.withRd)P('From '+m.withRd+' patients with clinical readings: blood pressure below 140/90 in '+(m.bpTot?Math.round(m.bpCtrl/m.bpTot*100):0)+'% of patients on blood-pressure medicines ('+m.bpCtrl+'/'+m.bpTot+'); glycaemia at target in '+(m.glyTot?Math.round(m.glyCtrl/m.glyTot*100):0)+'% of patients on diabetes medicines ('+m.glyCtrl+'/'+m.glyTot+'); '+m.hi+' patient(s) at high or very-high WHO/ISH cardiovascular risk.');
   else P('No clinical readings were available, so control-band and cardiovascular-risk analysis was not computed. Upload BP/HbA1c/glucose/lipid readings to enable this section.');
   H('4. NSAID renal exposure');
   P(m.renal.nsaidPts.toLocaleString()+' patients were dispensed NSAIDs; '+m.renal.triple.toLocaleString()+' carried the high-risk "triple whammy" (NSAID + ACEi/ARB + diuretic) and '+m.renal.dbl.toLocaleString()+' a moderate-risk double combination. Review these for renal function and NSAID de-prescribing.');
@@ -5203,12 +5244,12 @@ function _seriousCriteria(x){
     other:yn(tmda===SQRT.seriousness[5]||rc.indexOf('OTHER')>=0)
   };
 }
-function icsrR3(x){
+function icsrR2(x){
   const id='VW-'+(x.key||sigKey(x));const created=dateStamp().replace(/-/g,'');
   const onset=_edLast(x.ev), start=_ed(x.ev);
   const idm=(DB._idmap&&DB._idmap[x.pid])||{};
   const sc=_seriousCriteria(x);
-  const serious=(x.serious||sc.death==='1')?'1':'2';
+  const serious=(x.serious||Object.values(sc).indexOf('1')>=0)?'1':'2';
   const t=(DB.triage&&DB.triage[x.key||sigKey(x)])||{};
   const narr=((x.why||'')+' '+(x.verify||'')).trim();
   return `  <safetyreport>
@@ -5290,7 +5331,7 @@ function downloadICSR(){
     <messagedateformat>102</messagedateformat>
     <messagedate>${now}</messagedate>
   </ichicsrmessageheader>
-${pool.map(icsrR3).join('\n')}
+${pool.map(icsrR2).join('\n')}
 </ichicsr>`;
   dlFile('vigiward_E2B_R2_'+now+'.xml',xml,'application/xml');
   toast(pool.length+' case(s) exported (E2B R2 draft)');
@@ -5307,7 +5348,7 @@ function vigiflowWorksheet(){
       'D.5 Sex':idm.sex||'',
       'E.i.1.1a Reaction (verbatim)':x.pt||x.inferred||'',
       'E.i.4 Onset date':_edLast(x.ev),
-      'E.i.3.2 Seriousness criteria':x.serious?'Yes':'No',
+      'E.i.3.2 Seriousness criteria (reviewer)':(()=>{const sc=_seriousCriteria(x),L={death:'Death',lifeThreat:'Life-threatening',hosp:'Hospitalisation',disab:'Disability',congenital:'Congenital anomaly',other:'Other medically important'};const y=Object.keys(L).filter(k=>sc[k]==='1').map(k=>L[k]);return y.length?y.join('; '):sc.lifeThreat!==''?'None recorded':'(complete)';})(),
       'E.i.7 Outcome':'(complete)',
       'G.k.1 Drug role':'Suspect',
       'G.k.2.2 Medicinal product':x.drug||x.culprit||'',
@@ -5472,7 +5513,7 @@ function vmdReportLines(){const ph=DB.pharmacy||[],M=vmdMonths(ph),q=DB.qa||{},L
  if(lim.length){L.push({p:"Limits found by VigiWard's data check (Minimum data):"});lim.forEach(x=>L.push({b:`${x.name}: ${String(x.detail).replace(/<[^>]+>/g,'')}`}));}
  else L.push({p:"VigiWard's data check (Minimum data) found no limits."});
  return L}
-const VW_VER='3.17', VRC_FORM='adr_case_review';
+const VW_VER='3.18', VRC_FORM='adr_case_review';
 const VRC_METHOD=[['LAB','Lab-supported'],['DDI','Drug interaction'],['CLUSTER','Cluster'],['CASCADE','Cascade'],['STOPSWITCH','Stop/switch']];
 const VRC_STRENGTH=[['WEAK','Possible'],['MODERATE','Probable'],['STRONG','Certain']].map(([c,k])=>[c,SIG_STRENGTH[k],k]);
 const VRC_SEV=[['MILD','Mild','mild'],['MODERATE','Moderate','moderate'],['SEVERE','Severe','severe']];
@@ -5793,35 +5834,53 @@ async function vwHubAll(fileList){
   d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')}); d.addEventListener('dragleave',()=>d.classList.remove('over'));
   d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over'); if(e.dataTransfer.files.length) vwHubAll(e.dataTransfer.files);}); })();
 /* data folder: reconnect / reload once every module above is ready */
-/* Demo samples: fetch the gzip copy (about 12x smaller) and unpack it in the browser; plain CSV if that is not possible. */
+/* Demo samples: fetch the gzip copy (about 12x smaller) and unpack it in the browser; plain CSV if that is not possible.
+   v3.18: the bytes go straight into memory (ArrayBuffer) and never through a Blob. A Blob larger than about 10 MB can
+   fail to read in some browsers, and the sample pharmacy file is 10.5 MB unpacked. */
 async function demoFetch(u){
   if(typeof DecompressionStream==="function"){
     try{ const r=await fetch(u+".gz"); if(r.ok){ const buf=new Uint8Array(await r.arrayBuffer());
-      if(buf[0]===0x1f&&buf[1]===0x8b){ const s=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip")); return await new Response(s).blob(); }
-      return new Blob([buf]); } }catch(e){}
+      if(buf[0]===0x1f&&buf[1]===0x8b){ const s=new Response(buf).body.pipeThrough(new DecompressionStream("gzip")); return await new Response(s).arrayBuffer(); }
+      return buf.buffer; } }catch(e){console.warn('gzip sample not used',u,e);}
   }
-  const r=await fetch(u); if(!r.ok) throw new Error(u+" "+r.status); return await r.blob();
+  const r=await fetch(u); if(!r.ok) throw new Error(u.split('/').pop()+': the server answered '+r.status); return await r.arrayBuffer();
 }
+function _demoErr(e){return e?((e.name&&e.name!=='Error'?e.name+': ':'')+(e.message||String(e))):'unknown error'}
 async function runVwDemo(){
   const bar=document.createElement('div');
   bar.style.cssText='background:#fff6e5;border-bottom:1px solid #f0d49a;padding:9px 18px;font-size:13.5px;color:#5a4410;text-align:center';
   bar.innerHTML='<b>Live demo.</b> 33 months of simulated data from a fictional hospital (Jan 2024 – Sep 2026) are loaded in your browser — wards, an NCD clinic and a CTC/TB clinic. Nothing is saved or sent anywhere. <a href="../index.html#download" target="_top">Request the full version</a> to use VigiWard with your own data · <a href="#" onclick="go(\'guide\');return false">User Guide</a>';
   const nav=document.querySelector('.suite-nav');nav.parentNode.insertBefore(bar,nav.nextSibling);
+  /* v3.18: a line under the banner says what is loading and, if something fails, which file and why; it stays on screen */
+  const say=m=>{let s=document.getElementById('vw-demo-status');if(!s){s=document.createElement('div');s.id='vw-demo-status';s.style.cssText='margin-top:4px;font-size:12.5px';bar.appendChild(s);}s.textContent=m;};
+  const tick=()=>new Promise(r=>setTimeout(r,0));
   vwfPaint();go('hub');toast('Loading 3 years of sample data…');
+  let step='the list of sample files',loaded=false;const skipped=[];
   try{
     const base='../samples/vigiward/';const list=await (await fetch(base+'manifest.json')).json();
-    const get=async p=>{const n=list.find(x=>x.includes(p));return {n,buf:await (await demoFetch(base+n)).arrayBuffer()}};
+    const get=async p=>{const n=list.find(x=>x.includes(p));if(!n)throw new Error('no '+p+' file in the sample list');return {n,buf:await demoFetch(base+n)}};
     const realAnalyse=analyse;analyse=function(){};
     try{
+      step='the pharmacy file';say('Loading the sample hospital: pharmacy dispensing…');await tick();
       const ph=await get('Pharmacy');rowsFromFile(ph.buf,ph.n,rows=>processPharmacy(rows));
-      const lb=await get('Lab_Results');rowsFromFile(lb.buf,lb.n,rows=>processLab(rows));
-      const de=await get('Deaths');rowsFromFile(de.buf,de.n,rows=>processDeaths(rows));
+      for(const [p,label,fn] of [['Lab_Results','laboratory results',processLab],['Deaths','deaths register',processDeaths]]){
+        step='the '+label+' file';say('Loading the sample hospital: '+label+'…');await tick();
+        try{const f=await get(p);rowsFromFile(f.buf,f.n,rows=>fn(rows));}catch(e){console.error(e);skipped.push(label+' ('+_demoErr(e)+')');}
+      }
     }finally{analyse=realAnalyse}
-    analyse();
-    const rd=await get('Readings');CARDIO.ingestReadings({target:{files:[new File([rd.buf],rd.n,{type:'text/csv'})]}});
+    if(!(DB.pharmacy&&DB.pharmacy.length))throw new Error('no dispensing records were read');
+    step='the analysis';say('Looking for suspected reactions…');analyse();
+    try{const rd=await get('Readings');CARDIO.ingestReadings({target:{files:[new File([rd.buf],rd.n,{type:'text/csv'})]}});}catch(e){console.error(e);skipped.push('NCD readings ('+_demoErr(e)+')');}
     const t0=Date.now();while(!DB.signals.length&&Date.now()-t0<90000)await new Promise(r=>setTimeout(r,400));
+    loaded=true;step='the first page';
+    if(skipped.length){const m='Not loaded: '+skipped.join('; ')+'. The rest of the sample hospital is shown.';say(m);hubLog('Sample hospital. '+m);}else{const s=document.getElementById('vw-demo-status');if(s)s.remove();}
     {const want=new URLSearchParams(location.search).get('view');go(want&&document.getElementById('arm-'+want)?want:'overview');}toast(DB.signals.filter(x=>x.type!=='Premedication').length.toLocaleString()+' suspected reactions found in the sample data'+(DB.signals.some(x=>x.type==='Premedication')?' (and '+DB.signals.filter(x=>x.type==='Premedication').length+' premedication patterns)':''));
-  }catch(e){console.error(e);go('guide');toast('The sample data could not be loaded. The live demo works when opened from the website; check the internet connection and reload the page.')}
+  }catch(e){console.error(e);
+    const m=loaded?'The sample data loaded, but '+step+' could not be shown ('+_demoErr(e)+').':'The sample data could not be loaded: '+step+' failed ('+_demoErr(e)+').';
+    say(m+' Reload the page to try again.');try{hubLog(m)}catch(_){}
+    if(!loaded)try{go('guide')}catch(_){}
+    toast(m+(loaded?'':' The live demo works when opened from the website; check the internet connection and reload the page.'));
+    const t=document.getElementById('toast');if(t){clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),15000);}}
 }
 if(DEMO){if(new URLSearchParams(location.search).has("show"))vwfPaint();else runVwDemo();}else vwfStartup();
 
@@ -6828,7 +6887,7 @@ ESAFE.main(()=>save());
     for(var i=0;i<g.files.length;i++){
       var n=g.files[i], r=await fetch("../samples/"+S.cfg.sampleTool+"/"+n);
       if(!r.ok) throw new Error("The sample file "+n+" could not be read. Keep Odieman_Sample_Hospital.js beside the tool.");
-      var b=await r.blob(); out.push(new File([b],n,{type:"text/csv"}));
+      var b=await r.arrayBuffer(), f=new File([b],n,{type:"text/csv"}); f._buf=b; out.push(f); /* v3.18: read from memory, not back from the File */
     }
     return out;
   }
@@ -6992,7 +7051,7 @@ ESAFE.main(()=>save());
   /* detection runs on a timer after analyse(); count each finished run so a load resolves only when it is done */
   try{ var _rd=window.runDetection; if(typeof _rd==="function") window.runDetection=function(){ try{ return _rd.apply(this,arguments); } finally { W.detGen++; } }; }catch(e){}
   async function detect(){ var g=W.detGen; analyse(); await until(function(){return W.detGen>g;},120000); await wait(60); }
-  function readRows(file){ return file.arrayBuffer().then(function(buf){ return new Promise(function(res,rej){ try{ rowsFromFile(buf,file.name,function(rows){res(rows);}); }catch(e){rej(e);} }); }); }
+  function readRows(file){ return (file._buf?Promise.resolve(file._buf):file.arrayBuffer()).then(function(buf){ return new Promise(function(res,rej){ try{ rowsFromFile(buf,file.name,function(rows){res(rows);}); }catch(e){rej(e);} }); }); }
   function S0(){ return (DB.signals||[]).filter(function(x){return x.type!=="Premedication";}); }
   function md(id){ try{ return vmdCheck().find(function(x){return x.id===id;})||{}; }catch(e){ return {}; } }
   function RM(){ try{ return reportModel(); }catch(e){ return null; } }
@@ -7021,7 +7080,7 @@ ESAFE.main(()=>save());
   function lc1(t){ t=String(t||""); return /^[A-Z][a-z]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t; }
 
   ODM_SHOW.init({
-    tool:"vw", name:"VigiWard", version:"3.17", mark:"VW", sampleTool:"vigiward",
+    tool:"vw", name:"VigiWard", version:"3.18", mark:"VW", sampleTool:"vigiward",
     accent:"#0f766e", accent2:"#5eead4", soft:"rgba(20,184,166,.24)", soft2:"rgba(20,184,166,.08)",
     kicker:"Hospital pharmacovigilance",
     tagline:"Suspected drug reactions, found in the pharmacy's own dispensing data.",
@@ -7165,7 +7224,7 @@ ESAFE.main(()=>save());
           var ow=window.open, got=null; window.open=function(){ got=ow.apply(window,arguments); return got; };
           try{ tmdaYellowForm(); } finally { window.open=ow; closeTmda(); }
           if(!got) throw new Error("allow pop-ups to open the form"); return "Opened in a new tab, ready to print"; } },
-      { fmt:"XML", color:"#8250df", title:"ICH E2B(R2) case reports", std:"ICSR draft, serious and confirmed cases first; imports into VigiFlow",
+      { fmt:"XML", color:"#8250df", title:"ICH E2B(R2) case reports", std:"ICSR draft, serious and confirmed cases first; check each case, then import into VigiFlow",
         run:async function(){ downloadICSR(); } },
       { fmt:"CSV", color:"#1f6feb", title:"WHO VigiFlow worksheet", std:"One row per case with the E2B field numbers, for VigiFlow entry",
         run:async function(){ vigiflowWorksheet(); } },
@@ -7435,6 +7494,152 @@ ESAFE.main(()=>save());
    {k:["dextromethorphan"],cls:"Antitussive",adr:[["serotonin|agitat|confus","A","Serotonin syndrome with SSRIs, linezolid, tramadol"],["drowsi|dizz|"+INTOL,"A","Common, mild"]],risk:{child:"Avoid under 6 years"},labs:[]},
    {k:["oral rehydration","ringer","sodium chloride","dextrose","normal saline"],cls:"Fluid / electrolyte",adr:[["fluid|overload|oedema|heart failure|dyspn","A","Volume overload in cardiac or renal patients"],["hyperglyc|glucose","A","Dextrose"],["hypernat|hyponat|sodium","A","Inappropriate fluid choice"],[KHI,"A","Ringer's lactate contains potassium: caution in hyperkalaemia"]],risk:{renal:"Volume and potassium handling impaired",elderly:"Overload"},labs:["potassium","glucose","creatinine"]}
   ];
+
+</script>
+<script>
+/* ===== Odieman Focus (v1) =====
+   Calmer pages: long pages get a "Show" bar so the user opens only the sections they want, and the
+   guide opens with a one-screen Quick start. Display only: no data, calculation, saving or export
+   code is touched. Printing always shows every section. */
+(function(){
+  if(window.__ofx)return; window.__ofx=1;
+  var CFG={"name": "VigiWard", "accent": "#0f766e", "containers": ["section.arm.active"], "cardSel": ".card,.panel", "cardCls": "card", "sampleId": "g-sample", "what": "VigiWard looks through data your hospital already has (dispensing, laboratory results, deaths) and flags patients who may have had a bad reaction to a medicine, so the pharmacovigilance team can review them, grade them and report to TMDA. It also checks NCD prescribing and TB/HIV drug safety. It works offline and your data stays on this computer.", "steps": [{"t": "Look at an example first.", "d": "Open three years of simulated data from a fictional hospital.", "act": "sample", "label": "Try the sample hospital"}, {"t": "Put in your own data.", "d": "Drop in the pharmacy, lab and deaths files, or type a case in.", "go": "hub", "label": "Hub"}, {"t": "Check what the tool needs.", "d": "See the minimum data for a valid analysis.", "go": "mindata", "label": "Minimum data"}, {"t": "Read the picture.", "d": "The overview, then the few patients to watch today.", "go": "overview", "label": "Overview"}, {"t": "Review and report.", "d": "Confirm cases and prepare the TMDA / E2B outputs.", "go": "report", "label": "Report"}], "note": "Tip: on every page, click a section title (or a button in the “Show” bar) to open only what you want to see."};
+  var state={}; var busy=false, timer=null;
+  var css='\
+.ofx-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;margin:0 0 14px;padding:8px 10px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:13px}\
+.ofx-bar .ofx-lbl{font-weight:700;opacity:.75;margin-right:2px;padding-top:4px}\
+.ofx-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 280px;max-height:92px;overflow:auto}\
+.ofx-b{font:inherit;font-size:12.5px;padding:4px 10px;border:1px solid var(--line,#ccd);border-radius:999px;background:transparent;color:inherit;cursor:pointer;line-height:1.3}\
+.ofx-b:hover{border-color:var(--ofx-ac,currentColor)}\
+.ofx-b.on{background:var(--ofx-ac,#0f766e);border-color:var(--ofx-ac,#0f766e);color:#fff}\
+.ofx-b.act{font-weight:700}\
+.ofx-h{cursor:pointer;position:relative;padding-left:20px!important;user-select:none}\
+.ofx-h:before{content:"\\25B8";position:absolute;left:2px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.7;transition:transform .12s}\
+.ofx-open>.ofx-h:before{transform:translateY(-50%) rotate(90deg)}\
+.ofx-closed>*:not(.ofx-h){display:none!important}\
+.ofx-closed>.ofx-h{margin-bottom:0!important;border-bottom:0!important}\
+.ofx-qs{border-left:4px solid var(--ofx-ac,#0f766e)!important}\
+.ofx-qs p{margin:6px 0 10px;line-height:1.55}\
+.ofx-steps{margin:8px 0 4px;padding-left:22px;line-height:1.55}\
+.ofx-steps li{margin:6px 0}\
+.ofx-note{opacity:.8;font-size:13px;margin-top:8px}\
+.ofx-news{margin:0 0 14px;border:1px solid var(--line,#ccd);border-radius:10px;padding:8px 12px}\
+.ofx-news>summary{cursor:pointer;font-weight:700}\
+.ofx-news>.card,.ofx-news>.panel{margin-top:10px}\
+@media print{.ofx-bar,.ofx-qs{display:none!important}.ofx-news>*{display:block!important}}';
+  var st=document.createElement('style'); st.id='ofx-css'; st.textContent=css; document.head.appendChild(st);
+  document.documentElement.style.setProperty('--ofx-ac',CFG.accent);
+
+  function vis(e){return !!(e&&e.offsetParent!==null)}
+  function txt(e){return (e.textContent||'').replace(/\s+/g,' ').trim()}
+  function headOf(card){
+    var hd=card.querySelector('h2,h3,h4'); if(!hd)return null;
+    var h=hd; while(h.parentElement&&h.parentElement!==card)h=h.parentElement;
+    if(h.parentElement!==card)return null;
+    var idx=Array.prototype.indexOf.call(card.children,h); if(idx>1)return null;
+    return {h:h,title:txt(hd)};
+  }
+  function formFields(c){var n=0,f=c.querySelectorAll('input,select,textarea');for(var i=0;i<f.length;i++){var t=(f[i].type||'').toLowerCase();if(t!=='hidden'&&t!=='file'&&t!=='button'&&t!=='checkbox'&&t!=='radio')n++}return n}
+  function containers(){var out=[];CFG.containers.forEach(function(s){document.querySelectorAll(s).forEach(function(e){if(vis(e)&&out.indexOf(e)<0)out.push(e)})});return out}
+  function isGuide(c){var h=c.querySelector('h1,h2,h3');return !!(h&&/user guide/i.test(txt(h)))}
+
+  function groupNews(c){
+    if(c.querySelector('.ofx-news'))return;
+    var cards=[].filter.call(c.querySelectorAll(CFG.cardSel),function(e){var h=e.querySelector('h2,h3,h4');return h&&/^what.s new/i.test(txt(h))&&!e.querySelector(CFG.cardSel)});
+    if(!cards.length)return;
+    var d=document.createElement('details'); d.className='ofx-news';
+    d.innerHTML='<summary>Release notes &mdash; what\u2019s new in recent versions ('+cards.length+')</summary>';
+    cards[0].parentNode.insertBefore(d,cards[0]);
+    cards.forEach(function(e){d.appendChild(e)});
+  }
+  function quickStart(c){
+    if(c.querySelector('.ofx-qs'))return;
+    var cards=[].filter.call(c.querySelectorAll(CFG.cardSel),function(e){return !e.closest('.ofx-news')&&!e.querySelector(CFG.cardSel)&&headOf(e)});
+    var anchor=cards[0]; if(!anchor)return;
+    var q=document.createElement('div'); q.className=CFG.cardCls+' ofx-qs'; q.setAttribute('data-ofx-open','1');
+    var li=CFG.steps.map(function(s){
+      var b=s.go?'<button type="button" class="ofx-b act" data-ofx-go="'+s.go+'">'+s.label+'</button>':s.act?'<button type="button" class="ofx-b act" data-ofx-act="'+s.act+'">'+s.label+'</button>':'';
+      return '<li><b>'+s.t+'</b> '+s.d+(b?' '+b:'')+'</li>';}).join('');
+    q.innerHTML='<h3>Quick start (one minute)</h3><p>'+CFG.what+'</p><ol class="ofx-steps">'+li+'</ol><div class="ofx-note">'+CFG.note+'</div>';
+    anchor.parentNode.insertBefore(q,anchor);
+  }
+  function enhance(c){
+    if(isGuide(c)){groupNews(c);quickStart(c)}
+    else if(formFields(c)>=5||c.querySelectorAll('input[type=file]').length>=2){var ob=c.querySelector(':scope > .ofx-bar');if(ob)ob.remove();return}
+    var cards=[].filter.call(c.querySelectorAll(CFG.cardSel),function(e){
+      if(e.closest('.ofx-news')||e.querySelector(CFG.cardSel))return false;
+      var hh=headOf(e); if(!hh)return false;
+      return txt(e).length>90||e.querySelector('table,svg,canvas');
+    });
+    var oldBar=c.querySelector(':scope > .ofx-bar');
+    var sig=cards.map(function(e){return headOf(e).title}).join('|');
+    if(cards.length<4){if(oldBar)oldBar.remove();return}
+    if(!oldBar&&cards.length<8&&c.scrollHeight<1500)return;
+    if(oldBar&&oldBar.getAttribute('data-sig')===sig&&cards[0].classList.contains('ofx-h-done'))return;
+    if(oldBar)oldBar.remove();
+    var cid=c.id||'view', keys=[];
+    cards.forEach(function(card,i){
+      var hh=headOf(card), key=cid+'|'+hh.title; keys.push(key);
+      hh.h.classList.add('ofx-h'); hh.h.setAttribute('role','button'); hh.h.setAttribute('tabindex','0');
+      card.classList.add('ofx-h-done');
+      if(!(key in state))state[key]=(i===0||card.hasAttribute('data-ofx-open'));
+      setOpen(card,state[key]);
+      card._ofxKey=key;
+    });
+    var bar=document.createElement('div'); bar.className='ofx-bar'; bar.setAttribute('data-sig',sig);
+    var chips=cards.map(function(card,i){return '<button type="button" class="ofx-b" data-ofx-chip="'+i+'">'+headOf(card).title.replace(/^[0-9]+[\.\)]\s*/,'').replace(/</g,'&lt;').replace(/^(.{38}).{3,}$/,'$1\u2026')+'</button>'}).join('');
+    bar.innerHTML='<span class="ofx-lbl">Show:</span><span class="ofx-chips">'+chips+'</span><button type="button" class="ofx-b act" data-ofx-all="1">Show all</button><button type="button" class="ofx-b" data-ofx-all="0">Collapse all</button>';
+    var first=cards[0], top=first; while(top.parentElement&&top.parentElement!==c)top=top.parentElement;
+    c.insertBefore(bar,top);
+    bar._cards=cards; syncChips(bar);
+  }
+  function setOpen(card,open){
+    card.classList.toggle('ofx-open',!!open); card.classList.toggle('ofx-closed',!open);
+    var h=card.querySelector(':scope > .ofx-h'); if(h)h.setAttribute('aria-expanded',open?'true':'false');
+  }
+  function syncChips(bar){
+    var cs=bar.querySelectorAll('[data-ofx-chip]');
+    cs.forEach(function(b){var card=bar._cards[+b.getAttribute('data-ofx-chip')];b.classList.toggle('on',card.classList.contains('ofx-open'))});
+  }
+  function barOf(card){var c=card.parentElement;while(c&&!c.querySelector(':scope > .ofx-bar'))c=c.parentElement;return c?c.querySelector(':scope > .ofx-bar'):null}
+  function toggle(card,open){
+    var o=(open===undefined)?!card.classList.contains('ofx-open'):open;
+    state[card._ofxKey]=o; setOpen(card,o);
+    if(o){try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+    var b=barOf(card); if(b)syncChips(b);
+  }
+  document.addEventListener('click',function(ev){
+    var t=ev.target; if(!t.closest)return;
+    var g=t.closest('[data-ofx-go]'); if(g){try{go(g.getAttribute('data-ofx-go'));window.scrollTo(0,0)}catch(e){}return}
+    var a=t.closest('[data-ofx-act]'); if(a){var s=document.getElementById('odm-sample');if(s)s.click();else{var el=document.getElementById(CFG.sampleId);if(el)el.scrollIntoView({behavior:'smooth'})}return}
+    var ch=t.closest('[data-ofx-chip]'); if(ch){var bar=ch.closest('.ofx-bar'),i=+ch.getAttribute('data-ofx-chip');
+      bar._cards.forEach(function(c,j){toggle(c,j===i)}); var tgt=bar._cards[i]; try{tgt.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){} return}
+    var al=t.closest('[data-ofx-all]'); if(al){var bar2=al.closest('.ofx-bar'),on=al.getAttribute('data-ofx-all')==='1';bar2._cards.forEach(function(c){toggle(c,on)});return}
+    var h=t.closest('.ofx-h'); if(h&&!t.closest('button,a,input,select,textarea,label')){var card=h.parentElement;if(card&&card._ofxKey)toggle(card)}
+  });
+  document.addEventListener('keydown',function(ev){
+    if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('ofx-h')){ev.preventDefault();var card=ev.target.parentElement;if(card&&card._ofxKey)toggle(card)}
+  });
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('[data-scroll],[onclick*="getElementById"]'); if(!b)return;
+    var id=b.getAttribute('data-scroll'); if(!id){var m=/getElementById\(['"]([^'"]+)['"]\)/.exec(b.getAttribute('onclick')||'');id=m&&m[1]}
+    if(!id)return; var el=document.getElementById(id); if(el&&el._ofxKey&&el.classList.contains('ofx-closed'))toggle(el,true);
+  },true);
+  var wasClosed=[];
+  window.addEventListener('beforeprint',function(){wasClosed=[].slice.call(document.querySelectorAll('.ofx-closed'));wasClosed.forEach(function(c){setOpen(c,true)});document.querySelectorAll('details.ofx-news').forEach(function(d){d.open=true})});
+  window.addEventListener('afterprint',function(){wasClosed.forEach(function(c){setOpen(c,!!state[c._ofxKey])});wasClosed=[]});
+
+  function run(){
+    if(busy)return; busy=true;
+    try{obs.disconnect()}catch(e){}
+    try{containers().forEach(function(c){try{enhance(c)}catch(e){}})}catch(e){}
+    try{obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}catch(e){}
+    busy=false;
+  }
+  var obs=new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(run,220)});
+  run();
+  window.__ofxRun=run;
+})();
 
 </script>
 </body>

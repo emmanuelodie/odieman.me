@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#13737a"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<!-- Odieman PPS Pro v4.1 - DEMO VERSION. Runs on simulated sample data only.
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob: https://emmanuelodie.github.io; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#13737a"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<!-- Odieman PPS Pro v4.2 - DEMO VERSION. Runs on simulated sample data only.
      (c) 2024-2026 Emmanuel Thomas. All rights reserved.
      The full version is licensed to named holders only; copying or modifying this file is not permitted. -->
 <script>
@@ -376,7 +376,7 @@ html.odm-present #reportBody table{display:block;overflow-x:auto;max-width:100%}
 <body>
 <div class="app">
 <aside>
-  <div class="logo"><b>Odieman PPS Pro</b><span>Point Prevalence Survey · v4.1</span></div>
+  <div class="logo"><b>Odieman PPS Pro</b><span>Point Prevalence Survey · v4.2</span></div>
   <nav id="nav"></nav>
 </aside>
 <main>
@@ -598,7 +598,7 @@ Methenamine|J01XX05|Not classified|3||
 Meticillin|J01CF03|Access||4|t
 Mezlocillin|J01CA10|Watch||6|w
 Midecamycin|J01FA03|Watch|1.2|1|w
-Minocycline|J01AA08|Reserve|0.001|0.2|w
+Minocycline|J01AA08|Reserve|0.2|0.2|w
 Miocamycin|J01FA11|Watch|1.2||t
 Moxifloxacin|J01MA14|Watch|0.4|0.4|w
 Nafcillin|J01CF06|Access||3|w
@@ -4718,7 +4718,7 @@ function vGuide() {
    Hospitals (WHO/EMP/IAU/2018.01): Hospital, Ward, Patient, Indication and Antibiotic levels with WHO variable
    names and codes. Values PPS Pro does not collect are left blank; every value that had to be converted or
    guessed is listed on the Check sheet. Written here, offline, as an Excel workbook or as one CSV per level. */
-const PPS_VER = "4.1";
+const PPS_VER = "4.2";
 const WHO_WT = [
   ["AMW", "Adult medical ward"],
   ["ASW", "Adult surgical ward"],
@@ -10061,23 +10061,8 @@ window.ODMREF = (function () {
     paint();
   }
   async function check() {
-    if (new globalThis.URL(URL).origin !== location.origin) {
-      pending = null;
-      msg = {
-        kind: "info",
-        html:
-          tr("PPS Pro never goes to the internet by itself: the browser blocks it.") +
-          " " +
-          tr("Download the list file from this address, then open it here with Load update file:") +
-          ' <a href="' +
-          esc(URL) +
-          '" target="_blank" rel="noopener">' +
-          esc(URL) +
-          "</a>",
-      };
-      paint();
-      return;
-    }
+    /* v4.2: pressed by the user, so it asks the website also when the file is opened from the computer (the page's
+       Content-Security-Policy allows this one address); without internet the message below offers Load update file */
     msg = { kind: "busy", text: "Checking the Odieman website for a newer list…" };
     pending = null;
     paint();
@@ -10107,6 +10092,9 @@ window.ODMREF = (function () {
         html:
           "<b>Could not reach the Odieman website.</b> Check the internet connection and try again" +
           (A.demo ? "." : ", or load the update file from a flash drive (<i>Load update file</i>).") +
+          (A.demo
+            ? ""
+            : "<div>" + tr("Download the list file from this address, then open it here with Load update file:") + ' <a href="' + esc(URL) + '" target="_blank" rel="noopener">' + esc(URL) + "</a></div>") +
           '<div style="font-size:12px;opacity:.8;margin-top:4px">' +
           esc(e && e.name === "AbortError" ? "No answer within 20 seconds." : (e && e.message) || e) +
           "</div>",
@@ -25864,6 +25852,27 @@ Object.entries({
   if (!(k in SW)) SW[k] = v;
 });
 </script>
+<script>/* Kiswahili for the texts of v4.2 */
+Object.entries({
+  "New in v4.2": "Mapya katika v4.2",
+  "Two corrections to the counting.": "Marekebisho mawili ya uhesabuji.",
+  "A medicine whose code is not an antibiotic (an antifungal, antimalarial or TB medicine) stays out of the antibiotic shares, even when a file writes an AWaRe group beside it.":
+    "Dawa ambayo msimbo wake si wa antibiotiki (dawa ya fangasi, ya malaria au ya TB) haihesabiwi katika sehemu za antibiotiki, hata faili likiandika kundi la AWaRe kando yake.",
+  "Minocycline has the WHO defined daily dose of 0.2 g by mouth, so a usual dose is no longer flagged as unlikely.":
+    "Minocycline ina dozi ya kila siku ya WHO ya g 0.2 kwa mdomo, hivyo dozi ya kawaida haionyeshwi tena kuwa si ya kawaida.",
+  "Two corrections to the counting, fuller exports and updates.": "Marekebisho mawili ya uhesabuji, mafaili kamili zaidi na masasisho.",
+  "Stata and REDCap files keep every indication of a patient and every antimicrobial, not only the first indication and four antimicrobials. Download the REDCap data dictionary again.":
+    "Mafaili ya Stata na REDCap yanahifadhi kila sababu ya tiba ya mgonjwa na kila dawa ya vijiumbe, si sababu ya kwanza tu na dawa nne tu. Pakua tena kamusi ya data ya REDCap.",
+  "The Stata antimicrobials file has is_antibiotic: 1 when the row counts as an antibiotic, 0 for other medicines such as fluconazole or artesunate.":
+    "Faili la Stata la dawa lina is_antibiotic: 1 safu ikihesabiwa kama antibiotiki, 0 kwa dawa nyingine kama fluconazole au artesunate.",
+  "The WHO coded export writes the generic name of each antibiotic (AntibioticINNName_1) when it was not filled in.":
+    "Faili la WHO lenye misimbo linaandika jina la kawaida la kila antibiotiki (AntibioticINNName_1) pale ambapo halikujazwa.",
+  "Check for updates can reach the Odieman website when PPS Pro is opened from a file on the computer.":
+    "Kuangalia masasisho kunafikia tovuti ya Odieman hata PPS Pro ikifunguliwa kutoka faili kwenye kompyuta.",
+}).forEach(([k, v]) => {
+  if (!(k in SW)) SW[k] = v;
+});
+</script>
 <script>/* ============ v4.0 RX: a treatment line as it is written on the chart ============
    "Ceftriaxone 1g IV BD", "Benzylpenicillin 2MU IM 6hrly", "Amoxicillin 1x3", "Gentamicin 5mg/kg OD", "Metro 500mg TDS x 5/7".
    Returns dose and unit, times a day, route, and for a dose per kg the number to multiply. What is not written stays empty.
@@ -35161,12 +35170,11 @@ const AB_ATC = /^(J01|A07AA(?!02|03|07)|P01AB)/;
    it counts in no share and decides nothing about who is on an antibiotic; the form's own answer does. The page says so in one line (unknownT) */
 const unkRx = (a) =>
   !!a.name && !a.atc && !FORMULARY[a.name] && !a.one && !(a.two && a.two.length) && !["Access", "Watch", "Reserve", "Not recommended"].includes(a.aware);
-/* by its AWaRe group, else by its code; a combination the team named one product (decision 7) counts, as "not classified" */
+/* v4.2: by its code first, so an antifungal, antimalarial or TB medicine stays out even when a file wrote an AWaRe group beside it; without a code it counts; a combination the team named one product (decision 7) counts, as "not classified" */
 const isAB = (a) => {
   /* a row without a name is an open error, and no antibiotic yet: it counts in no share */
   if (!a.name && !a.atc) return false;
   if (unkRx(a)) return false;
-  if (["Access", "Watch", "Reserve", "Not recommended"].includes(a.aware)) return true;
   const f = FORMULARY[a.name],
     c = a.atc || (f ? fAtc(f, a.route || "P") || f.atc || "" : "");
   return c ? AB_ATC.test(c) : true;
@@ -46801,6 +46809,15 @@ const GUIDE = (() => {
     const grid = `<div class="gd-n">${NEW.map(([a, b, c, d]) => `<div><h4>${tr(a)}</h4><p>${tr(b)}</p><ul><li>${tr(c)}</li><li>${tr(d)}</li></ul></div>`).join("")}</div>`;
     return `<p>${tr("Press a name to open its place. Without a survey of your own, open the sample hospital first.")}</p><ul class="gd-w">${WAYS.map(([k, t, d]) => `<li><button type="button" class="st-link" data-gopen="${k}">${tr(t)}</button><span>${tr(d)}</span></li>`).join("")}</ul><p>${tr("Surveys made with earlier versions open as they are, and a restore point is kept before the change. Do not go back to an older version with the same data.")}</p>${more("Every change in v4.0, in full", grid + ul(FULL))}${more("Earlier versions", old)}`;
   };
+  /* v4.2: two corrections to the counting, fuller exports, and Check for updates that works from a file on the computer */
+  const NEW42 = [
+    "A medicine whose code is not an antibiotic (an antifungal, antimalarial or TB medicine) stays out of the antibiotic shares, even when a file writes an AWaRe group beside it.",
+    "Minocycline has the WHO defined daily dose of 0.2 g by mouth, so a usual dose is no longer flagged as unlikely.",
+    "Stata and REDCap files keep every indication of a patient and every antimicrobial, not only the first indication and four antimicrobials. Download the REDCap data dictionary again.",
+    "The Stata antimicrobials file has is_antibiotic: 1 when the row counts as an antibiotic, 0 for other medicines such as fluconazole or artesunate.",
+    "The WHO coded export writes the generic name of each antibiotic (AntibioticINNName_1) when it was not filled in.",
+    "Check for updates can reach the Odieman website when PPS Pro is opened from a file on the computer.",
+  ];
   /* v4.1: what changed after the review of v4.0 */
   const NEW41 = [
     "When the form says not on antibiotics but an antibiotic is recorded, that antibiotic counts in no share until it is corrected on the Cleaning desk.",
@@ -46853,6 +46870,7 @@ const GUIDE = (() => {
     ["g8", "Every page", "What each page is for, and what to press first.", every],
     ["g9", "Codes in the files", "The short codes in CSV, REDCap and Stata files.", codes],
     ["g10", "What this tool is, and is not", "Where the method comes from, and its limits.", () => ul(ISNOT)],
+    ["g14", "New in v4.2", "Two corrections to the counting, fuller exports and updates.", () => ul(NEW42)],
     ["g13", "New in v4.1", "Five changes after the review of v4.0.", () => ul(NEW41)],
     ["g12", "Known faults of v3.24", "Seven points: what goes wrong, what to do, and what v4.0 does.", faults],
     ["g11", "New in v4.0", "Twelve changes, each with its place, and the history of earlier versions.", news],
@@ -46860,7 +46878,7 @@ const GUIDE = (() => {
   function view() {
     const G = (UI.gd = UI.gd || { g1: 1 }),
       all = PARTS.every((p) => G[p[0]]);
-    return `<!--What's new in v4.1--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
+    return `<!--What's new in v4.2--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
   ${PARTS.map(([id, t, s, b], i) => `<details class="gd-s" id="${id}" ${G[id] ? "open" : ""}><summary><i>${i + 1}</i><b>${tr(t)}</b><span>${tr(s)}</span></summary><div class="gd-b">${b()}</div></details>`).join("")}</div>`;
   }
   document.addEventListener(
