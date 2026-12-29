@@ -39,7 +39,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / VigiWard</p>
 
   <section class="page-hero">
-    <span class="tag sans">v3.18 &middot; ~1.6 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v3.19 &middot; ~1.7 MB &middot; single file &middot; offline</span>
     <h1>VigiWard</h1>
     <p class="lede">Pharmacovigilance from ordinary pharmacy, laboratory and mortality data — finding the suspected adverse reactions nobody reported, ranking the patients most worth a chart review, and turning confirmed cases into TMDA reports. Named for where the gap is biggest: pharmacovigilance in the wards.</p>
     <div class="cta-row">
@@ -115,26 +115,42 @@
     </div>
   </section>
 
-  <section id="new318">
-    <h2>New in 3.18</h2>
-    <p class="section-note">December 2026. 3.18 also carries every 3.17 fix. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+  <section id="new319">
+    <h2>New in 3.19</h2>
+    <p class="section-note">December 2026. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
     <div class="module-row">
-      <h4>The live demo loads again</h4>
-      <p>The 33-month sample hospital opens in the browser again. If a file ever fails to load, the screen now names the file and the reason.</p>
+      <h4>Fewer routine signals</h4>
+      <p>A stomach protector after a painkiller, and a laxative after an opioid, are often prescribed together on purpose, so these patterns are now always Weak. They stay on the list. On the sample hospital, 178 of the 974 suspected reactions are now Moderate or Strong, down from 774.</p>
     </div>
     <div class="module-row">
-      <h4>Evidence must come after the medicine</h4>
-      <p>A lab result or a rescue medicine supports a suspected reaction only when it comes after the medicine started, within the time window. The sample hospital now gives 974 suspected reactions (1,049 signals with the premedication patterns), down from 995.</p>
+      <h4>Opens on the Watch-list</h4>
+      <p>Once data are in, VigiWard opens on the patients most likely to have had a reaction. The method panels and report downloads on the Overview are folded under one heading.</p>
     </div>
     <div class="module-row">
-      <h4>Cleaner reports</h4>
-      <p>Fasting blood glucose is read as glucose; the TMDA draft writes &ldquo;died&rdquo; only for a death inside the outcome window; the ICH E2B(R2) draft marks a case serious whenever a seriousness criterion is set. The built-in AWaRe list moves to WHO AWaRe 2025 in the next release; <i>Check for updates</i> applies it now.</p>
+      <h4>One drug list for all three tools</h4>
+      <p>WHO AWaRe 2025 &middot; Odieman list 2026.2 is now built in, the same as AMS Pro 5.13 and PPS Pro 4.3. Streptomycin and kanamycin are Watch, ceftazidime-avibactam is Reserve, and brand names such as Augmentin and Septrin are recognised. Cases a reviewer has confirmed, or marked serious, stay in the E2B(R2) and VigiFlow drafts.</p>
     </div>
   </section>
 
   <section id="earlier">
     <details class="history">
-      <summary>Earlier versions: what changed in 3.17 and before</summary>
+      <summary>Earlier versions: what changed in 3.18 and before</summary>
+    <section id="new318">
+      <h2>New in 3.18</h2>
+      <p class="section-note">December 2026. 3.18 also carries every 3.17 fix. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+      <div class="module-row">
+        <h4>The live demo loads again</h4>
+        <p>The 33-month sample hospital opens in the browser again. If a file ever fails to load, the screen now names the file and the reason.</p>
+      </div>
+      <div class="module-row">
+        <h4>Evidence must come after the medicine</h4>
+        <p>A lab result or a rescue medicine supports a suspected reaction only when it comes after the medicine started, within the time window. The sample hospital now gives 974 suspected reactions (1,049 signals with the premedication patterns), down from 995.</p>
+      </div>
+      <div class="module-row">
+        <h4>Cleaner reports</h4>
+        <p>Fasting blood glucose is read as glucose; the TMDA draft writes &ldquo;died&rdquo; only for a death inside the outcome window; the ICH E2B(R2) draft marks a case serious whenever a seriousness criterion is set. The built-in AWaRe list moved to WHO AWaRe 2025 in 3.19.</p>
+      </div>
+    </section>
     <section id="new317">
       <h2>New in 3.17</h2>
       <p class="section-note">December 2026. Corrections to the XML export, seriousness flags and spike alerts. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>

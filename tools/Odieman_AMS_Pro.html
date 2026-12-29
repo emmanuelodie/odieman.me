@@ -110,7 +110,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Odieman AMS Pro v5.12 (demo)</title>
+<title>Odieman AMS Pro v5.13 (demo)</title>
 <style>
 :root{
   --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --line:#2b3340;
@@ -426,7 +426,7 @@ html.odm-present #v-hub .panel table{display:block;overflow-x:auto;max-width:100
 <body>
 <header>
   <div class="logo">Odieman <b>AMS&nbsp;Pro</b></div>
-  <div class="tag">Offline Antimicrobial Stewardship Suite &mdash; Data Entry, Bulk Ingestion &amp; Reporting&nbsp;&middot;&nbsp;v5.12</div>
+  <div class="tag">Offline Antimicrobial Stewardship Suite &mdash; Data Entry, Bulk Ingestion &amp; Reporting&nbsp;&middot;&nbsp;v5.13</div>
   <div class="spacer"></div>
   <button id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation" title="Toggle navigation">&#9776;</button>
   <div id="backup-badge" class="bbadge" onclick="backupBadgeClick()" title="Backup status — click to manage">&#9211; No backup yet</div>
@@ -460,7 +460,6 @@ html.odm-present #v-hub .panel table{display:block;overflow-x:auto;max-width:100
   <div id="v-bugdrug" class="view"></div>
   <div id="v-spc" class="view"></div>
   <div id="v-its" class="view"></div>
-  <div id="v-impact" class="view"></div>
   <div id="v-csp" class="view"></div>
   <div id="v-wr" class="view"></div>
   <div id="v-inrud" class="view"></div>
@@ -24319,6 +24318,11 @@ const TZ_AWARE_TARGETS="Access more than 60%, Watch 28% or less, Reserve 12% or 
 /* v4.8: filled only by a reference-list update (Setup > Reference lists). AWARE_ROUTE holds WHO groups
    that differ by route (e.g. fosfomycin: oral Watch, injection Reserve); DDD_REFERS names the component
    a new combination's WHO DDD refers to (e.g. piperacillin in piperacillin + tazobactam). */
+/* v5.13: the one drug list of the three Odieman tools (PPS Pro, AMS Pro, VigiWard), carried inside each file. */
+const ODM_LIST_LABEL="WHO AWaRe 2025 · Odieman list 2026.2";
+/* Its names list ("aliases"), read before the item matcher. "imipenem" is left to the matcher, which already reads it
+   (alone, or with cilastatin) in the same WHO group. */
+const ODM_LIST_ALIASES={"amoxycillin": "amoxicillin", "gentamycin": "gentamicin", "cephalexin": "cefalexin", "cephazolin": "cefazolin", "cephradine": "cefradine", "cefuroxim": "cefuroxime", "chloramphenical": "chloramphenicol", "polymixin b": "polymyxin b", "rifampin": "rifampicin", "sulphamethoxazole": "sulfamethoxazole", "sulphadiazine": "sulfadiazine", "co-trimoxazole": "sulfamethoxazole + trimethoprim", "cotrimoxazole": "sulfamethoxazole + trimethoprim", "septrin": "sulfamethoxazole + trimethoprim", "bactrim": "sulfamethoxazole + trimethoprim", "augmentin": "amoxicillin + clavulanic acid", "co-amoxiclav": "amoxicillin + clavulanic acid", "amoxiclav": "amoxicillin + clavulanic acid", "ampiclox": "ampicillin + cloxacillin", "tazocin": "piperacillin + tazobactam", "pip-tazo": "piperacillin + tazobactam", "imipenem": "cilastatin + imipenem", "flagyl": "metronidazole", "x-pen": "benzylpenicillin", "crystalline penicillin": "benzylpenicillin", "penicillin g": "benzylpenicillin", "benzathine penicillin": "benzathine benzylpenicillin", "procaine penicillin": "procaine benzylpenicillin", "pen v": "phenoxymethylpenicillin", "penicillin v": "phenoxymethylpenicillin"};
 /* v5.12: built in from reference list 2026.2; an update file can still add to them. */
 const AWARE_ROUTE={"fosfomycin":{"O":"Watch","P":"Reserve"},"minocycline":{"O":"Watch","P":"Reserve"}};
 const DDD_REFERS=Object.assign({"amoxicillin + sulbactam":"amoxicillin","ampicillin + sulbactam":"ampicillin","avibactam + aztreonam":"aztreonam","avibactam + ceftazidime":"ceftazidime","ceftolozane + tazobactam":"ceftolozane","cilastatin + imipenem + relebactam":"imipenem","clavulanic acid + ticarcillin":"ticarcillin","meropenem + vaborbactam":"meropenem","piperacillin + tazobactam":"piperacillin"},{"ceftriaxone + sulbactam":"ceftriaxone"});
@@ -24331,7 +24335,17 @@ const INN_SPELLING_SYNONYMS={"amoxycillin":"amoxicillin","amoxiclav":"amoxicilli
 /* Pharmacy item masters often write penicillins "surname first" (e.g. "Penicillin, Phenoxy methyl (Pen V)",
    "Penicillin, benzyl (X-pen)") which the word matcher below cannot see as the INN — normalised here first.
    A slash between two drug words ("Gentamycin/Neomycin") is read as a combination. */
-function preNormItem(raw){ return raw
+/* v5.13: the list's names (Bactrim, Tazocin, Benzathine penicillin, Penicillin V …), and two antibiotic names joined by a
+   hyphen ("Ceftriaxone-Sulbactam", "Amoxicillin-Clavulanate") read as the combination, not as the first drug alone. */
+let _odmAliasRe=null, _odmInnFirst=null, _odmInnN=-1;
+function odmListAliases(raw){
+  if(!_odmAliasRe) _odmAliasRe=Object.keys(ODM_LIST_ALIASES).filter(k=>k!=="imipenem").sort((a,b)=>b.length-a.length)
+    .map(k=>[new RegExp("(^|[^a-z])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![a-z])","g"),ODM_LIST_ALIASES[k]]);
+  _odmAliasRe.forEach(([re,t])=>{ raw=raw.replace(re,(m,p)=>p+t); }); return raw; }
+function odmInnWord(w){ w=INN_SPELLING_SYNONYMS[w]||w; if(_odmInnN!==INN.length){ _odmInnFirst=new Set(INN.map(x=>x.split(" ")[0])); _odmInnN=INN.length; }
+  return INN_SET.has(w)||_odmInnFirst.has(w); }
+function odmHyphenCombos(raw){ return raw.replace(/\b([a-z]{4,})\s*-\s*([a-z]{4,})\b/g,(m,a,b)=>odmInnWord(a)&&odmInnWord(b)?a+" + "+b:m); }
+function preNormItem(raw){ raw=odmHyphenCombos(odmListAliases(raw)); return raw
   .replace(/penicillin,?\s*benzathine\s*benzyl(penicillin)?/g,"benzathine benzylpenicillin")
   .replace(/penicillin,?\s*procaine(\s*benzyl(penicillin)?)?/g,"procaine benzylpenicillin")
   .replace(/penicillin,?\s*benzyl\b/g,"benzylpenicillin").replace(/crystalline\s*penicillin|crystapen/g,"benzylpenicillin")
@@ -24425,7 +24439,7 @@ function xlDateH(v){ const s=(""+(v==null?"":v)).trim(); if(!s) return s;
   return s; }
 
 /* ============================= NAV ============================= */
-const VIEWS=[["guide","User Guide"],["mindata","Minimum Data"],["brief","Decision brief"],["setup","Setup"],["doseref","Dose Reference"],["entry","Data Entry"],["mentry","Manual entry (any form)"],["hub","Import Hub"],["patients","Patients"],["prescriptions","Prescriptions"],["antibiogram","Antibiogram"],["drvzones","Driver Zones"],["wrtrend","Resistance Trend"],["wins","What's Working"],["dash","Dashboard"],["opdipd","OPD vs Inpatients"],["timeout","Antibiotic Time-out"],["bugdrug","Bug–drug Check"],["its","Did It Work?"],["impact","Intervention Impact"],["csp","Ward AMS Projects"],["wr","AMS Ward Rounds"],["spc","Run Charts (SPC)"],["reports","Reports"],["indicators","Indicators"],["consumption","Consumption"],["economics","Cost & Impact"],["analytics","Analytics"],["discrep","Discrepancy"],["pdca","PDCA / 7 Wastes"],["inrud","WHO/INRUD Indicators"],["crf","CRF Forms"],["export","Export"]];
+const VIEWS=[["guide","User Guide"],["mindata","Minimum Data"],["brief","Decision brief"],["setup","Setup"],["doseref","Dose Reference"],["entry","Data Entry"],["mentry","Manual entry (any form)"],["hub","Import Hub"],["patients","Patients"],["prescriptions","Prescriptions"],["antibiogram","Antibiogram"],["drvzones","Driver Zones"],["wrtrend","Resistance Trend"],["wins","What's Working"],["dash","Dashboard"],["opdipd","OPD vs Inpatients"],["timeout","Antibiotic Time-out"],["bugdrug","Bug–drug Check"],["its","Did It Work?"],["csp","Ward AMS Projects"],["wr","AMS Ward Rounds"],["spc","Run Charts (SPC)"],["reports","Reports"],["indicators","Indicators"],["consumption","Consumption"],["economics","Cost & Impact"],["analytics","Analytics"],["discrep","Discrepancy"],["pdca","PDCA / 7 Wastes"],["inrud","WHO/INRUD Indicators"],["crf","CRF Forms"],["export","Export"]];
 /* ============================= SIDEBAR NAV GROUPS ============================= */
 /* Groups the flat VIEWS list into the left-sidebar sections, ordered roughly as a monthly AMS
    workflow: data in, then AMS operations/analysis, then reporting, then setup/reference at the
@@ -24434,7 +24448,7 @@ const VIEWS=[["guide","User Guide"],["mindata","Minimum Data"],["brief","Decisio
 const NAV_GROUPS=[
   {id:"start",label:"Getting Started",items:["guide","mindata"]},
   {id:"records",label:"Clinical Records",items:["patients","prescriptions","antibiogram"]},
-  {id:"ams",label:"AMS Operations",items:["dash","opdipd","csp","wr","timeout","bugdrug","consumption","economics","analytics","spc","its","impact","drvzones","wrtrend","wins","discrep","pdca"]},
+  {id:"ams",label:"AMS Operations",items:["dash","opdipd","csp","wr","timeout","bugdrug","consumption","economics","analytics","spc","its","drvzones","wrtrend","wins","discrep","pdca"]},
   {id:"reporting",label:"Reporting & Indicators",items:["reports","indicators","inrud","crf","export"]},
   {id:"setup",label:"Setup & Data",items:["setup","doseref","entry","mentry","hub"]}
 ];
@@ -24456,6 +24470,17 @@ function buildNav(){
   const activeKey=activeEntry?activeEntry[0]:"setup";
   const activeGroup=(NAV_GROUPS.find(g=>g.items.includes(activeKey))||{}).id;
   const vis=k=>viewHas(k)||k===activeKey;
+  /* v5.13: modules outside the current menu are listed once, folded, under "More" */
+  const more=NAV_GROUPS.reduce((a,g)=>a.concat(g.items),[]).filter(k=>!vis(k)&&VIEWS.some(x=>x[0]===k));
+  const moreOpen=collapsed.includes("more:open");
+  const moreHTML=more.length?`<div class="navgroup${moreOpen?"":" collapsed"}" data-group="more">
+      <button type="button" class="navgroup-h" onclick="toggleNavGroup('more')" aria-expanded="${moreOpen?"true":"false"}">
+        <span>More (${more.length})</span><span class="navgroup-arrow">${moreOpen?"&#9662;":"&#9656;"}</span>
+      </button>
+      <div class="navgroup-items">
+        ${more.map(k=>`<button id="nav-${k}" onclick="go('${k}')">${labelOf[k]||k}${navBadge(k)}</button>`).join("")}
+      </div>
+    </div>`:"";
   sb.innerHTML=viewBar()+NAV_GROUPS.filter(g=>g.items.some(vis)).map(g=>{
     const isCollapsed = collapsed.includes(g.id) && g.id!==activeGroup;
     return `<div class="navgroup${isCollapsed?" collapsed":""}" data-group="${g.id}">
@@ -24466,10 +24491,11 @@ function buildNav(){
         ${g.items.filter(vis).map(k=>`<button id="nav-${k}" class="${k===activeKey?"on":""}" onclick="go('${k}')">${labelOf[k]||k}${navBadge(k)}</button>`).join("")}
       </div>
     </div>`;
-  }).join("");
+  }).join("")+moreHTML;
 }
 function toggleNavGroup(gid){
   let collapsed=[]; try{ collapsed=JSON.parse(localStorage.getItem("odiemanpro_nav_collapsed")||"[]"); }catch(e){}
+  if(gid==="more") gid="more:open"; /* "More" starts folded: the stored mark means open */
   const i=collapsed.indexOf(gid);
   if(i>=0) collapsed.splice(i,1); else collapsed.push(gid);
   try{ localStorage.setItem("odiemanpro_nav_collapsed",JSON.stringify(collapsed)); }catch(e){}
@@ -24482,9 +24508,10 @@ function toggleSidebar(){
 }
 let currentView="setup";
 function go(k){
+  if(k==="impact"){ window._dwMore=true; k="its"; } /* v5.13: Intervention Impact is folded into Did It Work? */
   currentView=k;
   VIEWS.forEach(([kk])=>{ $("#v-"+kk).classList.toggle("on",kk===k); const nb=$("#nav-"+kk); if(nb)nb.classList.toggle("on",kk===k); });
-  if(!$("#nav-"+k)&&$("#sidebar")&&typeof viewHas==="function") buildNav();
+  if((!$("#nav-"+k)||$("#nav-"+k).closest('[data-group="more"]'))&&$("#sidebar")&&typeof viewHas==="function") buildNav(); /* v5.13: a module opened from More shows in its own group */
   if(k==="guide")renderGuide();
   if(k==="mindata")renderMinData();
   if(k==="brief")renderBrief();
@@ -24492,7 +24519,6 @@ function go(k){
   if(k==="timeout")renderTimeout();
   if(k==="bugdrug")renderBugDrug();
   if(k==="spc")renderSpc();
-  if(k==="impact")renderImpact();
   if(k==="its")renderIts();
   if(k==="csp")renderCsp();
   if(k==="wr")renderWr();
@@ -25051,7 +25077,7 @@ const WHO_DDD={
    ampicillin + cloxacillin (Ampiclox) and amoxicillin + cloxacillin 4 UD of 250+250 mg = 2 g; ceftriaxone + sulbactam
    2 g, referring to ceftriaxone (J01DD63). */
 Object.assign(WHO_DDD,{
-  "amoxicillin + sulbactam":{O:1.5,P:3},"ampicillin + sulbactam":{P:6},"arbekacin":{P:0.2},"aspoxicillin":{P:4},"avibactam + aztreonam":{P:6},
+  "amoxicillin + sulbactam":{O:1.5,P:3},"ampicillin + sulbactam":{P:6},"dalfopristin + quinupristin":{P:1.5},"arbekacin":{P:0.2},"aspoxicillin":{P:4},"avibactam + aztreonam":{P:6},
   "avibactam + ceftazidime":{P:6},"azidocillin":{O:1.5},"azlocillin":{P:12},"aztreonam":{P:4},"bacampicillin":{O:1.2},"bekanamycin":{P:0.6},
   "benzathine phenoxymethylpenicillin":{O:2},"biapenem":{P:1.2},"brodimoprim":{O:0.2},"capreomycin":{P:1},"carbenicillin":{P:12},"carindacillin":{O:4},
   "carumonam":{P:2},"cefaclor":{O:1},"cefadroxil":{O:2},"cefaloridine":{P:3},"cefalotin":{P:4},"cefamandole":{P:6},"cefapirin":{P:4},"cefatrizine":{O:1},
@@ -25105,7 +25131,8 @@ function dddRoute(t){
   return null;
 }
 function namedStrengthMg(item,name){
-  const s=(""+(item||"")).toLowerCase().replace(/(\d),(\d)/g,"$1$2");
+  /* v5.13: "Amoxicillin-Clavulanate 625mg" or "Amoxicillin/Clavulanate 625mg" is a combination's total, not 625 mg of amoxicillin */
+  const s=odmHyphenCombos((""+(item||"")).toLowerCase().replace(/(\d),(\d)/g,"$1$2")).replace(/([a-z]{4,})\s*\/\s*([a-z]{4,})/g,"$1 + $2");
   const n=name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   let m=s.match(new RegExp(n+"[^0-9+]{0,28}(\\d+(?:\\.\\d+)?)\\s*(mg|gm|g|grams?)\\b"));
   if(!m) m=s.match(new RegExp("(\\d+(?:\\.\\d+)?)\\s*(mg|gm|g|grams?)\\b[^a-z+]{0,16}"+n));
@@ -26540,7 +26567,7 @@ function saveReportNotes(v){ DB.reportNotes=v; save(); }
 const WHO_ACCESS_TARGET_PCT=70;
 const WHO_ACCESS_TARGET_CITATION="UN General Assembly 2024 Political Declaration on AMR — \u226570% Access-group antibiotic use by 2030 (supersedes the earlier \u226560% Muscat Manifesto/GPW13 target)";
 const INDICATOR_META={
-  "AMR-1":{framework:"Tanzania MOH GHS-CQI · WHO AWaRe 2023",citation:"Tanzania National AMS Programme guidance; WHO AWaRe antibiotic classification 2023 (2025 update available); Tanzania STG/NEMLIT 2021 (6th Edition)",targetPct:80,compiledBy:"AMS Lead / Pharmacist",note:"Auto-filled with a PROXY: the share of dispensing lines whose quantity exactly equals the Dose Reference adult regimen (units per dose × frequency × days). It does not assess drug choice, indication, or weight-based paediatric dosing. Review a sample of records against the STG before reporting this as guideline adherence. Treatment rules are from the 2021 edition; review against the 7th edition (2026) is pending."},
+  "AMR-1":{framework:"Tanzania MOH GHS-CQI · WHO AWaRe 2025",citation:"Tanzania National AMS Programme guidance; WHO AWaRe antibiotic classification 2025 (Odieman list 2026.2); Tanzania STG/NEMLIT 2021 (6th Edition)",targetPct:80,compiledBy:"AMS Lead / Pharmacist",note:"Auto-filled with a PROXY: the share of dispensing lines whose quantity exactly equals the Dose Reference adult regimen (units per dose × frequency × days). It does not assess drug choice, indication, or weight-based paediatric dosing. Review a sample of records against the STG before reporting this as guideline adherence. Treatment rules are from the 2021 edition; review against the 7th edition (2026) is pending."},
   "AMR-2":{framework:"Tanzania MOH GHS-CQI",citation:"Tanzania National AMS Programme guidance; laboratory turnaround-time (TAT) monitoring practice",targetPct:null,compiledBy:"Laboratory Focal Person",note:"Populates from a structured lab surveillance import/entry with a TAT-met flag, or a raw TAT timestamp log (Sample Collected / Result Submitted vs TAT target)."},
   "AMR-3":{framework:"Tanzania MOH GHS-CQI",citation:"Tanzania National AMS Programme guidance; culture-before-therapy stewardship practice",targetPct:80,compiledBy:"AMS Lead / Laboratory Focal Person",note:"Populates from a structured lab surveillance import/entry with an AST-documented flag for Watch/Reserve prescriptions."},
   "AMR-4":{framework:"Tanzania MOH GHS-CQI · WHO GLASS-AMR",citation:"WHO Global Antimicrobial Resistance and Use Surveillance System (GLASS)",targetPct:null,compiledBy:"Laboratory Focal Person / IPC Focal Person",note:"An absolute monthly count of laboratory-confirmed AMR cases, not a percentage — tracked for trend, not against a fixed target."},
@@ -27189,10 +27216,16 @@ function patientRegistry(){
    than 30 isolates is flagged rather than hidden, since CLSI M39 treats small cells as
    statistically unreliable, not as "no data". %Susceptible = S / (S+I+R) — Intermediate and
    Resistant both count against the rate, which is the standard cumulative-antibiogram convention. */
+/* v5.13: the antibiogram period is counted back from the latest result (not from today), and the screen and
+   the printed A4 antibiogram use the same period: first isolate per patient per organism IN that period (CLSI M39). */
+function abgCutoff(period){ const p=period||window._abgPeriod||"all"; if(p==="all"||!(+p>0)) return null;
+  const last=(DB.isolates||[]).map(x=>String(x.date||"")).filter(d=>/^\d{4}-\d{2}-\d{2}/.test(d)).sort().pop(); if(!last) return null;
+  const d=new Date(last.slice(0,10)+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()-(+p)+1); return d.toISOString().slice(0,10); }
 function compileAntibiogram(){
-  const periodDays=window._abgPeriod||"all";
   const specFilter=window._abgSpecFilter||"";
-  const cutoff = periodDays==="all"? null : (()=>{ const d=new Date(); d.setDate(d.getDate()-Number(periodDays)); return d.toISOString().slice(0,10); })();
+  const cutoff=abgCutoff();
+  /* v5.13: the printed antibiogram's CLSI rules (intrinsic resistance, pairs not reported), shared with the screen */
+  const RU=window.ABG_RULES||null;
   let isolates=DB.isolates.filter(iso=>iso.organism && iso.results && Object.keys(iso.results).length);
   if(cutoff) isolates=isolates.filter(iso=>iso.date && iso.date>=cutoff);
   if(specFilter) isolates=isolates.filter(iso=>(iso.specimenType||"")===specFilter);
@@ -27210,28 +27243,29 @@ function compileAntibiogram(){
   const organisms=Object.keys(orgLabel).sort((a,b)=>orgLabel[a].localeCompare(orgLabel[b])).map(k=>orgLabel[k]);
   const drugSet=new Set(); dedup.forEach(iso=>Object.keys(iso.results).forEach(d=>drugSet.add(d)));
   const drugs=[...drugSet].sort();
-  const matrix={};
+  const matrix={}, orgN={};
   organisms.forEach(org=>{
     matrix[org]={};
-    const orgKey=normH(org);
+    const orgKey=normH(org), L=dedup.filter(iso=>normH(iso.organism)===orgKey); orgN[org]=L.length;
+    const urine=/urine/i.test(specFilter)||L.every(iso=>/urine/i.test(iso.specimenType||""));
     drugs.forEach(drug=>{
       let S=0,I=0,R=0;
-      dedup.filter(iso=>normH(iso.organism)===orgKey && iso.results[drug]).forEach(iso=>{
-        const r=iso.results[drug]; if(r==="S")S++; else if(r==="I")I++; else if(r==="R")R++;
-      });
+      L.forEach(iso=>{ const r=iso.results[drug]; if(r==="S")S++; else if(r==="I")I++; else if(r==="R")R++; });
       const n=S+I+R;
-      matrix[org][drug]= n? {n,pctS:+((S/n)*100).toFixed(0), lowN:n<30} : null;
+      /* the same order as the print: resistant by nature first, then pairs not reported, then the percentage */
+      if(RU&&RU.intrinsic(org,drug)){ matrix[org][drug]={k:"intr",n,pctS:null,lowN:false}; return; }
+      if(RU&&RU.unreportable(org,drug,{urineOnly:urine})){ matrix[org][drug]={k:"na",n,pctS:null,lowN:false}; return; }
+      /* %S = S/(S+I+R); fewer than 30 isolates TESTED with this antibiotic is flagged (CLSI M39) */
+      matrix[org][drug]= n? {k:n<30?"low":"ok",n,s:S,pctS:Math.round(100*S/n),lowN:n<30} : null;
     });
   });
-  // Empirical coverage: overall %S per drug across ALL tested organisms in scope, cross-referenced
-  // against drugs actually being prescribed (Consumption/pharmacyTx) — a facility-wide adequacy
-  // signal, not an indication-specific one (that would need diagnosis-to-organism linkage this
-  // tool doesn't have).
+  // Empirical coverage: overall %S per drug across the reported organism–drug cells in scope (intrinsic and
+  // not-reported pairs left out, as on the print), cross-referenced against drugs actually being prescribed —
+  // a facility-wide adequacy signal, not an indication-specific one.
   const drugOverall={};
-  drugs.forEach(drug=>{
-    let S=0,I=0,R=0;
-    dedup.filter(iso=>iso.results[drug]).forEach(iso=>{ const r=iso.results[drug]; if(r==="S")S++; else if(r==="I")I++; else if(r==="R")R++; });
-    const n=S+I+R; drugOverall[drug]= n? {n,pctS:+((S/n)*100).toFixed(0)} : null;
+  drugs.forEach(drug=>{ let S=0,n=0;
+    organisms.forEach(org=>{ const c=matrix[org][drug]; if(c&&c.pctS!=null){ S+=c.s; n+=c.n; } });
+    drugOverall[drug]= n? {n,pctS:Math.round(100*S/n)} : null;
   });
   const specimenTypes=[...new Set(DB.isolates.map(iso=>iso.specimenType).filter(Boolean))].sort();
   const empiricalDrugs=[...new Set(scopedPharmacyTx().filter(t=>t.drugMatched).map(t=>t.drugMatched))];
@@ -27239,7 +27273,9 @@ function compileAntibiogram(){
     const match=Object.keys(drugOverall).find(k=>normH(k)===normH(d));
     return {drug:d, coverage: match?drugOverall[match]:null};
   }).filter(x=>x.coverage).sort((a,b)=>a.coverage.pctS-b.coverage.pctS);
-  DB.antibiogram={organisms,drugs,matrix,specimenTypes,empiricalReview,isolateCount:dedup.length,totalIsolates:DB.isolates.length,blankIdKept};
+  const dts=dedup.map(iso=>String(iso.date||"")).filter(Boolean).sort();
+  DB.antibiogram={organisms,drugs,matrix,orgN,specimenTypes,empiricalReview,isolateCount:dedup.length,totalIsolates:DB.isolates.length,inScope:isolates.length,blankIdKept,
+    cutoff,from:dts[0]||"",to:dts[dts.length-1]||"",rules:!!RU};
 }
 function abgSetPeriod(v){ window._abgPeriod=v; renderAntibiogram(); }
 function abgSetSpec(v){ window._abgSpecFilter=v; renderAntibiogram(); }
@@ -27250,45 +27286,47 @@ function renderAntibiogram(){
     $("#v-antibiogram").innerHTML=`
     <div class="panel">
       <h2>Local antibiogram</h2>
-      <div class="sub">% Susceptible by organism &times; antibiotic, per CLSI M39 (5th Edition) — the current guideline for cumulative antimicrobial susceptibility data. Minimum 30 isolates per cell recommended for statistical reliability.</div>
+      <div class="sub">% Susceptible by organism &times; antibiotic, per CLSI M39 (5th Edition) — the current guideline for cumulative antimicrobial susceptibility data. A percentage needs at least 30 isolates tested with that antibiotic.</div>
       <div class="notice warn" style="margin-top:12px">No culture &amp; sensitivity isolates recorded yet. Add them on Data Entry &rarr; Culture &amp; sensitivity — this needs organism-level AST results, which dispensing and admission data structurally cannot supply.</div>
     </div>`;
     return;
   }
+  const per=window._abgPeriod||"all";
+  const opt=(v,l)=>`<option value="${v}" ${per===v?"selected":""}>${l}</option>`;
   $("#v-antibiogram").innerHTML=`
   <div class="panel">
     <h2>Local antibiogram</h2>
-    <div class="sub">% Susceptible (S) by organism &times; antibiotic &mdash; per CLSI M39 (5th Edition). First isolate per patient per organism only (${ab.isolateCount} of ${ab.totalIsolates} isolate(s) in scope, after dedup); cells built from fewer than 30 isolates are flagged, not hidden.${ab.blankIdKept?` ${ab.blankIdKept} isolate(s) had no patient ID, so each was kept as its own row (deduplication unverified).`:""}</div>
+    <div class="sub">% Susceptible (S) by organism &times; antibiotic &mdash; per CLSI M39 (5th Edition), with the same rules as the printed A4 antibiogram. First isolate per patient per organism in the period only (${ab.isolateCount} first isolates of ${ab.inScope} result(s) in the period${ab.from?`, ${esc(ab.from.slice(0,10))} to ${esc(ab.to.slice(0,10))}`:""}). A percentage needs at least 30 isolates <i>tested</i> with that antibiotic: cells with fewer are greyed and marked &#9888;, and organisms with fewer than 30 first isolates are greyed. <b>R*</b> = resistant by nature (never calculated); a dot = not reported for that organism or specimen under CLSI rules.${ab.blankIdKept?` ${ab.blankIdKept} isolate(s) had no patient ID, so each was kept as its own row (deduplication unverified).`:""}</div>
     <div class="row" style="gap:10px;margin-top:10px">
-      <button class="btn" onclick="abgPrintA4()" title="One A4 page for the wards and a pocket card: CLSI M39 first-isolate rule, 30-isolate minimum, intrinsic resistance and unreportable pairs suppressed">&#128424; Print antibiogram (A4)</button>
+      <button class="btn" onclick="abgPrintA4()" title="One A4 page for the wards and a pocket card, for the period and specimen chosen here: CLSI M39 first-isolate rule, 30-isolate minimum, intrinsic resistance and unreportable pairs suppressed">&#128424; Print antibiogram (A4)</button>
       <select onchange="abgSetPeriod(this.value)">
-        <option value="all" ${!window._abgPeriod||window._abgPeriod==='all'?'selected':''}>All time</option>
-        <option value="365" ${window._abgPeriod==='365'?'selected':''}>Last 365 d</option>
-        <option value="180" ${window._abgPeriod==='180'?'selected':''}>Last 180 d</option>
-        <option value="90" ${window._abgPeriod==='90'?'selected':''}>Last 90 d</option>
+        ${opt("all","All results")}${opt("365","Latest 12 months")}${opt("180","Latest 6 months")}${opt("90","Latest 3 months")}
       </select>
       <select onchange="abgSetSpec(this.value)">
         <option value="">All specimens</option>
         ${ab.specimenTypes.map(s=>`<option value="${esc(s)}" ${window._abgSpecFilter===s?'selected':''}>${esc(s)}</option>`).join("")}
       </select>
     </div>
+    ${per!=="all"?`<div class="hint" style="margin-top:6px">The period is counted back from the latest result in the data${ab.cutoff?` (from ${esc(ab.cutoff)})`:""}, not from today.</div>`:""}
   </div>
   <div class="panel">
-    <div class="tablewrap"><table class="abg"><thead><tr><th>Organism (n)</th>${ab.drugs.map(d=>`<th>${esc(d)}</th>`).join("")}</tr></thead><tbody>
+    <div class="tablewrap"><table class="abg"><thead><tr><th>Organism (first isolates)</th>${ab.drugs.map(d=>`<th>${esc(d)}</th>`).join("")}</tr></thead><tbody>
       ${ab.organisms.map(org=>{
-        const n=ab.drugs.reduce((mx,d)=>Math.max(mx,(ab.matrix[org][d]||{}).n||0),0);
-        return `<tr><td><b>${esc(org)}</b></td>${ab.drugs.map(d=>{ const c=ab.matrix[org][d];
+        const n=ab.orgN[org]||0, few=n<30;
+        return `<tr style="${few?'opacity:.6':''}"><td><b>${esc(org)}</b> <span class="hint">(${n})</span>${few?'<div class="hint" style="margin:0">fewer than 30: not for treatment decisions</div>':''}</td>${ab.drugs.map(d=>{ const c=ab.matrix[org][d];
           if(!c) return `<td class="muted">—</td>`;
+          if(c.k==="intr") return `<td title="Resistant by nature (intrinsic): not calculated" style="color:var(--muted)"><b>R*</b></td>`;
+          if(c.k==="na") return `<td class="muted" title="Not reported for this organism or specimen (CLSI reporting rules)">&middot;</td>`;
           const color=c.pctS>=80?"var(--access)":c.pctS>=60?"var(--watch)":"var(--reserve)";
-          return `<td style="${c.lowN?'opacity:.55':''}" title="${c.n} isolate(s)${c.lowN?' — below CLSI M39 30-isolate minimum, interpret with caution':''}"><b style="color:${color}">${c.pctS}%</b><div class="hint" style="margin:0">n=${c.n}${c.lowN?' \u26a0':''}</div></td>`;
+          return `<td style="${c.lowN?'opacity:.55':''}" title="${c.n} isolate(s) tested${c.lowN?' — below the CLSI M39 minimum of 30, interpret with caution':''}"><b style="color:${color}">${c.pctS}%</b><div class="hint" style="margin:0">n=${c.n}${c.lowN?' \u26a0':''}</div></td>`;
         }).join("")}</tr>`;
       }).join("")}
     </tbody></table></div>
   </div>
   ${ab.empiricalReview.length?`<div class="panel">
     <h2>Empirical therapy review</h2>
-    <div class="sub">Currently-prescribed antibiotics cross-referenced against their overall susceptibility across all tested organisms in scope (not indication-specific — that would need diagnosis-to-organism linkage this tool doesn't capture). Flagged when overall %S &lt; 80%.</div>
-    <div class="tablewrap"><table><thead><tr><th>Antibiotic (in use)</th><th>Overall %S (all organisms)</th><th>n</th><th>Flag</th></tr></thead><tbody>
+    <div class="sub">Currently-prescribed antibiotics cross-referenced against their overall susceptibility across the organisms tested in scope (intrinsic-resistance and not-reported pairs left out, as on the print; not indication-specific — that would need diagnosis-to-organism linkage this tool doesn't capture). Flagged when overall %S &lt; 80%.</div>
+    <div class="tablewrap"><table><thead><tr><th>Antibiotic (in use)</th><th>Overall %S (organisms tested)</th><th>n</th><th>Flag</th></tr></thead><tbody>
       ${ab.empiricalReview.map(x=>`<tr><td>${esc(x.drug)}</td><td>${x.coverage.pctS}%</td><td>${x.coverage.n}</td><td>${x.coverage.pctS<80?'<span class="pill bad">Review — coverage &lt;80%</span>':'<span class="pill good">Adequate</span>'}</td></tr>`).join("")}
     </tbody></table></div>
   </div>`:""}`;
@@ -27604,17 +27642,21 @@ const ITS=(function(){
     /* "nwmax" (automatic choice when autocorrelation is found): Newey-West, but never smaller than the
        ordinary standard error of the same estimate — Newey-West understates uncertainty in short
        series, and a stewardship verdict should not rest on that. "nw" / "ols" are the plain methods. */
-    const method=opts.se==="ols"?"ols":opts.se==="nw"?"nw":(autocorr?"nwmax":"ols");
+    /* v5.13: "dw" = the Did It Work? rule (Newey-West with 1 lag, never smaller than OLS), the default */
+    const nwLagUse=opts.se==="dw"?1:nwLag, covNWUse=opts.se==="dw"?nwCov(X,o.e,o.XtXi,1):covNW;
+    const method=opts.se==="ols"?"ols":opts.se==="nw"?"nw":opts.se==="dw"?"nwmax":(autocorr?"nwmax":"ols");
     const df=o.df, tc=tInv(0.975,df);
     const lc=(c,VV)=>{ const est=c.reduce((s,v,i)=>s+v*o.b[i],0); let vv=0; for(let i=0;i<c.length;i++) for(let j=0;j<c.length;j++) vv+=c[i]*c[j]*VV[i][j];
       const se=Math.sqrt(Math.max(0,vv)), t=se>0?est/se:(est?Infinity:0); return {est,se,t,p:se>0?tP2(t,df):(est?0:1),lo:est-tc*se,hi:est+tc*se}; };
-    /* lincom(c) uses the method in force; lincom(c, "alt") the comparison method (OLS for any
+    /* v5.13: opts.se "dw" (the default on Did It Work?'s folded section) uses Newey-West with 1 lag and the
+       "nwmax" floor, which is exactly the Did It Work? engine (ITSX with lag 1, standard error never below OLS).
+       lincom(c) uses the method in force; lincom(c, "alt") the comparison method (OLS for any
        Newey-West choice, plain Newey-West for OLS); lincom(c, matrix) a given covariance matrix. */
     const lincom=(c,VV)=>{ if(Array.isArray(VV)) return lc(c,VV);
       const m=VV==="alt"?(method==="ols"?"nw":"ols"):method;
-      if(m==="ols") return lc(c,o.covOLS); if(m==="nw") return lc(c,covNW);
-      const a=lc(c,o.covOLS), b=lc(c,covNW); return b.se>=a.se?b:a; };
-    const V=method==="ols"?o.covOLS:covNW;
+      if(m==="ols") return lc(c,o.covOLS); if(m==="nw") return lc(c,covNWUse);
+      const a=lc(c,o.covOLS), b=lc(c,covNWUse); return b.se>=a.se?b:a; };
+    const V=method==="ols"?o.covOLS:covNWUse;
     const unit=i=>{ const c=Array(k).fill(0); c[i]=1; return c; };
     const names=["Starting level","Trend before (per month)","Change in level","Change in trend (per month)"].concat(season?["Season (sine)","Season (cosine)"]:[]);
     const coefs=names.map((nm,i)=>Object.assign({name:nm},lincom(unit(i))));
@@ -27623,7 +27665,7 @@ const ITS=(function(){
     /* effect of the intervention s months after the after-period starts = b2 + b3*s */
     const effectAt=s=>lincom([0,0,1,s].concat(season?[0,0]:[]));
     const predict=(p,withIntervention)=>{ const r=row(withIntervention?p:Object.assign({},p,{after:0,since:0}),season); return r.reduce((s,v,i)=>s+v*o.b[i],0); };
-    return {ok:true,n,k,df,season,method,nwLag,tcrit:tc,b:o.b,cov:V,covOLS:o.covOLS,covNW,coefs,coefsAlt,postSlope,effectAt,lincom,predict,
+    return {ok:true,n,k,df,season,method,nwLag:nwLagUse,tcrit:tc,b:o.b,cov:V,covOLS:o.covOLS,covNW:covNWUse,coefs,coefsAlt,postSlope,effectAt,lincom,predict,
       fitted:o.fitted,resid:o.e,r2:o.r2,adjR2:o.adjR2,dw,rho1,bg:tests,autocorr}; }
   /* ---------- proportions (patients are independent units) ----------
      Wilson score interval; Newcombe's hybrid score interval for a difference (method 10, Newcombe
@@ -27677,7 +27719,7 @@ function itsSettings(){ DB.its=DB.its||{}; const s=DB.its;
   if(!s.source||!ITS_SOURCES[s.source])s.source="disp"; if(!Array.isArray(s.admWards))s.admWards=[]; if(s.wardTbl===undefined)s.wardTbl=""; if(!s.wardPts)s.wardPts={}; if(s.qref===undefined)s.qref="";
   if(!Array.isArray(s.wards))s.wards=[]; if(!s.outcome||!itsOutcomeTable(s)[s.outcome])s.outcome=Object.keys(itsOutcomeTable(s))[0]; if(s.drug===undefined)s.drug="";
   if(s.goal===undefined)s.goal="auto"; if(s.start===undefined)s.start=""; if(s.transition===undefined)s.transition=0;
-  if(s.season===undefined)s.season=false; if(s.se===undefined)s.se="auto"; if(s.admitWards===undefined)s.admitWards=null; return s; }
+  if(s.season===undefined)s.season=false; if(s.se===undefined||(s.se==="auto"&&!s.se513))s.se="dw"; s.se513=1; /* v5.13: the Did It Work? rule is the default */ if(s.admitWards===undefined)s.admitWards=null; return s; }
 function itsSet(k,v){ const s=itsSettings(); s[k]=v; if(k==="source"){ s.outcome=""; s.drug=""; s.qref=""; } if(k==="outcome"&&v!=="drug") s.drug=""; save(); renderImpact(); }
 function itsToggleAdmWard(el){ const s=itsSettings(); const w=el.dataset.w; s.admWards=s.admWards.filter(x=>x!==w); if(el.checked) s.admWards.push(w); save(); window._itsOpen="admw"; renderImpact(); }
 function itsToggleWard(el){ const s=itsSettings(); const w=el.dataset.w; s.wards=s.wards.filter(x=>x!==w); if(el.checked) s.wards.push(w); s.admitWards=null; save(); window._itsOpen="wards"; renderImpact(); }
@@ -27806,7 +27848,8 @@ function itsAnalyse(S){
     if(A.cfImpossible) chk("warn",`The earlier trend, carried forward, reaches an impossible value (${itsF(lo<0?lo:hi,dp)}${O.kind==="share"?"%":""} by ${itsMon(rows[lo<0?post[cf.indexOf(lo)]:post[cf.indexOf(hi)]].m)}). A straight line cannot continue for ever${pre.length<8?`, and ${pre.length} months before are too few to fix the earlier trend`:""}, so no “difference from expected” is given. Read the change at the start, the quarter comparison and the monthly values instead.`); }
   const bg1=fit.bg[0], bgq=fit.bg[1];
   const bgTxt=fit.bg.map(b=>`lag ${b.q}: F = ${b.F.toFixed(2)}, ${itsP(b.pF)}`).join("; ");
-  if(S.se==="auto") chk("info",fit.method==="nwmax"?`Month-to-month correlation found (Breusch–Godfrey ${bgTxt}; Durbin–Watson ${fit.dw.toFixed(2)}), so Newey–West standard errors with ${fit.nwLag} lag${fit.nwLag>1?"s":""} were used, never smaller than the ordinary ones (Newey–West can understate uncertainty in short series).`:`No month-to-month correlation found (Breusch–Godfrey ${bgTxt}; Durbin–Watson ${fit.dw.toFixed(2)}), so ordinary standard errors were used.`);
+  if(S.se==="dw") chk("info",`Standard errors as on Did It Work?: Newey–West with 1 lag, never smaller than the ordinary ones (Breusch–Godfrey ${bgTxt}; Durbin–Watson ${fit.dw.toFixed(2)}).`);
+  else if(S.se==="auto") chk("info",fit.method==="nwmax"?`Month-to-month correlation found (Breusch–Godfrey ${bgTxt}; Durbin–Watson ${fit.dw.toFixed(2)}), so Newey–West standard errors with ${fit.nwLag} lag${fit.nwLag>1?"s":""} were used, never smaller than the ordinary ones (Newey–West can understate uncertainty in short series).`:`No month-to-month correlation found (Breusch–Godfrey ${bgTxt}; Durbin–Watson ${fit.dw.toFixed(2)}), so ordinary standard errors were used.`);
   else chk("info",`Standard errors set by hand: ${S.se==="nw"?`Newey–West, ${fit.nwLag} lag${fit.nwLag>1?"s":""}`:"ordinary least squares"} (Breusch–Godfrey ${bgTxt}).`);
   const sigA=A.effEnd.p<0.05, sigB=A.effEndAlt.p<0.05; if(sigA&&!sigB) chk("warn",`Borderline: with ${fit.method==="ols"?"Newey–West":"ordinary"} standard errors instead, the difference by ${itsMon(rows[last].m)} would not be statistically clear (95% CI ${itsCI(A.effEndAlt,dp)}). Treat the result as provisional.`);
   if(season) chk("info","Adjusted for a 12-month seasonal cycle (one pair of sine/cosine terms).");
@@ -27839,14 +27882,13 @@ function itsVerdict(A,S){
   const c=fit.coefs, pre=c[1], lvl=c[2], slp=c[3], post=fit.postSlope, eff=A.effEnd, w=A.welch;
   const sig=x=>x.p<0.05, good=x=>goal===0?null:x.est*goal>0;
   const effSig=sig(eff), any=effSig||sig(lvl)||sig(slp);
-  let tone, head; const early=A.post.length<6||A.pre.length<6;
-  if(A.cfImpossible&&!early){ tone="mixed"; head=`The earlier trend cannot be carried forward (it reaches impossible values), so the time series cannot judge this outcome — read the quarter comparison and the monthly values`; }
-  else if(early){ tone="none"; head=`Too early to judge: ${A.post.length<6?`only ${A.post.length} month${A.post.length>1?"s":""} after the intervention`:`only ${A.pre.length} months before the intervention`} (at least 6 on each side are needed for a verdict). The estimates below are provisional`; }
+  /* v5.13: one verdict rule for the whole Did It Work? page: the difference by the latest month decides, in the same words */
+  let tone, head;
+  if(A.cfImpossible){ tone="mixed"; head=`The earlier trend cannot be carried forward (it reaches an impossible value), so the time series cannot judge this change — read the quarter comparison and the monthly values`; }
   else if(goal===0){ tone=any?"info":"none"; head=effSig?`A real change beyond the earlier trend (${itsF(eff.est,dp,true)} ${u.diff} by ${itsMon(rows[A.last].m)})`:any?"A change was detected, but it is not clear by the latest month — see the detail":"No clear change beyond the earlier trend"; }
-  else if(effSig&&good(eff)){ tone="good"; head=`Improvement beyond the trend that was already there`; }
-  else if(effSig){ tone="bad"; head=`Worse than the earlier trend predicted`; }
-  else if(any){ tone="mixed"; head=`Mixed signal: a change was detected, but by ${itsMon(rows[A.last].m)} it is not clearly different from the earlier trend`; }
-  else { tone="none"; head=`No clear evidence of a change beyond the earlier trend`; }
+  else if(effSig&&good(eff)){ tone="good"; head=`Yes — a change beyond the existing trend, in the right direction`; }
+  else if(effSig){ tone="bad"; head=`A change beyond the existing trend — but in the wrong direction`; }
+  else { tone="none"; head=`No clear change beyond the trend that was already there`; }
   const ci=x=>`95% CI ${itsCI(x,x===pre||x===slp||x===post?sd:dp)}`; const P=[];
   const pr=A.pre, po=A.post;
   P.push(`<b>Before</b> (${pr.length} months, ${itsMon(rows[pr[0]].m)} – ${itsMon(rows[pr[pr.length-1]].m)}): ${nm} ${sig(pre)?`was already ${pre.est>0?"rising":"falling"} by ${itsF(Math.abs(pre.est),sd)} ${u.slope}`:`showed no clear trend (${itsF(pre.est,sd,true)} ${u.slope})`} (${ci(pre)}).`);
@@ -27947,9 +27989,9 @@ function renderImpact(){
     </div>
     ${S.source==="disp"?itsRenameHTML(S,depts):""}${S.source==="ward"?itsWardPanel(S):""}${itsWardPtsHTML(S,B)}
     ${S.source==="adm"?`<div class="hint" style="margin-top:8px">Use this when the dispensing export only names a parent department (all Post-C lines say “Obstetrics and Gynaecology”): the ward comes from the Admission Report, and each stay is linked to the same patient's dispensing from the admission day to the discharge day.</div>`:""}
-    <details style="margin-top:8px"><summary class="hint" style="cursor:pointer">Advanced: standard errors</summary><div class="row" style="gap:8px;margin-top:6px"><select onchange="itsSet('se',this.value)">${[["auto","Automatic (recommended): test for autocorrelation, then choose"],["ols","Ordinary least squares"],["nw","Newey–West"]].map(([v,l])=>`<option value="${v}" ${S.se===v?"selected":""}>${l}</option>`).join("")}</select></div></details>`;
-  const head=`<div class="panel" style="border-color:var(--accent)"><h2>Intervention impact &mdash; wards, admissions and quarters</h2>
-    <div class="sub">Interrupted time series on monthly values: it separates the change that happened when the intervention started from the trend that was already there, and says plainly when the data cannot tell. A quarter-by-quarter comparison is shown as well. Choose who is studied, the outcome and the month the intervention started; AMS Pro does the rest and lists every decision it made. The ward scope on Setup does not apply to this page. Use this page for patients admitted to a ward that the dispensing export does not name (such as Post-C), a ward consumption table, or quarters; for one ward and one indicator with a figure, methods and results ready for a paper, use <a href="#" style="color:var(--accent)" onclick="go('its');return false">Did It Work?</a></div>${ctl}</div>`;
+    <details style="margin-top:8px"><summary class="hint" style="cursor:pointer">Advanced: standard errors</summary><div class="row" style="gap:8px;margin-top:6px"><select onchange="itsSet('se',this.value)">${[["dw","As on Did It Work? (recommended): Newey–West, 1 lag, never smaller than ordinary"],["auto","Test for autocorrelation, then choose"],["ols","Ordinary least squares"],["nw","Newey–West"]].map(([v,l])=>`<option value="${v}" ${S.se===v?"selected":""}>${l}</option>`).join("")}</select></div></details>`;
+  const head=`<div class="panel" style="border-color:var(--accent)"><h2>More ways to look &mdash; admitted patients, ward tables and quarters</h2>
+    <div class="sub">The verdict above answers for the indicator and ward chosen at the top of this page. Here the same interrupted time series, with the same standard errors and the same verdict rule, is run for patients admitted to a ward that the dispensing export does not name (such as Post-C), for a ward&rsquo;s consumption table, or for dispensing departments, with a quarter-by-quarter comparison. Choose who is studied, the outcome and the month the intervention started; AMS Pro lists every decision it made. The ward scope on Setup does not apply to this section.</div>${ctl}</div>`;
   if(!B||!B.ok){ el.innerHTML=head+`<div class="panel"><div class="notice warn">${esc(B?B.reason:"")}</div></div>`; return; }
   const dp=A.dp, u=itsUnits(O,S); const share=O.kind==="share";
   let body="";
@@ -28405,7 +28447,7 @@ function renderDash(){
   ${m._wardScopeAutoSkipped?`<div class="notice warn"><b>Ward names in your admission data don't match any pharmacy department name</b> &mdash; auto-scoping was skipped so the report stays full-facility instead of silently going empty. If you want it narrowed to specific wards, set that manually on <span class="linkfix" onclick="go('setup')">Setup</span> using the exact department text your pharmacy export uses.</div>`:""}
   <div class="kpis">
     <div class="kpi"><div class="v big" id="k_patients">${m.patientsOnAbx}</div><div class="l">Patients on antibiotics (${m.cumulativeRx} antibiotic dispensing lines)</div></div>
-    <div class="kpi"><div class="v ${m.awareAccess*100>=WHO_ACCESS_TARGET_PCT?'g':''}">${(m.awareAccess*100).toFixed(1)}%</div><div class="l">AWaRe Access (of dispensing lines) &middot; UN 2030 target \u2265 ${WHO_ACCESS_TARGET_PCT}%${currentAwareScheme()==="tanzania"?" &middot; Tanzania target: more than 60%":""}${m.awareDDD?` <span style="display:block;font-size:10px;opacity:.8">by WHO DDD: ${(m.awareDDD.Access*100).toFixed(0)}% (${m.dddCoveragePct}% of lines have a DDD)</span>`:""}</div></div>
+    <div class="kpi" id="k_access"><div class="v">${(m.awareAccess*100).toFixed(1)}%</div><div class="l">Access share of antibiotic lines (${currentAwareScheme()==="tanzania"?"Tanzania STG/NEMLIT list":"WHO AWaRe 2025"})<span style="display:block;font-size:10px;opacity:.8">For orientation only: UN 2024, &ge;${WHO_ACCESS_TARGET_PCT}% of antibiotic use worldwide by 2030; Tanzania NEMLIT 2026, more than 60% nationally.</span></div></div>
     <div class="kpi"><div class="v a">${(m.awareWatch*100).toFixed(1)}%</div><div class="l">AWaRe Watch</div></div>
     <div class="kpi"><div class="v r">${(m.awareReserve*100).toFixed(1)}%</div><div class="l">AWaRe Reserve</div></div>
     <div class="kpi"><div class="v r">${(m.awareNR*100).toFixed(1)}%</div><div class="l">AWaRe Not Recommended</div></div>
@@ -28416,7 +28458,9 @@ function renderDash(){
     <div class="kpi"><div class="v">${m.wardRounds}</div><div class="l">Dedicated ward rounds completed</div></div>
   </div>
   <div class="charts">
-    <div class="chartbox">
+    <details class="chartbox" id="dash-aware-more">
+      <summary style="cursor:pointer"><b>Access, Watch and Reserve in more detail</b> <span class="hint">by WHO DDD, and the WHO and Tanzania lists side by side</span></summary>
+      ${m.awareDDD?`<div class="hint" style="margin:10px 0 4px">By WHO DDD instead of dispensing lines: Access ${(m.awareDDD.Access*100).toFixed(1)}%, Watch ${(m.awareDDD.Watch*100).toFixed(1)}%, Reserve ${(m.awareDDD.Reserve*100).toFixed(1)}% (${m.dddCoveragePct}% of lines have a WHO DDD; Not-recommended combinations have none). Benchmarks for orientation only: UN 2024, &ge;${WHO_ACCESS_TARGET_PCT}% of human antibiotic use globally; Tanzania NEMLIT 2026, more than 60% nationally. Both are population consumption targets; a referral hospital&rsquo;s inpatient share is expected to be lower.</div>`:""}
       <h3>AWaRe: WHO vs Tanzania STG/NEMLIT 2026</h3>${awareCmpHTML(m)}
       <h3>AWaRe distribution (of ${m.cumulativeRx} antibiotic dispensing lines) &mdash; ${currentAwareScheme()==="tanzania"?"Tanzania scheme":"WHO scheme"}</h3>
       <div class="bar"><div class="lab">Access</div><div class="track"><div class="fill" style="width:${(m.awareAccess*100)}%;background:var(--access)"></div></div><div class="num">${(m.awareAccess*100).toFixed(1)}%</div></div>
@@ -28424,7 +28468,7 @@ function renderDash(){
       <div class="bar"><div class="lab">Reserve</div><div class="track"><div class="fill" style="width:${(m.awareReserve*100)}%;background:var(--reserve)"></div></div><div class="num">${(m.awareReserve*100).toFixed(1)}%</div></div>
       <div class="bar"><div class="lab">Not Recommended</div><div class="track"><div class="fill" style="width:${(m.awareNR*100)}%;background:var(--purple)"></div></div><div class="num">${(m.awareNR*100).toFixed(1)}%</div></div>
       ${m.awareUnclassified>0?`<div class="bar"><div class="lab">Unclassified (unknown)</div><div class="track"><div class="fill" style="width:${(m.awareUnclassified*100)}%;background:var(--unc)"></div></div><div class="num">${(m.awareUnclassified*100).toFixed(0)}%</div></div>`:""}
-    </div>
+    </details>
     <div class="chartbox">
       <h3>Edit core metrics (manual override)</h3>
       <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -30906,8 +30950,9 @@ function exportGlassSummaryCSV(){
 /* Names the AWaRe list actually in use on reports: the built-in list, or the Odieman update applied. */
 function awareEdLabel(short){
   const t=window.ODMREF?ODMREF.sourceLine():""; const m=t.match(/Odieman update (\S+) \(([^)]*)\)/);
-  if(m){ const ed=(m[2].split("·")[0]||"WHO AWaRe").trim(); return short?`${ed} (update ${m[1]})`:`${ed} — Odieman reference list ${m[1]}`; }
-  return short?"WHO AWaRe (built-in list, 2023 groups)":"WHO AWaRe antibiotic classification (built-in list, 2023 groups)";
+  /* v5.13: one edition label in all three tools; the built-in list is WHO AWaRe 2025 (it said 2023 by mistake) */
+  if(m){ const ed=(m[2].split("·")[0]||"WHO AWaRe").trim(); return `${ed} · Odieman list ${m[1]}`; }
+  return ODM_LIST_LABEL;
 }
 function renderExport(){
   const snaps=listSnapshots();
@@ -31013,6 +31058,7 @@ function renderGuide(){
       <tr><td><b>Procedures / services</b></td><td>Product Name / Procedure</td><td>Patient ID, Sub Department Name, Ordered Date, Price</td><td>Surgical prophylaxis continued beyond 24&nbsp;h (Time-out), Patient Master</td></tr>
     </tbody></table></div>
     <div class="notice" style="margin-top:12px"><b>Most important rule:</b> the ward names in the admissions file must be written exactly as the <i>Department</i> names in the dispensing file. That is how AMS Pro links bed-days to dispensing and decides which wards are in scope.</div>
+    <div class="notice good" style="margin-top:10px">New in 5.13 (December 2026): <b>a shorter menu to start with</b>: 14 modules, and the others one click away under <i>More</i> at the bottom of the menu (<i>View &middot; Change</i> still sets the menu for each person). The Dashboard shows <b>one Access figure</b>; the other ways of counting it are folded away beneath. <b>Did It Work? is the one page for judging an intervention</b>, with one verdict: the former Intervention Impact analyses (patients admitted to a ward, a ward&rsquo;s consumption table, quarters, season) are folded at the bottom of that page and use the same statistics. The <b>antibiogram on screen follows the same CLSI M39 rules as the printed one</b>: R* for resistance by nature, a dot where a result is not reported, a flag where fewer than 30 isolates were tested, and the period counted back from the latest result; the printed antibiogram uses the period chosen on screen. All three Odieman tools now carry <b>the same built-in drug list (WHO AWaRe 2025 &middot; Odieman list 2026.2)</b>: two antibiotic names joined by a hyphen (Ceftriaxone-Sulbactam) are read as the combination, and the list&rsquo;s other names (Bactrim, Tazocin, Benzathine penicillin, Penicillin V and more) are recognised.</div>
     <div class="notice good" style="margin-top:10px">New in 5.12 (December 2026): <b>DDD and DOT per 1,000 patient-days</b> count inpatient dispensing only (also on Intervention Impact, Did It Work? and the Watch &amp; Reserve trend), in the months that both the dispensing and the admission files cover, and DOT counts each patient&rsquo;s antibiotic day once. The built-in AWaRe groups now follow WHO AWaRe 2025 (reference list 2026.2), so streptomycin and kanamycin are Watch. WHO DDDs now also cover co-trimoxazole, Ampiclox, ceftriaxone-sulbactam and co-amoxiclav suspensions with a bottle volume. Did It Work? gives no verdict when the earlier trend, carried forward, becomes impossible, and its confidence intervals are never narrower than the ordinary ones. The Watch &amp; Reserve trend for one ward uses that ward&rsquo;s own bed-days, and says so when the ward is not in the admissions file. The printed antibiogram needs 30 isolates tested with each antibiotic.</div>
     <div class="notice good" style="margin-top:10px">New in 5.11: Calmer pages: long pages open on one section with a Show bar to open only what you want; a one-minute Quick start now opens the User Guide; release notes are folded away. WHO DDD values now cover Reserve agents (linezolid, colistin, tigecycline, daptomycin), Watch agents (ceftazidime, cefepime, ertapenem) and endorsed combinations (amoxicillin-clavulanate J01CR02, piperacillin-tazobactam, ampicillin-sulbactam), so the Reserve DDD share is no longer stuck at 0%. <b>Amoxiclav</b> maps to amoxicillin-clavulanate, not plain amoxicillin. Paediatric suspensions written as 125mg/5ml with a bottle volume now contribute DDD. The Watch &amp; Reserve per 1,000 patient-days trend divides each month by that month&rsquo;s bed-days. Small-sample trend bands use the exact Student&rsquo;s <i>t</i> value. Isolates with a blank patient ID are no longer collapsed into one antibiogram row. Phone screens keep tables inside the page.</div>
     <div class="notice good" style="margin-top:10px">New in 5.10: the list of <b>inpatients to complete on CRF 03</b> (OPD vs Inpatients) can be filtered by ward, month admitted, admission and discharge dates, bed-days, reason, status and patient ID, and sorted by any column. Each admission carries a status (To do, On CRF 03, In progress, Done), with progress by ward, a button that sends every admission still to do to CRF 03, a printable worklist grouped by ward, and an export of what is shown. The Inpatients tab links each ward to its own list. New in 5.9: <b>OPD vs Inpatients</b> (AMS Operations) &mdash; the pharmacy log split into outpatients and inpatients by matching patient numbers and dates with the admission register, each analysed on its own (OPD visits with an antibiotic by clinic and month; admissions on antibiotics, DDD per 100 bed-days and Watch share by ward), with unclear inpatients listed for CRF 03. Manual entry and Data Entry now keep what you type until it is saved or added (Save now, Ctrl+S). Tanzania view updated to STG/NEMLIT 7th Edition, 2026. New in 5.8: a <b>Quick answer</b> on the Dashboard (how much of one antibiotic was used in the last few months, in DDD and DDD per 100 bed-days) and <b>Ward AMS Projects</b> (AMS Operations) &mdash; a project on any ward chosen from a list, with the AMS secretary&rsquo;s CRF 03 as the standard source where eHMS does not hold the ward&rsquo;s data, the ward&rsquo;s consumption sheet, integrity checks and reports. New in 5.7: <b>Showcase</b> (&#9733; in the top bar, in place of the Present tour) and <b>Print antibiogram (A4)</b> on the Antibiogram page. New in 5.3: <b>Minimum Data</b> (Getting Started) lists every heading the importer recognises, gives blank templates, and checks the data loaded now. <button class="btn sm ghost" onclick="go('mindata')">Open &rarr;</button></div>`)}
@@ -31035,7 +31081,7 @@ function renderGuide(){
       ${mod("analytics","Analytics","Pareto of consumption, monthly DDD trend with projection, DDD by ward, stewardship scenario outlook.","The Pareto shows where to focus; the monthly trend shows whether use is falling.")}
       ${mod("spc","Run Charts (SPC)","Laney p&prime; control charts per week or month for Access, Watch, Not-recommended, injectable share and time-out flags.","A red point is a real change (outside limits, 8 in a row on one side, or 6 rising/falling). Anything inside the limits is ordinary noise.")}
       ${mod("its","Did It Work?","Evaluates an intervention: monthly before-vs-after comparison and an interrupted time series (segmented regression) for any ward and indicator, including course length and post-operative continuation.","The verdict compares the end of follow-up with what the earlier trend predicted. Download the 300-dpi figure, the monthly CSV, the Stata files (labelled data, and commands that re-run this model and check it against AMS Pro) and the ready-written methods and results for a paper.")}
-      ${mod("impact","Intervention Impact","Did an intervention work? Interrupted time series on monthly values, plus a quarter-by-quarter comparison. Who is studied can be dispensing departments, patients admitted to a ward (admissions linked to dispensing — for sub-wards such as Post-C that dispensing does not name), or a ward consumption table.","Choose the ward, the outcome and the month the intervention started. Read the verdict and the &ldquo;Checks and decisions&rdquo; list; about 12 months before and 12 after give a firm answer.")}
+      ${mod("impact","Did It Work? &middot; More ways to look","Folded at the bottom of Did It Work? (formerly Intervention Impact): the same interrupted time series, plus a quarter-by-quarter comparison. Who is studied can be dispensing departments, patients admitted to a ward (admissions linked to dispensing — for sub-wards such as Post-C that dispensing does not name), or a ward consumption table.","Choose the ward, the outcome and the month the intervention started. Read the verdict and the &ldquo;Checks and decisions&rdquo; list; about 12 months before and 12 after give a firm answer.")}
       ${mod("opdipd","OPD vs Inpatients","Splits the pharmacy log into outpatients and inpatients by matching patient IDs and dates with the admission register, then analyses each on its own: OPD visits with an antibiotic by clinic and month; admissions on antibiotics, DDD per 100 bed-days and Watch share by ward.","Patients in the pharmacy log who were never admitted count as OPD. Lines that can&rsquo;t be placed are shown, not guessed. Inpatients whose pharmacy record is unclear are listed for completion by hand on CRF 03: filter that list by ward, month, admission and discharge dates, bed-days, reason or status, send it to CRF 03, print it as a ward worklist and mark each patient done.")}
  ${mod("drvzones","Driver Zones","Antibiotic use grouped by resistance-pressure zone: out-patient, surgical prophylaxis (incl. C-section) and respiratory.","Shows which zone carries most Watch use and whether cefazolin is used for clean surgery.")}
       ${mod("wrtrend","Resistance Trend","Monthly Watch+Reserve share with a fitted trend, 95% band and 12-month projection.","A falling line with high R&sup2; is a sustained improvement; a low R&sup2; means too noisy to call.")}
@@ -31160,7 +31206,7 @@ function odieLev(a,b,max){ if(a===b)return 0; const m=a.length,n=b.length; if(ma
 function odieAlias(){ if(!DB.facility.itemAlias) DB.facility.itemAlias={}; return DB.facility.itemAlias; }
 /* common brand names written alone on dispensing slips; "Amoxiclav" is the combination, not amoxicillin alone */
 Object.assign(BRAND_COMBO_MAP,{"amoxiclav":"amoxicillin + clavulanic acid","amoxyclav":"amoxicillin + clavulanic acid","amox clav":"amoxicillin + clavulanic acid","amox-clav":"amoxicillin + clavulanic acid","amox + clav":"amoxicillin + clavulanic acid","augmentin":"amoxicillin + clavulanic acid"});
-Object.assign(INN_SPELLING_SYNONYMS,{"flagyl":"metronidazole"});
+Object.assign(INN_SPELLING_SYNONYMS,{"flagyl":"metronidazole","clavulanate":"clavulanic acid"});
 const ODIE_STOP=/^(inj|injection|injections|tab|tabs|tablet|tablets|caps?|capsules?|syrup|susp|suspension|oral|vial|vials|sodium|powder|for|and|plus|with|daily|infusion|solution|dispersible|paediatric|pediatric|adult|bottle|ampoule|ampule|strip|pack|base|hydrochloride|trihydrate|sulphate|sulfate|potassium|dose|doses|forte|kids)$/;
 const ODIE_VOCAB=(()=>{ const v=[]; INN.forEach(t=>v.push([t.replace(/\s+/g,""),t]));
   Object.entries(INN_SPELLING_SYNONYMS).forEach(([w,t])=>v.push([w,t])); Object.entries(BRAND_COMBO_MAP).forEach(([w,t])=>v.push([w.replace(/[^a-z]/g,""),t])); return v; })();
@@ -31568,7 +31614,7 @@ window.ODMREF=(function(){
   function init(adapter){ A=adapter; A.snapshot(); applied=null; try{ sync(); }catch(e){ console.error("reference list:",e); } return true; }
   function info(){ return applied?{edition:applied.pack.edition,title:applied.pack.title,serial:applied.pack.serial,released:applied.pack.released}:null; }
   /* One line for report footers and exports: which list produced the figures. */
-  function sourceLine(){ return applied?"Reference list: Odieman update "+applied.pack.edition+" ("+(applied.pack.title||"")+")":"Reference list: built into "+(A?A.tool:"the tool"); }
+  function sourceLine(){ return applied?"Reference list: Odieman update "+applied.pack.edition+" ("+(applied.pack.title||"")+")":"Reference list: "+(A&&A.builtinShort?A.builtinShort+", built into "+A.tool:"built into "+(A?A.tool:"the tool")); }
   return {init,sync,validate,check,pick,fileChosen,apply,revert,dismiss,toggleList,setFilter,cardHTML,paint,info,sourceLine,
           clsFor,atcList,unitOf,dddGrams,fmtCls,URL,PAGE,get applied(){return applied;}};
 })();
@@ -31624,8 +31670,9 @@ const AMS_REF_BASE={};
     refresh(){ reclassifyAll(); },
     getStore(){ return (typeof DB!=="undefined"&&DB&&DB.refPack)||null; },
     setStore(s,quiet){ DB.refPack=s||null; if(!quiet) save(); },
+    builtinShort:ODM_LIST_LABEL,
     builtinLabel(){ const n=Object.values(AMS_REF_BASE.aware||{}).filter(c=>c!=="Not recommended").length;
-      return "WHO AWaRe 2025 groups (Odieman list 2026.2) for "+n+" antibiotics and the most-used fixed-dose combinations; WHO DDDs for "+Object.keys(AMS_REF_BASE.ddd||{}).length+"."; },
+      return ODM_LIST_LABEL+": groups for "+n+" antibiotics and the most-used fixed-dose combinations; WHO DDDs for "+Object.keys(AMS_REF_BASE.ddd||{}).length+"."; },
     applyNote:"Every dispensing line is reclassified straight away and the report is recompiled; the list in use is saved with your data and named on the ATC/DDD export.",
     afterText:"Every dispensing line has been reclassified and the report recompiled.",
     listNote:"Your own Tanzania differences (below) and Dose Reference values are not changed by an update."
@@ -33292,7 +33339,7 @@ async function wapTallyImport(input){ const f=input.files&&input.files[0]; input
   const X=wapTallyExtras(grid,T,year); P.tallyChk=Object.assign({file:f.name,year,ward,at:wapToday(),skipped},X);
   wapMsg=`${f.name}: ${added} month-value(s) for ${T.items.length-skipped.length} antibiotic(s) on “${ward}” (${year})${skipped.length?`; not antibiotics or not recognised, left out: ${skipped.join(", ")}`:""}${Object.keys(X.bdNote).length?`; bed-days note read: ${Object.entries(X.bdNote).map(([m,v])=>itsMon(m)+" "+v).join(", ")}`:""}.`;
   wapSave(); renderCsp(); }
-function wapTallyRemove(){ const P=wapCur(); const w=wapConsWard(P); if(!confirm(`Remove the consumption sheet for “${w}”? (It is also removed from Intervention Impact.)`)) return; DB.wardUse=(DB.wardUse||[]).filter(x=>x.ward!==w); P.tallyChk=null; wapSave(); renderCsp(); }
+function wapTallyRemove(){ const P=wapCur(); const w=wapConsWard(P); if(!confirm(`Remove the consumption sheet for “${w}”? (It is also removed from Did It Work?, More ways to look.)`)) return; DB.wardUse=(DB.wardUse||[]).filter(x=>x.ward!==w); P.tallyChk=null; wapSave(); renderCsp(); }
 /* the sheet's own arithmetic, checked against WHO DDDs and the bed-days */
 function wapTallyChecks(P){ const X=P.tallyChk; if(!X) return []; const out=[]; const recs=(DB.wardUse||[]).filter(x=>x.ward===X.ward);
   const C=wapCons(P); const bdOf=m=>{ const r=C.rows.find(z=>z.m===m); return X.bdNote[m]||(r&&r.bd)||null; };
@@ -33482,7 +33529,7 @@ function wapDataTab(P){ const Ph=P.phases||[]; const X=wapCross(P); const src=wa
   <div class="panel"><h2>Bed-days by month</h2><div class="sub">Used for DDD per 100 bed-days. ${src==="crf"?"Under the CRF, the sum of the CRF's Bed-days column for patients admitted that month comes first, then the consumption sheet's note, then the Admission Report":"Under eHMS, the Admission Report comes first (each day counted in its own month)"}. A number typed here overrides both.</div>
     ${ms.length?`<div class="tablewrap"><table style="max-width:820px"><thead><tr><th>Month</th><th>CRF bed-days</th><th>Consumption sheet note</th><th>Admission Report</th><th>Used</th><th>Type to override</th></tr></thead><tbody>${ms.map(m=>{ const o=B[m]||{}; const u=wapBd(P,m,B);
       return `<tr><td>${itsMon(m)}</td><td>${o.crf!=null?o.crf.toLocaleString():"—"}</td><td>${o.note!=null?o.note.toLocaleString():"—"}</td><td>${o.adm!=null?o.adm.toLocaleString():"—"}</td><td><b>${u.bd!=null?u.bd.toLocaleString():"—"}</b> <span class="hint">${esc(u.src)}</span></td><td><input type="number" style="width:90px" value="${esc((P.bedTyped||{})[m]||"")}" onchange="wapBedSet('${m}',this.value)"></td></tr>`; }).join("")}</tbody></table></div>`:`<div class="hint">No months with data yet.</div>`}</div>
-  <div class="panel"><h2>Consumption sheet</h2><div class="sub">The ward's monthly units per drug. Sheets imported here or in Intervention Impact are shared.</div>
+  <div class="panel"><h2>Consumption sheet</h2><div class="sub">The ward's monthly units per drug. Sheets imported here or on Did It Work? (More ways to look) are shared.</div>
     <label class="hint">Use the sheet for <select onchange="wapSet('consWard',this.value===P.ward?'':this.value)"><option value="${esc(P.ward)}" ${!P.consWard?"selected":""}>${esc(P.ward||"this ward")}</option>${tables.filter(w=>w!==P.ward).map(w=>`<option ${P.consWard===w?"selected":""}>${esc(w)}</option>`).join("")}</select></label></div>`; }
 
 /* ---------- CRF records ---------- */
@@ -34171,19 +34218,22 @@ function demoProjects(){
    and "Show everything" is one click away. The role and personal ticks are kept on this computer only; the
    facility level and AMS stage are saved with the facility's data, so everyone using it starts the same way. */
 const VW_CORE=["guide","mindata","setup","hub","dash","reports"];          // always in the menu
+/* v5.13: until a view is chosen (View · Change), the menu shows the 14 modules a new AMS team uses most;
+   every other module is one click away under "More" at the bottom of the menu, and keeps working. */
+const VW_FIRST=VW_CORE.concat(["prescriptions","consumption","opdipd","inrud","antibiogram","timeout","wr","its"]);
 const VW_STAGE={
   starting:{label:"Starting",note:"Know how antibiotics are used: consumption, AWaRe, prescribing indicators, the first reports.",
     mods:["entry","doseref","consumption","opdipd","prescriptions","inrud","indicators","crf","export"]},
   building:{label:"Building",note:"Act on patients and feed back: daily review lists, ward rounds, culture results, run charts, recognition.",
     mods:["entry","doseref","consumption","opdipd","prescriptions","inrud","indicators","crf","export","timeout","wr","antibiogram","bugdrug","patients","spc","wins","economics","discrep"]},
-  advanced:{label:"Advanced",note:"Run and evaluate projects: ward AMS projects (any ward, CRF 03), Did It Work?, intervention impact, time series, trends and improvement cycles.",
+  advanced:{label:"Advanced",note:"Run and evaluate projects: ward AMS projects (any ward, CRF 03), Did It Work? (with its folded intervention analyses), time series, trends and improvement cycles.",
     mods:null}};                                                  // null = every module
 const VW_ROLE={
   ams:{label:"AMS team (pharmacist, AMS secretary)",mods:null},   // null = follows the AMS stage
   clin:{label:"Clinician / prescriber",mods:["timeout","wr","antibiogram","bugdrug","patients","prescriptions","doseref","wins"]},
   ipc:{label:"IPC focal person",mods:["wr","csp","antibiogram","indicators","crf","spc"]},
   lab:{label:"Laboratory / microbiology",mods:["antibiogram","bugdrug","wrtrend","wr","export"]},
-  mgmt:{label:"Hospital management",mods:["economics","wins","indicators","its","impact","opdipd"]}};
+  mgmt:{label:"Hospital management",mods:["economics","wins","indicators","its","opdipd"]}};
 const VW_LEVEL={hc:"Dispensary or health centre",dh:"District hospital",rrh:"Regional referral hospital",zh:"Zonal or national hospital"};
 const VW_NOLAB=["antibiogram","bugdrug"];                         // need culture results, rarely available below hospital level
 
@@ -34195,11 +34245,12 @@ function vwDefault(role,stage,level){ const all=VIEWS.map(v=>v[0]);
   if(R.mods) m=R.mods; else { const S=VW_STAGE[stage]||VW_STAGE.building; m=S.mods||all; }
   const out=new Set(VW_CORE.concat(m)); if(level==="hc") VW_NOLAB.forEach(k=>out.delete(k));
   return new Set(all.filter(k=>out.has(k))); }
-function vwSet(v){ v=v||vwState(); if(!v||!v.chosen||v.all) return new Set(VIEWS.map(x=>x[0]));
+function vwSet(v){ v=v||vwState(); if(v&&v.chosen&&v.all) return new Set(VIEWS.map(x=>x[0]));
+  if(!v||!v.chosen) return new Set(VW_FIRST.filter(k=>VIEWS.some(x=>x[0]===k)));
   const s=vwDefault(v.role,vwStage(),DB.facility.level||""); (v.add||[]).forEach(k=>s.add(k)); (v.rem||[]).forEach(k=>{ if(!VW_CORE.includes(k)) s.delete(k); }); return s; }
 function viewHas(k){ return vwSet().has(k); }
 function viewBar(){ const v=vwState(); const n=vwSet().size, N=VIEWS.length;
-  const lab=!v||!v.chosen||v.all?"Everything":(VW_ROLE[v.role]||VW_ROLE.ams).label.split(" (")[0]+((v.role||"ams")==="ams"?" · "+VW_STAGE[vwStage()].label:"");
+  const lab=!v||!v.chosen?"Short menu":v.all?"Everything":(VW_ROLE[v.role]||VW_ROLE.ams).label.split(" (")[0]+((v.role||"ams")==="ams"?" · "+VW_STAGE[vwStage()].label:"");
   return `<div class="viewbar"><div><span class="vb-l">View</span> <b>${esc(lab)}</b> <span class="vb-n">${n} of ${N}</span></div><button type="button" onclick="viewPanel()">Change</button></div>`; }
 
 /* the panel */
@@ -34213,7 +34264,7 @@ function vwPaint(){ const d=window._vwDraft; let o=document.getElementById("vw-p
   const radio=(name,val,cur,label,note)=>`<label class="vw-opt${val===cur?" on":""}"><input type="radio" name="${name}" ${val===cur?"checked":""} onchange="vwPick('${name}','${val}')"><span><b>${esc(label)}</b>${note?`<small>${esc(note)}</small>`:""}</span></label>`;
   o.innerHTML=`<div class="vw-box">
     <h2>${d.first?"Welcome. What should this computer show?":"What should the menu show?"}</h2>
-    <div class="vw-sub">AMS Pro has ${N} modules. Pick a view and the menu shows only what matters for it. Nothing is lost: hidden modules keep working, and you can come back here at any time from <b>View · Change</b> at the top of the menu.</div>
+    <div class="vw-sub">AMS Pro has ${N} modules. Pick a view and the menu shows only what matters for it. Nothing is lost: the other modules are listed under <b>More</b> at the bottom of the menu and keep working, and you can come back here at any time from <b>View · Change</b> at the top of the menu.</div>
     <div class="vw-grid">
       <div><h3>Who uses this computer</h3>${Object.entries(VW_ROLE).map(([k,r])=>radio("role",k,d.role,r.label)).join("")}
         <h3 style="margin-top:14px">Facility level <span class="vw-tag">for everyone using these data</span></h3>
@@ -34673,7 +34724,7 @@ function dtaWrite(cols,vlabs,label,chars){const enc=new TextEncoder(),parts=[];l
    What AMS Pro needs for each analysis, and a live check of the data loaded now. One source for the page,
    the check and the reports: accepted headings are read from the importer's own alias lists, and every
    threshold is one an analysis already applies (Cochrane EPOC 3 months each side, 8 for steadier estimates,
-   6 each side for an Intervention Impact verdict, 24 months for season adjustment, 20 points for run-chart
+   24 months for season adjustment, 20 points for run-chart
    limits, CLSI M39 30 isolates). Nothing here changes a figure. */
 const MDA_FILES=[
  {cat:"pharm",name:"Pharmacy dispensing log",tag:"the essential file",row:"one item dispensed (one line of the export)",
@@ -34741,12 +34792,12 @@ function mdaCheck(){ const out=[], add=(id,name,page,st,detail,todo)=>out.push({
     else if(st&&!R.c) add("its","Did It Work? (interrupted time series)","its","no",esc(R.msg||""),"Widen the analysis window, or choose another intervention month.");
     else if(st) add("its","Did It Work? (interrupted time series)","its",R.pre.length<8||R.post.length<8?"limited":"ready",`${R.pre.length} months before and ${R.post.length} after ${dwMonthLabel(S.start)}.`+(R.pre.length<8||R.post.length<8?" With fewer than 8 on a side the estimates are less steady.":""),"");
     else { const k=R.rows.filter(r=>r.v!=null).length; add("its","Did It Work? (interrupted time series)","its",k<6?"no":"ready",`${k} month${k===1?"":"s"} with data.`+(k<6?" An interrupted time series needs at least 3 months before and 3 after the intervention (Cochrane EPOC).":" Choose the intervention month on the Did It Work? page."),k<6?"Load more months of dispensing.":""); } }
-  { const k=M.length; add("impact","Intervention Impact","impact",k<6?"no":k<24?"limited":"ready",`${k} month${k===1?"":"s"} of dated antibiotic dispensing.`+(k<6?" At least 3 months before and 3 after are needed.":k<12?" A verdict needs at least 6 months on each side.":k<24?" Season adjustment needs at least 24 usable months.":""),k<24?"More months of dispensing.":""); }
+  { const k=M.length; add("impact","Did It Work? · More ways to look","impact",k<6?"no":k<24?"limited":"ready",`${k} month${k===1?"":"s"} of dated antibiotic dispensing.`+(k<6?" At least 3 months before and 3 after are needed.":k<24?" Season adjustment needs at least 24 usable months.":""),k<24?"More months of dispensing.":""); }
   { const gran=(stewSettings().spcGran)||"week", s=spcSeries("access",gran), k=s.pts.length;
     add("spc","Run charts (SPC)","spc",!k?"no":k<20?"limited":"ready",k?`${k} ${gran==="week"?"weekly":"monthly"} points.`+(k<20?" Fewer than 20: control limits are provisional.":""):"No dated antibiotic lines.",k<20&&k?"More weeks of dispensing.":""); }
   { const iso=DB.isolates||[];
     if(!iso.length) add("abg","Antibiogram","antibiogram","no","No culture results are loaded.","Import the WHONET isolate listing (R/I/S per antibiotic), or enter results on Bug–drug Check.");
-    else { const keep=DB.antibiogram; compileAntibiogram(); const A=DB.antibiogram; let cells=0,ok=0; Object.values(A.matrix||{}).forEach(r=>Object.values(r).forEach(c=>{ if(c){ cells++; if(!c.lowN) ok++; } })); DB.antibiogram=keep;
+    else { const keep=DB.antibiogram; compileAntibiogram(); const A=DB.antibiogram; let cells=0,ok=0; Object.values(A.matrix||{}).forEach(r=>Object.values(r).forEach(c=>{ if(c&&c.pctS!=null){ cells++; if(!c.lowN) ok++; } })); DB.antibiogram=keep;
       add("abg","Antibiogram","antibiogram",ok?"ready":"limited",`${A.isolateCount} first isolates (one per patient per organism) of ${iso.length}; ${ok} of ${cells} organism–antibiotic cells reach 30 isolates.`+(ok?"":" No cell reaches the CLSI M39 minimum of 30 isolates, so every percentage is unstable."),ok?"":"Combine more months or specimens."); } }
   { const iso=DB.isolates||[], ids=new Set(ab.map(t=>(""+(t.patientId||"")).trim()).filter(Boolean)), lk=iso.filter(i=>ids.has((""+(i.patientId||"")).trim())).length;
     add("bugdrug","Bug–drug Check","bugdrug",!iso.length?"no":lk?"ready":"limited",!iso.length?"No culture results.":`${lk} of ${iso.length} isolates have a patient number that also appears in the dispensing data.`,!iso.length?"Import culture results.":lk?"":"Use the same patient numbers in the culture results and the dispensing export."); }
@@ -34807,7 +34858,7 @@ function renderMinData(){ const el=$("#v-mindata"); if(!el) return; const I=mdaC
     <tr><td><b>DDD per 1,000 patient-days</b></td><td>Strength in the item name and quantity, for a drug with a WHO DDD</td><td>Bed-days: admissions with Ward and Date Admitted or Bed Days, or an estimate on Setup</td><td>–</td><td>WHO ATC/DDD index</td></tr>
     <tr><td><b>DOT per 1,000 patient-days</b></td><td>Duration in the dosage text (“Duration: 5 /7”)</td><td>Bed-days, as above</td><td>–</td><td>–</td></tr>
     <tr><td><b>Did It Work?</b></td><td>Dated dispensing on both sides of the intervention</td><td>Admissions for rates per 100 admissions or patient-days; the Surgery Patients Report for prophylaxis after surgery</td><td>3 months before and 3 after; 8 or more on each side for steadier estimates; 12 on each side to allow for season</td><td>Cochrane EPOC</td></tr>
-    <tr><td><b>Intervention Impact</b></td><td>Dated dispensing; admissions for patients of a ward the export does not name</td><td>–</td><td>3 months on each side; 6 on each side for a verdict; 24 usable months for season adjustment</td><td>Cochrane EPOC</td></tr>
+    <tr><td><b>Did It Work? &middot; More ways to look</b></td><td>Dated dispensing; admissions for patients of a ward the export does not name</td><td>–</td><td>3 months on each side; 24 usable months for season adjustment</td><td>Cochrane EPOC</td></tr>
     <tr><td><b>Run charts (SPC)</b></td><td>Dated dispensing</td><td>–</td><td>20 points before trusting the limits</td><td>Laney p′ chart</td></tr>
     <tr><td><b>Antibiogram</b></td><td>Culture results with R/I/S per antibiotic (WHONET listing)</td><td>Specimen date and type</td><td>30 isolates per organism–antibiotic cell; first isolate per patient per organism</td><td>CLSI M39</td></tr>
     <tr><td><b>Bug–drug Check</b></td><td>Culture results and dispensing with the same patient numbers</td><td>–</td><td>–</td><td>–</td></tr>
@@ -34887,7 +34938,7 @@ function renderIts(){
   el.innerHTML=`
   <div class="panel" style="border-color:var(--accent)">
     <h2>Did it work? &mdash; evaluate an intervention</h2>
-    <div class="sub">Pick the indicator, the ward and the month your intervention started (a new guideline, an antibiotic time-out, prescriber training, a restriction). AMS Pro compares the months before and after, and fits an <b>interrupted time series</b>: it carries the trend that was already there forward, and tells you whether the change after the start goes beyond it. This is the standard design for judging stewardship interventions, and it is what reviewers expect in a paper. For patients admitted to a ward the dispensing export does not name (such as Post-C), a ward consumption table, or a quarter-by-quarter comparison, use <a href="#" style="color:var(--accent)" onclick="go('impact');return false">Intervention Impact</a>.</div>
+    <div class="sub">Pick the indicator, the ward and the month your intervention started (a new guideline, an antibiotic time-out, prescriber training, a restriction). AMS Pro compares the months before and after, and fits an <b>interrupted time series</b>: it carries the trend that was already there forward, and tells you whether the change after the start goes beyond it. This is the standard design for judging stewardship interventions, and it is what reviewers expect in a paper. For patients admitted to a ward the dispensing export does not name (such as Post-C), a ward consumption table, or a quarter-by-quarter comparison, open <a href="#" style="color:var(--accent)" onclick="dwMoreOpen();return false">More ways to look</a> at the bottom of this page.</div>
     <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:12px;align-items:flex-end">
       <label>Indicator <select onchange="dwSet('metric',this.value)">${Object.entries(DW_METRICS).map(([k,o])=>opt(k,o.label,S.metric)).join("")}</select></label>
       ${dwIsDrug(S)?`<label>Antibiotic <select onchange="dwSet('drug',this.value)">${drugs.map(([d,n])=>opt(d,`${d} (${n.toLocaleString()} lines)`,S.drug)).join("")}</select></label>`:""}
@@ -34964,10 +35015,18 @@ function renderIts(){
     <textarea id="its-results" rows="7" style="width:100%">${esc(rt)}</textarea>
     <div class="row" style="gap:8px;margin-top:6px"><button class="btn sm" onclick="dwCopy('its-results')">Copy results</button></div>
     <div class="notice" style="margin-top:12px">Things a reviewer will ask: Was anything else changing at the same time (stock-outs, new staff, a new ward, a change in the export)? Did case-mix change? A control ward with no intervention, analysed the same way, makes the result much stronger. Dispensing data show what was supplied, not the indication.</div>
-  </div>`:""}`;
+  </div>`:""}
+  <details class="panel ofx-skip" id="dw-more" ${window._dwMore?"open":""} ontoggle="dwMoreToggle(this)">
+    <summary style="cursor:pointer"><b>More ways to look</b> <span class="hint">patients admitted to a ward, a ward&rsquo;s consumption table, quarter by quarter, season (formerly Intervention Impact)</span></summary>
+    <div id="v-impact" style="margin-top:12px"></div>
+  </details>`;
+  if(window._dwMore) renderImpact();
   const cv=$("#its-fig"); if(cv&&R.rows.length){ const w=Math.max(320,Math.min(1100,(cv.parentElement.clientWidth||900)-12)); cv.style.height=Math.round(w*0.6)+"px"; dwDraw(cv,S,R,{w,h:Math.round(w*0.6),scale:window.devicePixelRatio||1,fs:w<600?10:12}); }
 }
 
+/* v5.13: the former Intervention Impact page, folded at the bottom of Did It Work?; drawn only when opened */
+function dwMoreToggle(d){ const was=!!window._dwMore; window._dwMore=d.open; if(d.open&&!was) renderImpact(); }
+function dwMoreOpen(){ const d=document.getElementById("dw-more"); if(!d) return; window._dwMore=true; if(!d.open) d.open=true; renderImpact(); try{ d.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }
 window.addEventListener("resize",()=>{ if(currentView==="its"){ clearTimeout(window._dwRz); window._dwRz=setTimeout(renderIts,250); } });
 
 if(DEMO){ DB=JSON.parse(JSON.stringify(DEFAULT_DB)); ensureDefaults(); buildNav(); updateBackupBadge(); if(!new URLSearchParams(location.search).has("show")) runAmsDemo(); }
@@ -35154,10 +35213,7 @@ try{ if(localStorage.getItem("odiemanpro_sidebar_collapsed")==="1") document.bod
     /* headline Access: the scheme chosen in Setup, the other measures in the comparison panel and on hover */
     var kp=v.querySelector(".kpis"); if(kp){
       var cards=[...kp.querySelectorAll(".kpi")];
-      var acc=cards.find(function(c){return /AWaRe Access/.test(txt(c));});
-      if(acc){var l=acc.querySelector(".l"),sub=l&&l.querySelector("span");var scheme=currentAwareScheme()==="tanzania"?"Tanzania STG/NEMLIT scheme":"WHO scheme";
-        if(sub){acc.title=txt(sub);sub.remove();}
-        if(l) l.innerHTML="Access share of antibiotic lines ("+scheme+") &middot; UN 2030 target \u2265 "+WHO_ACCESS_TARGET_PCT+"%"+(currentAwareScheme()==="tanzania"?" &middot; Tanzania target: more than 60%":"");}
+      /* v5.13: the Access tile is written once, in renderDash (one figure, orientation wording) */
       cards.forEach(function(c){var vv=c.querySelector(".v"),l=c.querySelector(".l");if(!vv||!l)return;
         if(/^0\.0%$/.test(txt(vv))&&vv.classList.contains("r")) vv.classList.remove("r");});
       var W=(DB.wr&&Array.isArray(DB.wr.rounds))?DB.wr.rounds.filter(function(r){return r.status==="entered";}):[];
@@ -36252,11 +36308,14 @@ ESAFE.main(()=>save());
     if(g==="pos"&&GRAM_NEG_ONLY.some(function(x){return d.indexOf(x)>=0;})&&!(low(org).indexOf("staphylococcus")>=0&&d.indexOf("amikacin")>=0))return true;
     return false;}
 
+  /* v5.13: the same rules on screen (compileAntibiogram reads them from here) */
+  window.ABG_RULES={intrinsic:intrinsic,unreportable:unreportable,orgGroup:orgGroup};
   /* Builds the printable antibiogram from DB.isolates: first isolate per patient per organism in the period. */
   window.abgBuildPrint=function(opts){
     opts=opts||{}; var spec=opts.specimen||"";
     var iso=(DB.isolates||[]).filter(function(x){return x.organism&&x.results&&Object.keys(x.results).length;});
     if(spec)iso=iso.filter(function(x){return (x.specimenType||"")===spec;});
+    var cut=(typeof abgCutoff==="function")?abgCutoff(opts.period||"all"):null; if(cut)iso=iso.filter(function(x){return x.date&&x.date>=cut;}); /* v5.13: the period chosen on screen */
     var dates=iso.map(function(x){return x.date||"";}).filter(Boolean).sort();
     var seen={},first=[],blankSeq=0;iso.slice().sort(function(a,b){return (a.date||"").localeCompare(b.date||"");}).forEach(function(x){var pid=String(x.patientId||"").trim();var k=pid?pid+"|"+low(x.organism):("blank|"+(++blankSeq)+"|"+low(x.organism)+"|"+(x.date||"")+"|"+(x.specimenType||""));if(seen[k])return;seen[k]=1;first.push(x);});
     var drugs=[];first.forEach(function(x){Object.keys(x.results).forEach(function(d){if(drugs.indexOf(d)<0)drugs.push(d);});});
@@ -36302,7 +36361,7 @@ ESAFE.main(()=>save());
   };
   window.abgPrintA4=function(){
     if(!(DB.isolates||[]).length){toast("No culture & sensitivity isolates loaded yet.");return;}
-    var A=abgBuildPrint({specimen:window._abgSpecFilter||""}),html=abgPrintHTML(A);
+    var A=abgBuildPrint({specimen:window._abgSpecFilter||"",period:window._abgPeriod||"all"}),html=abgPrintHTML(A);
     var w=window.open("","_blank");
     if(!w){dl("Antibiogram_"+((DB.facility&&DB.facility.name)||"Facility").replace(/[^A-Za-z0-9_-]/g,"_")+".html",html,"text/html");toast("Pop-ups are blocked: the antibiogram was saved as a file instead. Open it and print.");return;}
     w.document.open();w.document.write(html);w.document.close();
@@ -36322,12 +36381,12 @@ ESAFE.main(()=>save());
   var pct=function(x){return x==null?null:Math.round(x*1000)/10;};
   var AMR=function(id){return (DB.indicators||[]).find(function(x){return x.id===id;})||{};};
   function topDrug(){var c=(DB.consumption||[]).slice().sort(function(a,b){return (b.lines||0)-(a.lines||0);});return c[0]||null;}
-  function abgSummary(){try{compileAntibiogram();}catch(e){}var A=DB.antibiogram||{};var cells=0,ok=0;(A.organisms||[]).forEach(function(o){(A.drugs||[]).forEach(function(d){var c=A.matrix[o][d];if(c){cells++;if(!c.lowN)ok++;}});});return{first:A.isolateCount||0,total:A.totalIsolates||0,cells:cells,ok:ok,orgs:(A.organisms||[]).length};}
+  function abgSummary(){try{compileAntibiogram();}catch(e){}var A=DB.antibiogram||{};var cells=0,ok=0;(A.organisms||[]).forEach(function(o){(A.drugs||[]).forEach(function(d){var c=A.matrix[o][d];if(c&&c.pctS!=null){cells++;if(!c.lowN)ok++;}});});return{first:A.isolateCount||0,total:A.totalIsolates||0,cells:cells,ok:ok,orgs:(A.organisms||[]).length};}
   function ecoR(){var A=abgBuildPrint({});var r=A.head.find(function(h){return /E\. coli, ceftriaxone/.test(h[0]);});return r?r[1]:null;}
   function tzs(n){return n==null?"—":"TZS "+fmt(n);}
 
   ODM_SHOW.init({
-    tool:"ams",name:"AMS Pro",version:"5.12",mark:"AMS",sampleTool:"ams",
+    tool:"ams",name:"AMS Pro",version:"5.13",mark:"AMS",sampleTool:"ams",
     accent:"#2f81f7",accent2:"#79b8ff",soft:"rgba(47,129,247,.20)",soft2:"rgba(47,129,247,.08)",
     kicker:"Antimicrobial stewardship",tagline:"Three years of a hospital's own exports, read in minutes: how much, which antibiotics, where, at what cost, and what the laboratory sees.",
     hospital:"Demo Regional Referral Hospital",layout:"Afya eHMS export layout",hospitalName:function(){return (DB.facility&&DB.facility.name)||"";},hasData:function(){return scopedPharmacyTx().length>0;},
@@ -36474,7 +36533,7 @@ ESAFE.main(()=>save());
     if(isGuide(c)){groupNews(c);quickStart(c)}
     else if(formFields(c)>=5||c.querySelectorAll('input[type=file]').length>=2){var ob=c.querySelector(':scope > .ofx-bar');if(ob)ob.remove();return}
     var cards=[].filter.call(c.querySelectorAll(CFG.cardSel),function(e){
-      if(e.closest('.ofx-news')||e.querySelector(CFG.cardSel))return false;
+      if(e.closest('.ofx-news')||e.closest('.ofx-skip')||e.querySelector(CFG.cardSel))return false;
       var hh=headOf(e); if(!hh)return false;
       return txt(e).length>90||e.querySelector('table,svg,canvas');
     });

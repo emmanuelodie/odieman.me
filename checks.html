@@ -38,7 +38,7 @@
   <p class="crumb"><a href="index.html">Home</a> / How every release is checked</p>
 
   <section class="page-hero">
-    <span class="tag sans">AMS Pro 5.12 &middot; PPS Pro 4.2 &middot; VigiWard 3.18 &middot; December 2026</span>
+    <span class="tag sans">AMS Pro 5.13 &middot; PPS Pro 4.3 &middot; VigiWard 3.19 &middot; December 2026</span>
     <h1>How every release is checked</h1>
     <p class="lede">A tool that a committee acts on has to give the same answer tomorrow that it gave today, and a new feature must not quietly change an old figure. So no version is released on the strength of its own output. Each one is compared with the version before it, and every new calculation is worked out a second time, separately. What has not been tested yet is said plainly.</p>
   </section>
@@ -65,9 +65,12 @@
 
   <section>
     <h2>This round, December 2026</h2>
-    <p class="section-note">AMS Pro 5.12, PPS Pro 4.2 and VigiWard 3.18, each built on the 5.11, 4.1 and 3.17 releases below. Each was run on the sample hospital with its own code, page by page, and every figure the change was not meant to touch was compared with the release before it.</p>
+    <p class="section-note">AMS Pro 5.13, PPS Pro 4.3 and VigiWard 3.19 (simpler screens and one shared drug list), on top of 5.12, 4.2 and 3.18 (corrected calculations), each built on the 5.11, 4.1 and 3.17 releases below. Each was run on the sample hospital with its own code, page by page, and every figure the change was not meant to touch was compared with the release before it.</p>
     <div class="tscroll"><table class="bench">
       <tr><th>Release</th><th>What changed</th><th>What was checked</th></tr>
+      <tr><td>AMS Pro 5.13</td><td>Menu of 14 with the rest under More; one Access figure; Intervention Impact folded into Did It Work?; on-screen antibiogram uses the printed rules; WHO AWaRe 2025 list label and names</td><td>All 32 pages open with no errors. DDD, DOT and AWaRe shares on the sample hospital unchanged, every dispensing line&rsquo;s drug, group and DDD identical; the folded engine matches Did It Work? on 297 random series; screen and printed antibiogram agree cell by cell.</td></tr>
+      <tr><td>PPS Pro 4.3</td><td>WHO AWaRe 2025 &middot; Odieman list 2026.2 built in; note when guideline answers came per patient</td><td>Self-check 133 of 133. Every figure, ward page and export of the five sample surveys identical to 4.2.</td></tr>
+      <tr><td>VigiWard 3.19</td><td>Painkiller&ndash;stomach protector and opioid&ndash;laxative patterns always Weak; opens on the Watch-list; WHO AWaRe 2025 list built in</td><td>974 suspected reactions, 178 Moderate or Strong (was 774); watch-list unchanged; 17 of 17 built cases; all 19 pages open with no errors; both XML files parse.</td></tr>
       <tr><td>AMS Pro 5.12</td><td><i>Did It Work?</i> standard error never below the ordinary one; inpatient-only numerators over months both files cover; DOT once per patient per day; WHO AWaRe 2025 built in; co-trimoxazole, Ampiclox and ceftriaxone-sulbactam DDDs; unmatched-ward warning; antibiogram 30-isolate flag per drug</td><td>4,000 simulated series per case with no real change: a false &ldquo;yes&rdquo; 4.6&ndash;5.5 times in 100 (before: 10&ndash;16). All 33 pages open on the sample hospital with no errors; AWaRe shares, antibiogram and Watch &amp; Reserve trend unchanged.</td></tr>
       <tr><td>PPS Pro 4.2</td><td>ATC code decides first what is an antibiotic; minocycline DDD; Check for updates from a file; exports keep every indication and antimicrobial</td><td>Self-check 133 of 133. On the five sample surveys every figure, ward page and export table is identical to 4.1, except the intended changes (for example a fluconazole line labelled Access: Access 114/158 &rarr; 113/157).</td></tr>
       <tr><td>VigiWard 3.18</td><td>Live demo loads again; lab and rescue evidence must follow the medicine; fasting glucose; TMDA and E2B(R2) seriousness</td><td>Sample hospital loads (49,021 dispensing lines); 974 suspected reactions; all 19 pages open with no errors; 13 of 13 built edge cases pass; both XML files parse; the August 2025 ceftriaxone cluster is still flagged.</td></tr>

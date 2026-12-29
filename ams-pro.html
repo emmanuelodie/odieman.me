@@ -39,7 +39,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / AMS Pro</p>
 
   <section class="page-hero">
-    <span class="tag sans">v5.12 &middot; ~2.9 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v5.13 &middot; ~3.0 MB &middot; single file &middot; offline</span>
     <h1>AMS Pro</h1>
     <p class="lede">Turn the exports your hospital system already produces — pharmacy dispensing, admissions, laboratory and culture results — into a working antimicrobial stewardship programme: AWaRe and consumption analysis, an antibiogram, statistically sound trend charts, patient-level review lists, CRFs, and reports ready for the AMS committee.</p>
     <div class="cta-row">
@@ -100,7 +100,7 @@
     </div>
     <div class="module-row">
       <h4>AMS operations</h4>
-      <p><strong>Dashboard &middot; OPD vs Inpatients &middot; Ward AMS Projects &middot; AMS Ward Rounds &middot; Antibiotic Time-out &middot; Bug&ndash;drug Check &middot; Consumption &middot; Cost &amp; Impact &middot; Analytics &middot; Run Charts &middot; Did It Work? &middot; Intervention Impact &middot; Driver Zones &middot; Resistance Trend &middot; What's Working &middot; Discrepancy &middot; PDCA</strong> — a caesarean-section prophylaxis project from baseline to end-term report, ward round forms and their monthly results, the daily review list (IV &ge;3 days, double anaerobic cover, long courses, Reserve without culture, prophylaxis beyond 24 h), mismatches between culture results and the antibiotic given, Laney p&prime; control charts, trend lines with confidence bands, spend by AWaRe tier, and recognition for wards and prescribers doing well.</p>
+      <p><strong>Dashboard &middot; OPD vs Inpatients &middot; Ward AMS Projects &middot; AMS Ward Rounds &middot; Antibiotic Time-out &middot; Bug&ndash;drug Check &middot; Consumption &middot; Cost &amp; Impact &middot; Analytics &middot; Run Charts &middot; Did It Work? (with Intervention Impact folded inside) &middot; Driver Zones &middot; Resistance Trend &middot; What's Working &middot; Discrepancy &middot; PDCA</strong> — a caesarean-section prophylaxis project from baseline to end-term report, ward round forms and their monthly results, the daily review list (IV &ge;3 days, double anaerobic cover, long courses, Reserve without culture, prophylaxis beyond 24 h), mismatches between culture results and the antibiotic given, Laney p&prime; control charts, trend lines with confidence bands, spend by AWaRe tier, and recognition for wards and prescribers doing well.</p>
     </div>
     <div class="module-row">
       <h4>Reporting &amp; indicators</h4>
@@ -116,26 +116,46 @@
     </div>
   </section>
 
-  <section id="new512">
-    <h2>New in 5.12</h2>
-    <p class="section-note">December 2026. Corrections to figures a committee acts on; 5.12 also carries every 5.11 fix. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+  <section id="new513">
+    <h2>New in 5.13</h2>
+    <p class="section-note">December 2026. A calmer first screen and one answer where there were two. No figure on the sample hospital changes. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
     <div class="module-row">
-      <h4><i>Did It Work?</i> no longer mistakes chance for change</h4>
-      <p>Its standard error is never allowed below the ordinary one, so on months with no real change it says &ldquo;yes&rdquo; about 5 times in 100, as a 95% test should. Before, short series could give a false &ldquo;yes&rdquo; 10 to 16 times in 100.</p>
+      <h4>A shorter menu and one Access figure</h4>
+      <p>The menu opens with 14 modules; the other 17 sit one click away under <i>More</i>. The Dashboard shows one Access figure, the share of antibiotic lines by WHO AWaRe 2025, with the 70% UN and &gt;60% NEMLIT goals given for orientation only. The rest is in a closed box below it.</p>
     </div>
     <div class="module-row">
-      <h4>Rates count what they say</h4>
-      <p>DDD and DOT per 1,000 patient-days count inpatient medicines only, over the months both files cover, and DOT counts each antibiotic once per patient per day. A ward whose name is not in the admissions file gets a warning instead of the whole hospital&rsquo;s bed-days.</p>
+      <h4>One page for &ldquo;did it work?&rdquo;</h4>
+      <p>Intervention Impact now sits folded inside <i>Did It Work?</i>, uses the same standard errors and gives its verdict in the same words, so the two can no longer disagree.</p>
     </div>
     <div class="module-row">
-      <h4>One drug list, WHO AWaRe 2025</h4>
-      <p>The built-in list is WHO AWaRe 2025 (Odieman list 2026.2), as in PPS Pro. Co-trimoxazole (1.92&nbsp;g), Ampiclox and ceftriaxone-sulbactam now carry WHO DDDs, and the printed antibiogram flags each drug tested on fewer than 30 isolates.</p>
+      <h4>The antibiogram on screen follows the printed rules</h4>
+      <p>First isolate per patient (CLSI M39), R* where an organism is resistant by nature, a flag where fewer than 30 isolates were tested, and the period counted back from the latest result. Screen and print now agree cell by cell.</p>
+    </div>
+    <div class="module-row">
+      <h4>One drug list for all three tools</h4>
+      <p>WHO AWaRe 2025 &middot; Odieman list 2026.2, the same list as PPS Pro 4.3 and VigiWard 3.19. Brand names such as Bactrim and Tazocin are read, and two drugs joined by a hyphen or slash are read as the combination.</p>
     </div>
   </section>
 
   <section id="earlier">
     <details class="history">
-      <summary>Earlier versions: what changed in 5.11 and before</summary>
+      <summary>Earlier versions: what changed in 5.12 and before</summary>
+    <section id="new512">
+      <h2>New in 5.12</h2>
+      <p class="section-note">December 2026. Corrections to figures a committee acts on; 5.12 also carries every 5.11 fix. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+      <div class="module-row">
+        <h4><i>Did It Work?</i> no longer mistakes chance for change</h4>
+        <p>Its standard error is never allowed below the ordinary one, so on months with no real change it says &ldquo;yes&rdquo; about 5 times in 100, as a 95% test should. Before, short series could give a false &ldquo;yes&rdquo; 10 to 16 times in 100.</p>
+      </div>
+      <div class="module-row">
+        <h4>Rates count what they say</h4>
+        <p>DDD and DOT per 1,000 patient-days count inpatient medicines only, over the months both files cover, and DOT counts each antibiotic once per patient per day. A ward whose name is not in the admissions file gets a warning instead of the whole hospital&rsquo;s bed-days.</p>
+      </div>
+      <div class="module-row">
+        <h4>One drug list, WHO AWaRe 2025</h4>
+        <p>The built-in list is WHO AWaRe 2025 (Odieman list 2026.2), as in PPS Pro. Co-trimoxazole (1.92&nbsp;g), Ampiclox and ceftriaxone-sulbactam now carry WHO DDDs, and the printed antibiogram flags each drug tested on fewer than 30 isolates.</p>
+      </div>
+    </section>
     <section id="new511">
       <h2>New in 5.11</h2>
       <p class="section-note">December 2026. Corrections to figures a committee reads. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob: https://emmanuelodie.github.io; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#13737a"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<!-- Odieman PPS Pro v4.2 - DEMO VERSION. Runs on simulated sample data only.
+<!-- Odieman PPS Pro v4.3 - DEMO VERSION. Runs on simulated sample data only.
      (c) 2024-2026 Emmanuel Thomas. All rights reserved.
      The full version is licensed to named holders only; copying or modifying this file is not permitted. -->
 <script>
@@ -376,7 +376,7 @@ html.odm-present #reportBody table{display:block;overflow-x:auto;max-width:100%}
 <body>
 <div class="app">
 <aside>
-  <div class="logo"><b>Odieman PPS Pro</b><span>Point Prevalence Survey · v4.2</span></div>
+  <div class="logo"><b>Odieman PPS Pro</b><span>Point Prevalence Survey · v4.3</span></div>
   <nav id="nav"></nav>
 </aside>
 <main>
@@ -421,6 +421,11 @@ var o=((a=s[17])==null?void 0:a[0])?Ob(e,e[_b(s[17][0].data)][0]):[];var l=vb(s[
 var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.s.r;c<=n.e.r;++c){i=Ta(c);for(f=n.s.c;f<=n.e.c;++f){r=s[f]+i;t=l?(e[c]||[])[f]:e[r];a="";if(t===undefined)continue;else if(t.F!=null){r=t.F;if(!t.f)continue;a=t.f;if(r.indexOf(":")==-1)r=r+":"+r}if(t.f!=null)a=t.f;else if(t.t=="z")continue;else if(t.t=="n"&&t.v!=null)a=""+t.v;else if(t.t=="b")a=t.v?"TRUE":"FALSE";else if(t.w!==undefined)a="'"+t.w;else if(t.v===undefined)continue;else if(t.t=="s")a="'"+t.v;else a=""+t.v;o[o.length]=r+"="+a}}return o}function xw(e,r,t){var a=t||{};var n=+!a.skipHeader;var i=e||{};var s=0,f=0;if(i&&a.origin!=null){if(typeof a.origin=="number")s=a.origin;else{var o=typeof a.origin=="string"?Oa(a.origin):a.origin;s=o.r;f=o.c}}var l;var c={s:{c:0,r:0},e:{c:f,r:s+r.length-1+n}};if(i["!ref"]){var h=Da(i["!ref"]);c.e.c=Math.max(c.e.c,h.e.c);c.e.r=Math.max(c.e.r,h.e.r);if(s==-1){s=h.e.r+1;c.e.r=s+r.length-1+n}}else{if(s==-1){s=0;c.e.r=r.length-1+n}}var u=a.header||[],d=0;r.forEach(function(e,r){rr(e).forEach(function(t){if((d=u.indexOf(t))==-1)u[d=u.length]=t;var o=e[t];var c="z";var h="";var v=Ra({c:f+d,r:s+r+n});l=Rw(i,v);if(o&&typeof o==="object"&&!(o instanceof Date)){i[v]=o}else{if(typeof o=="number")c="n";else if(typeof o=="boolean")c="b";else if(typeof o=="string")c="s";else if(o instanceof Date){c="d";if(!a.cellDates){c="n";o=fr(o)}h=a.dateNF||X[14]}else if(o===null&&a.nullError){c="e";o=0}if(!l)i[v]=l={t:c,v:o};else{l.t=c;l.v=o;delete l.w;delete l.R;if(h)l.z=h}if(h)l.z=h}})});c.e.c=Math.max(c.e.c,f+u.length-1);var v=Ta(s);if(n)for(d=0;d<u.length;++d)i[ya(d+f)+v]={t:"s",v:u[d]};i["!ref"]=Na(c);return i}function Ow(e,r){return xw(null,e,r)}function Rw(e,r,t){if(typeof r=="string"){if(Array.isArray(e)){var a=Oa(r);if(!e[a.r])e[a.r]=[];return e[a.r][a.c]||(e[a.r][a.c]={t:"z"})}return e[r]||(e[r]={t:"z"})}if(typeof r!="number")return Rw(e,Ra(r));return Rw(e,Ra({r:r,c:t||0}))}function Iw(e,r){if(typeof r=="number"){if(r>=0&&e.SheetNames.length>r)return r;throw new Error("Cannot find sheet # "+r)}else if(typeof r=="string"){var t=e.SheetNames.indexOf(r);if(t>-1)return t;throw new Error("Cannot find sheet name |"+r+"|")}else throw new Error("Cannot find sheet |"+r+"|")}function Nw(){return{SheetNames:[],Sheets:{}}}function Dw(e,r,t,a){var n=1;if(!t)for(;n<=65535;++n,t=undefined)if(e.SheetNames.indexOf(t="Sheet"+n)==-1)break;if(!t||e.SheetNames.length>=65535)throw new Error("Too many worksheets");if(a&&e.SheetNames.indexOf(t)>=0){var i=t.match(/(^.*?)(\d+)$/);n=i&&+i[2]||0;var s=i&&i[1]||t;for(++n;n<=65535;++n)if(e.SheetNames.indexOf(t=s+n)==-1)break}Jp(t);if(e.SheetNames.indexOf(t)>=0)throw new Error("Worksheet with name |"+t+"| already exists!");e.SheetNames.push(t);e.Sheets[t]=r;return t}function Fw(e,r,t){if(!e.Workbook)e.Workbook={};if(!e.Workbook.Sheets)e.Workbook.Sheets=[];var a=Iw(e,r);if(!e.Workbook.Sheets[a])e.Workbook.Sheets[a]={};switch(t){case 0:;case 1:;case 2:break;default:throw new Error("Bad sheet visibility setting "+t);}e.Workbook.Sheets[a].Hidden=t}function Pw(e,r){e.z=r;return e}function Lw(e,r,t){if(!r){delete e.l}else{e.l={Target:r};if(t)e.l.Tooltip=t}return e}function Mw(e,r,t){return Lw(e,"#"+r,t)}function Uw(e,r,t){if(!e.c)e.c=[];e.c.push({t:r,a:t||"SheetJS"})}function Bw(e,r,t,a){var n=typeof r!="string"?r:Da(r);var i=typeof r=="string"?r:Na(r);for(var s=n.s.r;s<=n.e.r;++s)for(var f=n.s.c;f<=n.e.c;++f){var o=Rw(e,s,f);o.t="n";o.F=i;delete o.v;if(s==n.s.r&&f==n.s.c){o.f=t;if(a)o.D=true}}return e}var Ww={encode_col:ya,encode_row:Ta,encode_cell:Ra,encode_range:Na,decode_col:Ca,decode_row:ka,split_cell:xa,decode_cell:Oa,decode_range:Ia,format_cell:Pa,sheet_add_aoa:Ma,sheet_add_json:xw,sheet_add_dom:Gm,aoa_to_sheet:Ua,json_to_sheet:Ow,table_to_sheet:jm,table_to_book:Xm,sheet_to_csv:yw,sheet_to_txt:Sw,sheet_to_json:Aw,sheet_to_html:Vm,sheet_to_formulae:_w,sheet_to_row_object_array:Aw,sheet_get_cell:Rw,book_new:Nw,book_append_sheet:Dw,book_set_sheet_visibility:Fw,cell_set_number_format:Pw,cell_set_hyperlink:Lw,cell_set_internal_link:Mw,cell_add_comment:Uw,sheet_set_array_formula:Bw,consts:{SHEET_VISIBLE:0,SHEET_HIDDEN:1,SHEET_VERY_HIDDEN:2}};var Hw;function zw(e){Hw=e}function Vw(e,r){var t=Hw();var a=r==null?{}:r;if(e==null||e["!ref"]==null){t.push(null);return t}var n=Da(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",o=f.charCodeAt(0);var l=new RegExp((i=="|"?"\\|":i)+"+$");var c="",h=[];a.dense=Array.isArray(e);var u=a.skipHidden&&e["!cols"]||[];var d=a.skipHidden&&e["!rows"]||[];for(var v=n.s.c;v<=n.e.c;++v)if(!(u[v]||{}).hidden)h[v]=ya(v);var p=n.s.r;var g=false,m=0;t._read=function(){if(!g){g=true;return t.push("\ufeff")}while(p<=n.e.r){++p;if((d[p-1]||{}).hidden)continue;c=Cw(e,n,p-1,h,s,o,i,a);if(c!=null){if(a.strip)c=c.replace(l,"");if(c||a.blankrows!==false)return t.push((m++?f:"")+c)}}return t.push(null)};return t}function Gw(e,r){var t=Hw();var a=r||{};var n=a.header!=null?a.header:Bm;var i=a.footer!=null?a.footer:Wm;t.push(n);var s=Ia(e["!ref"]);a.dense=Array.isArray(e);t.push(zm(e,s,a));var f=s.s.r;var o=false;t._read=function(){if(f>s.e.r){if(!o){o=true;t.push("</table>"+i)}return t.push(null)}while(f<=s.e.r){t.push(Um(e,s,f,a));++f;break}};return t}function jw(e,r){var t=Hw({objectMode:true});if(e==null||e["!ref"]==null){t.push(null);return t}var a={t:"n",v:0},n=0,i=1,s=[],f=0,o="";var l={s:{r:0,c:0},e:{r:0,c:0}};var c=r||{};var h=c.range!=null?c.range:e["!ref"];if(c.header===1)n=1;else if(c.header==="A")n=2;else if(Array.isArray(c.header))n=3;switch(typeof h){case"string":l=Da(h);break;case"number":l=Da(e["!ref"]);l.s.r=h;break;default:l=h;}if(n>0)i=0;var u=Ta(l.s.r);var d=[];var v=0;var p=Array.isArray(e);var g=l.s.r,m=0;var b={};if(p&&!e[g])e[g]=[];var w=c.skipHidden&&e["!cols"]||[];var k=c.skipHidden&&e["!rows"]||[];for(m=l.s.c;m<=l.e.c;++m){if((w[m]||{}).hidden)continue;d[m]=ya(m);a=p?e[g][m]:e[d[m]+u];switch(n){case 1:s[m]=m-l.s.c;break;case 2:s[m]=d[m];break;case 3:s[m]=c.header[m-l.s.c];break;default:if(a==null)a={w:"__EMPTY",t:"s"};o=f=Pa(a,null,c);v=b[f]||0;if(!v)b[f]=1;else{do{o=f+"_"+v++}while(b[o]);b[f]=v;b[o]=1}s[m]=o;}}g=l.s.r+i;t._read=function(){while(g<=l.e.r){if((k[g-1]||{}).hidden)continue;var r=Tw(e,l,g,d,n,s,p,c);++g;if(r.isempty===false||(n===1?c.blankrows!==false:!!c.blankrows)){t.push(r.row);return}}return t.push(null)};return t}var Xw={to_json:jw,to_html:Gw,to_csv:Vw,set_readable:zw};if(typeof vm!=="undefined")e.parse_xlscfb=vm;e.parse_zip=Xb;e.read=iw;e.readFile=sw;e.readFileSync=sw;e.write=gw;e.writeFile=bw;e.writeFileSync=bw;e.writeFileAsync=kw;e.utils=Ww;e.writeXLSX=pw;e.writeFileXLSX=ww;e.SSF=Ve;if(typeof Xw!=="undefined")e.stream=Xw;if(typeof Ke!=="undefined")e.CFB=Ke;if(typeof require!=="undefined"){var $w=undefined;if(($w||{}).Readable)zw($w.Readable)}}if(typeof exports!=="undefined")make_xlsx_lib(exports);else if(typeof module!=="undefined"&&module.exports)make_xlsx_lib(module.exports);else if(typeof define==="function"&&define.amd)define("xlsx",function(){if(!XLSX.version)make_xlsx_lib(XLSX);return XLSX});else make_xlsx_lib(XLSX);if(typeof window!=="undefined"&&!window.XLSX)try{window.XLSX=XLSX}catch(e){}
 </script>
 
+<script>/* v4.3: the built-in reference list is the Odieman list 2026.2 (WHO AWaRe 2025 · WHO ATC/DDD Index 2026 · Tanzania STG/NEMLIT 2026), the same file the website offers as an update
+   (updates/aware-ddd.json) and the built-in list of AMS Pro and VigiWard. Carried inside the file, so PPS Pro stays offline.
+   Made by scripts/make_refpack.py from that file, unchanged. */
+const ODM_BUILTIN_PACK = {"format":"odieman-aware-ddd","formatVersion":1,"serial":2,"edition":"2026.2","released":"2026-11-22","title":"WHO AWaRe 2025 · WHO ATC/DDD Index 2026 · Tanzania STG/NEMLIT 2026","publisher":"Odieman Health Tools — Emmanuel Thomas","sources":[{"what":"AWaRe groups","name":"WHO AWaRe (Access, Watch, Reserve) classification of antibiotics for evaluation and monitoring of use, 2025","ref":"WHO, 5 Sep 2025 (B09489), as listed on the WHO AWaRe antibiotic portal, aware.essentialmeds.org/list","checked":"2026-10-18"},{"what":"ATC codes and DDDs","name":"WHO ATC/DDD Index 2026","ref":"WHO Collaborating Centre for Drug Statistics Methodology, atcddd.fhi.no — groups J01, J04AB, A07AA, P01AB (index last updated 2026-01-20)","checked":"2026-10-18"},{"what":"Tanzania national groups","name":"Tanzania STG/NEMLIT 7th Edition, 2026 (differences from WHO only)","ref":"Ministry of Health, NEMLIT 6.2.1 Access (pages 8-9), 6.2.2 Watch (page 9), 6.2.3 Reserve (pages 9-10). National targets: Access more than 60%, Watch 28% or less, Reserve 12% or less of total antibiotic use. Where the book contradicts itself (gentamicin printed as Watch at level of care A) or is less strict than WHO (Ampiclox, flucloxacillin + amoxicillin, ceftriaxone + sulbactam), the tools keep WHO.","checked":"2026-11-22"}],"notes":["Route-specific groups: where WHO classifies the oral and injectable forms differently (fosfomycin, minocycline), \"aware\" gives both, as {\"O\": ..., \"P\": ...}.","DDDs are WHO values in grams per day (dddUnit \"MU\" = million units) for the oral (O) and parenteral (P) routes; inhaled and rectal DDDs are not used by the tools.","For beta-lactamase-inhibitor combinations the WHO DDD refers to one component (dddRefersTo).","Fixed-dose combinations in \"notRecommended\" are WHO \"Not recommended\"; any antibacterial combination not listed at all is also treated as Not recommended by AMS Pro."],"changes":[{"edition":"2026.1","date":"2026-10-18","notes":["First published edition: WHO AWaRe 2025 (including the 2025 additions such as aztreonam-avibactam, gepotidacin and benzathine phenoxymethylpenicillin) and WHO ATC/DDD Index 2026."]},{"edition":"2026.2","date":"2026-11-22","notes":["Tanzania national groups updated to the STG/NEMLIT 7th Edition, 2026 (NEMLIT 6.2.1-6.2.3, printed pages 8-10): amikacin, clindamycin, imipenem, meropenem, vancomycin, levofloxacin and moxifloxacin Reserve. Gentamicin is still printed as Watch at level of care A, which contradicts the Watch definition, so the tools keep WHO (Access). Chloramphenicol, cotrimoxazole and cefazolin are Access, and erythromycin and cefepime Watch, the same as WHO. WHO groups, ATC codes and DDDs are unchanged."]}],"counts":{"antibiotics":258,"notRecommended":106},"antibiotics":[{"key":"amikacin","name":"Amikacin","aware":"Access","atc":"J01GB06","ddd":{"P":1.0},"dddUnit":"g"},{"key":"amoxicillin","name":"Amoxicillin","aware":"Access","atc":"J01CA04","ddd":{"O":1.5,"P":3.0},"dddUnit":"g"},{"key":"amoxicillin + clavulanic acid","name":"Amoxicillin + clavulanic acid","aware":"Access","atc":"J01CR02","ddd":{"O":1.5,"P":3.0},"dddUnit":"g","dddRefersTo":"amoxicillin"},{"key":"amoxicillin + sulbactam","name":"Amoxicillin + sulbactam","aware":"Access","atc":"J01CR02","ddd":{"O":1.5,"P":3.0},"dddUnit":"g","dddRefersTo":"amoxicillin"},{"key":"ampicillin","name":"Ampicillin","aware":"Access","atc":"J01CA01","ddd":{"O":2.0,"P":6.0},"dddUnit":"g"},{"key":"ampicillin + sulbactam","name":"Ampicillin + sulbactam","aware":"Access","atc":"J01CR01","ddd":{"P":6.0},"dddUnit":"g","dddRefersTo":"ampicillin"},{"key":"arbekacin","name":"Arbekacin","aware":"Watch","atc":"J01GB12","ddd":{"P":0.2},"dddUnit":"g"},{"key":"aspoxicillin","name":"Aspoxicillin","aware":"Watch","atc":"J01CA19","ddd":{"P":4.0},"dddUnit":"g"},{"key":"avibactam + aztreonam","name":"Aztreonam + avibactam","aware":"Reserve","atc":"J01DF51","ddd":{"P":6.0},"dddUnit":"g","dddRefersTo":"aztreonam"},{"key":"avibactam + ceftazidime","name":"Ceftazidime + avibactam","aware":"Reserve","atc":"J01DD52","ddd":{"P":6.0},"dddUnit":"g","dddRefersTo":"ceftazidime"},{"key":"azanidazole","name":"Azanidazole","aware":"Access","atc":"P01AB04"},{"key":"azidocillin","name":"Azidocillin","aware":"Access","atc":"J01CE04","ddd":{"O":1.5},"dddUnit":"g"},{"key":"azithromycin","name":"Azithromycin","aware":"Watch","atc":"J01FA10","ddd":{"O":0.3,"P":0.5},"dddUnit":"g"},{"key":"azlocillin","name":"Azlocillin","aware":"Watch","atc":"J01CA09","ddd":{"P":12.0},"dddUnit":"g"},{"key":"aztreonam","name":"Aztreonam","aware":"Reserve","atc":"J01DF01","ddd":{"P":4.0},"dddUnit":"g"},{"key":"bacampicillin","name":"Bacampicillin","aware":"Access","atc":"J01CA06","ddd":{"O":1.2},"dddUnit":"g"},{"key":"bekanamycin","name":"Bekanamycin","aware":"Watch","atc":"J01GB13","ddd":{"P":0.6},"dddUnit":"g"},{"key":"benzathine benzylpenicillin","name":"Benzathine benzylpenicillin","aware":"Access","atc":"J01CE08","ddd":{"P":3.6},"dddUnit":"g","note":"DDD expressed as benzylpenicillin"},{"key":"benzathine phenoxymethylpenicillin","name":"Benzathine phenoxymethylpenicillin","aware":"Access","atc":"J01CE10","ddd":{"O":2.0},"dddUnit":"g","note":"DDD expressed as phenoxymethylpenicillin"},{"key":"benzylpenicillin","name":"Benzylpenicillin","aware":"Access","atc":"J01CE01","ddd":{"P":3.6},"dddUnit":"g"},{"key":"biapenem","name":"Biapenem","aware":"Watch","atc":"J01DH05","ddd":{"P":1.2},"dddUnit":"g"},{"key":"brodimoprim","name":"Brodimoprim","aware":"Access","atc":"J01EA02","ddd":{"O":0.2},"dddUnit":"g"},{"key":"capreomycin","name":"Capreomycin","aware":"Access","atc":"J04AB30","ddd":{"P":1.0},"dddUnit":"g"},{"key":"carbenicillin","name":"Carbenicillin","aware":"Watch","atc":"J01CA03","ddd":{"P":12.0},"dddUnit":"g"},{"key":"carindacillin","name":"Carindacillin","aware":"Watch","atc":"J01CA05","ddd":{"O":4.0},"dddUnit":"g"},{"key":"carumonam","name":"Carumonam","aware":"Reserve","atc":"J01DF02","ddd":{"P":2.0},"dddUnit":"g"},{"key":"cefacetrile","name":"Cefacetrile","aware":"Access","atc":"J01DB10"},{"key":"cefaclor","name":"Cefaclor","aware":"Watch","atc":"J01DC04","ddd":{"O":1.0},"dddUnit":"g"},{"key":"cefadroxil","name":"Cefadroxil","aware":"Access","atc":"J01DB05","ddd":{"O":2.0},"dddUnit":"g"},{"key":"cefalexin","name":"Cefalexin","aware":"Access","atc":"J01DB01","ddd":{"O":2.0},"dddUnit":"g"},{"key":"cefaloridine","name":"Cefaloridine","aware":"Access","atc":"J01DB02","ddd":{"P":3.0},"dddUnit":"g"},{"key":"cefalotin","name":"Cefalotin","aware":"Access","atc":"J01DB03","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefamandole","name":"Cefamandole","aware":"Watch","atc":"J01DC03","ddd":{"P":6.0},"dddUnit":"g"},{"key":"cefapirin","name":"Cefapirin","aware":"Access","atc":"J01DB08","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefatrizine","name":"Cefatrizine","aware":"Access","atc":"J01DB07","ddd":{"O":1.0},"dddUnit":"g"},{"key":"cefazedone","name":"Cefazedone","aware":"Access","atc":"J01DB06","ddd":{"P":3.0},"dddUnit":"g"},{"key":"cefazolin","name":"Cefazolin","aware":"Access","atc":"J01DB04","ddd":{"P":3.0},"dddUnit":"g"},{"key":"cefbuperazone","name":"Cefbuperazone","aware":"Watch","atc":"J01DC13","ddd":{"P":2.0},"dddUnit":"g"},{"key":"cefcapene","name":"Cefcapene","aware":"Watch","atc":"J01DD17","ddd":{"O":0.45},"dddUnit":"g"},{"key":"cefdinir","name":"Cefdinir","aware":"Watch","atc":"J01DD15","ddd":{"O":0.6},"dddUnit":"g"},{"key":"cefditoren","name":"Cefditoren","aware":"Watch","atc":"J01DD16","ddd":{"O":0.4},"dddUnit":"g"},{"key":"cefepime","name":"Cefepime","aware":"Watch","atc":"J01DE01","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefetamet","name":"Cefetamet","aware":"Watch","atc":"J01DD10","ddd":{"O":1.0},"dddUnit":"g"},{"key":"cefiderocol","name":"Cefiderocol","aware":"Reserve","atc":"J01DI04","ddd":{"P":6.0},"dddUnit":"g"},{"key":"cefixime","name":"Cefixime","aware":"Watch","atc":"J01DD08","ddd":{"O":0.4},"dddUnit":"g"},{"key":"cefmenoxime","name":"Cefmenoxime","aware":"Watch","atc":"J01DD05","ddd":{"P":2.0},"dddUnit":"g"},{"key":"cefmetazole","name":"Cefmetazole","aware":"Watch","atc":"J01DC09","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefminox","name":"Cefminox","aware":"Watch","atc":"J01DC12","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefodizime","name":"Cefodizime","aware":"Watch","atc":"J01DD09","ddd":{"P":2.0},"dddUnit":"g"},{"key":"cefonicid","name":"Cefonicid","aware":"Watch","atc":"J01DC06","ddd":{"P":1.0},"dddUnit":"g"},{"key":"cefoperazone","name":"Cefoperazone","aware":"Watch","atc":"J01DD12","ddd":{"P":4.0},"dddUnit":"g"},{"key":"ceforanide","name":"Ceforanide","aware":"Watch","atc":"J01DC11","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefoselis","name":"Cefoselis","aware":"Watch","atc":""},{"key":"cefotaxime","name":"Cefotaxime","aware":"Watch","atc":"J01DD01","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefotetan","name":"Cefotetan","aware":"Watch","atc":"J01DC05","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefotiam","name":"Cefotiam","aware":"Watch","atc":"J01DC07","ddd":{"O":1.2,"P":4.0},"dddUnit":"g"},{"key":"cefoxitin","name":"Cefoxitin","aware":"Watch","atc":"J01DC01","ddd":{"P":6.0},"dddUnit":"g"},{"key":"cefozopran","name":"Cefozopran","aware":"Watch","atc":"J01DE03","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefpiramide","name":"Cefpiramide","aware":"Watch","atc":"J01DD11","ddd":{"P":2.0},"dddUnit":"g"},{"key":"cefpirome","name":"Cefpirome","aware":"Watch","atc":"J01DE02","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefpodoxime","name":"Cefpodoxime","aware":"Watch","atc":"J01DD13","ddd":{"O":0.4},"dddUnit":"g"},{"key":"cefprozil","name":"Cefprozil","aware":"Watch","atc":"J01DC10","ddd":{"O":1.0},"dddUnit":"g"},{"key":"cefradine","name":"Cefradine","aware":"Access","atc":"J01DB09","ddd":{"O":2.0,"P":2.0},"dddUnit":"g"},{"key":"cefroxadine","name":"Cefroxadine","aware":"Access","atc":"J01DB11","ddd":{"O":2.1},"dddUnit":"g"},{"key":"cefsulodin","name":"Cefsulodin","aware":"Watch","atc":"J01DD03","ddd":{"P":4.0},"dddUnit":"g"},{"key":"ceftaroline","name":"Ceftaroline","aware":"Reserve","atc":"J01DI02","ddd":{"P":1.2},"dddUnit":"g"},{"key":"ceftazidime","name":"Ceftazidime","aware":"Watch","atc":"J01DD02","ddd":{"P":4.0},"dddUnit":"g"},{"key":"cefteram","name":"Cefteram","aware":"Watch","atc":"J01DD18","ddd":{"O":0.4},"dddUnit":"g"},{"key":"ceftezole","name":"Ceftezole","aware":"Access","atc":"J01DB12","ddd":{"P":3.0},"dddUnit":"g"},{"key":"ceftibuten","name":"Ceftibuten","aware":"Watch","atc":"J01DD14","ddd":{"O":0.4},"dddUnit":"g"},{"key":"ceftizoxime","name":"Ceftizoxime","aware":"Watch","atc":"J01DD07","ddd":{"P":4.0},"dddUnit":"g"},{"key":"ceftobiprole","name":"Ceftobiprole","aware":"Reserve","atc":"J01DI01","ddd":{"P":1.5},"dddUnit":"g"},{"key":"ceftolozane + tazobactam","name":"Ceftolozane + tazobactam","aware":"Reserve","atc":"J01DI54","ddd":{"P":3.0},"dddUnit":"g","dddRefersTo":"ceftolozane"},{"key":"ceftriaxone","name":"Ceftriaxone","aware":"Watch","atc":"J01DD04","ddd":{"P":2.0},"dddUnit":"g"},{"key":"cefuroxime","name":"Cefuroxime","aware":"Watch","atc":"J01DC02","ddd":{"O":0.5,"P":3.0},"dddUnit":"g"},{"key":"chloramphenicol","name":"Chloramphenicol","aware":"Access","atc":"J01BA01","ddd":{"O":3.0,"P":3.0},"dddUnit":"g"},{"key":"chlortetracycline","name":"Chlortetracycline","aware":"Watch","atc":"J01AA03","ddd":{"O":1.0},"dddUnit":"g"},{"key":"cilastatin + imipenem","name":"Imipenem + cilastatin","aware":"Watch","atc":"J01DH51","ddd":{"P":2.0},"dddUnit":"g","dddRefersTo":"imipenem"},{"key":"cilastatin + imipenem + relebactam","name":"Imipenem + cilastatin + relebactam","aware":"Reserve","atc":"J01DH56","ddd":{"P":2.0},"dddUnit":"g","dddRefersTo":"imipenem"},{"key":"cinoxacin","name":"Cinoxacin","aware":"Watch","atc":"J01MB06","ddd":{"O":1.0},"dddUnit":"g"},{"key":"ciprofloxacin","name":"Ciprofloxacin","aware":"Watch","atc":"J01MA02","ddd":{"O":1.0,"P":0.8},"dddUnit":"g"},{"key":"clarithromycin","name":"Clarithromycin","aware":"Watch","atc":"J01FA09","ddd":{"O":0.5,"P":1.0},"dddUnit":"g"},{"key":"clavulanic acid + ticarcillin","name":"Ticarcillin + clavulanic acid","aware":"Watch","atc":"J01CR03","ddd":{"P":15.0},"dddUnit":"g","dddRefersTo":"ticarcillin"},{"key":"clindamycin","name":"Clindamycin","aware":"Access","atc":"J01FF01","ddd":{"O":1.2,"P":1.8},"dddUnit":"g"},{"key":"clofoctol","name":"Clofoctol","aware":"Watch","atc":"J01XX03"},{"key":"clometocillin","name":"Clometocillin","aware":"Access","atc":"J01CE07","ddd":{"O":1.0},"dddUnit":"g"},{"key":"clomocycline","name":"Clomocycline","aware":"Watch","atc":"J01AA11","ddd":{"O":1.0},"dddUnit":"g"},{"key":"cloxacillin","name":"Cloxacillin","aware":"Access","atc":"J01CF02","ddd":{"O":2.0,"P":2.0},"dddUnit":"g"},{"key":"colistin","name":"Colistin","aware":"Reserve","atc":{"O":"A07AA10","P":"J01XB01"},"ddd":{"O":9.0,"P":9.0},"dddUnit":"MU"},{"key":"dalbavancin","name":"Dalbavancin","aware":"Reserve","atc":"J01XA04","note":"WHO DDD 1.5 g is a course dose, not a daily dose — not used for daily DDD counts"},{"key":"dalfopristin + quinupristin","name":"Dalfopristin + quinupristin","aware":"Reserve","atc":"J01FG02","ddd":{"P":1.5},"dddUnit":"g"},{"key":"daptomycin","name":"Daptomycin","aware":"Reserve","atc":"J01XX09","ddd":{"P":0.28},"dddUnit":"g"},{"key":"delafloxacin","name":"Delafloxacin","aware":"Watch","atc":"J01MA23","ddd":{"O":0.9,"P":0.6},"dddUnit":"g"},{"key":"demeclocycline","name":"Demeclocycline","aware":"Watch","atc":"J01AA01","ddd":{"O":0.6},"dddUnit":"g"},{"key":"dibekacin","name":"Dibekacin","aware":"Watch","atc":"J01GB09","ddd":{"P":0.14},"dddUnit":"g"},{"key":"dicloxacillin","name":"Dicloxacillin","aware":"Access","atc":"J01CF01","ddd":{"O":2.0,"P":2.0},"dddUnit":"g"},{"key":"dirithromycin","name":"Dirithromycin","aware":"Watch","atc":"J01FA13","ddd":{"O":0.5},"dddUnit":"g"},{"key":"doripenem","name":"Doripenem","aware":"Watch","atc":"J01DH04","ddd":{"P":1.5},"dddUnit":"g"},{"key":"doxycycline","name":"Doxycycline","aware":"Access","atc":"J01AA02","ddd":{"O":0.1,"P":0.1},"dddUnit":"g"},{"key":"enoxacin","name":"Enoxacin","aware":"Watch","atc":"J01MA04","ddd":{"O":0.8},"dddUnit":"g"},{"key":"epicillin","name":"Epicillin","aware":"Access","atc":"J01CA07","ddd":{"O":2.0,"P":2.0},"dddUnit":"g"},{"key":"eravacycline","name":"Eravacycline","aware":"Reserve","atc":"J01AA13","ddd":{"P":0.14},"dddUnit":"g"},{"key":"ertapenem","name":"Ertapenem","aware":"Watch","atc":"J01DH03","ddd":{"P":1.0},"dddUnit":"g"},{"key":"erythromycin","name":"Erythromycin","aware":"Watch","atc":"J01FA01","ddd":{"O":1.0,"P":1.0},"dddUnit":"g","note":"Erythromycin ethylsuccinate tablets: WHO DDD 2 g (oral)"},{"key":"faropenem","name":"Faropenem","aware":"Reserve","atc":"J01DI03","ddd":{"O":0.75},"dddUnit":"g"},{"key":"fidaxomicin","name":"Fidaxomicin","aware":"Watch","atc":"A07AA12","ddd":{"O":0.4},"dddUnit":"g"},{"key":"fleroxacin","name":"Fleroxacin","aware":"Watch","atc":"J01MA08","ddd":{"O":0.4,"P":0.4},"dddUnit":"g"},{"key":"flomoxef","name":"Flomoxef","aware":"Watch","atc":"J01DC14","ddd":{"P":2.0},"dddUnit":"g"},{"key":"flucloxacillin","name":"Flucloxacillin","aware":"Access","atc":"J01CF05","ddd":{"O":2.0,"P":2.0},"dddUnit":"g"},{"key":"flumequine","name":"Flumequine","aware":"Watch","atc":"J01MB07","ddd":{"O":1.2},"dddUnit":"g"},{"key":"flurithromycin","name":"Flurithromycin","aware":"Watch","atc":"J01FA14","ddd":{"O":0.75},"dddUnit":"g"},{"key":"fosfomycin","name":"Fosfomycin","aware":{"O":"Watch","P":"Reserve"},"atc":"J01XX01","ddd":{"O":3.0,"P":8.0},"dddUnit":"g"},{"key":"furazidin","name":"Furazidin","aware":"Access","atc":"J01XE03","ddd":{"O":0.3},"dddUnit":"g"},{"key":"fusidic acid","name":"Fusidic acid","aware":"Watch","atc":"J01XC01","ddd":{"O":1.5,"P":1.5},"dddUnit":"g"},{"key":"garenoxacin","name":"Garenoxacin","aware":"Watch","atc":"J01MA19","ddd":{"O":0.4},"dddUnit":"g"},{"key":"gatifloxacin","name":"Gatifloxacin","aware":"Watch","atc":"J01MA16","ddd":{"O":0.4,"P":0.4},"dddUnit":"g"},{"key":"gemifloxacin","name":"Gemifloxacin","aware":"Watch","atc":"J01MA15","ddd":{"O":0.32,"P":0.2},"dddUnit":"g"},{"key":"gentamicin","name":"Gentamicin","aware":"Access","atc":"J01GB03","ddd":{"P":0.24},"dddUnit":"g"},{"key":"gepotidacin","name":"Gepotidacin","aware":"Watch","atc":"J01XX13"},{"key":"grepafloxacin","name":"Grepafloxacin","aware":"Watch","atc":"J01MA11","ddd":{"O":0.4},"dddUnit":"g"},{"key":"hetacillin","name":"Hetacillin","aware":"Access","atc":"J01CA18","ddd":{"O":2.0},"dddUnit":"g"},{"key":"iclaprim","name":"Iclaprim","aware":"Reserve","atc":"J01EA03"},{"key":"isepamicin","name":"Isepamicin","aware":"Watch","atc":"J01GB11","ddd":{"P":0.4},"dddUnit":"g"},{"key":"josamycin","name":"Josamycin","aware":"Watch","atc":"J01FA07","ddd":{"O":2.0},"dddUnit":"g"},{"key":"kanamycin","name":"Kanamycin","aware":"Watch","atc":{"O":"A07AA08","P":"J01GB04"},"ddd":{"O":3.0,"P":1.0},"dddUnit":"g"},{"key":"lascufloxacin","name":"Lascufloxacin","aware":"Watch","atc":"J01MA25","ddd":{"O":0.075},"dddUnit":"g"},{"key":"latamoxef","name":"Latamoxef","aware":"Watch","atc":"J01DD06","ddd":{"P":4.0},"dddUnit":"g"},{"key":"lefamulin","name":"Lefamulin","aware":"Reserve","atc":"J01XX12"},{"key":"levofloxacin","name":"Levofloxacin","aware":"Watch","atc":"J01MA12","ddd":{"O":0.5,"P":0.5},"dddUnit":"g"},{"key":"levonadifloxacin","name":"Levonadifloxacin","aware":"Watch","atc":"J01MA24"},{"key":"lincomycin","name":"Lincomycin","aware":"Watch","atc":"J01FF02","ddd":{"O":1.8,"P":1.8},"dddUnit":"g"},{"key":"linezolid","name":"Linezolid","aware":"Reserve","atc":"J01XX08","ddd":{"O":1.2,"P":1.2},"dddUnit":"g"},{"key":"lomefloxacin","name":"Lomefloxacin","aware":"Watch","atc":"J01MA07","ddd":{"O":0.4},"dddUnit":"g"},{"key":"loracarbef","name":"Loracarbef","aware":"Watch","atc":"J01DC08","ddd":{"O":0.6},"dddUnit":"g"},{"key":"lymecycline","name":"Lymecycline","aware":"Watch","atc":"J01AA04","ddd":{"O":0.6,"P":0.6},"dddUnit":"g"},{"key":"mecillinam","name":"Mecillinam","aware":"Access","atc":"J01CA11","ddd":{"P":1.2},"dddUnit":"g"},{"key":"meropenem","name":"Meropenem","aware":"Watch","atc":"J01DH02","ddd":{"P":3.0},"dddUnit":"g"},{"key":"meropenem + vaborbactam","name":"Meropenem + vaborbactam","aware":"Reserve","atc":"J01DH52","ddd":{"P":3.0},"dddUnit":"g","dddRefersTo":"meropenem"},{"key":"metacycline","name":"Metacycline","aware":"Watch","atc":"J01AA05","ddd":{"O":0.6},"dddUnit":"g"},{"key":"metampicillin","name":"Metampicillin","aware":"Access","atc":"J01CA14","ddd":{"O":1.5,"P":1.5},"dddUnit":"g"},{"key":"meticillin","name":"Meticillin","aware":"Access","atc":"J01CF03","ddd":{"P":4.0},"dddUnit":"g"},{"key":"metronidazole","name":"Metronidazole","aware":"Access","atc":{"O":"P01AB01","P":"J01XD01"},"ddd":{"O":2.0,"P":1.5},"dddUnit":"g"},{"key":"mezlocillin","name":"Mezlocillin","aware":"Watch","atc":"J01CA10","ddd":{"P":6.0},"dddUnit":"g"},{"key":"micronomicin","name":"Micronomicin","aware":"Watch","atc":""},{"key":"midecamycin","name":"Midecamycin","aware":"Watch","atc":"J01FA03","ddd":{"O":1.2,"P":1.0},"dddUnit":"g"},{"key":"minocycline","name":"Minocycline","aware":{"O":"Watch","P":"Reserve"},"atc":"J01AA08","ddd":{"O":0.2,"P":0.2},"dddUnit":"g"},{"key":"miocamycin","name":"Miocamycin","aware":"Watch","atc":"J01FA11","ddd":{"O":1.2},"dddUnit":"g"},{"key":"moxifloxacin","name":"Moxifloxacin","aware":"Watch","atc":"J01MA14","ddd":{"O":0.4,"P":0.4},"dddUnit":"g"},{"key":"nafcillin","name":"Nafcillin","aware":"Access","atc":"J01CF06","ddd":{"P":3.0},"dddUnit":"g"},{"key":"nalidixic acid","name":"Nalidixic acid","aware":"Watch","atc":"J01MB02","ddd":{"O":4.0},"dddUnit":"g"},{"key":"nemonoxacin","name":"Nemonoxacin","aware":"Watch","atc":"J01MB08"},{"key":"neomycin","name":"Neomycin","aware":"Watch","atc":{"O":"A07AA01","P":"J01GB05"},"ddd":{"O":5.0,"P":1.0},"dddUnit":"g"},{"key":"netilmicin","name":"Netilmicin","aware":"Watch","atc":"J01GB07","ddd":{"O":0.35,"P":0.35},"dddUnit":"g"},{"key":"nifurtoinol","name":"Nifurtoinol","aware":"Access","atc":"J01XE02","ddd":{"O":0.16},"dddUnit":"g"},{"key":"nimorazole","name":"Nimorazole","aware":"Access","atc":"P01AB06","ddd":{"O":2.0},"dddUnit":"g"},{"key":"nitrofurantoin","name":"Nitrofurantoin","aware":"Access","atc":"J01XE01","ddd":{"O":0.2},"dddUnit":"g"},{"key":"norfloxacin","name":"Norfloxacin","aware":"Watch","atc":"J01MA06","ddd":{"O":0.8},"dddUnit":"g"},{"key":"ofloxacin","name":"Ofloxacin","aware":"Watch","atc":"J01MA01","ddd":{"O":0.4,"P":0.4},"dddUnit":"g"},{"key":"oleandomycin","name":"Oleandomycin","aware":"Watch","atc":"J01FA05","ddd":{"O":1.0},"dddUnit":"g"},{"key":"omadacycline","name":"Omadacycline","aware":"Reserve","atc":"J01AA15","ddd":{"O":0.3,"P":0.1},"dddUnit":"g"},{"key":"oritavancin","name":"Oritavancin","aware":"Reserve","atc":"J01XA05"},{"key":"ornidazole","name":"Ornidazole","aware":"Access","atc":{"O":"P01AB03","P":"J01XD03"},"ddd":{"O":1.5,"P":1.0},"dddUnit":"g"},{"key":"oxacillin","name":"Oxacillin","aware":"Access","atc":"J01CF04","ddd":{"O":2.0,"P":2.0},"dddUnit":"g"},{"key":"oxolinic acid","name":"Oxolinic acid","aware":"Watch","atc":"J01MB05","ddd":{"O":1.0},"dddUnit":"g"},{"key":"oxytetracycline","name":"Oxytetracycline","aware":"Watch","atc":"J01AA06","ddd":{"O":1.0,"P":1.0},"dddUnit":"g"},{"key":"panipenem","name":"Panipenem","aware":"Watch","atc":"J01DH55","ddd":{"P":2.0},"dddUnit":"g"},{"key":"paromomycin","name":"Paromomycin","aware":"Watch","atc":"A07AA06","ddd":{"O":3.0},"dddUnit":"g"},{"key":"pazufloxacin","name":"Pazufloxacin","aware":"Watch","atc":"J01MA18","ddd":{"P":1.0},"dddUnit":"g"},{"key":"pefloxacin","name":"Pefloxacin","aware":"Watch","atc":"J01MA03","ddd":{"O":0.8,"P":0.8},"dddUnit":"g"},{"key":"penamecillin","name":"Penamecillin","aware":"Access","atc":"J01CE06","ddd":{"O":1.05},"dddUnit":"g"},{"key":"penimepicycline","name":"Penimepicycline","aware":"Watch","atc":"J01AA10"},{"key":"pheneticillin","name":"Pheneticillin","aware":"Watch","atc":"J01CE05","ddd":{"O":1.0},"dddUnit":"g"},{"key":"phenoxymethylpenicillin","name":"Phenoxymethylpenicillin","aware":"Access","atc":"J01CE02","ddd":{"O":2.0},"dddUnit":"g"},{"key":"pipemidic acid","name":"Pipemidic acid","aware":"Watch","atc":"J01MB04","ddd":{"O":0.8},"dddUnit":"g"},{"key":"piperacillin","name":"Piperacillin","aware":"Watch","atc":"J01CA12","ddd":{"P":14.0},"dddUnit":"g"},{"key":"piperacillin + tazobactam","name":"Piperacillin + tazobactam","aware":"Watch","atc":"J01CR05","ddd":{"P":14.0},"dddUnit":"g","dddRefersTo":"piperacillin"},{"key":"piromidic acid","name":"Piromidic acid","aware":"Watch","atc":"J01MB03","ddd":{"O":2.0},"dddUnit":"g"},{"key":"pivampicillin","name":"Pivampicillin","aware":"Access","atc":"J01CA02","ddd":{"O":1.05},"dddUnit":"g"},{"key":"pivmecillinam","name":"Pivmecillinam","aware":"Access","atc":"J01CA08","ddd":{"O":0.6},"dddUnit":"g"},{"key":"plazomicin","name":"Plazomicin","aware":"Reserve","atc":"J01GB14"},{"key":"polymyxin b","name":"Polymyxin B","aware":"Reserve","atc":{"O":"A07AA05","P":"J01XB02"},"ddd":{"O":3.0,"P":0.15},"dddUnit":{"O":"MU","P":"g"}},{"key":"pristinamycin","name":"Pristinamycin","aware":"Watch","atc":"J01FG01","ddd":{"O":2.0},"dddUnit":"g"},{"key":"procaine benzylpenicillin","name":"Procaine benzylpenicillin","aware":"Access","atc":"J01CE09","ddd":{"P":0.6},"dddUnit":"g"},{"key":"propenidazole","name":"Propenidazole","aware":"Access","atc":"P01AB05"},{"key":"propicillin","name":"Propicillin","aware":"Access","atc":"J01CE03","ddd":{"O":0.9},"dddUnit":"g"},{"key":"prulifloxacin","name":"Prulifloxacin","aware":"Watch","atc":"J01MA17","ddd":{"O":0.6},"dddUnit":"g"},{"key":"ribostamycin","name":"Ribostamycin","aware":"Watch","atc":"J01GB10","ddd":{"P":1.0},"dddUnit":"g"},{"key":"rifabutin","name":"Rifabutin","aware":"Watch","atc":"J04AB04","ddd":{"O":0.15},"dddUnit":"g"},{"key":"rifampicin","name":"Rifampicin","aware":"Watch","atc":"J04AB02","ddd":{"O":0.6,"P":0.6},"dddUnit":"g"},{"key":"rifamycin","name":"Rifamycin","aware":"Watch","atc":{"O":"A07AA13","P":"J04AB03"},"ddd":{"O":0.8,"P":0.6},"dddUnit":"g"},{"key":"rifaximin","name":"Rifaximin","aware":"Watch","atc":"A07AA11","ddd":{"O":0.6},"dddUnit":"g"},{"key":"rokitamycin","name":"Rokitamycin","aware":"Watch","atc":"J01FA12","ddd":{"O":0.8},"dddUnit":"g"},{"key":"rolitetracycline","name":"Rolitetracycline","aware":"Watch","atc":"J01AA09","ddd":{"P":0.35},"dddUnit":"g"},{"key":"rosoxacin","name":"Rosoxacin","aware":"Watch","atc":"J01MB01","ddd":{"O":0.3},"dddUnit":"g"},{"key":"roxithromycin","name":"Roxithromycin","aware":"Watch","atc":"J01FA06","ddd":{"O":0.3},"dddUnit":"g"},{"key":"rufloxacin","name":"Rufloxacin","aware":"Watch","atc":"J01MA10","ddd":{"O":0.2},"dddUnit":"g"},{"key":"sarecycline","name":"Sarecycline","aware":"Watch","atc":"J01AA14","ddd":{"O":0.1},"dddUnit":"g"},{"key":"satranidazole","name":"Satranidazole","aware":"Access","atc":"P01AB08"},{"key":"secnidazole","name":"Secnidazole","aware":"Access","atc":"P01AB07","ddd":{"O":2.0},"dddUnit":"g"},{"key":"sisomicin","name":"Sisomicin","aware":"Watch","atc":"J01GB08","ddd":{"P":0.24},"dddUnit":"g"},{"key":"sitafloxacin","name":"Sitafloxacin","aware":"Watch","atc":"J01MA21","ddd":{"O":0.1},"dddUnit":"g"},{"key":"solithromycin","name":"Solithromycin","aware":"Watch","atc":"J01FA16"},{"key":"sparfloxacin","name":"Sparfloxacin","aware":"Watch","atc":"J01MA09","ddd":{"O":0.2},"dddUnit":"g"},{"key":"spectinomycin","name":"Spectinomycin","aware":"Access","atc":"J01XX04","ddd":{"P":3.0},"dddUnit":"g"},{"key":"spiramycin","name":"Spiramycin","aware":"Watch","atc":"J01FA02","ddd":{"O":3.0},"dddUnit":"g"},{"key":"streptoduocin","name":"Streptoduocin","aware":"Watch","atc":"J01GA02","ddd":{"P":1.0},"dddUnit":"g"},{"key":"streptomycin","name":"Streptomycin","aware":"Watch","atc":{"O":"A07AA04","P":"J01GA01"},"ddd":{"P":1.0},"dddUnit":"g"},{"key":"sulbactam","name":"Sulbactam","aware":"Access","atc":"J01CG01","ddd":{"P":1.0},"dddUnit":"g"},{"key":"sulbenicillin","name":"Sulbenicillin","aware":"Watch","atc":"J01CA16","ddd":{"P":15.0},"dddUnit":"g"},{"key":"sulfadiazine","name":"Sulfadiazine","aware":"Access","atc":"J01EC02","ddd":{"O":0.6},"dddUnit":"g"},{"key":"sulfadiazine + tetroxoprim","name":"Sulfadiazine + tetroxoprim","aware":"Access","atc":"J01EE06"},{"key":"sulfadiazine + trimethoprim","name":"Sulfadiazine + trimethoprim","aware":"Access","atc":"J01EE02"},{"key":"sulfadimethoxine","name":"Sulfadimethoxine","aware":"Access","atc":"J01ED01","ddd":{"O":0.5},"dddUnit":"g"},{"key":"sulfadimidine","name":"Sulfadimidine","aware":"Access","atc":"J01EB03","ddd":{"O":4.0},"dddUnit":"g"},{"key":"sulfadimidine + trimethoprim","name":"Sulfadimidine + trimethoprim","aware":"Access","atc":"J01EE05"},{"key":"sulfafurazole","name":"Sulfafurazole","aware":"Access","atc":"J01EB05","ddd":{"O":4.0,"P":4.0},"dddUnit":"g"},{"key":"sulfaisodimidine","name":"Sulfaisodimidine","aware":"Access","atc":"J01EB01","ddd":{"O":4.0,"P":4.0},"dddUnit":"g"},{"key":"sulfalene","name":"Sulfalene","aware":"Access","atc":"J01ED02","ddd":{"O":0.1},"dddUnit":"g"},{"key":"sulfamazone","name":"Sulfamazone","aware":"Access","atc":"J01ED09","ddd":{"O":1.5},"dddUnit":"g"},{"key":"sulfamerazine","name":"Sulfamerazine","aware":"Access","atc":"J01ED07","ddd":{"O":3.0},"dddUnit":"g"},{"key":"sulfamerazine + trimethoprim","name":"Sulfamerazine + trimethoprim","aware":"Access","atc":"J01EE07"},{"key":"sulfamethizole","name":"Sulfamethizole","aware":"Access","atc":"J01EB02","ddd":{"O":4.0},"dddUnit":"g"},{"key":"sulfamethizole + trimethoprim","name":"Sulfamethizole + trimethoprim","aware":"Access","atc":""},{"key":"sulfamethoxazole","name":"Sulfamethoxazole","aware":"Access","atc":"J01EC01","ddd":{"O":2.0},"dddUnit":"g"},{"key":"sulfamethoxazole + trimethoprim","name":"Sulfamethoxazole + trimethoprim","aware":"Access","atc":"J01EE01","note":"WHO DDD is given in unit doses (UD), not grams"},{"key":"sulfamethoxypyridazine","name":"Sulfamethoxypyridazine","aware":"Access","atc":"J01ED05","ddd":{"O":0.5},"dddUnit":"g"},{"key":"sulfametomidine","name":"Sulfametomidine","aware":"Access","atc":"J01ED03"},{"key":"sulfametoxydiazine","name":"Sulfametoxydiazine","aware":"Access","atc":"J01ED04","ddd":{"O":0.5},"dddUnit":"g"},{"key":"sulfametrole + trimethoprim","name":"Sulfametrole + trimethoprim","aware":"Access","atc":"J01EE03"},{"key":"sulfamoxole","name":"Sulfamoxole","aware":"Access","atc":"J01EC03","ddd":{"O":1.0,"P":1.0},"dddUnit":"g"},{"key":"sulfamoxole + trimethoprim","name":"Sulfamoxole + trimethoprim","aware":"Access","atc":"J01EE04"},{"key":"sulfanilamide","name":"Sulfanilamide","aware":"Access","atc":"J01EB06"},{"key":"sulfaperin","name":"Sulfaperin","aware":"Access","atc":"J01ED06","ddd":{"O":0.5},"dddUnit":"g"},{"key":"sulfaphenazole","name":"Sulfaphenazole","aware":"Access","atc":"J01ED08","ddd":{"O":1.0},"dddUnit":"g"},{"key":"sulfapyridine","name":"Sulfapyridine","aware":"Access","atc":"J01EB04","ddd":{"O":1.0},"dddUnit":"g"},{"key":"sulfathiazole","name":"Sulfathiazole","aware":"Access","atc":"J01EB07"},{"key":"sulfathiourea","name":"Sulfathiourea","aware":"Access","atc":"J01EB08","ddd":{"O":6.0},"dddUnit":"g"},{"key":"sultamicillin","name":"Sultamicillin","aware":"Access","atc":"J01CR04","ddd":{"O":1.5},"dddUnit":"g"},{"key":"talampicillin","name":"Talampicillin","aware":"Access","atc":"J01CA15","ddd":{"O":2.0},"dddUnit":"g"},{"key":"tazobactam","name":"Tazobactam","aware":"Watch","atc":"J01CG02"},{"key":"tebipenem","name":"Tebipenem","aware":"Watch","atc":"J01DH06","ddd":{"O":0.56},"dddUnit":"g"},{"key":"tedizolid","name":"Tedizolid","aware":"Reserve","atc":"J01XX11","ddd":{"O":0.2,"P":0.2},"dddUnit":"g"},{"key":"teicoplanin","name":"Teicoplanin","aware":"Watch","atc":"J01XA02","ddd":{"P":0.4},"dddUnit":"g"},{"key":"telavancin","name":"Telavancin","aware":"Reserve","atc":"J01XA03"},{"key":"telithromycin","name":"Telithromycin","aware":"Watch","atc":"J01FA15","ddd":{"O":0.8},"dddUnit":"g"},{"key":"temafloxacin","name":"Temafloxacin","aware":"Watch","atc":"J01MA05","ddd":{"O":0.8},"dddUnit":"g"},{"key":"temocillin","name":"Temocillin","aware":"Watch","atc":"J01CA17","ddd":{"P":4.0},"dddUnit":"g"},{"key":"tetracycline","name":"Tetracycline","aware":"Access","atc":"J01AA07","ddd":{"O":1.0,"P":1.0},"dddUnit":"g"},{"key":"thiamphenicol","name":"Thiamphenicol","aware":"Access","atc":"J01BA02","ddd":{"O":1.5,"P":1.5},"dddUnit":"g"},{"key":"ticarcillin","name":"Ticarcillin","aware":"Watch","atc":"J01CA13","ddd":{"P":15.0},"dddUnit":"g"},{"key":"tigecycline","name":"Tigecycline","aware":"Reserve","atc":"J01AA12","ddd":{"P":0.1},"dddUnit":"g"},{"key":"tinidazole","name":"Tinidazole","aware":"Access","atc":{"O":"P01AB02","P":"J01XD02"},"ddd":{"O":2.0,"P":1.5},"dddUnit":"g"},{"key":"tobramycin","name":"Tobramycin","aware":"Watch","atc":"J01GB01","ddd":{"P":0.24},"dddUnit":"g"},{"key":"tosufloxacin","name":"Tosufloxacin","aware":"Watch","atc":"J01MA22","ddd":{"O":0.45},"dddUnit":"g"},{"key":"trimethoprim","name":"Trimethoprim","aware":"Access","atc":"J01EA01","ddd":{"O":0.4,"P":0.4},"dddUnit":"g"},{"key":"troleandomycin","name":"Troleandomycin","aware":"Watch","atc":"J01FA08","ddd":{"O":1.0},"dddUnit":"g"},{"key":"trovafloxacin","name":"Trovafloxacin","aware":"Watch","atc":"J01MA13","ddd":{"O":0.2,"P":0.2},"dddUnit":"g"},{"key":"vancomycin","name":"Vancomycin","aware":"Watch","atc":{"O":"A07AA09","P":"J01XA01"},"ddd":{"O":2.0,"P":2.0},"dddUnit":"g"}],"notRecommended":[{"key":"acetylspiramycin + metronidazole","name":"Acetylspiramycin + metronidazole"},{"key":"amikacin + cefepime","name":"Amikacin + cefepime"},{"key":"amoxicillin + bacillus coagulans + cloxacillin","name":"Amoxicillin + bacillus coagulans + cloxacillin"},{"key":"amoxicillin + bacillus coagulans + dicloxacillin","name":"Amoxicillin + bacillus coagulans + dicloxacillin"},{"key":"amoxicillin + clavulanic acid + lactic ferments","name":"Amoxicillin + clavulanic acid + lactic ferments"},{"key":"amoxicillin + clavulanic acid + lactobacillus acidophilus","name":"Amoxicillin + clavulanic acid + lactobacillus acidophilus"},{"key":"amoxicillin + clavulanic acid + nimesulide","name":"Amoxicillin + clavulanic acid + nimesulide"},{"key":"amoxicillin + cloxacillin","name":"Amoxicillin + cloxacillin"},{"key":"amoxicillin + cloxacillin + lactic acid","name":"Amoxicillin + cloxacillin + lactic acid"},{"key":"amoxicillin + cloxacillin + lactobacillus acidophilus + serrapeptase","name":"Amoxicillin + cloxacillin + lactobacillus acidophilus + serrapeptase"},{"key":"amoxicillin + cloxacillin + lactobacillus lactis","name":"Amoxicillin + cloxacillin + lactobacillus lactis"},{"key":"amoxicillin + cloxacillin + serrapeptase","name":"Amoxicillin + cloxacillin + serrapeptase"},{"key":"amoxicillin + dicloxacillin","name":"Amoxicillin + dicloxacillin"},{"key":"amoxicillin + dicloxacillin + saccharomyces boulardii","name":"Amoxicillin + dicloxacillin + saccharomyces boulardii"},{"key":"amoxicillin + flucloxacillin","name":"Amoxicillin + flucloxacillin"},{"key":"amoxicillin + flucloxacillin + lactobacillus acidophilus","name":"Amoxicillin + flucloxacillin + lactobacillus acidophilus"},{"key":"amoxicillin + metronidazole","name":"Amoxicillin + metronidazole"},{"key":"amoxicillin + pivsulbactam","name":"Amoxicillin + pivsulbactam"},{"key":"ampicillin + cloxacillin","name":"Ampicillin + cloxacillin"},{"key":"ampicillin + cloxacillin + lactobacillus acidophilus","name":"Ampicillin + cloxacillin+ lactobacillus acidophilus"},{"key":"ampicillin + cloxacillin + saccharomyces boulardii","name":"Ampicillin + cloxacillin + saccharomyces boulardii"},{"key":"ampicillin + dicloxacillin","name":"Ampicillin + dicloxacillin"},{"key":"ampicillin + dicloxacillin + lactobacillus acidophilus","name":"Ampicillin + dicloxacillin + lactobacillus acidophilus"},{"key":"ampicillin + flucloxacillin","name":"Ampicillin + flucloxacillin"},{"key":"ampicillin + oxacillin","name":"Ampicillin + oxacillin"},{"key":"ampicillin + sultamicillin","name":"Ampicillin + sultamicillin"},{"key":"ascorbic acid + benzylpenicillin + metamizole sodium + streptomycin","name":"Ascorbic acid + metamizole sodium + benzylpenicillin + streptomycin"},{"key":"azithromycin + cefixime","name":"Azithromycin + cefixime"},{"key":"azithromycin + cefixime + lactobacillus acidophilus","name":"Azithromycin + cefixime + lactobacillus acidophilus"},{"key":"azithromycin + cefpodoxime","name":"Azithromycin + cefpodoxime proxetil"},{"key":"azithromycin + fluconazole + secnidazole","name":"Azithromycin + fluconazole + secnidazole"},{"key":"azithromycin + levofloxacin","name":"Azithromycin + levofloxacin"},{"key":"azithromycin + ofloxacin","name":"Azithromycin + ofloxacin"},{"key":"benzathine benzylpenicillin + benzylpenicillin + procaine benzylpenicillin","name":"Benzylpenicillin + procaine benzylpenicillin + benzathine benzylpenicillin"},{"key":"benzylpenicillin + kanamycin","name":"Kanamycin + benzylpenicillin"},{"key":"benzylpenicillin + streptomycin","name":"Benzylpenicillin + streptomycin"},{"key":"bromelains + doxycycline + lactobacillus reuteri + lactobacillus rhamnosus + ornidazole","name":"Bromelains + doxycycline + lactobacillus reuteri + lactobacillus rhamnosus + ornidazole"},{"key":"bromhexine + sulfamethoxazole + trimethoprim","name":"Bromhexine + sulfamethoxazole + trimethoprim"},{"key":"cefaclor + clavulanic acid","name":"Cefaclor + clavulanic acid"},{"key":"cefadroxil + clavulanic acid","name":"Cefadroxil + clavulanic acid"},{"key":"cefadroxil + trimethoprim","name":"Cefadroxil + trimethoprim"},{"key":"cefalexin + trimethoprim","name":"Cefalexin + trimethoprim"},{"key":"cefdinir + clavulanic acid","name":"Cefdinir + clavulanic acid"},{"key":"cefepime + sulbactam","name":"Cefepime + sulbactam"},{"key":"cefepime + tazobactam","name":"Cefepime + tazobactam"},{"key":"cefixime + cefpodoxime","name":"Cefixime + cefpodoxime proxetil"},{"key":"cefixime + clavulanic acid","name":"Cefixime + clavulanic acid"},{"key":"cefixime + clavulanic acid + lactobacillus acidophilus","name":"Cefixime + clavulanic acid + lactobacillus acidophilus"},{"key":"cefixime + cloxacillin","name":"Cefixime + cloxacillin"},{"key":"cefixime + cloxacillin + lactobacillus acidophilus","name":"Cefixime + cloxacillin + lactobacillus acidophilus"},{"key":"cefixime + dicloxacillin","name":"Cefixime + dicloxacillin"},{"key":"cefixime + lactobacillus acidophilus + ofloxacin","name":"Cefixime + lactobacillus acidophilus + ofloxacin"},{"key":"cefixime + levofloxacin","name":"Cefixime + levofloxacin"},{"key":"cefixime + linezolid","name":"Cefixime + linezolid"},{"key":"cefixime + moxifloxacin","name":"Cefixime + moxifloxacin"},{"key":"cefixime + ofloxacin","name":"Cefixime + ofloxacin"},{"key":"cefixime + ornidazole","name":"Cefixime + ornidazole"},{"key":"cefoperazone + sulbactam","name":"Cefoperazone + sulbactam"},{"key":"cefoperazone + tazobactam","name":"Cefoperazone + tazobactam"},{"key":"cefotaxime + sulbactam","name":"Cefotaxime + sulbactam"},{"key":"cefpodoxime + clavulanic acid","name":"Cefpodoxime proxetil + clavulanic acid"},{"key":"cefpodoxime + cloxacillin + lactobacillus acidophilus","name":"Cefpodoxime proxetil + cloxacillin + lactobacillus acidophilus"},{"key":"cefpodoxime + dicloxacillin","name":"Cefpodoxime proxetil + dicloxacillin"},{"key":"cefpodoxime + dicloxacillin + lactobacillus acidophilus","name":"Cefpodoxime proxetil + dicloxacillin + lactobacillus acidophilus"},{"key":"cefpodoxime + levofloxacin","name":"Cefpodoxime proxetil + levofloxacin"},{"key":"cefpodoxime + ofloxacin","name":"Cefpodoxime proxetil + ofloxacin"},{"key":"cefpodoxime + sulbactam","name":"Cefpodoxime proxetil + sulbactam"},{"key":"ceftazidime + sulbactam","name":"Ceftazidime + sulbactam"},{"key":"ceftazidime + tazobactam","name":"Ceftazidime + tazobactam"},{"key":"ceftibuten + clavulanic acid","name":"Ceftibuten + clavulanic acid"},{"key":"ceftriaxone + sulbactam","name":"Ceftriaxone + sulbactam"},{"key":"ceftriaxone + tazobactam","name":"Ceftriaxone + tazobactam"},{"key":"ceftriaxone + vancomycin","name":"Ceftriaxone + vancomycin"},{"key":"cefuroxime + clavulanic acid","name":"Cefuroxime + clavulanic acid"},{"key":"cefuroxime + linezolid","name":"Cefuroxime axetil + linezolid"},{"key":"cefuroxime + metronidazole","name":"Cefuroxime + metronidazole"},{"key":"chloramphenicol + tetracycline","name":"Chloramphenicol + tetracycline"},{"key":"chlortetracycline + demeclocycline + tetracycline","name":"Tetracycline + chlortetracycline + demeclocycline"},{"key":"ciprofloxacin + metronidazole","name":"Ciprofloxacin + metronidazole"},{"key":"ciprofloxacin + ornidazole","name":"Ciprofloxacin + ornidazole"},{"key":"ciprofloxacin + tinidazole","name":"Ciprofloxacin + tinidazole"},{"key":"diloxanide + metronidazole","name":"Metronidazole + diloxanide"},{"key":"diloxanide + tinidazole","name":"Tinidazole + diloxanide"},{"key":"doxycycline + tinidazole","name":"Doxycycline + tinidazole"},{"key":"erythromycin + sulfamethoxazole + trimethoprim","name":"Erythromycin + sulfamethoxazole + trimethoprim"},{"key":"erythromycin + trimethoprim","name":"Erythromycin + trimethoprim"},{"key":"fosfomycin + trimethoprim","name":"Fosfomycin + trimethoprim"},{"key":"furazolidone + metronidazole","name":"Metronidazole + furazolidone"},{"key":"gatifloxacin + ornidazole","name":"Gatifloxacin + ornidazole"},{"key":"levofloxacin + metronidazole","name":"Levofloxacin + metronidazole"},{"key":"levofloxacin + ornidazole","name":"Levofloxacin + ornidazole"},{"key":"meropenem + sulbactam","name":"Meropenem + sulbactam"},{"key":"metronidazole + norfloxacin","name":"Metronidazole + norfloxacin"},{"key":"metronidazole + spiramycin","name":"Metronidazole + spiramycin"},{"key":"metronidazole + tetracycline","name":"Metronidazole + tetracycline"},{"key":"mezlocillin + sulbactam","name":"Mezlocillin + sulbactam"},{"key":"nitazoxanide + ofloxacin","name":"Ofloxacin + nitazoxanide"},{"key":"norfloxacin + tinidazole","name":"Norfloxacin + tinidazole"},{"key":"nystatin + tetracycline","name":"Tetracycline + nystatin"},{"key":"ofloxacin + ornidazole","name":"Ofloxacin + ornidazole"},{"key":"ofloxacin + tinidazole","name":"Ofloxacin + tinidazole"},{"key":"oleandomycin + tetracycline","name":"Oleandomycin + tetracycline"},{"key":"piperacillin + sulbactam","name":"Piperacillin + sulbactam"},{"key":"pivampicillin + pivmecillinam","name":"Pivampicillin + pivmecillinam"},{"key":"sulfacarbamide + sulfadiazine + sulfadimidine","name":"Sulfacarbamide + sulfadiazine + sulfadimidine"},{"key":"sulfadiazine + sulfamethoxazole + trimethoprim","name":"Sulfadiazine + sulfamethoxazole + trimethoprim"}],"tanzania":{"name":"Tanzania STG/NEMLIT 7th Edition, 2026","differences":[{"key":"amikacin","aware":"Reserve","basis":"NEMLIT 2026 §6.2.3 Reserve, p.9 (level S)"},{"key":"clindamycin","aware":"Reserve","basis":"NEMLIT 2026 §6.2.3 Reserve, p.9 (level S)"},{"key":"imipenem","aware":"Reserve","basis":"NEMLIT 2026 §6.2.3 Reserve, p.10 (imipenem + cilastatin, level S)"},{"key":"cilastatin + imipenem","aware":"Reserve","basis":"NEMLIT 2026 §6.2.3 Reserve, p.10 (level S)"},{"key":"meropenem","aware":"Reserve","basis":"NEMLIT 2026 §6.2.3 Reserve, p.10 (level S)"},{"key":"vancomycin","aware":"Reserve","basis":"NEMLIT 2026 §6.2.3 Reserve, p.10 (level S)"},{"key":"levofloxacin","aware":"Reserve","basis":"NEMLIT 2026 §6.2.3 Reserve, p.10 (tablet, level S)"},{"key":"moxifloxacin","aware":"Reserve","basis":"NEMLIT 2026 §6.2.3 Reserve, p.10 (tablet, level S)"}]},"aliases":{"amoxycillin":"amoxicillin","gentamycin":"gentamicin","cephalexin":"cefalexin","cephazolin":"cefazolin","cephradine":"cefradine","cefuroxim":"cefuroxime","chloramphenical":"chloramphenicol","polymixin b":"polymyxin b","rifampin":"rifampicin","sulphamethoxazole":"sulfamethoxazole","sulphadiazine":"sulfadiazine","co-trimoxazole":"sulfamethoxazole + trimethoprim","cotrimoxazole":"sulfamethoxazole + trimethoprim","septrin":"sulfamethoxazole + trimethoprim","bactrim":"sulfamethoxazole + trimethoprim","augmentin":"amoxicillin + clavulanic acid","co-amoxiclav":"amoxicillin + clavulanic acid","amoxiclav":"amoxicillin + clavulanic acid","ampiclox":"ampicillin + cloxacillin","tazocin":"piperacillin + tazobactam","pip-tazo":"piperacillin + tazobactam","imipenem":"cilastatin + imipenem","flagyl":"metronidazole","x-pen":"benzylpenicillin","crystalline penicillin":"benzylpenicillin","penicillin g":"benzylpenicillin","benzathine penicillin":"benzathine benzylpenicillin","procaine penicillin":"procaine benzylpenicillin","pen v":"phenoxymethylpenicillin","penicillin v":"phenoxymethylpenicillin"}};
+</script>
 <script>"use strict";
 /* Demo mode: opened from the website with ?demo=1 — loads the sample surveys, saves nothing. */
 const DEMO = true;
@@ -4679,7 +4684,7 @@ function vGuide() {
 
  <div class="card section" id="g5"><h3>5. Practise with the sample data</h3>
   <p>This live demo already runs on the sample hospital, in memory only: nothing you do here is saved. The <b>PPS_Data</b> sample folder holds five simulated surveys of the fictional “Demo Regional Referral Hospital” (March 2024, October 2024, May 2025, December 2025 and July 2026; about 250 inpatients each, nine wards). It is <b>not real patient data</b>. The same hospital and wards appear in the AMS Pro and VigiWard samples.</p>
-  <div class="note">Built to show a stewardship programme taking effect: prevalence falling (68% → 45%), Access share rising (42% → 70%, past the earlier WHO 60% target and almost at the UN 2030 goal of 70%), more cultures, more stop/review dates and reasons documented, surgical prophylaxis beyond one day falling (82% → 30%) — while parenteral use barely changes, a realistic “next target”. Trends and Statistics show which changes are statistically significant.</div></div>
+  <div class="note">Built to show a stewardship programme taking effect: prevalence falling (66% → 45%), Access share rising (45% → 72%, past the two goals set for a whole country, not for one hospital: more than 60% in Tanzania's national list and 70% by 2030 from the United Nations), more cultures, more stop/review dates and reasons documented, surgical prophylaxis beyond one day falling (82% → 30%) — while parenteral use barely changes, a realistic “next target”. Trends and Statistics show which changes are statistically significant.</div></div>
 
  <div class="card section" id="g6"><h3>6. Saving and moving computers</h3><ul>
   <li>With the data folder open, the database (<code>odieman_pps_data.json</code>), one CSV per survey (<code>surveys/</code>) and a daily backup (<code>backups/</code>) are written automatically; charts and reports you save go to <code>reports/</code>.</li>
@@ -4718,7 +4723,7 @@ function vGuide() {
    Hospitals (WHO/EMP/IAU/2018.01): Hospital, Ward, Patient, Indication and Antibiotic levels with WHO variable
    names and codes. Values PPS Pro does not collect are left blank; every value that had to be converted or
    guessed is listed on the Check sheet. Written here, offline, as an Excel workbook or as one CSV per level. */
-const PPS_VER = "4.2";
+const PPS_VER = "4.3";
 const WHO_WT = [
   ["AMW", "Adult medical ward"],
   ["ASW", "Adult surgical ward"],
@@ -9783,6 +9788,9 @@ window.ODMREF = (function () {
     if (applied) A.applyPack(applied.pack);
     return { ch: compare(before, after), impact: A.impact ? A.impact(mb, ma) : "", before, after };
   }
+  /* v4.3: the edition number of the list built into the tool, and of the list in use */
+  const builtinSerial = () => (A && A.builtin && A.builtin.serial) || 0;
+  const curSerial = () => (applied ? applied.pack.serial : builtinSerial());
   /* ---- state kept with the tool's data ---- */
   function readStore() {
     try {
@@ -9795,7 +9803,14 @@ window.ODMREF = (function () {
      restore of an older backup never silently takes the tool back to an older list. */
   function sync() {
     if (!A) return false;
-    const s = readStore();
+    let s = readStore();
+    /* v4.3: a stored list that is not newer than the built-in one is let go; the built-in list holds the same or newer */
+    if (s && s.pack.serial <= builtinSerial()) {
+      try {
+        A.setStore(null, true);
+      } catch (e) {}
+      s = null;
+    }
     if (s && (!applied || s.pack.serial > applied.pack.serial)) {
       A.restore();
       A.applyPack(s.pack);
@@ -9813,7 +9828,7 @@ window.ODMREF = (function () {
     return false;
   }
   function label() {
-    if (!applied) return { head: "Built-in list", sub: A.builtinLabel() };
+    if (!applied) return { head: "Built-in list" + (A.builtin && A.builtin.name ? ": " + A.builtin.name : ""), sub: A.builtinLabel() };
     const p = applied.pack;
     return {
       head: "Update " + p.edition + " — " + (p.title || ""),
@@ -9890,13 +9905,22 @@ window.ODMREF = (function () {
     if (msg.kind === "offer" && pending) {
       const p = pending.pack,
         t = pending.t,
-        newer = !applied || p.serial > applied.pack.serial;
+        newer = p.serial > curSerial();
       const head = newer
         ? "<b>Update " + esc(p.edition) + " is available</b> — " + esc(p.title || "") + " (released " + esc(dstr(p.released)) + ")"
-        : applied && p.serial === applied.pack.serial
-          ? "<b>You already have update " + esc(p.edition) + ".</b> It is the list in use."
-          : "<b>This file is older than the list in use</b> (update " + esc(p.edition) + "; in use: " + esc(applied.pack.edition) + ").";
-      const canApply = !applied || p.serial !== applied.pack.serial;
+        : p.serial === curSerial()
+          ? "<b>You already have " +
+            (applied ? "update " : "list ") +
+            esc(p.edition) +
+            ".</b> It is the list in use" +
+            (applied ? "." : ", built into " + esc(A.tool) + ".")
+          : "<b>This file is older than the list in use</b> (update " +
+            esc(p.edition) +
+            "; in use: " +
+            esc(applied ? applied.pack.edition : (A.builtin && A.builtin.edition) || "") +
+            ").";
+      /* v4.3: a list not newer than the built-in one is not offered; Go back to the built-in list does that */
+      const canApply = p.serial !== curSerial() && p.serial > builtinSerial();
       return (
         '<div class="' +
         (newer ? C.good : C.note) +
@@ -10102,11 +10126,13 @@ window.ODMREF = (function () {
       paint();
       return;
     }
-    if (applied && pack && pack.serial === applied.pack.serial && validate(pack).ok) {
+    if (pack && validate(pack).ok && pack.serial === curSerial()) {
       pending = null;
       msg = {
         kind: "info",
-        html: "<b>You have the latest list</b> — update " + esc(applied.pack.edition) + " (" + esc(applied.pack.title || "") + ").",
+        html: applied
+          ? "<b>You have the latest list</b> — update " + esc(applied.pack.edition) + " (" + esc(applied.pack.title || "") + ")."
+          : "<b>You have the latest list</b> — " + esc((A.builtin && A.builtin.name) || "") + ", built into " + esc(A.tool) + ".",
       };
       paint();
       return;
@@ -10225,7 +10251,7 @@ window.ODMREF = (function () {
   function sourceLine() {
     return applied
       ? "Reference list: Odieman update " + applied.pack.edition + " (" + (applied.pack.title || "") + ")"
-      : "Reference list: built into " + (A ? A.tool : "the tool");
+      : "Reference list: built into " + (A ? A.tool : "the tool") + (A && A.builtin && A.builtin.name ? " (" + A.builtin.name + ")" : "");
   }
   return {
     init,
@@ -10285,9 +10311,15 @@ window.ODMREF = (function () {
      entered (or it was "Not classified" because the list did not know it). Groups a CSV file set
      differently on purpose are left alone. */
   const follows = (x) => x && ((x.cls != null && x.cur === x.cls) || (x.cls == null && (!x.cur || x.cur === "Not classified")));
-  ODMREF.init({
+  const AD = {
     tool: "PPS Pro",
     demo: DEMO,
+    /* v4.3: the list built into the file (refpack.js), the same in AMS Pro, PPS Pro and VigiWard */
+    builtin: {
+      serial: ODM_BUILTIN_PACK.serial,
+      edition: ODM_BUILTIN_PACK.edition,
+      name: "WHO AWaRe 2025 · Odieman list " + ODM_BUILTIN_PACK.edition,
+    },
     cls: { btn: "btn small", ghost: "btn small ghost", note: "note", good: "note", warn: "warnbox", row: "row", thBg: "var(--card)" },
     snapshot() {
       BASE.f = deep(FORMULARY);
@@ -10310,7 +10342,8 @@ window.ODMREF = (function () {
       });
       p.antibiotics.forEach((a) => {
         const atcs = ODMREF.atcList(a);
-        if (atcs.length && atcs.every((x) => x.indexOf("J04") === 0) && !byKey[a.key]) return; /* anti-TB (J04) left out, as before */
+        /* anti-TB (J04) left out, as before; v4.3: also when the formulary has the medicine as one the survey does not count (rifampicin) */
+        if (atcs.length && atcs.every((x) => x.indexOf("J04") === 0) && !(byKey[a.key] && ABX.includes(FORMULARY[byKey[a.key]].aware))) return;
         const n = byKey[a.key] || display(a);
         byKey[a.key] = n;
         const f = FORMULARY[n] || (FORMULARY[n] = {});
@@ -10345,6 +10378,8 @@ window.ODMREF = (function () {
             f.atc = a.atc[f.route] || a.atc.P || a.atc.O;
           }
         } else if (f.atc == null) f.atc = "";
+        /* v4.3: the list gives WHO's own group, so a group that was still to be checked is checked */
+        if (f.basis === "t") f.basis = "w";
       });
       /* WHO "Not recommended" two-antibiotic combinations (e.g. ampicillin + cloxacillin) are added so a
          survey that records them shows the WHO group instead of "not in formulary". */
@@ -10443,18 +10478,32 @@ window.ODMREF = (function () {
       if (!quiet) touch();
     },
     builtinLabel() {
-      const n = Object.values(BASE.f || {}).filter((f) => ABX.includes(f.aware)).length;
+      const L = Object.values(BASE.f || {}).filter((f) => ABX.includes(f.aware)),
+        t = L.filter((f) => f.basis === "t").length;
       return (
         "Built into PPS Pro: " +
-        n +
-        " antibiotics with WHO AWaRe 2025 groups, ATC codes and WHO DDDs. Groups of the less common ones that could not be checked against WHO's own table are marked “check” on the AWaRe reference page."
+        L.length +
+        " antibiotics with WHO AWaRe 2025 groups, ATC codes and WHO DDDs (WHO ATC/DDD Index 2026), the same list as in AMS Pro and VigiWard." +
+        (t
+          ? " " +
+            t +
+            " name" +
+            (t > 1 ? "s" : "") +
+            " that WHO's table does not list on " +
+            (t > 1 ? "their" : "its") +
+            " own " +
+            (t > 1 ? "are" : "is") +
+            " marked “check” on the AWaRe reference page."
+          : "")
       );
     },
     applyNote:
       "Antibiotics already in your surveys are re-checked: an entry whose group matched the old list is updated; an entry your CSV file set differently is left as it was.",
     afterText: "New entries and the Antimicrobial use page now use this list.",
     listNote: "Antibiotics not on the list keep showing as Not classified.",
-  });
+  };
+  AD.applyPack(ODM_BUILTIN_PACK);
+  ODMREF.init(AD);
 })();
 
 function startApp() {
@@ -14821,6 +14870,7 @@ const CORE = (() => {
     if (D.iuUnknown) r.iuUnknown = 1;
     /* "no information" is an answer that cannot be judged, not a blank */
     if (!g && /^(ni\b|no inf)/i.test(T(a.GuidelinesCompliance))) r.gcNI = 1;
+    if (a._gcPt && g) r.gcPt = 1;
     if (a._x) Object.assign(r, a._x);
     r.atc = atcFit(FORMULARY[r.name] || f, r.route, r.atc);
     if (tw) {
@@ -15078,6 +15128,7 @@ const CORE = (() => {
     });
     chk("gc", () => {
       row.GuidelinesCompliance = a.gc === "NA" ? "Not assessable" : ynW(a.gc);
+      delete row._gcPt;
     });
     chk("tx", () => {
       row.TreatmentType = a.tx === "T" ? full("treatmentType", "D") : a.tx === "E" ? full("treatmentType", "E") : "";
@@ -15268,6 +15319,9 @@ const CORE = (() => {
     put("guide", () => {
       w.abx.forEach((a) => {
         a.GuidelinesCompliance = p.guide === "NA" ? "Not assessable" : ynW(p.guide);
+        /* v4.3: the answer was given once for the patient, so the figures can say so */
+        if (p.guide) a._gcPt = 1;
+        else delete a._gcPt;
         unover(a, "gc");
       });
     });
@@ -15596,6 +15650,7 @@ const CORE = (() => {
     else row[f] = v;
     (XF[f] || []).forEach((x) => unover(row, x));
     if (f === "PatientOnAntibiotic") delete row._on;
+    if (f === "GuidelinesCompliance") delete row._gcPt;
     return true;
   }
   /* change one patient's record and bring the analysis fields up to date (used by every form) */
@@ -17613,7 +17668,7 @@ async function whoImportFiles(files) {
   return files.filter((f) => !used.has(f));
 }
 /* the name of the list that sorts the antibiotics, and of the guideline rules, for every page and report that shows them */
-const WHO_LIST = "WHO AWaRe 2025";
+const WHO_LIST = "WHO AWaRe 2025 · Odieman list " + ODM_BUILTIN_PACK.edition;
 function LISTNAME(en) {
   const v = awView(),
     r = DB.meta.refPack,
@@ -21351,6 +21406,7 @@ const CHK = (() => {
   ${wq.length ? `<h3>${tr("The ward numbers")}</h3><ul>${wq.map((x) => `<li><b>${esc2(x[0])}</b>: ${esc2(WARDS.say(x[1]))}</li>`).join("")}</ul>` : ""}
   <h3>Guideline compliance</h3><div class="tablewrap"><table><tr><th>Prescriptions marked</th><th class="n">Number</th></tr>${gtab}</table></div>
   <div class="tablewrap"><table>${bt}</table></div>
+  ${guidePtNote(gs, 1) ? `<p>${esc(guidePtNote(gs, 1))}</p>` : ""}
   <div class="row">Headline figure counted <select class="sel" onchange="CHK.setBasis(this.value)">${BASIS.map(([v, l]) => `<option value="${v}" ${b === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
   <p class="muted">Surveys imported before v3.16 hold one guideline value per patient, so their per-prescription figures repeat that value for each antibiotic. Import the Excel file again for true per-prescription figures.</p></details>`;
   }
@@ -25869,6 +25925,28 @@ Object.entries({
     "Faili la WHO lenye misimbo linaandika jina la kawaida la kila antibiotiki (AntibioticINNName_1) pale ambapo halikujazwa.",
   "Check for updates can reach the Odieman website when PPS Pro is opened from a file on the computer.":
     "Kuangalia masasisho kunafikia tovuti ya Odieman hata PPS Pro ikifunguliwa kutoka faili kwenye kompyuta.",
+}).forEach(([k, v]) => {
+  if (!(k in SW)) SW[k] = v;
+});
+</script>
+<script>/* Kiswahili for the texts of v4.3 */
+Object.entries({
+  "New in v4.3": "Mapya katika v4.3",
+  "One drug list for the three tools, and a note on guideline answers.":
+    "Orodha moja ya dawa kwa zana zote tatu, na maelezo kuhusu majibu ya mwongozo.",
+  "One drug list for AMS Pro, PPS Pro and VigiWard: the list built into PPS Pro is now WHO AWaRe 2025 · Odieman list 2026.2, the same file the website offers as an update. Meropenem-vaborbactam, fidaxomicin and rifaximin are recognised, and aspoxicillin is Watch, as in WHO's list.":
+    "Orodha moja ya dawa kwa AMS Pro, PPS Pro na VigiWard: orodha iliyo ndani ya PPS Pro sasa ni WHO AWaRe 2025 · orodha ya Odieman 2026.2, faili lile lile ambalo tovuti inatoa kama sasisho. Meropenem-vaborbactam, fidaxomicin na rifaximin zinatambuliwa, na aspoxicillin iko katika Watch, kama katika orodha ya WHO.",
+  "Check for updates says so when the list built into PPS Pro is already the latest.":
+    "Kuangalia masasisho kunasema hivyo pale orodha iliyo ndani ya PPS Pro tayari ni ya karibuni zaidi.",
+  "When a file gives one guideline answer per patient, a short line beside the guideline figure says so and gives the figure per patient.":
+    "Faili likitoa jibu moja la mwongozo kwa kila mgonjwa, mstari mfupi kando ya takwimu ya mwongozo unasema hivyo na kutoa takwimu kwa kila mgonjwa.",
+  "The description of the sample hospital gives the figures PPS Pro shows: prevalence 66% → 45%, Access 45% → 72%.":
+    "Maelezo ya hospitali ya mfano yanatoa takwimu ambazo PPS Pro inaonyesha: kiwango 66% → 45%, Access 45% → 72%.",
+  "This file gives one guideline answer per patient, not per prescription: each antibiotic carries its patient's answer.":
+    "Faili hili linatoa jibu moja la mwongozo kwa kila mgonjwa, si kwa kila agizo: kila antibiotiki inabeba jibu la mgonjwa wake.",
+  "{0} of these answers were given once per patient and are repeated for each of the patient's antibiotics.":
+    "Majibu {0} kati ya haya yalitolewa mara moja kwa mgonjwa na yanarudiwa kwa kila antibiotiki ya mgonjwa huyo.",
+  "Per patient: {0} of {1} ({2}).": "Kwa kila mgonjwa: {0} kati ya {1} ({2}).",
 }).forEach(([k, v]) => {
   if (!(k in SW)) SW[k] = v;
 });
@@ -35502,6 +35580,8 @@ guideStats = function (T) {
     absOf(p).forEach((a) => {
       G.rx++;
       const g = gcOf(a, p);
+      /* v4.3: answers given once for the patient and repeated for each antibiotic */
+      if (g && (a.gcPt || !a.gc)) G.pt1 = (G.pt1 || 0) + 1;
       if (g === "Y") G.y++;
       else if (g === "N") G.n++;
       else if (g === "NA" || a.gcNI) G.na++;
@@ -35516,6 +35596,18 @@ guideStats = function (T) {
     b = DB.meta.guideBasis;
   return { G, pt, rxA, rxAll, cur: b === "pt" ? pt : b === "rxAll" ? rxAll : rxA };
 };
+/* v4.3: beside a per-prescription guideline figure, one short line when the file gave one answer per patient (en: English, for the reports in English) */
+function guidePtNote(gs, en) {
+  if (!gs || !gs.G || !gs.G.pt1 || DB.meta.guideBasis === "pt") return "";
+  const f = (t, ...a) => (en ? t.replace(/\{(\d)\}/g, (m, i) => a[i]) : trx(t, ...a)),
+    all = gs.G.pt1 >= gs.G.y + gs.G.n + gs.G.na,
+    pt = gs.pt && gs.pt.d ? " " + f("Per patient: {0} of {1} ({2}).", gs.pt.n, gs.pt.d, shareT(gs.pt, 0)) : "";
+  return (
+    (all
+      ? f("This file gives one guideline answer per patient, not per prescription: each antibiotic carries its patient's answer.")
+      : f("{0} of these answers were given once per patient and are repeated for each of the patient's antibiotics.", gs.G.pt1)) + pt
+  );
+}
 const tally = (L, f) => {
   const m = {};
   L.forEach((x) => {
@@ -37316,7 +37408,7 @@ function indTable(c, keys) {
                 ? `${x.n} / ${x.d}`
                 : "",
           m.pct && x.d >= 10 ? `<span style="white-space:nowrap"><small class="figl">${tr("Range")}</small> ${ciTxt(x)}</span>` : "",
-          `<span class="muted">${PG.desc(k)}</span> ${TRAIL.link(k, x, 1)}`,
+          `<span class="muted">${PG.desc(k)}${k === "guide" && guidePtNote(c.guideAlt) ? `. ${esc(guidePtNote(c.guideAlt))}` : ""}</span> ${TRAIL.link(k, x, 1)}`,
         ];
       }),
   )}</div>`;
@@ -37356,6 +37448,7 @@ function guideCard(s) {
       { l: "Not recorded", n: G.bl, c: "#c3cdcf" },
     ]) +
     `<p class="muted">All ${G.rx} prescriptions. Published surveys divide in different ways, so the way of counting is always printed next to the figure.</p>` +
+    (guidePtNote(g) ? `<p>${esc(guidePtNote(g))}</p>` : "") +
     tb(
       ["Way of counting", "#Compliant", "#Out of", "#Share", ""],
       B.map(([k, l, r]) => [
@@ -37691,6 +37784,7 @@ const DASH = (() => {
       g = pr && by === "list" ? "ward" : by;
     const rd = PG.read([
       IND[k] ? `${tr("Counted")}: ${PG.desc(k)}.` : k === "day3" ? tr("The survey sees only what was written: ask before you judge.") : "",
+      k === "guide" && x && x.d ? esc(guidePtNote(calc(s).guideAlt)) : "",
       IND[k] && x.u !== "p" && k !== "prev" && x.d ? tr("The picture shows the patients they belong to.") : "",
       w ? trx("95% range {0} to {1}, by chance alone.", pct(w[0], 0), pct(w[1], 0)) : "",
       k === "prev" ? PG.rngT(s.patients) : "",
@@ -39549,7 +39643,7 @@ const REPORT = (() => {
      { l: "Not assessable or no guideline", n: c.guideAlt.G.na, c: "#7d8d90" },
      { l: "Not recorded", n: c.guideAlt.G.bl, c: "#c3cdcf" },
    ]),
- )}<p>Of all ${c.rx} prescriptions: ${c.guideAlt.G.y} compliant, ${c.guideAlt.G.n} not compliant, ${c.guideAlt.G.na} not assessable, ${c.guideAlt.G.bl} not recorded.</p>${tb(
+ )}<p>Of all ${c.rx} prescriptions: ${c.guideAlt.G.y} compliant, ${c.guideAlt.G.n} not compliant, ${c.guideAlt.G.na} not assessable, ${c.guideAlt.G.bl} not recorded.</p>${guidePtNote(c.guideAlt, 1) ? `<p>${esc(guidePtNote(c.guideAlt, 1))}</p>` : ""}${tb(
    ["Ward", "#Judged", "#Compliant"],
    Object.keys(c.wards)
      .map((w) => [w, wardStats(s, w).guide])
@@ -46809,6 +46903,13 @@ const GUIDE = (() => {
     const grid = `<div class="gd-n">${NEW.map(([a, b, c, d]) => `<div><h4>${tr(a)}</h4><p>${tr(b)}</p><ul><li>${tr(c)}</li><li>${tr(d)}</li></ul></div>`).join("")}</div>`;
     return `<p>${tr("Press a name to open its place. Without a survey of your own, open the sample hospital first.")}</p><ul class="gd-w">${WAYS.map(([k, t, d]) => `<li><button type="button" class="st-link" data-gopen="${k}">${tr(t)}</button><span>${tr(d)}</span></li>`).join("")}</ul><p>${tr("Surveys made with earlier versions open as they are, and a restore point is kept before the change. Do not go back to an older version with the same data.")}</p>${more("Every change in v4.0, in full", grid + ul(FULL))}${more("Earlier versions", old)}`;
   };
+  /* v4.3: one drug list for the three tools, and a note when guideline answers were given per patient */
+  const NEW43 = [
+    "One drug list for AMS Pro, PPS Pro and VigiWard: the list built into PPS Pro is now WHO AWaRe 2025 · Odieman list 2026.2, the same file the website offers as an update. Meropenem-vaborbactam, fidaxomicin and rifaximin are recognised, and aspoxicillin is Watch, as in WHO's list.",
+    "Check for updates says so when the list built into PPS Pro is already the latest.",
+    "When a file gives one guideline answer per patient, a short line beside the guideline figure says so and gives the figure per patient.",
+    "The description of the sample hospital gives the figures PPS Pro shows: prevalence 66% → 45%, Access 45% → 72%.",
+  ];
   /* v4.2: two corrections to the counting, fuller exports, and Check for updates that works from a file on the computer */
   const NEW42 = [
     "A medicine whose code is not an antibiotic (an antifungal, antimalarial or TB medicine) stays out of the antibiotic shares, even when a file writes an AWaRe group beside it.",
@@ -46870,6 +46971,7 @@ const GUIDE = (() => {
     ["g8", "Every page", "What each page is for, and what to press first.", every],
     ["g9", "Codes in the files", "The short codes in CSV, REDCap and Stata files.", codes],
     ["g10", "What this tool is, and is not", "Where the method comes from, and its limits.", () => ul(ISNOT)],
+    ["g15", "New in v4.3", "One drug list for the three tools, and a note on guideline answers.", () => ul(NEW43)],
     ["g14", "New in v4.2", "Two corrections to the counting, fuller exports and updates.", () => ul(NEW42)],
     ["g13", "New in v4.1", "Five changes after the review of v4.0.", () => ul(NEW41)],
     ["g12", "Known faults of v3.24", "Seven points: what goes wrong, what to do, and what v4.0 does.", faults],
@@ -46878,7 +46980,7 @@ const GUIDE = (() => {
   function view() {
     const G = (UI.gd = UI.gd || { g1: 1 }),
       all = PARTS.every((p) => G[p[0]]);
-    return `<!--What's new in v4.2--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
+    return `<!--What's new in v4.3--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
   ${PARTS.map(([id, t, s, b], i) => `<details class="gd-s" id="${id}" ${G[id] ? "open" : ""}><summary><i>${i + 1}</i><b>${tr(t)}</b><span>${tr(s)}</span></summary><div class="gd-b">${b()}</div></details>`).join("")}</div>`;
   }
   document.addEventListener(
