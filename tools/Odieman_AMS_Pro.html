@@ -110,7 +110,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Odieman AMS Pro v5.13 (demo)</title>
+<title>Odieman AMS Pro v5.14 (demo)</title>
 <style>
 :root{
   --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --line:#2b3340;
@@ -426,7 +426,7 @@ html.odm-present #v-hub .panel table{display:block;overflow-x:auto;max-width:100
 <body>
 <header>
   <div class="logo">Odieman <b>AMS&nbsp;Pro</b></div>
-  <div class="tag">Offline Antimicrobial Stewardship Suite &mdash; Data Entry, Bulk Ingestion &amp; Reporting&nbsp;&middot;&nbsp;v5.13</div>
+  <div class="tag">Offline Antimicrobial Stewardship Suite &mdash; Data Entry, Bulk Ingestion &amp; Reporting&nbsp;&middot;&nbsp;v5.14</div>
   <div class="spacer"></div>
   <button id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation" title="Toggle navigation">&#9776;</button>
   <div id="backup-badge" class="bbadge" onclick="backupBadgeClick()" title="Backup status — click to manage">&#9211; No backup yet</div>
@@ -25533,24 +25533,26 @@ function spcSeries(metric,gran){
   let mr=0,cnt=0; for(let i=1;i<base.length;i++){ mr+=Math.abs(base[i].z-base[i-1].z); cnt++; }
   const sigz=cnt?Math.max(1,(mr/cnt)/1.128):1;
   const pts=base.map(q=>({k:q.k,v:q.v,n:q.n,ucl:Math.min(1,p+3*q.sd*sigz),lcl:Math.max(0,p-3*q.sd*sigz)}));
-  // signals: outside limits; 8+ consecutive on one side of centre; 6 consecutive rising/falling
+  /* signals: outside limits; a run on one side of the centre (shift). v5.14: the run needed is 8, or round(log2(points)+3)
+     when that is longer (10 for three years of weeks), so a long chart is not marked by chance; the "6 rising or falling"
+     rule is gone: on a steady process it marked about 1 chart in 4 by chance and found real changes no sooner. */
   pts.forEach(q=>q.sig=[]); pts.forEach(q=>{ if(q.v!=null&&(q.v>q.ucl||q.v<q.lcl)) q.sig.push("outside limits"); });
-  let run=0,side=0; pts.forEach((q,i)=>{ const s=q.v>p?1:q.v<p?-1:0; if(s&&s===side) run++; else { side=s; run=s?1:0; } if(run>=8) for(let j=i-run+1;j<=i;j++) if(!pts[j].sig.includes("shift")) pts[j].sig.push("shift"); });
-  let tr=1,dir=0; for(let i=1;i<pts.length;i++){ const s=Math.sign(pts[i].v-pts[i-1].v); if(s&&s===dir) tr++; else { dir=s; tr=s?2:1; } if(tr>=6) for(let j=i-tr+1;j<=i;j++) if(!pts[j].sig.includes("trend")) pts[j].sig.push("trend"); }
-  return {pts,p,N,sigz};
+  const SL=Math.max(8,Math.round(Math.log2(Math.max(1,pts.length))+3));
+  let run=0,side=0; pts.forEach((q,i)=>{ const s=q.v>p?1:q.v<p?-1:0; if(s&&s===side) run++; else { side=s; run=s?1:0; } if(run>=SL) for(let j=i-run+1;j<=i;j++) if(!pts[j].sig.includes("shift")) pts[j].sig.push("shift"); });
+  return {pts,p,N,sigz,SL};
 }
 function stewRunAll(){ const S=stewSettings(); const key=[DB.metrics.lastCompiled,DB.pharmacyTx.length,S.ivDays,S.longDays,currentAwareScheme(),(DB.isolates||[]).length,(DB.procedureTx||[]).length,(DB.admitTx||[]).length,(DB.facility.wardScope||[]).join(",")].join("|");
   if(window._stewAll&&window._stewAll.key===key) return window._stewAll.R; const w=S.windowDays; S.windowDays=0; const R=stewRun(); S.windowDays=w; window._stewAll={key,R}; return R; }
 const SPC_METRICS={access:"Access share of antibiotic lines (scheme in use)",watch:"Watch share of antibiotic lines (scheme in use)",nr:"WHO Not-recommended combinations share",iv:"Injectable share of antibiotic lines",flags:"Antibiotic patients with a time-out flag"};
 function renderSpc(){
-  const el=$("#v-spc"); if(!el) return; const S=stewSettings(); const gran=S.spcGran||"week"; window._spcCache={};
+  const el=$("#v-spc"); if(!el) return; const S=stewSettings(); const gran=S.spcGran||"month"; window._spcCache={};
   el.innerHTML=`<div class="panel" style="border-color:var(--accent)"><h2>Run charts with control limits (Laney p′ charts)</h2>
-    <div class="sub">Each point is the share for that ${gran}; the dashed lines are 3-sigma control limits from the whole period, widened by Laney's correction for between-week variation (σz shown) so that large denominators do not turn ordinary variation into false alarms. Ordinary up-and-down movement inside the limits is noise. A real change is flagged when a point falls outside the limits, 8 or more points sit on one side of the centre line (shift), or 6 points rise or fall in a row (trend). At least 20 points are recommended before trusting the limits.</div>
+    <div class="sub">Each point is the share for that ${gran}; the dashed lines are 3-sigma control limits from the whole period, widened by Laney's correction for variation between ${gran}s (σz shown) so that large denominators do not turn ordinary variation into false alarms. Ordinary up-and-down movement inside the limits is noise. A point is marked red when it falls outside the limits or belongs to a long run on one side of the centre line (shift; the run needed is shown on each chart). A red point is a reason to look for a cause, not proof of a change: on a steady process, chance alone marks at least one point on about 1 chart in 10 with three years of months, and on about 1 chart in 3 with weekly points. At least 20 points are recommended before trusting the limits.</div>
     <div class="row" style="gap:8px;margin-top:8px"><label>Points per <select onchange="stewSettings().spcGran=this.value;save();renderSpc()"><option value="week" ${gran==="week"?"selected":""}>week</option><option value="month" ${gran==="month"?"selected":""}>month</option></select></label>
       <label>Department <select onchange="stewSettings().spcDept=this.value;save();renderSpc()"><option value="">All (mixed case-mix)</option>${spcDepts().map(d=>`<option ${d===(S.spcDept||"")?"selected":""}>${esc(d)}</option>`).join("")}</select></label></div></div>
     <div class="panel"><h2>Data volume and case-mix check</h2><div class="hint">Antibiotic lines per ${gran} by department. Read this first: if the volume or the department mix changes at the same time as a signal below, the signal may reflect who was captured in the export rather than a change in prescribing. Choosing one department above keeps the case-mix steady.</div><div style="height:220px"><canvas id="spc-vol"></canvas></div></div>
     ${Object.entries(SPC_METRICS).map(([k,l])=>{ const s=(window._spcCache[k]=spcSeries(k,gran)); const sig=s.pts.filter(q=>q.sig.length);
-      return `<div class="panel"><h2>${esc(l)}</h2><div class="hint">Centre ${(s.p*100).toFixed(1)}% · σz ${s.sigz.toFixed(2)} · ${s.pts.length} points${s.pts.length<20?" (fewer than 20 — limits are provisional)":""} · ${sig.length?`<b>signal:</b> ${esc([...new Set(sig.flatMap(q=>q.sig))].join(", "))} at ${esc(sig.slice(0,6).map(q=>q.k).join(", "))}${sig.length>6?"…":""}`:"no special-cause signal — variation is consistent with noise"}</div><div style="height:240px"><canvas id="spc-${k}"></canvas></div></div>`; }).join("")}`;
+      return `<div class="panel"><h2>${esc(l)}</h2><div class="hint">${!s.pts.length?"No dated antibiotic lines for this chart yet.":`Centre ${(s.p*100).toFixed(1)}% · σz ${s.sigz.toFixed(2)} · ${s.pts.length} points${s.pts.length<20?" (fewer than 20 — limits are provisional)":""} · shift = ${s.SL} in a row · ${sig.length?`<b>look for a cause:</b> ${esc([...new Set(sig.flatMap(q=>q.sig))].join(", "))} at ${esc(sig.slice(0,6).map(q=>q.k).join(", "))}${sig.length>6?"…":""}`:"no point marked"}`}</div><div style="height:240px"><canvas id="spc-${k}"></canvas></div></div>`; }).join("")}`;
   spcVolumeChart(gran);
   Object.keys(SPC_METRICS).forEach(k=>{ const s=window._spcCache[k];
     proChart("spc-"+k,{type:"line",data:{labels:s.pts.map(q=>q.k),datasets:[
@@ -27102,7 +27104,8 @@ function renderReports(){
   const pctOf=(a,b)=>b?Math.round(a/b*100):0;
 
   const exec=`Over the reporting period${f.period?` (${esc(f.period)})`:""}${f.name?` at ${esc(f.name)}`:""}, ${m.patientsOnAbx} patient${m.patientsOnAbx!==1?"s were":" was"} recorded on antibiotics, across ${m.cumulativeRx} antibiotic dispensing line${m.cumulativeRx!==1?"s":""}. `+
-    `Access-group agents accounted for ${(m.awareAccess*100).toFixed(1)}% of antibiotic dispensing lines${m.awareAccess*100>=WHO_ACCESS_TARGET_PCT?", meeting the UN 2030 \u2265"+WHO_ACCESS_TARGET_PCT+"% Access target":", below the UN 2030 \u2265"+WHO_ACCESS_TARGET_PCT+"% Access target"}; Watch ${(m.awareWatch*100).toFixed(1)}%, Reserve ${(m.awareReserve*100).toFixed(1)}%${m.awareNR>0?`, Not Recommended ${(m.awareNR*100).toFixed(1)}%`:""}. ${esc(awareBasisNote(m))} `+
+    (!m.cumulativeRx&&!m.awareAccess&&!m.awareWatch&&!m.awareReserve?"No antibiotic dispensing lines are loaded, so no AWaRe shares are given. ":"")+(!m.cumulativeRx&&!m.awareAccess&&!m.awareWatch&&!m.awareReserve?"":
+    `Access-group agents accounted for ${(m.awareAccess*100).toFixed(1)}% of antibiotic dispensing lines${m.awareAccess*100>=WHO_ACCESS_TARGET_PCT?", meeting the UN 2030 \u2265"+WHO_ACCESS_TARGET_PCT+"% Access target":", below the UN 2030 \u2265"+WHO_ACCESS_TARGET_PCT+"% Access target"}; Watch ${(m.awareWatch*100).toFixed(1)}%, Reserve ${(m.awareReserve*100).toFixed(1)}%${m.awareNR>0?`, Not Recommended ${(m.awareNR*100).toFixed(1)}%`:""}. ${esc(awareBasisNote(m))} `)+
     (m.dddPer1000?`Consumption density was ${m.dddPer1000} DDD and ${m.dotPer1000||"\u2014"} DOT per 1000 patient-days${m.bedDaysSource?` (${esc(m.bedDaysSource.split(" \u2014 ")[0])} bed-days)`:""}. `:(m.dddTotal?`Total consumption this period was ${m.dddTotal} DDD and ${m.dotTotal||"\u2014"} DOT (no bed-days denominator set, so this could not be expressed per 1000 patient-days \u2014 see Setup). `:`Consumption density (DDD/DOT) could not be computed this period \u2014 see Data confidence below. `))+
     `${m.findings} active clinical finding${m.findings!==1?"s have":" has"} been raised, with ${m.cqiMeetings} CQI meeting${m.cqiMeetings!==1?"s":""} and ${m.wardRounds} dedicated ward round${m.wardRounds!==1?"s":""} completed this period.`;
 
@@ -27429,7 +27432,8 @@ function linFit(ys){
   const slope=sxy/sxx, intercept=my-slope*mx; let ssr=0,sst=0;
   for(let i=0;i<n;i++){ const pr=intercept+slope*i; ssr+=(ys[i]-pr)*(ys[i]-pr); sst+=(ys[i]-my)*(ys[i]-my); }
   const r2=sst>0?(1-ssr/sst):0, se=(n>2)?Math.sqrt((ssr/(n-2))/sxx):0;
-  return {n,slope,intercept,r2,se,mean:my};
+  let dn=0; for(let i=1;i<n;i++){ const a=ys[i]-(intercept+slope*i), b=ys[i-1]-(intercept+slope*(i-1)); dn+=(a-b)*(a-b); }
+  return {n,slope,intercept,r2,se,mean:my,dw:ssr>0?dn/ssr:null};
 }
 function wrtAddMonth(mk,k){ const p=String(mk).split("-"); let y=+p[0],m=(+p[1]-1)+k; y+=Math.floor(m/12); m=((m%12)+12)%12; return y+"-"+String(m+1).padStart(2,"0"); }
 function wrtBedDaysByMonth(ward){
@@ -27483,7 +27487,7 @@ function wrtFit(metric,ward){
   const fit=linFit(s.values); if(!fit) return {ok:false,reason:"Could not fit a trend."};
   const denom=Math.abs(fit.mean)||1, t=(typeof ITS!=="undefined"&&ITS.tInv)?ITS.tInv(0.975,Math.max(1,fit.n-2)):(fit.n>30?1.959963984540054:2.45);
   const pctPerYr=fit.slope*12/denom*100, ciHalf=t*fit.se*12/denom*100;
-  return {ok:true,n:fit.n,months:s.months,values:s.values,slope:fit.slope,intercept:fit.intercept,r2:fit.r2,mean:fit.mean,pctPerYr,pctLo:pctPerYr-ciHalf,pctHi:pctPerYr+ciHalf,se:fit.se,t,skipped:s.skipped||0};
+  return {ok:true,n:fit.n,months:s.months,values:s.values,slope:fit.slope,intercept:fit.intercept,r2:fit.r2,mean:fit.mean,pctPerYr,pctLo:pctPerYr-ciHalf,pctHi:pctPerYr+ciHalf,se:fit.se,t,skipped:s.skipped||0,dw:fit.dw};
 }
 function wrtMeta(metric){ if(metric==="ptdays") return {unit:"per 1,000 patient-days",short:"W/R per 1,000 PD"}; if(metric==="spend") return {unit:"TZS",short:"W/R spend"}; return {unit:"%",short:"W/R share of lines"}; }
 function renderWrtChart(fit,metric){
@@ -27505,6 +27509,9 @@ function renderWrtChart(fit,metric){
     {label:"95% CI (low)",data:lo,borderColor:"rgba(218,54,51,.3)",borderWidth:1,fill:false,tension:0,pointRadius:0}
   ]},options:proChartBaseOptions()});
 }
+/* v5.14: +1 rising, -1 falling, 0 not called: the 95% band must leave out zero and neighbouring months must not move together
+   (Durbin–Watson 1.5 or more). Colouring by the sign alone marked every chart; this marks about 5% with no trend (simulation). */
+function wrtCall(fit){ if(!fit||!fit.ok||fit.dw==null||fit.dw<1.5) return 0; return fit.pctLo>0?1:fit.pctHi<0?-1:0; }
 function renderWrTrend(){
   const metric=window._wrtMetric||"share", ward=window._wrtWard||"__ALL__";
   const wardCounts={}; scopedPharmacyTx().filter(t=>t.drugMatched&&t.date&&t.department).forEach(t=>wardCounts[t.department]=(wardCounts[t.department]||0)+1);
@@ -27529,11 +27536,12 @@ function renderWrTrend(){
   <div class="panel">
     ${fit.ok?`
     <div class="kpis">
-      <div class="kpi"><div class="v" style="color:${fit.pctPerYr>0?'var(--reserve)':'var(--access)'}">${fit.pctPerYr>0?"+":""}${fit.pctPerYr.toFixed(1)}%/yr</div><div class="l">Fitted trend (95% CI ${fit.pctLo.toFixed(1)}% to ${fit.pctHi.toFixed(1)}%)</div></div>
+      <div class="kpi"><div class="v" style="${wrtCall(fit)>0?'color:var(--reserve)':wrtCall(fit)<0?'color:var(--access)':''}">${fit.pctPerYr>0?"+":""}${fit.pctPerYr.toFixed(1)}%/yr</div><div class="l">Fitted trend (95% CI ${fit.pctLo.toFixed(1)}% to ${fit.pctHi.toFixed(1)}%)</div></div>
       <div class="kpi"><div class="v">${fit.n}</div><div class="l">Month(s) of dated data</div></div>
       <div class="kpi"><div class="v">${(fit.r2*100).toFixed(0)}%</div><div class="l">R&sup2; — how well a straight line fits</div></div>
     </div>
     <div style="position:relative;height:320px;width:100%;margin-top:12px"><canvas id="wrt-canvas"></canvas></div>
+    ${wrtCall(fit)?"":`<div class="hint" style="margin-top:8px">${fit.dw!=null&&fit.dw<1.5?`Durbin–Watson ${fit.dw.toFixed(2)}: neighbouring months move together, so this band is narrower than it should be.`:"The 95% band includes no change."} No rise or fall is called.</div>`}
     <div class="hint" style="margin-top:8px">The dashed line and shaded band are a statistical projection of the recent trend, not a forecast guarantee — treat a wide band or low R&sup2; as "too noisy to call", not as confirmation of a real trend.${fit.skipped?` ${fit.skipped} month(s) with no bed-days in the admissions file are left out.`:""}</div>
     `:`<div class="notice warn">${fit.reason}</div>`}
   </div>`;
@@ -27851,6 +27859,7 @@ function itsAnalyse(S){
   if(S.se==="dw") chk("info",`Standard errors as on Did It Work?: Newey–West with 1 lag, never smaller than the ordinary ones (Breusch–Godfrey ${bgTxt}; Durbin–Watson ${fit.dw.toFixed(2)}).`);
   else if(S.se==="auto") chk("info",fit.method==="nwmax"?`Month-to-month correlation found (Breusch–Godfrey ${bgTxt}; Durbin–Watson ${fit.dw.toFixed(2)}), so Newey–West standard errors with ${fit.nwLag} lag${fit.nwLag>1?"s":""} were used, never smaller than the ordinary ones (Newey–West can understate uncertainty in short series).`:`No month-to-month correlation found (Breusch–Godfrey ${bgTxt}; Durbin–Watson ${fit.dw.toFixed(2)}), so ordinary standard errors were used.`);
   else chk("info",`Standard errors set by hand: ${S.se==="nw"?`Newey–West, ${fit.nwLag} lag${fit.nwLag>1?"s":""}`:"ordinary least squares"} (Breusch–Godfrey ${bgTxt}).`);
+  if(fit.dw!=null&&fit.dw<1.5&&A.effEnd.p<0.05) chk("warn",`Durbin–Watson ${fit.dw.toFixed(2)}: neighbouring months move together. Chance alone then gives a difference this clear much more often than 1 time in 20, so no change is called.`);
   const sigA=A.effEnd.p<0.05, sigB=A.effEndAlt.p<0.05; if(sigA&&!sigB) chk("warn",`Borderline: with ${fit.method==="ols"?"Newey–West":"ordinary"} standard errors instead, the difference by ${itsMon(rows[last].m)} would not be statistically clear (95% CI ${itsCI(A.effEndAlt,dp)}). Treat the result as provisional.`);
   if(season) chk("info","Adjusted for a 12-month seasonal cycle (one pair of sine/cosine terms).");
   A.verdict=itsVerdict(A,S); return A;
@@ -27881,11 +27890,12 @@ function itsVerdict(A,S){
   const nm=S.outcome==="drug"?(S.source==="adm"?`the share of patients given ${S.drug}`:S.source==="ward"?`${S.drug} units per month`:`${S.drug}'s share of antibiotic lines`):O.short;
   const c=fit.coefs, pre=c[1], lvl=c[2], slp=c[3], post=fit.postSlope, eff=A.effEnd, w=A.welch;
   const sig=x=>x.p<0.05, good=x=>goal===0?null:x.est*goal>0;
-  const effSig=sig(eff), any=effSig||sig(lvl)||sig(slp);
+  const effSig=sig(eff), any=effSig||sig(lvl)||sig(slp), drift=fit.dw!=null&&fit.dw<1.5; /* v5.14: as on Did It Work? */
   /* v5.13: one verdict rule for the whole Did It Work? page: the difference by the latest month decides, in the same words */
   let tone, head;
   if(A.cfImpossible){ tone="mixed"; head=`The earlier trend cannot be carried forward (it reaches an impossible value), so the time series cannot judge this change — read the quarter comparison and the monthly values`; }
-  else if(goal===0){ tone=any?"info":"none"; head=effSig?`A real change beyond the earlier trend (${itsF(eff.est,dp,true)} ${u.diff} by ${itsMon(rows[A.last].m)})`:any?"A change was detected, but it is not clear by the latest month — see the detail":"No clear change beyond the earlier trend"; }
+  else if(effSig&&drift){ tone="mixed"; head=`Not clear — the months move together, so this change may be drift rather than the intervention`; }
+  else if(goal===0){ tone=any?"info":"none"; head=effSig?`A change beyond the earlier trend (${itsF(eff.est,dp,true)} ${u.diff} by ${itsMon(rows[A.last].m)})`:any?"A change was detected, but it is not clear by the latest month — see the detail":"No clear change beyond the earlier trend"; }
   else if(effSig&&good(eff)){ tone="good"; head=`Yes — a change beyond the existing trend, in the right direction`; }
   else if(effSig){ tone="bad"; head=`A change beyond the existing trend — but in the wrong direction`; }
   else { tone="none"; head=`No clear change beyond the trend that was already there`; }
@@ -28429,6 +28439,7 @@ function rxFilterClear(){ window._rxFilter={q:"",dept:"",aware:"",from:"",to:""}
 
 function renderDash(){
   const m=DB.metrics, f=DB.facility;
+  const noAbx=!m.cumulativeRx&&!m.awareAccess&&!m.awareWatch&&!m.awareReserve&&!m.awareNR, sh=v=>noAbx?"—":(v*100).toFixed(1)+"%"; /* v5.14: no 0% without data */
   const gaps=gapsReport();
   const txTotal=DB.pharmacyTx.length+DB.labTx.length+DB.admitTx.length;
   const labRows=scopedLabTx();
@@ -28441,16 +28452,16 @@ function renderDash(){
   ${storageQuotaExceeded&&!(saveDirHandle&&folderSyncStatus==="connected")?`<div class="notice err">&#9888; This dataset is too large for the browser to save persistently (local storage is full). Everything is still working for this session &mdash; <span class="linkfix" onclick="go('export')">download a JSON backup now</span> so nothing is lost if you close or reload the page. Better: <span class="linkfix" onclick="backupBadgeClick()">open a data folder</span> (Setup &rsaquo; Data folder) &mdash; it has no size limit and saves automatically.</div>`:""}
   <div class="notice">${esc(f.name||"Facility")} &middot; ${esc(f.period||"period not set")} ${f.generated?`&middot; report generated ${esc(f.generated)}`:""}</div>
   ${askPanel()}
-  <div class="notice ${txTotal?'good':''}">Compiled from <b>${txTotal}</b> working-ground record(s)${m.lastCompiled?` &middot; last compiled ${esc(m.lastCompiled)}`:" — no imports or manual entries yet, showing seed data"}. <span class="linkfix" onclick="go('entry')">Add data</span> &middot; <span class="linkfix" onclick="compileReport();save();renderDash();toast('Recompiled')">Recompile now</span></div>
+  <div class="notice ${txTotal?'good':''}">Compiled from <b>${txTotal}</b> working-ground record(s)${m.lastCompiled?` &middot; last compiled ${esc(m.lastCompiled)}`:" — no imports or manual entries yet"}. <span class="linkfix" onclick="go('entry')">Add data</span> &middot; <span class="linkfix" onclick="compileReport();save();renderDash();toast('Recompiled')">Recompile now</span></div>
   ${gaps.length?`<div class="notice warn">${gaps.length} gap(s) still need manual completion &mdash; see <span class="linkfix" onclick="go('hub')">Import Hub</span> for details.</div>`:""}
   ${f.wardScope.length?`<div class="notice good">Report scoped to <b>${f.wardScope.map(w=>esc(smartCase(w))).join(", ")}</b> &mdash; <span class="linkfix" onclick="go('setup')">change on Setup</span>.</div>`:""}
   ${m._wardScopeAutoSkipped?`<div class="notice warn"><b>Ward names in your admission data don't match any pharmacy department name</b> &mdash; auto-scoping was skipped so the report stays full-facility instead of silently going empty. If you want it narrowed to specific wards, set that manually on <span class="linkfix" onclick="go('setup')">Setup</span> using the exact department text your pharmacy export uses.</div>`:""}
   <div class="kpis">
     <div class="kpi"><div class="v big" id="k_patients">${m.patientsOnAbx}</div><div class="l">Patients on antibiotics (${m.cumulativeRx} antibiotic dispensing lines)</div></div>
-    <div class="kpi" id="k_access"><div class="v">${(m.awareAccess*100).toFixed(1)}%</div><div class="l">Access share of antibiotic lines (${currentAwareScheme()==="tanzania"?"Tanzania STG/NEMLIT list":"WHO AWaRe 2025"})<span style="display:block;font-size:10px;opacity:.8">For orientation only: UN 2024, &ge;${WHO_ACCESS_TARGET_PCT}% of antibiotic use worldwide by 2030; Tanzania NEMLIT 2026, more than 60% nationally.</span></div></div>
-    <div class="kpi"><div class="v a">${(m.awareWatch*100).toFixed(1)}%</div><div class="l">AWaRe Watch</div></div>
-    <div class="kpi"><div class="v r">${(m.awareReserve*100).toFixed(1)}%</div><div class="l">AWaRe Reserve</div></div>
-    <div class="kpi"><div class="v r">${(m.awareNR*100).toFixed(1)}%</div><div class="l">AWaRe Not Recommended</div></div>
+    <div class="kpi" id="k_access"><div class="v">${sh(m.awareAccess)}</div><div class="l">Access share of antibiotic lines (${currentAwareScheme()==="tanzania"?"Tanzania STG/NEMLIT list":"WHO AWaRe 2025"})<span style="display:block;font-size:10px;opacity:.8">For orientation only: UN 2024, &ge;${WHO_ACCESS_TARGET_PCT}% of antibiotic use worldwide by 2030; Tanzania NEMLIT 2026, more than 60% nationally.</span></div></div>
+    <div class="kpi"><div class="v a">${sh(m.awareWatch)}</div><div class="l">AWaRe Watch</div></div>
+    <div class="kpi"><div class="v r">${sh(m.awareReserve)}</div><div class="l">AWaRe Reserve</div></div>
+    <div class="kpi"><div class="v r">${sh(m.awareNR)}</div><div class="l">AWaRe Not Recommended</div></div>
     <div class="kpi"><div class="v">${m.dddPer1000||m.dddTotal||"\u2014"}</div><div class="l">${m.dddPer1000?"DDD / 1000 patient-days":"Total DDD"}${(m.dddPer1000||m.dddTotal)&&m.dddSource?` <span style="display:block;font-size:10px;opacity:.8">${esc(m.dddSource.split(" — ")[0])}${!m.dddPer1000?" · no bed-days set":""}</span>`:""}</div></div>
     <div class="kpi"><div class="v">${m.dotPer1000||m.dotTotal||"\u2014"}</div><div class="l">${m.dotPer1000?"DOT / 1000 patient-days":"Total DOT (days)"}${(m.dotPer1000||m.dotTotal)?` <span style="display:block;font-size:10px;opacity:.8">auto-parsed${!m.dotPer1000?" · no bed-days set":""}</span>`:""}</div></div>
     <div class="kpi"><div class="v">${m.findings}</div><div class="l">Active clinical findings raised</div></div>
@@ -31058,6 +31069,7 @@ function renderGuide(){
       <tr><td><b>Procedures / services</b></td><td>Product Name / Procedure</td><td>Patient ID, Sub Department Name, Ordered Date, Price</td><td>Surgical prophylaxis continued beyond 24&nbsp;h (Time-out), Patient Master</td></tr>
     </tbody></table></div>
     <div class="notice" style="margin-top:12px"><b>Most important rule:</b> the ward names in the admissions file must be written exactly as the <i>Department</i> names in the dispensing file. That is how AMS Pro links bed-days to dispensing and decides which wards are in scope.</div>
+    <div class="notice good" style="margin-top:10px">New in 5.14 (December 2026): <b>fewer false alarms</b>. Did It Work? no longer calls a change when neighbouring months move together (Durbin&ndash;Watson below 1.5); it says so and holds the verdict back. The run charts start with one point per month, and a point is marked only when it is outside the limits or part of a long run on one side; the &ldquo;6 rising or falling&rdquo; rule is gone, because it marked many steady charts by chance (about 1 in 4 with weekly points) and found real changes no sooner. The Resistance trend colours a rise or fall only when its 95% band leaves out zero. With no data loaded, the Dashboard, the Decision brief, the Reports and the run charts show a dash instead of 0% and no longer call a target missed.</div>
     <div class="notice good" style="margin-top:10px">New in 5.13 (December 2026): <b>a shorter menu to start with</b>: 14 modules, and the others one click away under <i>More</i> at the bottom of the menu (<i>View &middot; Change</i> still sets the menu for each person). The Dashboard shows <b>one Access figure</b>; the other ways of counting it are folded away beneath. <b>Did It Work? is the one page for judging an intervention</b>, with one verdict: the former Intervention Impact analyses (patients admitted to a ward, a ward&rsquo;s consumption table, quarters, season) are folded at the bottom of that page and use the same statistics. The <b>antibiogram on screen follows the same CLSI M39 rules as the printed one</b>: R* for resistance by nature, a dot where a result is not reported, a flag where fewer than 30 isolates were tested, and the period counted back from the latest result; the printed antibiogram uses the period chosen on screen. All three Odieman tools now carry <b>the same built-in drug list (WHO AWaRe 2025 &middot; Odieman list 2026.2)</b>: two antibiotic names joined by a hyphen (Ceftriaxone-Sulbactam) are read as the combination, and the list&rsquo;s other names (Bactrim, Tazocin, Benzathine penicillin, Penicillin V and more) are recognised.</div>
     <div class="notice good" style="margin-top:10px">New in 5.12 (December 2026): <b>DDD and DOT per 1,000 patient-days</b> count inpatient dispensing only (also on Intervention Impact, Did It Work? and the Watch &amp; Reserve trend), in the months that both the dispensing and the admission files cover, and DOT counts each patient&rsquo;s antibiotic day once. The built-in AWaRe groups now follow WHO AWaRe 2025 (reference list 2026.2), so streptomycin and kanamycin are Watch. WHO DDDs now also cover co-trimoxazole, Ampiclox, ceftriaxone-sulbactam and co-amoxiclav suspensions with a bottle volume. Did It Work? gives no verdict when the earlier trend, carried forward, becomes impossible, and its confidence intervals are never narrower than the ordinary ones. The Watch &amp; Reserve trend for one ward uses that ward&rsquo;s own bed-days, and says so when the ward is not in the admissions file. The printed antibiogram needs 30 isolates tested with each antibiotic.</div>
     <div class="notice good" style="margin-top:10px">New in 5.11: Calmer pages: long pages open on one section with a Show bar to open only what you want; a one-minute Quick start now opens the User Guide; release notes are folded away. WHO DDD values now cover Reserve agents (linezolid, colistin, tigecycline, daptomycin), Watch agents (ceftazidime, cefepime, ertapenem) and endorsed combinations (amoxicillin-clavulanate J01CR02, piperacillin-tazobactam, ampicillin-sulbactam), so the Reserve DDD share is no longer stuck at 0%. <b>Amoxiclav</b> maps to amoxicillin-clavulanate, not plain amoxicillin. Paediatric suspensions written as 125mg/5ml with a bottle volume now contribute DDD. The Watch &amp; Reserve per 1,000 patient-days trend divides each month by that month&rsquo;s bed-days. Small-sample trend bands use the exact Student&rsquo;s <i>t</i> value. Isolates with a blank patient ID are no longer collapsed into one antibiogram row. Phone screens keep tables inside the page.</div>
@@ -31079,7 +31091,7 @@ function renderGuide(){
       ${mod("consumption","Consumption","Units, DDD and share by antibiotic and AWaRe class.","Find the few antibiotics that make up most of the use.")}
       ${mod("economics","Cost & Impact","Antibiotic spend from the Price column: sell revenue, implied buy cost and margin (markup set on the page), and spend by AWaRe tier.","Watch+Reserve spend is the money going to resistance-driving prescribing. Needs the Price column in the dispensing export.")}
       ${mod("analytics","Analytics","Pareto of consumption, monthly DDD trend with projection, DDD by ward, stewardship scenario outlook.","The Pareto shows where to focus; the monthly trend shows whether use is falling.")}
-      ${mod("spc","Run Charts (SPC)","Laney p&prime; control charts per week or month for Access, Watch, Not-recommended, injectable share and time-out flags.","A red point is a real change (outside limits, 8 in a row on one side, or 6 rising/falling). Anything inside the limits is ordinary noise.")}
+      ${mod("spc","Run Charts (SPC)","Laney p&prime; control charts per week or month for Access, Watch, Not-recommended, injectable share and time-out flags.","A red point (outside the limits, or part of a long run on one side) is a reason to look for a cause, not proof of a change. Points inside the limits are ordinary variation.")}
       ${mod("its","Did It Work?","Evaluates an intervention: monthly before-vs-after comparison and an interrupted time series (segmented regression) for any ward and indicator, including course length and post-operative continuation.","The verdict compares the end of follow-up with what the earlier trend predicted. Download the 300-dpi figure, the monthly CSV, the Stata files (labelled data, and commands that re-run this model and check it against AMS Pro) and the ready-written methods and results for a paper.")}
       ${mod("impact","Did It Work? &middot; More ways to look","Folded at the bottom of Did It Work? (formerly Intervention Impact): the same interrupted time series, plus a quarter-by-quarter comparison. Who is studied can be dispensing departments, patients admitted to a ward (admissions linked to dispensing — for sub-wards such as Post-C that dispensing does not name), or a ward consumption table.","Choose the ward, the outcome and the month the intervention started. Read the verdict and the &ldquo;Checks and decisions&rdquo; list; about 12 months before and 12 after give a firm answer.")}
       ${mod("opdipd","OPD vs Inpatients","Splits the pharmacy log into outpatients and inpatients by matching patient IDs and dates with the admission register, then analyses each on its own: OPD visits with an antibiotic by clinic and month; admissions on antibiotics, DDD per 100 bed-days and Watch share by ward.","Patients in the pharmacy log who were never admitted count as OPD. Lines that can&rsquo;t be placed are shown, not guessed. Inpatients whose pharmacy record is unclear are listed for completion by hand on CRF 03: filter that list by ward, month, admission and discharge dates, bed-days, reason or status, send it to CRF 03, print it as a ward worklist and mark each patient done.")}
@@ -31118,7 +31130,7 @@ function renderGuide(){
 
   ${sec("stats","6. Reading the statistics correctly",`
     <ul style="line-height:1.7;padding-left:20px;margin:0">
-      <li><b>Run charts (Laney p&prime;).</b> Points inside the dashed limits are ordinary variation &mdash; do not react to them. A real change is a point outside the limits, 8 or more in a row on one side of the centre line, or 6 rising or falling in a row. You need about 20 points before trusting the limits. If the number of lines or the ward mix changes at the same time as a signal, check that first.</li>
+      <li><b>Run charts (Laney p&prime;).</b> Points inside the dashed limits are ordinary variation &mdash; do not react to them. A red point is outside the limits or part of a run of 8 or more on one side of the centre line (longer runs on long charts); it is a reason to look for a cause, not proof of a change. You need about 20 points before trusting the limits. If the number of lines or the ward mix changes at the same time as a signal, check that first.</li>
       <li><b>Did it work? (interrupted time series).</b> A plain before/after comparison gives an intervention credit for any improvement that was already under way. The interrupted time series fits the trend before the start, carries it forward as the &ldquo;expected&rdquo; line, and measures the jump at the start (level change) and the change in slope after it. Read the <i>effect by the last month</i>, with its 95% confidence interval: if the interval does not include 0, the change is beyond the existing trend. You need at least 3 months on each side, better 8&ndash;12. Choose an indicator the intervention could change: if only one antibiotic was available, measure course length or post-operative continuation, not Access share.</li>
       <li><b>Trend lines.</b> The slope (e.g. &minus;21%/yr) says how fast; R&sup2; says how consistently. A projection is a continuation of the past, not a forecast.</li>
       <li><b>Antibiogram.</b> Only the first isolate per patient per organism is counted. Fewer than 30 isolates in a cell makes the percentage unstable &mdash; combine periods or specimens before acting on it.</li>
@@ -31804,16 +31816,18 @@ function cspKappa(pairs){
   B*=Math.pow(1-kap,2); const C=Math.pow(kap-pe*(1-kap),2);
   const se=Math.sqrt(Math.max(0,A+B-C))/((1-pe)*Math.sqrt(n));
   return {n,po,pe,kappa:kap,se,lo:kap-1.959963984540054*se,hi:kap+1.959963984540054*se,cats,M}; }
-/* Run-chart rules (IHI): a shift is 6 or more consecutive points on one side of the median (points on
-   the median neither break nor add to a run); a trend is 5 or more consecutive points all going up or
-   all going down (a repeated value neither breaks nor adds); an astronomical point is one outside the
-   p-chart 3-sigma limits. Returns per-point signal lists. */
+/* Run-chart rules: a shift is 6 or more consecutive points on one side of the median, or round(log2(points)+3)
+   when the chart has more than 16 points (points on the median neither break nor add to a run); an astronomical point is one outside
+   the p-chart 3-sigma limits. Returns per-point signal lists. v5.14: the 5-point trend rule is gone and the shift
+   grows with the chart: with no change, the old rules marked 36% of 24-point charts and 72% of 52-point charts;
+   these mark about 2% and 5%. */
+function cspShiftLen(vals){ const n=vals.filter(v=>v!=null).length; return n<=16?6:Math.max(6,Math.round(Math.log2(n)+3)); } /* 6 up to 16 points (a short project keeps its one rule), then grows */
 function cspRunRules(vals,median){
-  const sig=vals.map(()=>[]);
+  const sig=vals.map(()=>[]); const SL=cspShiftLen(vals);
   let run=[], side=0;
   vals.forEach((v,i)=>{ if(v==null) return; const s=v>median?1:v<median?-1:0; if(!s){ if(run.length) run.push(i); return; }
     if(s===side) run.push(i); else { flush(); side=s; run=[i]; } });
-  function flush(){ const pts=run.filter(j=>vals[j]!==median); if(pts.length>=6) pts.forEach(j=>{ if(!sig[j].includes("shift")) sig[j].push("shift"); }); }
+  function flush(){ const pts=run.filter(j=>vals[j]!==median); if(pts.length>=SL) pts.forEach(j=>{ if(!sig[j].includes("shift")) sig[j].push("shift"); }); }
   flush();
   const idx=vals.map((v,i)=>v==null?null:i).filter(i=>i!=null);
   let seq=[idx[0]], dir=0;
@@ -31821,7 +31835,7 @@ function cspRunRules(vals,median){
     if(d===0){ continue; }
     if(d===dir) seq.push(idx[q]); else { tflush(); dir=d; seq=[idx[q-1],idx[q]]; } }
   tflush();
-  function tflush(){ if(!seq||seq.length<5) return; const uniq=[]; seq.forEach(j=>{ if(!uniq.length||vals[j]!==vals[uniq[uniq.length-1]]) uniq.push(j); }); if(uniq.length>=5) seq.forEach(j=>{ if(!sig[j].includes("trend")) sig[j].push("trend"); }); }
+  function tflush(){ return; /* v5.14: trend rule removed */ if(!seq||seq.length<5) return; const uniq=[]; seq.forEach(j=>{ if(!uniq.length||vals[j]!==vals[uniq[uniq.length-1]]) uniq.push(j); }); if(uniq.length>=5) seq.forEach(j=>{ if(!sig[j].includes("trend")) sig[j].push("trend"); }); }
   return sig; }
 
 /* ---------- importers: Surgery Patients Report, WHONET listing, ward audits ---------- */
@@ -32175,6 +32189,7 @@ function cspItsFit(ser,phaseIdx,opt){
   const res={ok:true,M:ser.M,gran,unitW,rows,used,sel,n,df:o.df,r2:o.r2,autocorr,nwLag:L,bg:tests,method:autocorr?"Newey–West (never smaller than OLS)":"ordinary least squares",few:sel.some(p=>used.filter(r=>tw(r)>=p.t).length<8||used.filter(r=>tw(r)<p.t).length<8),
     base:lc(unit(0)),pre:lc(unit(1)),phases:sel.map((p,j)=>({name:p.name,t:p.t,level:lc(unit(2+2*j)),slope:lc(unit(3+2*j))}))};
   const tl=tw(used[used.length-1]); const c=Array(k).fill(0); sel.forEach((p,j)=>{ if(tl>=p.t){ c[2+2*j]=1; c[3+2*j]=tl-p.t; } }); res.effEnd=lc(c);
+  { let a=0,d=0; o.e.forEach((v,i)=>{ a+=v*v; if(i) d+=(v-o.e[i-1])*(v-o.e[i-1]); }); res.dw=a>0?d/a:null; } /* v5.14 */
   res.fitAt=(t,withChange)=>{ let v=o.b[0]+o.b[1]*t; if(withChange) sel.forEach((p,j)=>{ if(t>=p.t) v+=o.b[2+2*j]+o.b[3+2*j]*(t-p.t); }); return v; };
   res.tw=tw; return res; }
 function cspItsPhases(C){ const S=cspS(); const P=C.phases; if(Array.isArray(S.itsPhases)) return S.itsPhases.filter(i=>P[i]&&!P[i].transition);
@@ -32190,7 +32205,7 @@ function cspRun(rows,basePhase){
   const lim=rows.map(r=>{ const p=cen[r.phase]; if(p==null||!r.n) return null; const h=3*Math.sqrt(p*(1-p)/r.n); return {c:p*100,ucl:Math.min(100,(p+h)*100),lcl:Math.max(0,(p-h)*100)}; });
   const pchart=isProp&&pts.length>=20;
   rows.forEach((r,i)=>{ if(pchart&&lim[i]&&r.value!=null&&!r.excl&&(r.value>lim[i].ucl||r.value<lim[i].lcl)) sig[i].push("outside its phase's limits"); });
-  return {median,medianFrom:base.length>=8?"the baseline":"all points",lim,sig,pchart}; }
+  return {median,medianFrom:base.length>=8?"the baseline":"all points",lim,sig,pchart,shiftLen:cspShiftLen(rows.map(r=>!r.excl&&r.value!=null?r.value:null))}; }
 /* ---------- supporting analyses ---------- */
 function cspStockouts(){
   const S=cspS(); const I=cspIndex(); const weeks=[...I.wk.keys()].sort((a,b)=>a-b).filter(w=>I.disp.lo!=null&&w>=cspWeek(I.disp.lo)+7&&w+6<=I.disp.hi);
@@ -32499,7 +32514,8 @@ function cspOverview(C){
   let verdict="";
   const its=cspIts("C1",W,cspItsPhases(C),+S.minWeek||5);
   if(its.ok&&its.phases.length){ const ph=its.phases[its.phases.length-1]; const L=ph.level;
-    verdict=`<div class="notice ${L.p<0.05&&L.est>0?"good":L.p<0.05?"err":""}"><b>C1 time series:</b> at the start of <b>${esc(ph.name)}</b> the weekly share of short prophylaxis changed by <b>${cspF1(L.est)} percentage points</b> (95% CI ${cspF1(L.lo)} to ${cspF1(L.hi)}; p ${cspPv(L.p)}), and its weekly trend changed by ${cspF1(ph.slope.est,2)} points (95% CI ${cspF1(ph.slope.lo,2)} to ${cspF1(ph.slope.hi,2)}). By the last week used the difference from the earlier trend carried forward is ${cspF1(its.effEnd.est)} points (95% CI ${cspF1(its.effEnd.lo)} to ${cspF1(its.effEnd.hi)}). <span class="linkfix" onclick="cspGo('ts')">Open the time series</span></div>`; }
+    const drift=its.dw!=null&&its.dw<1.5; /* v5.14: neighbouring weeks move together: no colour, and it is said */
+    verdict=`<div class="notice ${drift?"":L.p<0.05&&L.est>0?"good":L.p<0.05?"err":""}"><b>C1 time series${drift?` (not called a change: neighbouring ${its.unitW}s move together, Durbin–Watson ${its.dw.toFixed(2)}, and chance alone then gives changes like these much more often than 1 time in 20)`:""}:</b> at the start of <b>${esc(ph.name)}</b> the weekly share of short prophylaxis changed by <b>${cspF1(L.est)} percentage points</b> (95% CI ${cspF1(L.lo)} to ${cspF1(L.hi)}; p ${cspPv(L.p)}), and its weekly trend changed by ${cspF1(ph.slope.est,2)} points (95% CI ${cspF1(ph.slope.lo,2)} to ${cspF1(ph.slope.hi,2)}). By the last week used the difference from the earlier trend carried forward is ${cspF1(its.effEnd.est)} points (95% CI ${cspF1(its.effEnd.lo)} to ${cspF1(its.effEnd.hi)}). <span class="linkfix" onclick="cspGo('ts')">Open the time series</span></div>`; }
   else verdict=`<div class="notice">${its.ok?"Choose at least one phase start for the time-series model on the Time series tab.":esc(its.reason||"")} The time series needs at least 12 usable weeks and at least 4 on each side of a phase start.</div>`;
   const b1a=ind[first.i].B1, b1b=ind[last.i].B1;
   const rows=[["All caesarean sections (n)","all"],["Not linked to an admission","notLinked"],...CSP_EXCL.map(e=>["Excluded: "+e,e]),["Excluded in all (a)","excl"],["Analysed (n − a)","an"],["Prophylaxis observable (Day 0 + 7 inside the data)","obsC"],["SP1 — single dose","SP1"],["SP2 — stopped by the end of Day 1","SP2"],["SP3 — beyond Day 1","SP3"],["Unrecorded — no antibiotic dispensed","Unrecorded"],["30-day follow-up complete","obsB"],["Infection signal Yes","sYes"],["Infection signal Unclear","sUnclear"],["Infection signal No","sNo"]];
@@ -32765,7 +32781,7 @@ function cspTsTab(C){
   return `<div class="panel"><h2>Interrupted time series — ${mg==="month"?"monthly":"weekly"}</h2><div class="sub">Separates the change at each phase start from the trend that was already there: the baseline trend, the immediate change and the trend after. ${mg==="month"?"Months follow the hospital proposal's wording; weeks give more points and firmer estimates.":"Weeks give more points than months; switch to months to match the hospital proposal's wording."} The phase-level comparison is on the Before–after tab. <span class="linkfix" onclick="cspMonthlyRCSV()">Monthly data for R (CSV)</span></div>${ctl}
     ${R.ok?`<div style="position:relative;height:360px;margin-top:10px"><canvas id="csp-its"></canvas></div>`:""}<div style="margin-top:10px">${itsHtml}</div></div>
   <div class="panel"><h2>Run chart${run.pchart&&ser.M.unit==="%"?" with p-chart limits":""} — ${gran==="month"?"monthly":"weekly"}, for ward feedback</h2>
-    <div class="sub">The green dashed line is the median of ${run.medianFrom}, carried across so a sustained change shows as a shift: 6 or more points on one side of it. A trend is 5 or more points going the same way.${run.pchart?" The amber lines are p-chart limits worked out separately for each phase; a point outside its own phase's limits is unusual for that phase.":" Limits appear once there are 20 points."}${cmp?" The purple dotted line is the comparison series.":""}</div>
+    <div class="sub">The green dashed line is the median of ${run.medianFrom}, carried across so a sustained change shows as a shift: ${run.shiftLen} or more points in a row on one side of it (the run needed grows with the number of points, so chance alone rarely makes one).${run.pchart?" The amber lines are p-chart limits worked out separately for each phase; a point outside its own phase's limits is unusual for that phase.":" Limits appear once there are 20 points."}${cmp?" The purple dotted line is the comparison series.":""}</div>
     <div style="position:relative;height:330px"><canvas id="csp-run"></canvas></div>
     <div class="hint" style="margin-top:6px">${sigs.length?"<b>Signals:</b> "+esc(sigs.join(" · ")):"No run-chart signal."}</div></div>
   <div class="panel"><h2>Stock-outs</h2><div class="sub">A week counts as a stock-out when a drug used in at least half of all weeks was not dispensed anywhere in the hospital that week.</div>
@@ -33581,7 +33597,7 @@ function wapIndTab(P){ const rows=wapRows(P); const Ph=wapPhases(P).filter(p=>ro
 function wapTsTab(P){ const rows=wapRows(P); const k=P.tsInd&&(P.tsInd==="DDD"||wapIndDef(P.tsInd))?P.tsInd:"W1"; const S=wapSeriesAny(P,rows,k); const its=wapItsFit(P,S.rows);
   const tgt=parseFloat((P.targets||{})[k]); const run=cspRun(S.rows,0); const sigs=typeof cspSignalText==="function"?cspSignalText(S.rows,run):[];
   if(S.rows.length) wapAfter(()=>{ if($("#wap-ts")) proChart("wap-ts",wapChartCfg(P,S.rows,S.label,S.unit,"screen",its,tgt)); });
-  return `<div class="panel"><h2>Run chart and time series — monthly</h2><div class="sub">Source: ${esc(k==="DDD"?wapCons(P).basis:wapSourceText(P))}. The green dashed line is the median; 6 or more months on one side of it is a shift, 5 going the same way is a trend. Dashed amber lines mark the phase starts. With 8 or more months the segmented regression is fitted as on the C/S engine.</div>
+  return `<div class="panel"><h2>Run chart and time series — monthly</h2><div class="sub">Source: ${esc(k==="DDD"?wapCons(P).basis:wapSourceText(P))}. The green dashed line is the median; ${run.shiftLen} or more months in a row on one side of it is a shift. Dashed amber lines mark the phase starts. With 8 or more months the segmented regression is fitted as on the C/S engine.</div>
     <div class="row" style="gap:12px"><label class="hint">Indicator <select onchange="wapSet('tsInd',this.value)">${WAP_IND.map(d=>`<option value="${d.k}" ${d.k===k?"selected":""}>${d.k} ${esc(wapLabel(d,P))}</option>`).join("")}<option value="DDD" ${k==="DDD"?"selected":""}>DDD per 100 bed-days</option></select></label>
       <label class="hint">Target <input type="number" style="width:80px" value="${isNaN(tgt)?"":tgt}" onchange="const P=wapCur();P.targets=P.targets||{};if(this.value==='')delete P.targets['${k}'];else P.targets['${k}']=+this.value;wapSave();renderCsp()"></label></div>
     ${S.rows.length?`<div style="position:relative;height:340px;margin-top:10px"><canvas id="wap-ts"></canvas></div><div class="hint" style="margin-top:6px">${sigs.length?"<b>Signals:</b> "+esc(sigs.join(" · ")):"No run-chart signal."}</div>`:`<div class="empty">No months with data yet.</div>`}</div>
@@ -34531,9 +34547,13 @@ function dwAxis(S){ const M=DW_METRICS[S.metric];
 function dwVerdict(S,R){
   if(!R.c) return null; const better=dwBetter(S), E=R.c.end, u=dwUnitTxt(S);
   const sig=E.p<0.05, good=better==="up"?E.est>0:E.est<0;
+  /* v5.14: when neighbouring months move together (Durbin–Watson below 1.5), chance alone gives a "change" far more often
+     than 1 time in 20 even with the standard-error floor, so the verdict is held back (simulation in the 5.14 notes) */
+  const drift=!!(R.m&&R.m.dw!=null&&R.m.dw<1.5), few=R.pre.length<12||R.post.length<12;
   const pre=R.c.preTrend, preGood=pre.p<0.05&&(better==="up"?pre.est>0:pre.est<0);
   let head, cls;
   if(R.cfImpossible){ head="The earlier trend cannot be carried forward (it reaches an impossible value), so the time series cannot judge this change."; cls="warn"; }
+  else if(sig&&drift){ head="Not clear — the months move together, so this change may be drift rather than the intervention."; cls="warn"; }
   else if(sig&&good){ head="Yes — a change beyond the existing trend, in the right direction."; cls="good"; }
   else if(sig&&!good){ head="A change beyond the existing trend — but in the wrong direction."; cls="bad"; }
   else { head="No clear change beyond the trend that was already there."; cls="warn"; }
@@ -34542,6 +34562,8 @@ function dwVerdict(S,R){
   let body=`By ${dwMonthLabel(R.lastK)}, ${dwIndicatorText(S)} was ${dwFmt(Math.abs(E.est),dv)} ${u} ${E.est>=0?"higher":"lower"} than expected had the pre-intervention trend continued (95% CI ${dwFmt(E.lo,dv)} to ${dwFmt(E.hi,dv)}; ${dwPtxt(E.p)}).`;
   const L=R.c.level, Sl=R.c.slope;
   body+=` The immediate change at the start was ${dwFmt(L.est,dv)} ${u} (${dwPtxt(L.p)}); the trend changed by ${dwFmt(Sl.est,2)} ${u} per month (${dwPtxt(Sl.p)}).`;
+  if(sig&&drift) body+=` The Durbin–Watson statistic is ${R.m.dw.toFixed(2)}, below 1.5: neighbouring months move together. In series like this, chance alone gives a difference this clear much more often than 1 time in 20, so it is not called a change. Add months of follow-up, or look for something else that changed at the same time.`;
+  else if(sig&&few) body+=` With fewer than 12 months on a side, months that move together cannot be told apart from a real change, so check that the difference holds as more months come in.`;
   if(!sig) body+=` A wide confidence interval usually means too few months after the intervention or months that vary a lot; adding more months of follow-up will sharpen it.`;
   if(preGood) body+=` Note: the indicator was already improving before the intervention (${dwFmt(pre.est,2)} ${u} per month); the analysis credits the intervention only with change beyond that.`;
   return {head,body,cls};
@@ -34793,8 +34815,8 @@ function mdaCheck(){ const out=[], add=(id,name,page,st,detail,todo)=>out.push({
     else if(st) add("its","Did It Work? (interrupted time series)","its",R.pre.length<8||R.post.length<8?"limited":"ready",`${R.pre.length} months before and ${R.post.length} after ${dwMonthLabel(S.start)}.`+(R.pre.length<8||R.post.length<8?" With fewer than 8 on a side the estimates are less steady.":""),"");
     else { const k=R.rows.filter(r=>r.v!=null).length; add("its","Did It Work? (interrupted time series)","its",k<6?"no":"ready",`${k} month${k===1?"":"s"} with data.`+(k<6?" An interrupted time series needs at least 3 months before and 3 after the intervention (Cochrane EPOC).":" Choose the intervention month on the Did It Work? page."),k<6?"Load more months of dispensing.":""); } }
   { const k=M.length; add("impact","Did It Work? · More ways to look","impact",k<6?"no":k<24?"limited":"ready",`${k} month${k===1?"":"s"} of dated antibiotic dispensing.`+(k<6?" At least 3 months before and 3 after are needed.":k<24?" Season adjustment needs at least 24 usable months.":""),k<24?"More months of dispensing.":""); }
-  { const gran=(stewSettings().spcGran)||"week", s=spcSeries("access",gran), k=s.pts.length;
-    add("spc","Run charts (SPC)","spc",!k?"no":k<20?"limited":"ready",k?`${k} ${gran==="week"?"weekly":"monthly"} points.`+(k<20?" Fewer than 20: control limits are provisional.":""):"No dated antibiotic lines.",k<20&&k?"More weeks of dispensing.":""); }
+  { const gran=(stewSettings().spcGran)||"month", s=spcSeries("access",gran), k=s.pts.length;
+    add("spc","Run charts (SPC)","spc",!k?"no":k<20?"limited":"ready",k?`${k} ${gran==="week"?"weekly":"monthly"} points.`+(k<20?" Fewer than 20: control limits are provisional.":""):"No dated antibiotic lines.",k<20&&k?(gran==="week"?"More weeks of dispensing.":"More months of dispensing."):""); }
   { const iso=DB.isolates||[];
     if(!iso.length) add("abg","Antibiogram","antibiogram","no","No culture results are loaded.","Import the WHONET isolate listing (R/I/S per antibiotic), or enter results on Bug–drug Check.");
     else { const keep=DB.antibiogram; compileAntibiogram(); const A=DB.antibiogram; let cells=0,ok=0; Object.values(A.matrix||{}).forEach(r=>Object.values(r).forEach(c=>{ if(c&&c.pctS!=null){ cells++; if(!c.lowN) ok++; } })); DB.antibiogram=keep;
@@ -34819,15 +34841,17 @@ function renderBrief(){const el=$("#v-brief");if(!el)return;
   if(!DB.metrics.lastCompiled)compileReport();
   const m=DB.metrics,f=DB.facility||{};
   const I=mdaCheck(),ready=I.filter(x=>x.st==="ready").length,limited=I.filter(x=>x.st==="limited").length,no=I.filter(x=>x.st==="no").length;
-  const pct1=v=>v==null?"–":(v*100).toFixed(1)+"%";
-  const accPct=m.awareAccess!=null?m.awareAccess*100:null,accOk=accPct!=null&&accPct>=WHO_ACCESS_TARGET_PCT;
+  const pct1=v=>v==null||(!m.cumulativeRx&&!v)?"–":(v*100).toFixed(1)+"%";
+  const noAbx=!m.cumulativeRx&&!m.awareAccess&&!m.awareWatch&&!m.awareReserve; /* v5.14: nothing loaded, nothing judged */
+  const accPct=m.awareAccess!=null&&!noAbx?m.awareAccess*100:null,accOk=accPct!=null&&accPct>=WHO_ACCESS_TARGET_PCT;
   const lines=[];
   if(m.cumulativeRx)lines.push(`${m.cumulativeRx.toLocaleString()} antibiotic dispensing line(s) recorded${f.period?` over ${esc(f.period)}`:""}.`);
-  if(accPct!=null)lines.push(`Access-group use is ${pct1(m.awareAccess)}${accOk?`, meeting the UN 2030 ≥70% Access target.`:`, below the UN 2030 ≥70% Access target.`}`);
+  if(accPct!=null)lines.push(`Access-group use is ${pct1(m.awareAccess)}${accOk?`, at or above the UN 2030 aim of ≥70% Access (an aim for national use; indicative for one hospital).`:`, below the UN 2030 aim of ≥70% Access (an aim for national use; indicative for one hospital).`}`);
+  if(noAbx)lines.push(`No antibiotic dispensing lines are loaded yet, so no AWaRe shares are given.`);
   if(accPct!=null&&currentAwareScheme()==="tanzania")lines.push(`Shares follow the Tanzania ${TZ_AWARE_EDITION} grouping (Setup). Tanzania's national targets: ${TZ_AWARE_TARGETS}.`);
   if(m.awareReserve)lines.push(`${pct1(m.awareReserve)} of lines are Reserve-group antibiotics — the first place stewardship review should look.`);
   if(no+limited>0)lines.push(`${no+limited} of ${I.length} analyses on Minimum Data are limited or not yet possible from the data loaded — see Minimum Data for what to add.`);
-  const q=accOk?"Does the committee want to check this result holds across all wards in scope, not just the busiest ones?":"Access-group use is below the UN 2030 ≥70% target — does the committee want to set a Watch/Reserve review as the next audit-and-feedback cycle’s focus?";
+  const q=noAbx?"Load the pharmacy dispensing export on the Import Hub first; this brief then fills itself in.":accOk?"Does the committee want to check this result holds across all wards in scope, not just the busiest ones?":"Access-group use is below the UN 2030 ≥70% target — does the committee want to set a Watch/Reserve review as the next audit-and-feedback cycle’s focus?";
   el.innerHTML=`<div class="panel noprint"><button class="btn" onclick="window.print()">Print / Save as PDF</button></div>
    <div class="panel" id="briefBody" style="max-width:190mm;margin:0 auto">
     <h2 style="margin-bottom:2px">Decision brief &mdash; Antimicrobial Stewardship</h2>
@@ -34916,6 +34940,7 @@ function dwResultsText(S,R){
   if(c){ t+=`In the segmented regression, the pre-intervention trend in ${S.metric==="spLong"?"this proportion":ind} was ${f(c.preTrend.est,2)} ${u} per month (95% CI ${f(c.preTrend.lo,2)} to ${f(c.preTrend.hi,2)}; ${dwPtxt(c.preTrend.p)}). `;
     t+=`The intervention was followed by an immediate change in level of ${f(c.level.est)} ${u} (${ci(c.level)}; ${dwPtxt(c.level.p)}) and a change in trend of ${f(c.slope.est,2)} ${u} per month (95% CI ${f(c.slope.lo,2)} to ${f(c.slope.hi,2)}; ${dwPtxt(c.slope.p)}). `;
     if(R.cfImpossible) t+=`The pre-intervention trend, carried forward, reaches an impossible value, so no comparison with an expected level is reported.`; else t+=`By ${dwMonthLabel(R.lastK)}, ${R.monthsAfter} month${R.monthsAfter>1?"s":""} after the start, the observed level was ${f(R.obsEnd)}${isP?"%":""} against ${f(R.cfEnd)}${isP?"%":""} expected from the pre-intervention trend, an absolute difference of ${f(c.end.est)} ${u} (${ci(c.end)}; ${dwPtxt(c.end.p)})${R.cfEnd?` and a relative difference of ${dwFmt(100*c.end.est/R.cfEnd,0)}%`:""}.`; }
+  if(c&&R.m&&R.m.dw!=null&&R.m.dw<1.5) t+=` The Durbin–Watson statistic of ${R.m.dw.toFixed(2)} indicated positive autocorrelation of the residuals, so this estimate should be interpreted with caution.`;
   return t;
 }
 function dwCopy(id){ const el=document.getElementById(id); if(!el) return; const txt=el.value;
@@ -34954,7 +34979,7 @@ function renderIts(){
         <label>Better when the indicator goes <select onchange="dwSet('better',this.value)">${opt("down","down",better)}${opt("up","up",better)}</select></label>
         <label>Newey–West lag <select onchange="dwSet('lag',+this.value)">${[0,1,2,3].map(v=>`<option ${+S.lag===v?"selected":""}>${v}</option>`).join("")}</select></label>
       </div>
-      <div class="hint" style="margin-top:8px">Leave <i>From</i> and <i>To</i> empty to use every month in the data. The intervention month is usually left out as a transition month, because the change was only partly in place. A lag of 1 suits monthly data; raise it if the Durbin–Watson statistic below is far from 2.</div>
+      <div class="hint" style="margin-top:8px">Leave <i>From</i> and <i>To</i> empty to use every month in the data. The intervention month is usually left out as a transition month, because the change was only partly in place. A lag of 1 suits monthly data. In series of a few dozen months a larger lag does not make the answer safer; when the Durbin–Watson statistic below is under 1.5 the verdict is held back instead.</div>
     </details>
     <div class="hint" style="margin-top:10px"><b>Choosing the indicator:</b> measure what the intervention could actually change. If the antibiotic itself could not change (for example, ceftriaxone was the only option for surgical prophylaxis), the Access and Watch shares will hardly move; measure how long and how much instead &mdash; <i>Operated patients with antibiotics continued 2&ndash;7 days after the operation</i> (needs procedures or caesarean records) and <i>DDDs of one antibiotic per patient treated</i> (needs only dispensing with patient IDs).</div>
     ${rateWarn}
@@ -35003,7 +35028,7 @@ function renderIts(){
       ${coefRow("Trend after",R.c.postTrend,2,`${u} per month`)}
       ${R.cfImpossible?`<tr><td>Effect by ${dwMonthLabel(R.lastK)}</td><td colspan="3" class="hint">not given — the earlier trend carried forward reaches an impossible value</td></tr>`:coefRow(`Effect by ${dwMonthLabel(R.lastK)}`,R.c.end,dp,`${u}: observed ${dwFmt(R.obsEnd,dp)} vs expected ${dwFmt(R.cfEnd,dp)} without the intervention`)}
     </tbody></table></div>
-    <div class="hint" style="margin-top:8px">${R.m.n} months in the model · R² ${R.m.r2.toFixed(2)} · Durbin–Watson ${R.m.dw.toFixed(2)} (2 = no autocorrelation; below 1.5 or above 2.5 suggests raising the lag) · Newey–West lag ${R.lag} · t on ${R.m.df} df.</div>
+    <div class="hint" style="margin-top:8px">${R.m.n} months in the model · R² ${R.m.r2.toFixed(2)} · Durbin–Watson ${R.m.dw!=null?R.m.dw.toFixed(2):"—"} (2 = neighbouring months independent; below 1.5 = they move together, and no change is called) · Newey–West lag ${R.lag} · t on ${R.m.df} df.</div>
   </div>
   <div class="panel">
     <h2>For your paper</h2>
@@ -36386,7 +36411,7 @@ ESAFE.main(()=>save());
   function tzs(n){return n==null?"—":"TZS "+fmt(n);}
 
   ODM_SHOW.init({
-    tool:"ams",name:"AMS Pro",version:"5.13",mark:"AMS",sampleTool:"ams",
+    tool:"ams",name:"AMS Pro",version:"5.14",mark:"AMS",sampleTool:"ams",
     accent:"#2f81f7",accent2:"#79b8ff",soft:"rgba(47,129,247,.20)",soft2:"rgba(47,129,247,.08)",
     kicker:"Antimicrobial stewardship",tagline:"Three years of a hospital's own exports, read in minutes: how much, which antibiotics, where, at what cost, and what the laboratory sees.",
     hospital:"Demo Regional Referral Hospital",layout:"Afya eHMS export layout",hospitalName:function(){return (DB.facility&&DB.facility.name)||"";},hasData:function(){return scopedPharmacyTx().length>0;},

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob: https://emmanuelodie.github.io; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#13737a"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<!-- Odieman PPS Pro v4.3 - DEMO VERSION. Runs on simulated sample data only.
+<!-- Odieman PPS Pro v4.4 - DEMO VERSION. Runs on simulated sample data only.
      (c) 2024-2026 Emmanuel Thomas. All rights reserved.
      The full version is licensed to named holders only; copying or modifying this file is not permitted. -->
 <script>
@@ -376,7 +376,7 @@ html.odm-present #reportBody table{display:block;overflow-x:auto;max-width:100%}
 <body>
 <div class="app">
 <aside>
-  <div class="logo"><b>Odieman PPS Pro</b><span>Point Prevalence Survey · v4.3</span></div>
+  <div class="logo"><b>Odieman PPS Pro</b><span>Point Prevalence Survey · v4.4</span></div>
   <nav id="nav"></nav>
 </aside>
 <main>
@@ -4723,7 +4723,7 @@ function vGuide() {
    Hospitals (WHO/EMP/IAU/2018.01): Hospital, Ward, Patient, Indication and Antibiotic levels with WHO variable
    names and codes. Values PPS Pro does not collect are left blank; every value that had to be converted or
    guessed is listed on the Check sheet. Written here, offline, as an Excel workbook or as one CSV per level. */
-const PPS_VER = "4.3";
+const PPS_VER = "4.4";
 const WHO_WT = [
   ["AMW", "Adult medical ward"],
   ["ASW", "Adult surgical ward"],
@@ -25951,6 +25951,23 @@ Object.entries({
   if (!(k in SW)) SW[k] = v;
 });
 </script>
+<script>/* Kiswahili for the texts of v4.4 */
+Object.entries({
+  "New in v4.4": "Mapya katika v4.4",
+  "Plainer words on what chance can do.": "Maneno wazi zaidi kuhusu kile bahati inaweza kufanya.",
+  "Plainer words on change: a figure in bold, or a change called clear, is now described as “beyond what chance usually does”, not “more than chance does”. Each figure is tested on its own at the 95% level, so among many figures one can still look like a change by chance. The key messages, the chart of all figures and the methods in the report now say so.":
+    "Maneno wazi zaidi kuhusu mabadiliko: takwimu iliyokolezwa, au badiliko linaloitwa wazi, sasa linaelezwa kama “zaidi ya kile bahati hufanya kwa kawaida”, si “zaidi ya bahati tu”. Kila takwimu inapimwa peke yake kwa kiwango cha 95%, hivyo kati ya takwimu nyingi moja bado inaweza kuonekana kama badiliko kwa bahati tu. Ujumbe mkuu, chati ya takwimu zote na sehemu ya mbinu katika ripoti sasa zinasema hivyo.",
+  "No figure and no test changed: the sample hospital's results are the same as in v4.3.":
+    "Hakuna takwimu wala kipimo kilichobadilika: matokeo ya hospitali ya mfano ni yale yale kama katika v4.3.",
+  "Bold: beyond what chance usually does.": "Herufi nzito: zaidi ya kile bahati hufanya kwa kawaida.",
+  "beyond what chance usually does": "zaidi ya kile bahati hufanya kwa kawaida",
+  "No change since {0} is clearly beyond what chance usually does.": "Tangu {0} hakuna badiliko lililo wazi zaidi ya kile bahati hufanya kwa kawaida.",
+  "In points. Dark: beyond what chance usually does; among this many figures, one can be dark by chance alone. A line that crosses zero can be chance. The line is the 95% range of the difference, by chance alone.":
+    "Kwa pointi. Nyeusi: zaidi ya kile bahati hufanya kwa kawaida; kati ya takwimu nyingi hivi, moja inaweza kuwa nyeusi kwa bahati tu. Mstari unaovuka sifuri unaweza kuwa bahati tu. Mstari ni mipaka ya 95% ya tofauti, kwa bahati tu.",
+}).forEach(([k, v]) => {
+  if (!(k in SW)) SW[k] = v;
+});
+</script>
 <script>/* ============ v4.0 RX: a treatment line as it is written on the chart ============
    "Ceftriaxone 1g IV BD", "Benzylpenicillin 2MU IM 6hrly", "Amoxicillin 1x3", "Gentamicin 5mg/kg OD", "Metro 500mg TDS x 5/7".
    Returns dose and unit, times a day, route, and for a dose per kg the number to multiply. What is not written stays empty.
@@ -36539,7 +36556,7 @@ const MX = (() => {
         : r.turn
           ? `${h}, but not steadily.`
           : r.lvl === 2
-            ? `${h}. This is more than chance does.`
+            ? `${h}. This is beyond what chance usually does.`
             : r.lvl === 1
               ? `${h}. The chances that it really ${w} are ${odds(r.p)}.`
               : `${h}. No clear change: this can be chance.`;
@@ -36595,7 +36612,7 @@ const MX = (() => {
       good = x.good ? (x.good === "up") === up : null,
       fw = few(a, b),
       c = !fw && p >= 0.975;
-    return `<span class="${c && good != null ? (good ? "up" : "down") : "flat"}">${up ? "Higher" : "Lower"}${t ? ` (${t})` : ""}${fw ? ": too few cases" : c ? ": more than chance does" : p >= 0.9 && HEAD.has(x.k) ? `: the chances that this is real are ${odds(p)}` : ": can be chance"}</span>`;
+    return `<span class="${c && good != null ? (good ? "up" : "down") : "flat"}">${up ? "Higher" : "Lower"}${t ? ` (${t})` : ""}${fw ? ": too few cases" : c ? ": beyond what chance usually does" : p >= 0.9 && HEAD.has(x.k) ? `: the chances that this is real are ${odds(p)}` : ": can be chance"}</span>`;
   }
   /* the change since the survey before; coloured only when it is more than chance */
   function step(k, a, b) {
@@ -38089,7 +38106,7 @@ vOverview = function () {
         VIS.strip(S, A, first),
         PG.read([
           many ? f[1] : "",
-          many ? tr("Bold: more than chance does.") : "",
+          many ? tr("Bold: beyond what chance usually does.") : "",
           PG.barT(L),
           PG.rngT(L.patients),
           pr ? "" : tr("Press a figure to see its chart."),
@@ -38154,7 +38171,7 @@ narrative = function () {
         const L = V.filter(f);
         if (L.length) out.push(`<b>${t}:</b> ${L.map((v) => ln(v) + (x ? x(v) : "")).join("; ")}.`);
       };
-    G(`Changed by more than chance does, ${n > 2 ? `over ${n} surveys, ` : ""}${monYr(S[0].date)} to ${monYr(l.date)}`, (v) => v.lvl === 2);
+    G(`Changed beyond what chance usually does, ${n > 2 ? `over ${n} surveys, ` : ""}${monYr(S[0].date)} to ${monYr(l.date)}`, (v) => v.lvl === 2);
     G(
       "Perhaps changed",
       (v) => v.lvl === 1,
@@ -38165,6 +38182,9 @@ narrative = function () {
       (v) => !v.none && !v.lvl,
       (v) => (v.few || v.back || v.turn ? ` (${MX.tagOf(v)})` : ""),
     );
+    /* v4.4: each figure is tested on its own, so among several one can pass by chance */
+    if (V.some((v) => v.lvl === 2))
+      out.push(`Each figure is tested on its own. Among ${V.length} figures, one can pass the test by chance even when nothing changed; a change that holds in the next survey is the one to trust.`);
     const g = V0.filter((v) => v.gap);
     if (g.length)
       out.push(
@@ -38871,7 +38891,7 @@ vStats = function () {
         pr ? "" : PG.png("between_two_surveys"),
         plot(),
         tr(
-          "In points. Dark: more than chance does. A line that crosses zero can be chance. The line is the 95% range of the difference, by chance alone.",
+          "In points. Dark: beyond what chance usually does; among this many figures, one can be dark by chance alone. A line that crosses zero can be chance. The line is the 95% range of the difference, by chance alone.",
         ),
       ),
     one: () => {
@@ -39560,7 +39580,7 @@ const methodHTML = (s, many) => {
   return `<p>${esc(m.head)}</p>${m.L.length ? `<ul>${m.L.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}<p>${esc(m.see)}</p>`;
 };
 const methodsHTML = (s, many) =>
-  `${methodHTML(s, many)}<p>Eligible by this method is every inpatient admitted before 08:00 and present on the ward on the survey day. Patients are counted from the patient form, indications from the indication records and antibiotics from the antibiotic records.</p><p>AWaRe groups: ${esc(LISTNAME(1))}. Shares are of antibiotics; medicines for tuberculosis, antifungals, antivirals and antimalarials are left out. Guideline compliance is counted as: ${esc({ pt: "patients whose antibiotics are all compliant", rxAll: "compliant prescriptions out of all prescriptions" }[DB.meta.guideBasis] || "compliant prescriptions out of those that could be judged")}, as judged by the survey team (PPS Pro's own check of the choice of drug: ${esc(RULESNAME(1))}). ${agreeTxt(s)} Daily doses use the WHO ATC/DDD index, adults only; implausible doses are left out.</p><p>${barTxt(s)} Intervals are 95% (Wilson); the answers of one patient count together, not one by one. ${many ? "With three or more surveys, a change is judged over all of them (Cochran–Armitage, on the real dates); with two, by their difference. " : ""}The chances that a change is real come from the numbers of the two surveys (Beta distributions with a Jeffreys prior); they are given from 9 in 10 on. A ward is named only when it is far outside what chance does to a ward of its size (998 in 1000), or outside (95 in 100) on the same side in two surveys running. A point prevalence survey is one day's picture: it does not measure resistance, outcomes or consumption over time, and the number of infections under treatment is not an infection rate.</p><p>PPS Pro was developed independently by Emmanuel Thomas. It has not been reviewed or endorsed by WHO.</p>`;
+  `${methodHTML(s, many)}<p>Eligible by this method is every inpatient admitted before 08:00 and present on the ward on the survey day. Patients are counted from the patient form, indications from the indication records and antibiotics from the antibiotic records.</p><p>AWaRe groups: ${esc(LISTNAME(1))}. Shares are of antibiotics; medicines for tuberculosis, antifungals, antivirals and antimalarials are left out. Guideline compliance is counted as: ${esc({ pt: "patients whose antibiotics are all compliant", rxAll: "compliant prescriptions out of all prescriptions" }[DB.meta.guideBasis] || "compliant prescriptions out of those that could be judged")}, as judged by the survey team (PPS Pro's own check of the choice of drug: ${esc(RULESNAME(1))}). ${agreeTxt(s)} Daily doses use the WHO ATC/DDD index, adults only; implausible doses are left out.</p><p>${barTxt(s)} Intervals are 95% (Wilson); the answers of one patient count together, not one by one. ${many ? "With three or more surveys, a change is judged over all of them (Cochran–Armitage, on the real dates); with two, by their difference. Each figure is tested on its own at the 95% level, so among many figures one can look like a change by chance alone. " : ""}The chances that a change is real come from the numbers of the two surveys (Beta distributions with a Jeffreys prior); they are given from 9 in 10 on. A ward is named only when it is far outside what chance does to a ward of its size (998 in 1000), or outside (95 in 100) on the same side in two surveys running. A point prevalence survey is one day's picture: it does not measure resistance, outcomes or consumption over time, and the number of infections under treatment is not an infection rate.</p><p>PPS Pro was developed independently by Emmanuel Thomas. It has not been reviewed or endorsed by WHO.</p>`;
 
 /* what the tests cannot see */
 const INDEP =
@@ -40413,7 +40433,7 @@ Object.assign(
         f = (t, ...a) => (T ? trx(t, ...a) : t.replace(/\{(\d)\}/g, (m, i) => a[i])),
         mo = (s) => (T && LANG === "sw" ? mon(s) : monL(s));
       const last = K.some((k) => MX.sure(calc(S.at(-2))[k], calc(S.at(-1))[k]) !== 0);
-      if (!pref) return [f("No change since {0} is clearly more than chance does.", mo(S[0])), ""];
+      if (!pref) return [f("No change since {0} is clearly beyond what chance usually does.", mo(S[0])), ""];
       return [
         f(
           pref.up ? "{0} rose from {1} to {2} since {3}." : "{0} fell from {1} to {2} since {3}.",
@@ -46269,8 +46289,8 @@ const HELP = {
     ["full", "wards"],
   ],
   overview: [
-    "The latest survey next to the ones before.|Read the sentence at the top. A figure in bold changed by more than chance does.|Charts over time shows each figure on its own chart.",
-    "Utafiti wa karibuni pamoja na zilizotangulia.|Soma sentensi iliyo juu. Takwimu iliyokolezwa imebadilika zaidi ya bahati tu.|Chati za mabadiliko kwa muda zinaonyesha kila takwimu kwenye mchoro wake.",
+    "The latest survey next to the ones before.|Read the sentence at the top. A figure in bold changed beyond what chance usually does.|Charts over time shows each figure on its own chart.",
+    "Utafiti wa karibuni pamoja na zilizotangulia.|Soma sentensi iliyo juu. Takwimu iliyokolezwa imebadilika zaidi ya kile bahati hufanya kwa kawaida.|Chati za mabadiliko kwa muda zinaonyesha kila takwimu kwenye mchoro wake.",
     ["trends"],
   ],
   trends: [
@@ -46903,6 +46923,11 @@ const GUIDE = (() => {
     const grid = `<div class="gd-n">${NEW.map(([a, b, c, d]) => `<div><h4>${tr(a)}</h4><p>${tr(b)}</p><ul><li>${tr(c)}</li><li>${tr(d)}</li></ul></div>`).join("")}</div>`;
     return `<p>${tr("Press a name to open its place. Without a survey of your own, open the sample hospital first.")}</p><ul class="gd-w">${WAYS.map(([k, t, d]) => `<li><button type="button" class="st-link" data-gopen="${k}">${tr(t)}</button><span>${tr(d)}</span></li>`).join("")}</ul><p>${tr("Surveys made with earlier versions open as they are, and a restore point is kept before the change. Do not go back to an older version with the same data.")}</p>${more("Every change in v4.0, in full", grid + ul(FULL))}${more("Earlier versions", old)}`;
   };
+  /* v4.4: plainer words on what chance can do; no figure or test changed */
+  const NEW44 = [
+    "Plainer words on change: a figure in bold, or a change called clear, is now described as “beyond what chance usually does”, not “more than chance does”. Each figure is tested on its own at the 95% level, so among many figures one can still look like a change by chance. The key messages, the chart of all figures and the methods in the report now say so.",
+    "No figure and no test changed: the sample hospital's results are the same as in v4.3.",
+  ];
   /* v4.3: one drug list for the three tools, and a note when guideline answers were given per patient */
   const NEW43 = [
     "One drug list for AMS Pro, PPS Pro and VigiWard: the list built into PPS Pro is now WHO AWaRe 2025 · Odieman list 2026.2, the same file the website offers as an update. Meropenem-vaborbactam, fidaxomicin and rifaximin are recognised, and aspoxicillin is Watch, as in WHO's list.",
@@ -46971,6 +46996,7 @@ const GUIDE = (() => {
     ["g8", "Every page", "What each page is for, and what to press first.", every],
     ["g9", "Codes in the files", "The short codes in CSV, REDCap and Stata files.", codes],
     ["g10", "What this tool is, and is not", "Where the method comes from, and its limits.", () => ul(ISNOT)],
+    ["g16", "New in v4.4", "Plainer words on what chance can do.", () => ul(NEW44)],
     ["g15", "New in v4.3", "One drug list for the three tools, and a note on guideline answers.", () => ul(NEW43)],
     ["g14", "New in v4.2", "Two corrections to the counting, fuller exports and updates.", () => ul(NEW42)],
     ["g13", "New in v4.1", "Five changes after the review of v4.0.", () => ul(NEW41)],
@@ -46980,7 +47006,7 @@ const GUIDE = (() => {
   function view() {
     const G = (UI.gd = UI.gd || { g1: 1 }),
       all = PARTS.every((p) => G[p[0]]);
-    return `<!--What's new in v4.3--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
+    return `<!--What's new in v4.4--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
   ${PARTS.map(([id, t, s, b], i) => `<details class="gd-s" id="${id}" ${G[id] ? "open" : ""}><summary><i>${i + 1}</i><b>${tr(t)}</b><span>${tr(s)}</span></summary><div class="gd-b">${b()}</div></details>`).join("")}</div>`;
   }
   document.addEventListener(

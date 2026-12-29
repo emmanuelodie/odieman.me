@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  VigiWard — Hospital Pharmacovigilance · v3.19 (Active PV / Signal Detection)
+  VigiWard — Hospital Pharmacovigilance · v3.20 (Active PV / Signal Detection)
   © 2024–2026 Emmanuel Thomas. All rights reserved.
   Sole author & developer: Emmanuel Thomas · Tanga RRH, Tanzania
   emmanuelodie94@gmail.com · "VigiWard" is an unregistered trademark (™) of the author.
@@ -856,6 +856,7 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
     </div>
   </div>
 
+  <div class="card" id="g-new320"><h2>What's new in v3.20 (December 2026)</h2><ul><li><b>Spike alerts need more than a small p.</b> Each medicine and reaction is tested month by month, about 270 tests in the sample hospital, and with that many a few small p-values come by chance alone (about 3 below 0.01). An alert now also needs a Benjamini–Hochberg q-value below 0.05, so that no more than about 1 in 20 of the alerts listed is expected to be a chance finding. A month with a small p that misses this is listed under the table as likely chance. In the sample hospital the planted ceftriaxone cluster (August 2025) is still an alert; the enalapril month (October 2025, p 0.005, q 0.68) is now listed as likely chance.</li><li><b>Hotspots leave out routine co-prescribing.</b> The department and medicine hotspots on the Watch-list no longer count an acid suppressant after an NSAID or a laxative after an opioid, the pairs that v3.19 already shows as Weak because they are usually prescribed together on purpose. Before, these pairs alone put the orthopaedic and surgical wards, diclofenac, tramadol and morphine at the top.</li><li><b>NCD control shows its numbers.</b> <i>BP controlled</i> and <i>Glycaemia at target</i> say how many patients each percentage is of. Glycaemia at target is read from HbA1c or fasting glucose only: a random glucose cannot show control.</li></ul></div>
   <div class="card" id="g-new319"><h2>What's new in v3.19 (December 2026)</h2><ul><li><b>Fewer routine signals.</b> An acid suppressant (PPI or H2 blocker) after an NSAID, and a laxative after an opioid, are usually prescribed together on purpose, so these two patterns are now always Weak signals. They stay in the list and keep any review already saved; the Moderate and Strong signals left are the ones worth a closer look. The E2B(R2) draft and the VigiFlow worksheet still include every case a reviewer confirmed or recorded as serious.</li><li><b>Opens on the Watch-list.</b> Once data are loaded (the sample hospital, <i>Drop every file</i>, or a copy with saved data) VigiWard opens on the Watch-list, the few patients to look at first. On the Overview, the method panels and report downloads are folded under one heading: click it to open them.</li><li><b>One antibiotic list for all Odieman tools.</b> The built-in AWaRe list is now WHO AWaRe 2025 · Odieman list 2026.2 (WHO AWaRe 2025 groups, WHO ATC/DDD Index 2026), the same list AMS Pro and PPS Pro use, carried inside the file, so no internet is needed. Brand names such as Augmentin, Septrin, Flagyl and Ampiclox are recognised. Combinations WHO does not recommend, such as Ampiclox, show as Not recommended; ceftazidime-avibactam is Reserve; streptomycin and kanamycin are Watch; fosfomycin and minocycline follow the route (injection or by mouth).</li></ul></div>
   <div class="card" id="g-new318"><h2>What's new in v3.18 (December 2026)</h2><ul><li><b>Strong signals now follow the medicine in time.</b> A lab result supports a signal only if it was taken after the medicine started (on a later day; for glucose also the same day, if the sample was taken at least 4 hours after the dispensing time), within 30 days of the last dispensing (60 days for ALT/AST), and was not already abnormal before that course, unless it then clearly worsened (rose to 1.5 times the earlier value; a high potassium rose by 1 mmol/L or reached 6.5; a low result fell by 15% or more). For a drug interaction it counts from the day both medicines had been dispensed, while both were still being dispensed. Results taken before the medicine, or months later, no longer make a signal Strong. Review decisions saved for a signal that is no longer found are kept, but are not shown.</li><li><b>Lab names.</b> Fasting Blood Glucose and FBS are read as glucose (they were read as AST). Creatine kinase (CK) is no longer read as creatinine, and G6PD is no longer read as glucose.</li><li><b>Death in the TMDA draft</b> is filled in only when the patient died within the outcome window after the reaction, as the E2B file already does. An earlier death, or one long after, is left for the reporter.</li><li><b>E2B file.</b> A case is marked serious when the automatic flag or any seriousness criterion a reviewer recorded says so, so the file never lists a criterion under a case marked not serious. All labels say E2B(R2), the format the file is written in; the VigiFlow worksheet keeps the field numbers of the VigiFlow entry screens, and its seriousness column now shows only what a reviewer recorded.</li><li><b>Line list.</b> <i>Export line list</i> asks before adding hospital numbers and initials (for finding charts inside the hospital). Patient codes can be traced back to the hospital number, so keep the data folder and any file with codes inside the hospital.</li><li><b>NCD control.</b> <i>BP controlled</i> now counts patients on blood-pressure medicines (below 140/90, the WHO HEARTS measure), and <i>Glycaemia at target</i> counts patients on diabetes medicines.</li><li><b>Allergy flags</b> (adrenaline the same day; an antihistamine or hydrocortisone in the next days) now also look at meropenem, piperacillin-tazobactam, vancomycin, quinolones, macrolides, co-trimoxazole and other antibiotics.</li><li>A sequence ratio with no reverse pairs shows its upper limit as &infin; instead of a very long number.</li><li><b>Sample hospital.</b> The sample files are now read straight into memory; some browsers could not hold the largest one (10.5 MB) the old way, and the demo stopped. If a file still cannot be read, the message names the file and the reason, and a missing laboratory, deaths or readings file no longer stops the rest from loading.</li></ul></div>
   <div class="card" id="g-new317"><h2>What's new in v3.17 (December 2026)</h2><ul>
@@ -965,7 +966,7 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
       <li><b>A signal is not a diagnosis.</b> It is a pattern in dispensing that suggests a reaction. Confidence (possible / probable / certain) reflects the pattern; a matching lab result is the strongest support.</li>
       <li><b>Prescribing cascades</b> — a new drug started soon after another to treat what may be its side-effect — are the most common signal type. Many are expected: an acid suppressant with an NSAID, or a laxative with an opioid, is usually prescribed together on purpose, so these two patterns are always shown as Weak signals. Review them, don't assume harm.</li>
       <li><b>Premedication patterns</b> — a steroid or antihistamine dispensed with or just before an antibiotic — are not counted as ADRs. They mark where reactions are most likely to be hidden and go unreported.</li>
-      <li><b>Spike alerts</b> are hypotheses. With hundreds of tests, about 1 in 100 will reach p &lt; 0.01 by chance — the page states how many to expect, and also shows a Benjamini–Hochberg q-value so the false-discovery rate can be read beside the raw p. A very small p with a large rate ratio, as in the sample's August 2025 ceftriaxone cluster, deserves action.</li>
+      <li><b>Spike alerts</b> are hypotheses. With hundreds of tests, about 1 in 100 reaches p &lt; 0.01 by chance, so a small p alone is not an alert: an alert also needs a Benjamini–Hochberg q-value below 0.05, the false-discovery rate across all the tests. A small p that misses it is listed under the table as likely chance. A very small q with a large rate ratio, as in the sample's August 2025 ceftriaxone cluster, deserves action.</li>
       <li><b>Deaths</b> flag temporal association only.</li>
       <li><b>Rates</b> in the report are per 1,000 patients exposed, with 95% intervals; small departments give wide intervals.</li>
     </ul>
@@ -1024,7 +1025,7 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
       <li><b>Known biases.</b> Dispensing is not administration; outpatients may not take or may buy medicines elsewhere; rescue drugs have other indications; incomplete exports (departments missing in some months) distort rates; "first dose" means first in the data, not first ever.</li>
     </ul>
     <p style="font-size:12.5px;color:var(--ink-faint)"><strong>© 2024–2026 Emmanuel Thomas. All rights reserved.</strong> “VigiWard” is an unregistered trademark (™) of the author.</p>
-    <div class="ref">Cite as: Odindo, E. T. (2026). VigiWard: Hospital Pharmacovigilance (Version 3.19) [Computer software]. Tanga, Tanzania.</div>
+    <div class="ref">Cite as: Odindo, E. T. (2026). VigiWard: Hospital Pharmacovigilance (Version 3.20) [Computer software]. Tanga, Tanzania.</div>
   </div>
 </section>
 
@@ -2273,9 +2274,12 @@ function watchList(){
   let list=Object.values(by); if(WL.dept)list=list.filter(p=>p.dept===WL.dept);
   return list.sort((a,b)=>b.score-a.score||(b.last>a.last?1:-1));
 }
+/* v3.20: a cascade whose rule is marked weak (an acid suppressant after an NSAID, a laxative after an opioid) is usually
+   planned co-prescribing, so it does not make a ward or a medicine a hotspot */
+function _vwRoutine(x){return x.type==='Cascade'&&!!x.culprit&&!!x.rescue&&CASCADES.some(r=>r.weak&&RX[r.rx]&&RX[r.rx].pt===x.pt&&groupsOf(x.culprit).includes(r.c)&&groupsOf(x.rescue).includes(r.r));}
 function wlHotspots(){
   const ph=DB.pharmacy||[]; const flagged=new Map();
-  const _hsOK=x=>!(x.type==='Premedication'||x.type==='Stop/switch'||statusOf(x)==='dismissed');
+  const _hsOK=x=>!(x.type==='Premedication'||x.type==='Stop/switch'||statusOf(x)==='dismissed'||_vwRoutine(x));
   (DB.signals||[]).forEach(x=>{ if(!_hsOK(x))return; flagged.set(x.pid,x); });
   const dept={},drug={};
   if(ph.length){
@@ -2320,8 +2324,8 @@ function renderWatch(){
     <div class="kpi"><div class="v num">${all.filter(p=>p.sigs.some(x=>x.confidence!=='Possible')).length.toLocaleString()}</div><div class="l">With a moderate or strong signal</div></div></div></div>
   <div class="card"><h2>Patients to monitor first</h2><div class="sub">Ranked by the combined strength of each patient's signals (weights for signal type, strength, severity, age and polypharmacy are set by clinical judgement and have not been validated against confirmed ADRs — treat the order as a starting point). Open the <b>Timeline</b> to see every dispensing in order, then score with <b>Naranjo</b>; a Probable (5–8) or Definite (≥9) score can go straight to a <b>TMDA</b> report. Dismissed signals drop out automatically.</div>
     <div style="overflow:auto"><table class="adsm-tbl"><tr><th>#</th><th>Patient</th><th>Priority</th><th>Why flagged</th><th>Last</th><th></th></tr>${rows}</table></div></div>
-  <div class="grid g2"><div class="card"><h2>Hotspots — departments</h2><div class="sub">Share of patients dispensed in each department with a cascade, reaction-cluster, interaction or lab-supported signal (premedication and antibiotic-switch patterns left out; departments with ≥30 patients).</div>${hsTable(hs.dept,'Department')}</div>
-  <div class="card"><h2>Hotspots — culprit medicines</h2><div class="sub">Patients with a cascade, reaction-cluster, interaction or lab-supported signal naming the medicine as culprit, per patients who received it (≥30 exposed).</div>${hsTable(hs.drug,'Medicine')}</div></div>`;
+  <div class="grid g2"><div class="card"><h2>Hotspots — departments</h2><div class="sub">Share of patients dispensed in each department with a cascade, reaction-cluster, interaction or lab-supported signal (premedication and antibiotic-switch patterns, and the routine pairs of an acid suppressant after an NSAID or a laxative after an opioid, left out; departments with ≥30 patients).</div>${hsTable(hs.dept,'Department')}</div>
+  <div class="card"><h2>Hotspots — culprit medicines</h2><div class="sub">Patients with a cascade, reaction-cluster, interaction or lab-supported signal naming the medicine as culprit, per patients who received it (routine pairs left out as above; ≥30 exposed).</div>${hsTable(hs.drug,'Medicine')}</div></div>`;
 }
 function exportWatch(){ const l=watchList(); if(!l.length){toast('Nothing to export');return;}
   dlFile('vigiward_watchlist_'+dateStamp()+'.csv',csvFrom(l.map((p,i)=>({Rank:i+1,Patient_code:p.pid,Sex:p.sex||'',Age:p.age||'',Department:p.dept||'',Priority:p.score.toFixed(1),Signals:p.sigs.length,
@@ -2487,9 +2491,13 @@ function exportHuddle(){const r=huddleList();if(!r||!r.rows.length){toast('Nothi
    a new supplier or a substandard/falsified product rather than to the
    patients. For every medicine × reaction series, each period is compared
    with all other periods (leave-one-out expected count) using an exact
-   Poisson test. Flags need: ≥3 patients, rate ratio ≥2 and p<0.01.
+   Poisson test. Flags need: ≥3 patients, rate ratio ≥2 and a Benjamini–Hochberg
+   q < 0.05 across every period tested (v3.20; until v3.19 a raw p < 0.01, which with
+   about 270 tests let roughly 3 chance alerts through).
    ============================================================ */
-const SP={gran:'month',alpha:0.01,minObs:3,minRR:2,adjust:true};
+const SP={gran:'month',fdr:0.05,minObs:3,minRR:2,adjust:true};
+/* v3.20: keep the specific reaction when both it and "Any reaction signal" fire for the same medicine and period */
+function _spKeep(L){const seen=new Set(),out=[];L.forEach(a=>{const k=a.s.ing+'|'+a.x.p;if(a.s.rx==='Any reaction signal'&&L.some(b=>b!==a&&b.s.ing===a.s.ing&&b.x.p===a.x.p&&b.s.rx!=='Any reaction signal'))return;if(seen.has(k+'|'+a.s.rx))return;seen.add(k+'|'+a.s.rx);out.push(a);});return out;}
 function _wkStart(d){const t=new Date(d+'T00:00:00Z');const w=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-w);return t.toISOString().slice(0,10);}
 function spPeriod(d){return SP.gran==='week'?_wkStart(d):d.slice(0,7);}
 /* exact upper-tail Poisson: P(X >= k | lambda)
@@ -2549,16 +2557,18 @@ function spikeAnalysis(){
       if(SP.adjust){let l2=0;depts.forEach(d=>{const nd=((ED[p]||{})[d]||new Set()).size;if(!nd)return;const Od=tot(VD,d,i),Nd=tot(ED,d,i);l2+=nd*(Nd>0?Od/Nd:(restN>0?restO/restN:0));});lam=l2;}const pv=obs[i]>=SP.minObs&&exp[i]>0?poissonUpper(obs[i],lam):1;if(obs[i]>=SP.minObs)tests++;
       return {p,obs:obs[i],n:exp[i],rate:exp[i]?obs[i]/exp[i]*1000:0,lam,rr:lam>0?obs[i]/lam:(obs[i]?Infinity:0),pv,qv:1};});
     const s={ing,rx,O,N,base:O/N*1000,pts};series.push(s);
-    pts.forEach(x=>{if(x.obs>=SP.minObs&&x.rr>=SP.minRR&&x.pv<SP.alpha)alerts.push({s,x});});});
+    });
   /* BH-FDR across every tested period-cell (obs >= minObs), stored beside the raw p. */
   const tested=[];series.forEach(s=>s.pts.forEach(x=>{if(x.obs>=SP.minObs)tested.push(x);}));
   const qv=bhFdr(tested.map(x=>x.pv));tested.forEach((x,i)=>{x.qv=qv[i];});
+  /* v3.20: an alert needs q < SP.fdr; a period with p < 0.01 that misses it is kept aside as likely chance */
+  const near=[];series.forEach(s=>s.pts.forEach(x=>{if(x.obs>=SP.minObs&&x.rr>=SP.minRR){if(x.qv<SP.fdr)alerts.push({s,x});else if(x.pv<0.01)near.push({s,x});}}));
   alerts.sort((a,b)=>a.x.pv-b.x.pv);
   /* keep the specific reaction when both it and "Any" fire for the same medicine/period */
   const seen=new Set(),out=[];alerts.forEach(a=>{const k=a.s.ing+'|'+a.x.p;if(a.s.rx==='Any reaction signal'&&alerts.some(b=>b!==a&&b.s.ing===a.s.ing&&b.x.p===a.x.p&&b.s.rx!=='Any reaction signal'))return;if(seen.has(k+'|'+a.s.rx))return;seen.add(k+'|'+a.s.rx);out.push(a);});
   const dc={};ph.forEach(r=>{if(!r.date)return;const p=spPeriod(r.date),d=r.dept||'?';const x=dc[d]=dc[d]||{};(x[p]=x[p]||new Set()).add(r.pid);});
   const shifts=Object.entries(dc).map(([d,x])=>{const v=periods.map(p=>(x[p]||new Set()).size);const s=[...v].sort((a,b)=>a-b);const med=s[Math.floor(s.length/2)];return {d,v,med,ratio:Math.max(...v)/Math.max(1,Math.min(...v))};}).filter(z=>z.med>=50&&z.ratio>=3).sort((a,b)=>b.ratio-a.ratio);
-  return {periods,series,alerts:out,tests,shifts};
+  return {periods,series,alerts:out,near:_spKeep(near.sort((a,b)=>a.x.pv-b.x.pv)),tests,shifts};
 }
 function spSpark(s,hiP){const W=170,H=34,max=Math.max(...s.pts.map(x=>x.rate),s.base,1);const xs=i=>4+i*(W-8)/Math.max(1,s.pts.length-1),ys=v=>H-4-(v/max)*(H-8);
   const path=s.pts.map((x,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(x.rate).toFixed(1)).join(' ');
@@ -2570,15 +2580,15 @@ function renderSpikes(){const el=document.getElementById('spike-body');if(!el)re
   const top=a.series.filter(s=>s.rx==='Any reaction signal').sort((x,y)=>y.O-x.O).slice(0,12);
   el.innerHTML=`<div class="card"><div class="row" style="gap:14px;flex-wrap:wrap;align-items:end">
     <label class="sub">Compare by <select onchange="spSet('gran',this.value)"><option value="month" ${SP.gran==='month'?'selected':''}>Month</option><option value="week" ${SP.gran==='week'?'selected':''}>Week</option></select></label>
-    <label class="sub">Significance <select onchange="spSet('alpha',+this.value)">${[[0.05,'p < 0.05 (sensitive)'],[0.01,'p < 0.01 (recommended)'],[0.001,'p < 0.001 (strict)']].map(([v,l])=>`<option value="${v}" ${SP.alpha===v?'selected':''}>${l}</option>`).join('')}</select></label>
+    <label class="sub">False-discovery level <select onchange="spSet('fdr',+this.value)">${[[0.1,'q < 0.10 (sensitive)'],[0.05,'q < 0.05 (recommended)'],[0.01,'q < 0.01 (strict)']].map(([v,l])=>`<option value="${v}" ${SP.fdr===v?'selected':''}>${l}</option>`).join('')}</select></label>
     <label class="sub">Minimum patients in the period <select onchange="spSet('minObs',+this.value)">${[2,3,5].map(v=>`<option ${SP.minObs===v?'selected':''}>${v}</option>`).join('')}</select></label>
     <label class="sub">Department mix <select onchange="spSet('adjust',this.value==='1')"><option value="1" ${SP.adjust?'selected':''}>Adjusted (recommended)</option><option value="0" ${SP.adjust?'':'selected'}>Not adjusted</option></select></label>
     <button class="btn" style="margin-left:auto" onclick="exportSpikes()">⬇ Alerts (.csv)</button></div>
     ${a.shifts.length?`<div class="privacy" style="margin-top:12px;border-color:var(--moderate)"><strong>Data capture changes between ${SP.gran}s.</strong> These departments' patient numbers swing by 3× or more, which suggests the export did not cover them consistently: ${a.shifts.slice(0,6).map(z=>`${esc(z.d)} (${z.v.join(' / ')})`).join('; ')}. Keep "Department mix: Adjusted" on, and confirm any alert against stock and batch records before acting.</div>`:''}
     <div class="kpis" style="margin-top:12px"><div class="kpi"><div class="v num" style="color:${a.alerts.length?'var(--severe)':'var(--accent-2)'}">${a.alerts.length}</div><div class="l">Spike alerts</div></div><div class="kpi"><div class="v num">${a.series.length}</div><div class="l">Medicine × reaction series tested</div></div><div class="kpi"><div class="v num">${a.periods.length}</div><div class="l">${SP.gran==='week'?'Weeks':'Months'} of data</div></div><div class="kpi"><div class="v num">${a.tests}</div><div class="l">Period tests run</div></div></div></div>
-  <div class="card"><h2>Alerts — investigate the product</h2><div class="sub">Patients with the reaction signal per patients who received the medicine in that ${SP.gran}, compared with all other ${SP.gran}s. A spike is a hypothesis, not evidence of a defective product. It is a reason to <b>check batch numbers and the supplier/delivery for that period</b>, quarantine suspect stock, and report a suspected product-quality problem to TMDA (alongside the ADR reports). It can also reflect a change in patients or prescribing — check before concluding. With ${a.tests} tests, roughly ${(a.tests*SP.alpha).toFixed(1)} alert(s) could appear by chance at this threshold. The q column is the Benjamini–Hochberg false-discovery rate across those tests; alerts are still listed from the raw p threshold so a borderline cluster is not hidden.</div>
+  <div class="card"><h2>Alerts — investigate the product</h2><div class="sub">Patients with the reaction signal per patients who received the medicine in that ${SP.gran}, compared with all other ${SP.gran}s. A spike is a hypothesis, not evidence of a defective product. It is a reason to <b>check batch numbers and the supplier/delivery for that period</b>, quarantine suspect stock, and report a suspected product-quality problem to TMDA (alongside the ADR reports). It can also reflect a change in patients or prescribing — check before concluding. ${a.tests} period tests were run; with that many, about ${(a.tests*0.01).toFixed(1)} would reach p &lt; 0.01 by chance alone. So an alert also needs a Benjamini–Hochberg q-value (the false-discovery rate across all ${a.tests} tests) below ${SP.fdr}: among the alerts listed, no more than about ${Math.round(SP.fdr*100)} in 100 are expected to be chance findings.</div>
   ${a.alerts.length?`<div style="overflow:auto"><table class="adsm-tbl"><tr><th>Medicine</th><th>Reaction signal</th><th>${SP.gran==='week'?'Week of':'Month'}</th><th class="num">Patients (exposed)</th><th class="num">Expected</th><th class="num">Rate ratio</th><th class="num">p</th><th class="num">q</th><th>Trend (per 1,000 exposed)</th></tr>
-    ${a.alerts.map(({s,x})=>`<tr><td><b>${esc(cap(s.ing))}</b></td><td>${esc(s.rx)}</td><td>${esc(x.p)}</td><td class="num">${x.obs} (${x.n})</td><td class="num">${x.lam.toFixed(1)}</td><td class="num">${x.rr===Infinity?'∞':x.rr.toFixed(1)}</td><td class="num">${fmtP(x.pv)}</td><td class="num">${fmtP(x.qv==null?1:x.qv)}</td><td>${spSpark(s,x.p)}</td></tr>`).join('')}</table></div>`:'<div class="ref">No spikes at this threshold — reaction signals for each medicine stay close to their usual rate across the period.</div>'}</div>
+    ${a.alerts.map(({s,x})=>`<tr><td><b>${esc(cap(s.ing))}</b></td><td>${esc(s.rx)}</td><td>${esc(x.p)}</td><td class="num">${x.obs} (${x.n})</td><td class="num">${x.lam.toFixed(1)}</td><td class="num">${x.rr===Infinity?'∞':x.rr.toFixed(1)}</td><td class="num">${fmtP(x.pv)}</td><td class="num">${fmtP(x.qv==null?1:x.qv)}</td><td>${spSpark(s,x.p)}</td></tr>`).join('')}</table></div>`:'<div class="ref">No spikes at this threshold — reaction signals for each medicine stay close to their usual rate across the period.</div>'}${a.near.length?`<div class="ref" style="margin-top:8px"><b>Small p, but likely chance</b> (q ≥ ${SP.fdr}, so not an alert; look again next ${SP.gran}): ${a.near.slice(0,5).map(({s,x})=>`${esc(cap(s.ing))}, ${esc(s.rx)}, ${esc(x.p)} (${x.obs} of ${x.n}, p ${fmtP(x.pv)}, q ${fmtP(x.qv)})`).join('; ')}${a.near.length>5?`; and ${a.near.length-5} more`:''}.</div>`:''}</div>
   <div class="card"><h2>Watch board — the 12 medicines with most reaction signals</h2><div class="sub">Rate of any reaction signal per 1,000 patients exposed, by ${SP.gran}. Dashed line = the medicine's overall rate; red dot = flagged period.</div>
   <div style="overflow:auto"><table class="adsm-tbl"><tr><th>Medicine</th><th class="num">Patients with a signal / exposed</th><th class="num">Overall per 1,000</th><th>Trend</th></tr>${top.map(s=>{const al=a.alerts.find(z=>z.s===s);return `<tr><td>${esc(cap(s.ing))}</td><td class="num">${s.O} / ${s.N.toLocaleString()}</td><td class="num">${s.base.toFixed(1)}</td><td>${spSpark(s,al?al.x.p:null)}</td></tr>`;}).join('')}</table></div></div>`;}
 function exportSpikes(){const a=spikeAnalysis();if(!a||!a.alerts.length){toast('No alerts to export');return;}
@@ -2795,8 +2805,8 @@ function renderOverview(){
    marker exposure (forward, a) vs the reverse (backward, b). Each
    patient is their own control. Crude sequence ratio = a/b; under no
    effect it sits near 1. A lower 95% CI above 1 is a statistical
-   signal. This is the CRUDE ratio — the adjusted (trend-corrected)
-   version is not implemented and would temper the values.
+   signal. The trend-adjusted ratio (Hallas 1996, below) is also
+   computed, and it is the one that decides the "signal" label.
    ============================================================ */
 function wilson(k,n){if(!n)return null;const z=1.959963984540054,p=k/n,d=1+z*z/n;const c=(p+z*z/(2*n))/d;const h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return{p,lo:Math.max(0,c-h),hi:Math.min(1,c+h)}}
 function ratioCI(ci){if(!ci)return[null,null];return[ci.lo>=1?Infinity:ci.lo/(1-ci.lo),ci.hi>=1-1e-9?Infinity:ci.hi/(1-ci.hi)]}
@@ -4616,14 +4626,15 @@ function renderPop(){
   if(!withRd.length){k.innerHTML='';['pop-bp','pop-gly','pop-risk'].forEach(id=>document.getElementById(id).innerHTML='<div class="empty">No clinical readings yet. Upload a file with BP/HbA1c columns, or add readings in the Hub.</div>');return}
   let bpCtrl=0,bpTot=0,glyCtrl=0,glyTot=0;const bpStage={},risk={low:0,moderate:0,high:0,very_high:0};
   withRd.forEach(p=>{const b=bpControl(p.reading);if(b.status==='has_reading'){if(p.conditions.has('htn')){bpTot++;if(b.controlled)bpCtrl++;}bpStage[b.stage]=(bpStage[b.stage]||0)+1;}
-    const g=glycaemic(p.reading);if(g.status!=='no_reading'&&p.conditions.has('dm')){glyTot++;if(g.controlled)glyCtrl++;}
+    /* v3.20: control is read from HbA1c or fasting glucose; a random glucose below 11.1 is a diagnostic cut-off, not control */
+    const g=glycaemic(p.reading);if(g.status!=='no_reading'&&g.status!=='rbg'&&p.conditions.has('dm')){glyTot++;if(g.controlled)glyCtrl++;}
     const r=cvdRisk(Object.assign({diabetic:p.diabetic},p.reading,{age:p.age,sex:p.sex}));if(r.status==='scored')risk[r.band]++;});
   k.innerHTML=[
     {v:withRd.length,l:'Patients with readings'},
-    {v:bpTot?Math.round(bpCtrl/bpTot*100)+'%':'—',l:'BP controlled'},
-    {v:glyTot?Math.round(glyCtrl/glyTot*100)+'%':'—',l:'Glycaemia at target'},
+    {v:bpTot?Math.round(bpCtrl/bpTot*100)+'%':'—',l:'BP controlled',s:bpTot?bpCtrl+' of '+bpTot+' on BP medicines':''},
+    {v:glyTot?Math.round(glyCtrl/glyTot*100)+'%':'—',l:'Glycaemia at target',s:glyTot?glyCtrl+' of '+glyTot+' on diabetes medicines (HbA1c or fasting glucose)':''},
     {v:(risk.high+risk.very_high).toLocaleString(),l:'High / very-high CVD risk'}
-  ].map(x=>`<div class="kpi"><div class="v num">${x.v}</div><div class="l">${x.l}</div></div>`).join('');
+  ].map(x=>`<div class="kpi"><div class="v num">${x.v}</div><div class="l">${x.l}</div>${x.s?`<div style="font-size:11px;color:var(--ink-faint);margin-top:2px">${x.s}</div>`:''}</div>`).join('');
   const stageLabel={normal:'Normal',high_normal:'High-normal',grade1:'Grade 1 HTN',grade2:'Grade 2 HTN',grade3_severe:'Grade 3 (severe)'};
   const bpTotal=Object.values(bpStage).reduce((a,b)=>a+b,0)||1;
   document.getElementById('pop-bp').innerHTML=['normal','high_normal','grade1','grade2','grade3_severe'].filter(s=>bpStage[s]).map(s=>{
@@ -4713,7 +4724,7 @@ function advisoryModel(){
   const c=condCounts();const res=runRules().filter(r=>r.hits.length);const a=renalAnalysis();
   const withRd=DB.patients.filter(p=>p.reading);let bpCtrl=0,bpTot=0,glyCtrl=0,glyTot=0,hi=0;
   withRd.forEach(p=>{const b=bpControl(p.reading);if(b.status==='has_reading'&&p.conditions.has('htn')){bpTot++;if(b.controlled)bpCtrl++;}
-    const g=glycaemic(p.reading);if(g.status!=='no_reading'&&p.conditions.has('dm')){glyTot++;if(g.controlled)glyCtrl++;}
+    const g=glycaemic(p.reading);if(g.status!=='no_reading'&&g.status!=='rbg'&&p.conditions.has('dm')){glyTot++;if(g.controlled)glyCtrl++;}
     const r=cvdRisk(Object.assign({diabetic:p.diabetic},p.reading,{age:p.age,sex:p.sex}));if(r.band==='high'||r.band==='very_high')hi++;});
   return{period:per,patients:DB.patients.length,cond:c,res,renal:a,withRd:withRd.length,bpCtrl,bpTot,glyCtrl,glyTot,hi};
 }
@@ -5456,7 +5467,7 @@ function vmdCheck(){const out=[],add=(id,name,arm,st,detail,todo)=>out.push({id,
  {const D=DB.deaths||[],dk=D.filter(r=>pids.has(r.pid)).length;
   add('deaths','Outcome layer (deaths)','overview',!D.length?'no':!dk?'limited':'ready',!D.length?'No deaths register is loaded.':`${D.length.toLocaleString()} deaths; ${dk.toLocaleString()} of them for patients in the dispensing data. A death after a flag is a link in time only.`,!D.length?'Optional but valuable: the deaths register (patient ID, date of death).':!dk?'Use the same patient IDs in the deaths register.':'');}
  {const A=n?spikeAnalysis():null,per=vmdMonths(ph).length;
-  add('spike','Spike alerts','spike',!A?'no':!A.series.length?'limited':'ready',!A?'No dispensing records.':!A.series.length?`No medicine–reaction pair has at least 5 flagged and 30 exposed patients, the minimum VigiWard tests (${per} month${per===1?'':'s'} of data).`:`${A.series.length} medicine–reaction series tested over ${per} month${per===1?'':'s'}; ${A.alerts.length} alert${A.alerts.length===1?'':'s'} (rate ratio ≥ ${SP.minRR}, p < ${SP.alpha}).`,A&&!A.series.length?'More months of dispensing.':'');}
+  add('spike','Spike alerts','spike',!A?'no':!A.series.length?'limited':'ready',!A?'No dispensing records.':!A.series.length?`No medicine–reaction pair has at least 5 flagged and 30 exposed patients, the minimum VigiWard tests (${per} month${per===1?'':'s'} of data).`:`${A.series.length} medicine–reaction series tested over ${per} month${per===1?'':'s'}; ${A.alerts.length} alert${A.alerts.length===1?'':'s'} (rate ratio ≥ ${SP.minRR}, Benjamini–Hochberg q < ${SP.fdr}).`,A&&!A.series.length?'More months of dispensing.':'');}
  add('watch','Watch-list and ward huddle','watch',!sigs.length?'no':ph.some(r=>(r.dept||'').trim())?'ready':'limited',!sigs.length?'No signals yet.':`${new Set(sigs.map(s=>s.pid)).size.toLocaleString()} patients with a signal.`+(ph.some(r=>(r.dept||'').trim())?'':' No department in the dispensing data, so the huddle cannot be split by ward.'),!sigs.length?'Import dispensing.':ph.some(r=>(r.dept||'').trim())?'':'Export the department column with the dispensing report.');
  {const R=vmdReadings(),k=Object.keys(R).length;
   add('cardio','Cardiometabolic audit','cardio',!n?'no':k?'ready':'limited',!n?'No dispensing records.':k?`${k.toLocaleString()} patients with BP/glucose readings.`:'Prescribing audit from dispensing only; control and risk need BP/glucose readings.',k?'':'Optional: BP and glucose readings (patient ID plus systolic, diastolic, HbA1c or FBS).');}
@@ -5517,7 +5528,7 @@ function vmdRender(){const el=document.getElementById('arm-mindata');if(!el)retu
   <tr><td><b>Signals, Overview, Watch-list</b></td><td>Pharmacy dispensing with patient ID, item and date</td><td>Dosage text (stop/switch timing, routes); department (ward views); age and sex (the data-quality score)</td><td>–</td></tr>
   <tr><td><b>Lab-supported signals, monitoring gaps</b></td><td>Lab results with the same patient IDs</td><td>Creatinine, ALT/AST, potassium, glucose, neutrophils, INR</td><td>–</td></tr>
   <tr><td><b>Outcome layer</b></td><td>Deaths register (patient ID, date of death)</td><td>Cause of death</td><td>A link in time only, never a cause</td></tr>
-  <tr><td><b>Spike alerts</b></td><td>Dated dispensing over several months</td><td>Department (spikes by ward)</td><td>5 flagged and 30 exposed patients per medicine–reaction pair; ${SP.minObs} flagged patients in a period; alert at rate ratio ≥ ${SP.minRR} and p &lt; ${SP.alpha}</td></tr>
+  <tr><td><b>Spike alerts</b></td><td>Dated dispensing over several months</td><td>Department (spikes by ward)</td><td>5 flagged and 30 exposed patients per medicine–reaction pair; ${SP.minObs} flagged patients in a period; alert at rate ratio ≥ ${SP.minRR} and Benjamini–Hochberg q &lt; ${SP.fdr}</td></tr>
   <tr><td><b>Interactions</b></td><td>Dispensing</td><td>Lab results show whether the monitoring was done</td><td>–</td></tr>
   <tr><td><b>Ward huddle</b></td><td>Dispensing with department</td><td>–</td><td>–</td></tr>
   <tr><td><b>Cardiometabolic audit</b></td><td>Dispensing (prescribing audit)</td><td>BP / glucose readings (control and risk)</td><td>–</td></tr>
@@ -5532,7 +5543,7 @@ function vmdReportLines(){const ph=DB.pharmacy||[],M=vmdMonths(ph),q=DB.qa||{},L
  if(lim.length){L.push({p:"Limits found by VigiWard's data check (Minimum data):"});lim.forEach(x=>L.push({b:`${x.name}: ${String(x.detail).replace(/<[^>]+>/g,'')}`}));}
  else L.push({p:"VigiWard's data check (Minimum data) found no limits."});
  return L}
-const VW_VER='3.19', VRC_FORM='adr_case_review';
+const VW_VER='3.20', VRC_FORM='adr_case_review';
 const VRC_METHOD=[['LAB','Lab-supported'],['DDI','Drug interaction'],['CLUSTER','Cluster'],['CASCADE','Cascade'],['STOPSWITCH','Stop/switch']];
 const VRC_STRENGTH=[['WEAK','Possible'],['MODERATE','Probable'],['STRONG','Certain']].map(([c,k])=>[c,SIG_STRENGTH[k],k]);
 const VRC_SEV=[['MILD','Mild','mild'],['MODERATE','Moderate','moderate'],['SEVERE','Severe','severe']];
@@ -7099,7 +7110,7 @@ ESAFE.main(()=>save());
   function lc1(t){ t=String(t||""); return /^[A-Z][a-z]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t; }
 
   ODM_SHOW.init({
-    tool:"vw", name:"VigiWard", version:"3.19", mark:"VW", sampleTool:"vigiward",
+    tool:"vw", name:"VigiWard", version:"3.20", mark:"VW", sampleTool:"vigiward",
     accent:"#0f766e", accent2:"#5eead4", soft:"rgba(20,184,166,.24)", soft2:"rgba(20,184,166,.08)",
     kicker:"Hospital pharmacovigilance",
     tagline:"Suspected drug reactions, found in the pharmacy's own dispensing data.",

@@ -39,7 +39,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / AMS Pro</p>
 
   <section class="page-hero">
-    <span class="tag sans">v5.13 &middot; ~3.0 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v5.14 &middot; ~3.0 MB &middot; single file &middot; offline</span>
     <h1>AMS Pro</h1>
     <p class="lede">&ldquo;What was the DDD of ceftriaxone for the last three months?&rdquo; The AMS chairperson put that question to the committee&rsquo;s assistant secretary. The answer was in the pharmacy export, line by line, but working it out by hand took many hours. In AMS Pro it takes seconds: it is the Quick answer at the top of the Dashboard.</p>
     <p class="lede">AMS Pro reads the exports your hospital system already produces (pharmacy dispensing, admissions, laboratory and culture results) and builds the stewardship work from them: AWaRe and consumption analysis, an antibiogram, trend charts with control limits, patient review lists, CRFs and reports for the AMS committee.</p>
@@ -117,30 +117,51 @@
     </div>
   </section>
 
-  <section id="new513">
-    <h2>New in 5.13</h2>
-    <p class="section-note">December 2026. A calmer first screen and one answer where there were two. No figure on the sample hospital changes. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+  <section id="new514">
+    <h2>New in 5.14</h2>
+    <p class="section-note">December 2026. Every automatic verdict in AMS Pro was tested on simulated months in which nothing really changed, to see how often it still said &ldquo;change&rdquo;. Where it said so too often, the rule or the words were tightened. No figure on the sample hospital changes. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
     <div class="module-row">
-      <h4>A shorter menu and one Access figure</h4>
-      <p>The menu opens with 14 modules; the other 17 sit one click away under <i>More</i>. The Dashboard shows one Access figure, the share of antibiotic lines by WHO AWaRe 2025, with the 70% UN and &gt;60% NEMLIT goals given for orientation only. The rest is in a closed box below it.</p>
+      <h4><i>Did It Work?</i> holds back when the months move together</h4>
+      <p>When one month leans on the next (a Durbin&ndash;Watson value below 1.5, which the page already printed), the verdict now reads &ldquo;Not clear&rdquo; instead of a confident yes or no. With fewer than 12 months on a side, a &ldquo;yes&rdquo; asks you to check that the change holds. In simulated wards with related months and no real change, a false &ldquo;yes&rdquo; fell from about 16 in 100 to 11&ndash;13.</p>
     </div>
     <div class="module-row">
-      <h4>One page for &ldquo;did it work?&rdquo;</h4>
-      <p>Intervention Impact now sits folded inside <i>Did It Work?</i>, uses the same standard errors and gives its verdict in the same words, so the two can no longer disagree.</p>
+      <h4>Run charts with fewer false alarms</h4>
+      <p>One point per month by default, the &ldquo;6 rising or falling&rdquo; rule removed, and a shift needs a run of 8 (more on long charts). Before, about two in three steady weekly charts showed a red point by chance; a steady monthly chart now shows one about once in ten, and the page says so. A red point is a reason to look for a cause, not proof of a change.</p>
     </div>
     <div class="module-row">
-      <h4>The antibiogram on screen follows the printed rules</h4>
-      <p>First isolate per patient (CLSI M39), R* where an organism is resistant by nature, a flag where fewer than 30 isolates were tested, and the period counted back from the latest result. Screen and print now agree cell by cell.</p>
+      <h4>No colour without evidence</h4>
+      <p>The resistance trend is coloured rising or falling only when its 95% band leaves out &ldquo;no change&rdquo;. Before, every trend took a colour from its sign alone. With no data loaded, no tile shows 0% and no page says a target was missed.</p>
     </div>
-    <div class="module-row">
-      <h4>One drug list for all three tools</h4>
-      <p>WHO AWaRe 2025 &middot; Odieman list 2026.2, the same list as PPS Pro 4.3 and VigiWard 3.19. Brand names such as Bactrim and Tazocin are read, and two drugs joined by a hyphen or slash are read as the combination.</p>
-    </div>
+  </section>
+
+  <section id="zalha">
+    <h2>Built around Dr Zalha Nuhu&rsquo;s questions</h2>
+    <p style="max-width:64ch;color:var(--ink-soft);font-size:15.5px;">AMS Pro follows the directions of Dr Zalha Nuhu, internal medicine specialist and chairperson of the antimicrobial stewardship team at Tanga Regional Referral Hospital, who has published on the hospital&rsquo;s stewardship work. Much of the tool is built around her knowledge and her wishes, with her consent. Emmanuel Thomas gives her questions a working form, and the tool is in part his thanks to her.</p>
   </section>
 
   <section id="earlier">
     <details class="history">
-      <summary>Earlier versions: what changed in 5.12 and before</summary>
+      <summary>Earlier versions: what changed in 5.13 and before</summary>
+    <section id="new513">
+      <h2>New in 5.13</h2>
+      <p class="section-note">December 2026. A calmer first screen and one answer where there were two. No figure on the sample hospital changes. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+      <div class="module-row">
+        <h4>A shorter menu and one Access figure</h4>
+        <p>The menu opens with 14 modules; the other 17 sit one click away under <i>More</i>. The Dashboard shows one Access figure, the share of antibiotic lines by WHO AWaRe 2025, with the 70% UN and &gt;60% NEMLIT goals given for orientation only. The rest is in a closed box below it.</p>
+      </div>
+      <div class="module-row">
+        <h4>One page for &ldquo;did it work?&rdquo;</h4>
+        <p>Intervention Impact now sits folded inside <i>Did It Work?</i>, uses the same standard errors and gives its verdict in the same words, so the two can no longer disagree.</p>
+      </div>
+      <div class="module-row">
+        <h4>The antibiogram on screen follows the printed rules</h4>
+        <p>First isolate per patient (CLSI M39), R* where an organism is resistant by nature, a flag where fewer than 30 isolates were tested, and the period counted back from the latest result. Screen and print now agree cell by cell.</p>
+      </div>
+      <div class="module-row">
+        <h4>One drug list for all three tools</h4>
+        <p>WHO AWaRe 2025 &middot; Odieman list 2026.2, the same list PPS Pro and VigiWard carry. Brand names such as Bactrim and Tazocin are read, and two drugs joined by a hyphen or slash are read as the combination.</p>
+      </div>
+    </section>
     <section id="new512">
       <h2>New in 5.12</h2>
       <p class="section-note">December 2026. Corrections to figures a committee acts on; 5.12 also carries every 5.11 fix. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>

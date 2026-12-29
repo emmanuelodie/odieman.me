@@ -147,11 +147,11 @@ ol.refs li{margin:0 0 6px;}
     <table class="bench">
       <tr><th>Chosen</th><th>The question it answers</th><th>Where</th></tr>
       <tr><td>Wilson 95% intervals</td><td>How sure is this percentage? It stays reliable with small denominators and near 0% or 100%, where the common &plusmn; interval breaks down.</td><td>All three tools</td></tr>
-      <tr><td>Laney p&prime; control charts with run rules [28]</td><td>Did something change, or is this an ordinary month? A point outside the limits, 8 in a row on one side, or 6 rising or falling.</td><td>AMS Pro</td></tr>
+      <tr><td>Laney p&prime; control charts with run rules [28]</td><td>Did something change, or is this an ordinary month? A point outside the limits, or 8 in a row on one side (the &ldquo;6 rising or falling&rdquo; rule was dropped in AMS Pro 5.14 because it raised too many false alarms).</td><td>AMS Pro</td></tr>
       <tr><td>Interrupted time series (segmented regression) [29]</td><td>Did an intervention change the level or the trend, beyond the trend already under way? Standard errors allow for months that follow each other, and that is checked. It is one of the study designs Cochrane&rsquo;s EPOC group accepts when a trial is not possible [30].</td><td>AMS Pro</td></tr>
       <tr><td>Chi-square or Fisher&rsquo;s exact; Welch t; Mann&ndash;Whitney</td><td>For a planned before-and-after comparison on a ward project, with patients as the units.</td><td>AMS Pro ward projects</td></tr>
       <tr><td>Trend-adjusted sequence symmetry analysis [27]</td><td>Is drug B started after drug A more often than chance and changing prescribing habits explain? It needs only the dispensing record, and flags only when the lower bound clears 1 with at least 5 pairs.</td><td>VigiWard</td></tr>
-      <tr><td>Exact Poisson test, adjusted for department mix</td><td>Is this month&rsquo;s rise in reactions to one medicine a possible bad batch? p &lt; 0.01 is recommended, with a minimum number of patients.</td><td>VigiWard</td></tr>
+      <tr><td>Exact Poisson test, adjusted for department mix</td><td>Is this month&rsquo;s rise in reactions to one medicine a possible bad batch? An alert needs a minimum number of patients and, since VigiWard 3.20, a Benjamini&ndash;Hochberg q below 0.05 across all months tested.</td><td>VigiWard</td></tr>
       <tr><td>Naranjo and WHO-UMC causality; reviewer-confirmed positive predictive value</td><td>Is this patient&rsquo;s event a reaction to this medicine, and how often are the flags right? A judgement by a person, not a test.</td><td>VigiWard</td></tr>
     </table>
 

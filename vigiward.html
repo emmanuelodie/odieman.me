@@ -39,7 +39,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / VigiWard</p>
 
   <section class="page-hero">
-    <span class="tag sans">v3.19 &middot; ~1.7 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v3.20 &middot; ~1.7 MB &middot; single file &middot; offline</span>
     <h1>VigiWard</h1>
     <p class="lede">At one referral hospital, most adverse drug reaction forms came from a single window: the CTC pharmacy, where one pharmaceutical technician collected most of them. When that technician was busy, reporting stopped. The wards, where most reactions happen, sent very few.</p>
     <p class="lede">VigiWard looks for those missing reactions in data the hospital already keeps: pharmacy dispensing, laboratory results and the deaths register. It ranks the patients most worth a chart review and turns the cases a pharmacist confirms into draft TMDA reports. The name says where the gap is biggest: pharmacovigilance in the wards.</p>
@@ -79,6 +79,11 @@
   </section>
 
 
+  <section id="chibaluwa">
+    <h2>Where VigiWard comes from</h2>
+    <p style="max-width:64ch;color:var(--ink-soft);font-size:15.5px;">VigiWard grew out of the yellow forms. Mussa Kefa Chibaluwa, a pharmacist at Tanga Regional Referral Hospital with more than twenty years&rsquo; experience, is the hospital&rsquo;s pharmacovigilance champion. He taught Emmanuel Thomas pharmacovigilance and trained him to collect and prepare the adverse-reaction (yellow) forms, which became part of his daily work. He saw something in him early, and it was through him that Emmanuel found his place on the hospital&rsquo;s antimicrobial stewardship team. VigiWard is in part a thank-you to him, and he agreed to be named here.</p>
+  </section>
+
   <section>
     <h2>Why reactions go unreported</h2>
     <p style="max-width:64ch;color:var(--ink-soft);font-size:15.5px;">Formal adverse-drug-reaction reporting depends on someone noticing a reaction and filling in a form. Spontaneous reports are thought to capture no more than 5&ndash;10% of adverse drug events; in Tanzania, even a structured reporting programme in seven tertiary hospitals reached 85 reports per million inhabitants a year (<a href="pst/evidence.html">sources</a>). VigiWard works the other way round. It looks in data hospitals already keep (the order of pharmacy dispensings, the timing of lab results) for patterns that suggest a reaction happened, even when nobody filed a report.</p>
@@ -116,26 +121,42 @@
     </div>
   </section>
 
-  <section id="new319">
-    <h2>New in 3.19</h2>
-    <p class="section-note">December 2026. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+  <section id="new320">
+    <h2>New in 3.20</h2>
+    <p class="section-note">December 2026. Fewer alarms raised by chance or by routine prescribing. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
     <div class="module-row">
-      <h4>Fewer routine signals</h4>
-      <p>A stomach protector after a painkiller, and a laxative after an opioid, are often prescribed together on purpose, so these patterns are now always Weak. They stay on the list. On the sample hospital, 178 of the 974 suspected reactions are now Moderate or Strong, down from 774.</p>
+      <h4>Spike alerts that allow for many tests</h4>
+      <p>VigiWard tests about 270 medicine, reaction and month combinations on the sample hospital, so a few small p-values come by chance alone. An alert now also needs a Benjamini&ndash;Hochberg q below 0.05 across all of them. The planted bad batch of ceftriaxone is still caught. An enalapril month with p = 0.005 is now listed as likely chance, not as an alert: 1 alert where there were 2.</p>
     </div>
     <div class="module-row">
-      <h4>Opens on the Watch-list</h4>
-      <p>Once data are in, VigiWard opens on the patients most likely to have had a reaction. The method panels and report downloads on the Overview are folded under one heading.</p>
+      <h4>Hotspots without routine co-prescribing</h4>
+      <p>A stomach protector after a painkiller and a laxative after an opioid no longer push the surgical and orthopaedic wards to the top of the hotspot lists. The signals stay on the list and in every other count.</p>
     </div>
     <div class="module-row">
-      <h4>One drug list for all three tools</h4>
-      <p>WHO AWaRe 2025 &middot; Odieman list 2026.2 is now built in, the same as AMS Pro 5.13 and PPS Pro 4.3. Streptomycin and kanamycin are Watch, ceftazidime-avibactam is Reserve, and brand names such as Augmentin and Septrin are recognised. Cases a reviewer has confirmed, or marked serious, stay in the E2B(R2) and VigiFlow drafts.</p>
+      <h4>NCD control shows its numbers</h4>
+      <p>&ldquo;37 of 291 on blood-pressure medicines&rdquo;, not a bare percentage. Glucose at target counts only HbA1c or a fasting glucose; a random glucose no longer counts.</p>
     </div>
   </section>
 
   <section id="earlier">
     <details class="history">
-      <summary>Earlier versions: what changed in 3.18 and before</summary>
+      <summary>Earlier versions: what changed in 3.19 and before</summary>
+    <section id="new319">
+      <h2>New in 3.19</h2>
+      <p class="section-note">December 2026. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+      <div class="module-row">
+        <h4>Fewer routine signals</h4>
+        <p>A stomach protector after a painkiller, and a laxative after an opioid, are often prescribed together on purpose, so these patterns are now always Weak. They stay on the list. On the sample hospital, 178 of the 974 suspected reactions are now Moderate or Strong, down from 774.</p>
+      </div>
+      <div class="module-row">
+        <h4>Opens on the Watch-list</h4>
+        <p>Once data are in, VigiWard opens on the patients most likely to have had a reaction. The method panels and report downloads on the Overview are folded under one heading.</p>
+      </div>
+      <div class="module-row">
+        <h4>One drug list for all three tools</h4>
+        <p>WHO AWaRe 2025 &middot; Odieman list 2026.2 is now built in, the same list AMS Pro and PPS Pro carry. Streptomycin and kanamycin are Watch, ceftazidime-avibactam is Reserve, and brand names such as Augmentin and Septrin are recognised. Cases a reviewer has confirmed, or marked serious, stay in the E2B(R2) and VigiFlow drafts.</p>
+      </div>
+    </section>
     <section id="new318">
       <h2>New in 3.18</h2>
       <p class="section-note">December 2026. 3.18 also carries every 3.17 fix. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>

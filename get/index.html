@@ -137,7 +137,7 @@
     <noscript><p class="whatsnew">To request the tools, write on <a href="https://wa.me/255759547025">WhatsApp (+255 759 547 025)</a> or to <a href="mailto:emmanuelodie94@proton.me">emmanuelodie94@proton.me</a> with your name, role, facility and region.</p></noscript>
 
     <div class="license" style="margin-top:22px;">
-      <b>Licence.</b> Free of charge for government (public) health facilities and government institutions in Tanzania, for their own non-commercial use, with attribution to the author. All other use &mdash; private facilities, NGOs, international organisations, research projects and programmes, and any use outside Tanzania &mdash; is by written licence agreement with the author. Modification or redistribution requires the author&rsquo;s written consent. &copy; 2024&ndash;2026 Emmanuel Thomas. All rights reserved.
+      <b>Licence.</b> Free of charge for government (public) health facilities and government institutions in Tanzania, for their own non-commercial use, with attribution to the author. All other use (private facilities, NGOs, international organisations, research projects and programmes, and any use outside Tanzania) is by written licence agreement with the author. Modification or redistribution requires the author&rsquo;s written consent. &copy; 2024&ndash;2026 Emmanuel Thomas. All rights reserved.
     </div>
   </section>
 
@@ -227,7 +227,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       html='<h3>Thank you, '+esc(d.name.split(' ')[0])+'</h3><p>One last step: send your request to Emmanuel. For government facilities and institutions in Tanzania the tools are free; he will reply and send your copies, registered to your facility. Meanwhile, the live demos below show every screen.</p>';
     }else{
       var FOR={'private':'For private and faith-based facilities','ngo':'For NGOs and international organisations','research':'For research projects and programmes','abroad':'Outside Tanzania'};
-      html='<h3>Thank you, '+esc(d.name.split(' ')[0])+'</h3><p>'+FOR[d.type]+', the tools are available by written licence or partnership agreement'+(d.type==='ngo'?' &mdash; including pilots in the facilities you support, adaptation to your indicators and training for your teams':'')+'. Send your request and Emmanuel will reply to agree the terms and send your copies. Meanwhile, the live demos below show every screen.</p>';
+      html='<h3>Thank you, '+esc(d.name.split(' ')[0])+'</h3><p>'+FOR[d.type]+', the tools are available by written licence or partnership agreement'+(d.type==='ngo'?', including pilots in the facilities you support, adaptation to your indicators and training for your teams':'')+'. Send your request and Emmanuel will reply to agree the terms and send your copies. Meanwhile, the live demos below show every screen.</p>';
     }
     html+='<div class="req-actions"><a class="btn primary sans" data-send="whatsapp" href="'+esc(wa)+'" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn ghost sans" data-send="email" href="'+esc(mail)+'">Send by email</a></div>'+
       '<p class="kv">Opens your own WhatsApp or email with the message written for you. Check it, then press send.</p>'+

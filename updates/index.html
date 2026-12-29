@@ -116,7 +116,7 @@ function refDraw(){
 fetch("aware-ddd.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(p){
   REF=p;
   document.getElementById("ref-tag").innerHTML="Edition "+esc(p.edition)+" &middot; released "+esc(dstr(p.released));
-  document.getElementById("ref-meta").innerHTML="Current edition: <b>"+esc(p.edition)+"</b> &mdash; "+esc(p.title)+" &middot; "+p.antibiotics.length+" antibiotics, "+(p.notRecommended||[]).length+" not-recommended combinations.";
+  document.getElementById("ref-meta").innerHTML="Current edition: <b>"+esc(p.edition)+"</b>: "+esc(p.title)+" &middot; "+p.antibiotics.length+" antibiotics, "+(p.notRecommended||[]).length+" not-recommended combinations.";
   document.getElementById("ref-sources").innerHTML=(p.sources||[]).map(function(s){return "<p style=\"margin:0 0 10px\"><b>"+esc(s.what)+":</b> "+esc(s.name)+"<br>"+esc(s.ref||"")+(s.checked?" &middot; checked "+esc(dstr(s.checked)):"")+"</p>";}).join("");
   document.getElementById("ref-changes").innerHTML=(p.changes||[]).slice().reverse().map(function(c){return "<p style=\"margin:0 0 10px\"><b>Edition "+esc(c.edition)+"</b> ("+esc(dstr(c.date))+")<br>"+(c.notes||[]).map(esc).join("<br>")+"</p>";}).join("");
   var nr=p.notRecommended||[];document.getElementById("ref-nr-sum").textContent="Show the list ("+nr.length+")";

@@ -51,8 +51,8 @@ half-width = z &middot; &radic;(p&#770;(1&minus;p&#770;)/n + z&sup2;/4n&sup2;) /
   </section>
 
   <section id="aware">
-    <h2>AWaRe classification — WHO, with a Tanzania view checked against it</h2>
-    <p class="section-note">Every antibiotic dispensed or prescribed is tagged Access, Watch or Reserve — WHO's framework for stewardship targets. Fixed-dose combinations that WHO lists as &ldquo;Not recommended&rdquo; are kept as their own group, never folded into one ingredient's class.</p>
+    <h2>AWaRe classification: WHO, with a Tanzania view checked against it</h2>
+    <p class="section-note">Every antibiotic dispensed or prescribed is tagged Access, Watch or Reserve, the WHO framework for stewardship targets. Fixed-dose combinations that WHO lists as &ldquo;Not recommended&rdquo; are kept as their own group, never folded into one ingredient's class.</p>
     <p>AMS Pro and PPS Pro report the WHO classification by default and show the Tanzania STG/NEMLIT 7th Edition, 2026 grouping <em>side by side</em>, taken from the book itself (NEMLIT §6.2.1–6.2.3, printed pages 8–10). The national group is followed where it is <b>the same as WHO or stricter, and the book's own level of care supports it</b>. Where the book contradicts itself, or groups an antibiotic lower than WHO, WHO is used and the tool says so, with the page. Antibiotics not in the NEMLIT lists keep their WHO group.</p>
     <table class="bench">
       <tr><th>Followed: stricter national group</th><th>WHO</th><th>Tanzania view</th><th>NEMLIT 2026</th></tr>
@@ -77,7 +77,7 @@ half-width = z &middot; &radic;(p&#770;(1&minus;p&#770;)/n + z&sup2;/4n&sup2;) /
 
   <section id="ddd">
     <h2>DDD and DOT per 1,000 patient-days</h2>
-    <p class="section-note">Antimicrobial consumption expressed in WHO ATC/DDD units — the standard way to compare consumption across periods or facilities regardless of ward size.</p>
+    <p class="section-note">Antimicrobial consumption expressed in WHO ATC/DDD units, the standard way to compare consumption across periods or facilities regardless of ward size.</p>
     <div class="formula"><span class="cm">// for each antibiotic dispensing line (computed per line, then summed)</span>
 grams = quantity &times; strength read from the item name (e.g. "Ceftriaxone &hellip; 1g Vial" &rarr; 1 g)
 DDD   = grams &divide; WHO DDD for that agent and route (parenteral or oral)
@@ -86,7 +86,7 @@ DOT   = planned days of therapy read from the dosage text ("Duration: 5 /7" &rar
 DDD per 1,000 patient-days = &Sigma; DDD &divide; patient-days &times; 1,000
 DOT per 1,000 patient-days = &Sigma; DOT &divide; patient-days &times; 1,000</div>
     <p>The route is taken from the item's form (injection, infusion, vial &rarr; parenteral; tablet, capsule, suspension &rarr; oral) or, failing that, from the dosage text. For amoxicillin-clavulanate the WHO DDD refers to the amoxicillin content, so labelled totals (625 mg, 1.2 g &hellip;) are converted to their amoxicillin content. A line gets <em>no</em> DDD, rather than a guessed one, when the strength is missing from the item name, when it is an oral liquid whose bottle volume is unknown, or when WHO assigns no DDD to the combination; the tool reports the share of lines covered. A unit strength can be supplied on the Dose Reference page, and lines computed that way are counted as &ldquo;assumed&rdquo;.</p>
-    <p><strong>Patient-days</strong> are <strong>measured</strong> when an admissions file with bed-days or admission dates is imported (always preferred), or <strong>estimated</strong> from beds &times; occupancy &times; days entered on Setup — and the label on every figure says which. Without either, totals are still shown, but no per-1,000 rate is computed.</p>
+    <p><strong>Patient-days</strong> are <strong>measured</strong> when an admissions file with bed-days or admission dates is imported (always preferred), or <strong>estimated</strong> from beds &times; occupancy &times; days entered on Setup, and the label on every figure says which. Without either, totals are still shown, but no per-1,000 rate is computed.</p>
     <p>PPS Pro reports a survey-day figure instead: &Sigma;(dose &times; doses per day &divide; WHO DDD) for all patients on the survey day, per 100 inpatients surveyed.</p>
     <div class="citebox"><b>No &ldquo;acceptable range&rdquo;:</b> WHO publishes no target value for hospital DDD or DOT rates. Compare against your own baseline over time, and against published facilities of similar type, with the same denominator. <b>Applies in:</b> AMS Pro (Dashboard, Consumption, Analytics) &middot; PPS Pro (DDD per 100 inpatients)</div>
   </section>
@@ -100,20 +100,20 @@ p&#772;   = &Sigma;x_i / &Sigma;n_i                     <span class="cm">// cent
 z_i  = (p_i &minus; p&#772;) / &sigma;_i
 &sigma;_z  = max( 1, mean|z_i &minus; z_i&minus;1| / 1.128 )   <span class="cm">// Laney's between-point correction</span>
 limits_i = p&#772; &plusmn; 3 &middot; &sigma;_i &middot; &sigma;_z, clamped to [0, 1]</div>
-    <p>With hundreds of lines per point, classic p-chart limits are so narrow that ordinary week-to-week differences between patients and prescribers look like alarms; Laney's correction widens them by the variation actually observed between points. Partial first and last weeks are dropped. A point is flagged when it falls <strong>outside the limits</strong>, when <strong>8 or more consecutive points</strong> sit on one side of the centre line (a shift), or when <strong>6 consecutive points</strong> rise or fall (a trend). About 20 points are recommended before trusting the limits, and a volume/department-mix chart is shown alongside so a change in who was captured is not mistaken for a change in prescribing.</p>
-    <div class="citebox"><b>Applies in:</b> AMS Pro Run Charts — Access share, Watch share, WHO Not-recommended share, injectable share, and the share of antibiotic patients with a time-out flag</div>
+    <p>With hundreds of lines per point, classic p-chart limits are so narrow that ordinary week-to-week differences between patients and prescribers look like alarms; Laney's correction widens them by the variation actually observed between points. Partial first and last weeks are dropped. A point is marked when it falls <strong>outside the limits</strong>, or when <strong>8 or more consecutive points</strong> sit on one side of the centre line (a shift); on long charts the run needed grows to round(log<sub>2</sub>(points) + 3). Charts use one point per month by default. Since AMS Pro 5.14 the &ldquo;6 rising or falling&rdquo; rule is gone: on steady data it marked as many charts by chance as it caught real trends. Even so, about one steady monthly chart in ten shows a mark by chance, so a mark is a reason to look for a cause, not proof of a change. About 20 points are recommended before trusting the limits, and a volume/department-mix chart is shown alongside so a change in who was captured is not mistaken for a change in prescribing.</p>
+    <div class="citebox"><b>Applies in:</b> AMS Pro Run Charts: Access share, Watch share, WHO Not-recommended share, injectable share, and the share of antibiotic patients with a time-out flag</div>
   </section>
 
   <section id="trend">
     <h2>Trends over time</h2>
     <p class="section-note">Two settings, two methods: many monthly points from dispensing data, and a handful of survey rounds from PPS.</p>
-    <h4 class="sans" style="color:var(--navy-deep);">Monthly series (AMS Pro Resistance Trend) — ordinary least squares</h4>
+    <h4 class="sans" style="color:var(--navy-deep);">Monthly series (AMS Pro Resistance Trend): ordinary least squares</h4>
     <div class="formula">x = month index 0, 1, 2 &hellip;   y = monthly Watch+Reserve share (or other chosen measure)
 slope = &Sigma;(x&minus;x&#772;)(y&minus;y&#772;) / &Sigma;(x&minus;x&#772;)&sup2;      R&sup2; = goodness of fit
 change per year = slope &times; 12 &divide; mean(y) &times; 100%
 95% band = slope &plusmn; t &middot; SE(slope), with t the exact two-tailed Student&rsquo;s t value for n &minus; 2 degrees of freedom</div>
-    <p>At least 3 months are required. The band is built from the uncertainty of the slope only, and the t-values are a rounded approximation — adequate for &ldquo;is this falling or not&rdquo;, not for a publication-grade interval. The line is a proxy for resistance-driving prescribing pressure, not a measured resistance rate (that comes from the antibiogram).</p>
-    <h4 class="sans" style="color:var(--navy-deep);">Survey rounds (PPS Pro) — tests for proportions</h4>
+    <p>At least 3 months are required. The band is built from the uncertainty of the slope only. The figure is coloured as rising or falling only when the band leaves out zero and neighbouring months do not move together (Durbin&ndash;Watson 1.5 or more); otherwise one line says why it is not. The line is a proxy for resistance-driving prescribing pressure, not a measured resistance rate (that comes from the antibiogram).</p>
+    <h4 class="sans" style="color:var(--navy-deep);">Survey rounds (PPS Pro): tests for proportions</h4>
     <div class="formula"><span class="cm">// Cochran&ndash;Armitage test for trend; scores s_i = time of survey i in years</span>
 p&#772; = &Sigma;x_i / &Sigma;n_i
 T = &Sigma; s_i (x_i &minus; n_i p&#772;)
@@ -124,8 +124,8 @@ Z = T / &radic;Var(T),  two-sided p from the normal distribution</div>
   </section>
 
   <section id="projection">
-    <h2>Projections and scenarios — deliberately simple</h2>
-    <p class="section-note">Where a chart continues a line into the future, it is a directional continuation of the recent past, labelled as such — never a forecast.</p>
+    <h2>Projections and scenarios, kept simple</h2>
+    <p class="section-note">Where a chart continues a line into the future, it is a directional continuation of the recent past, labelled as such. It is never a forecast.</p>
     <div class="formula"><span class="cm">// AMS Pro Analytics (monthly DDDs) and Cost &amp; Impact (monthly spend, shown only when ticked)</span>
 recent change = average of the last 3 month-on-month changes   <span class="cm">// % for DDDs, shillings for spend</span>
 projection    = last month carried forward by that change, month by month
@@ -135,7 +135,7 @@ without AMS        = today &times; (1 + drift%)^years
 current trajectory = today &times; (1 + r)^years, r = (1 + recent monthly change)^12 &minus; 1,
                      held between the improvement and drift rates, not below the floor
 full stewardship   = today &times; (1 &minus; improvement%)^years, not below the floor</div>
-    <p>These are arithmetic what-ifs that make an assumption visible and adjustable — useful for a budget conversation, not evidence of what will happen.</p>
+    <p>These are arithmetic what-ifs that make an assumption visible and adjustable. They are useful for a budget conversation, not evidence of what will happen.</p>
     <div class="citebox"><b>Applies in:</b> AMS Pro Analytics (monthly trend + projection, scenario outlook) and Cost &amp; Impact (optional projection)</div>
   </section>
 
@@ -152,10 +152,10 @@ empirical therapy review: an antibiotic in use is flagged when its overall %S ac
 
   <section id="review">
     <h2>Patient-level review rules</h2>
-    <p class="section-note">Rules that turn dispensing data into a daily list of patients worth a two-minute review. Each line is a prompt, not a judgement — dispensing data carries no diagnosis, and every rule lists what it cannot see.</p>
+    <p class="section-note">Rules that turn dispensing data into a daily list of patients worth a two-minute review. Each line is a prompt, not a judgement: dispensing data carries no diagnosis, and every rule lists what it cannot see.</p>
     <table class="bench">
       <tr><th>Rule</th><th>Fires when (defaults, adjustable)</th></tr>
-      <tr><td>IV &ge; 3 days</td><td>The same injectable antibiotic dispensed on 3 or more days in one run (a gap of up to 2 days does not break the run) — an oral step-down candidate</td></tr>
+      <tr><td>IV &ge; 3 days</td><td>The same injectable antibiotic dispensed on 3 or more days in one run (a gap of up to 2 days does not break the run): a candidate for an oral step-down</td></tr>
       <tr><td>Double anaerobic cover</td><td>Metronidazole with another anaerobe-active agent on shared days (H. pylori regimens excluded)</td></tr>
       <tr><td>Two beta-lactams</td><td>Two beta-lactams together on shared days (an IV&rarr;oral switch is counted as good practice instead)</td></tr>
       <tr><td>&ge; 3 antibiotics</td><td>Three or more different antibiotics on the same day</td></tr>
@@ -170,7 +170,7 @@ empirical therapy review: an antibiotic in use is flagged when its overall %S ac
   <section id="ssa">
     <h2>Sequence symmetry analysis (prescribing cascades)</h2>
     <p class="section-note">Used for flagging potential adverse-drug-reaction signals and prescribing-cascade patterns from pharmacy dispensing sequences alone, without a causality-coded dataset.</p>
-    <p>For each drug pair (A, B), the tool counts patients whose first A preceded their first B versus the reverse, applies a Wilson confidence interval to the forward/total proportion and transforms it into a ratio interval via <code>p / (1&minus;p)</code> — valid because the transform is monotonic.</p>
+    <p>For each drug pair (A, B), the tool counts patients whose first A preceded their first B versus the reverse, applies a Wilson confidence interval to the forward/total proportion and transforms it into a ratio interval via <code>p / (1&minus;p)</code>, which is valid because the transform is monotonic.</p>
     <p>A signal is only flagged when the lower confidence bound clears a ratio of 1 <em>and</em> there are at least 5 discordant pairs, a minimum-power guard against false positives on sparse data. Each ratio is reported both <strong>crude</strong> and <strong>adjusted for prescribing trends</strong> (divided by the null-effect sequence ratio expected from how the two drugs' use changed over the period), and every flagged signal is labelled <strong>hypothesis-generating, not proof of causation</strong>: it tells a pharmacist where to look, not what the answer is.</p>
     <div class="citebox"><b>Applies in:</b> VigiWard Overview (sequence symmetry) alongside its patient-level cascade signals</div>
   </section>
@@ -182,8 +182,9 @@ empirical therapy review: an antibiotic in use is flagged when its overall %S ac
 observed O_p = patients with that reaction signal in period p
 expected &lambda;_p = &Sigma;_wards [ patients exposed in that ward in p &times; reaction rate in that ward in all OTHER periods ]
 p-value = P( X &ge; O_p | X ~ Poisson(&lambda;_p) )          <span class="cm">// exact upper tail</span>
-alert when O_p &ge; 3, O_p / &lambda;_p &ge; 2 and p &lt; 0.01</div>
-    <p>Each period is compared with all other periods (leave-one-out), with the department mix adjusted for (indirect standardisation), so a month in which more high-risk wards were captured does not pass for a spike. Series with fewer than 5 events or 30 exposed patients are not tested; dismissed signals and premedication patterns are excluded. Because many series and periods are tested, about 1 in 100 tests can reach p &lt; 0.01 by chance — the page states how many such chance alerts to expect, and every alert is a reason to check batch numbers and the supplier, not a finding.</p>
+q_p = Benjamini&ndash;Hochberg adjusted p across every series and period tested
+alert when O_p &ge; 3, O_p / &lambda;_p &ge; 2 and q_p &lt; 0.05</div>
+    <p>Each period is compared with all other periods (leave-one-out), with the department mix adjusted for (indirect standardisation), so a month in which more high-risk wards were captured does not pass for a spike. Series with fewer than 5 events or 30 exposed patients are not tested; dismissed signals and premedication patterns are excluded. Because many series and periods are tested (about 270 on the sample hospital), a few small p-values come by chance alone. Since VigiWard 3.20 an alert must therefore also pass the Benjamini&ndash;Hochberg false-discovery check; a period with a small p that fails it is listed under the table as likely chance. Every alert is a reason to check batch numbers and the supplier, not a finding.</p>
     <div class="citebox"><b>Applies in:</b> VigiWard Spike alerts</div>
   </section>
 
@@ -195,10 +196,10 @@ alert when O_p &ge; 3, O_p / &lambda;_p &ge; 2 and p &lt; 0.01</div>
   </section>
 
   <section id="ppsquality">
-    <h2>PPS Pro 3.3 — guideline check, appropriateness and surveyor agreement</h2>
+    <h2>PPS Pro 3.3: guideline check, appropriateness and surveyor agreement</h2>
     <p class="section-note">How the survey-quality features added in PPS Pro 3.3 work, so a reviewer can check them.</p>
     <h4 class="sans" style="color:var(--navy-deep);">Guideline check</h4>
-    <p>For each patient on an antimicrobial, the recorded diagnosis (WHO PPS code), age group (neonate &lt; 28 days, child, adult) and indication select the matching rules transcribed from the Tanzania STG/NEMLIT 2021 — 50 rules, each citing its section and printed page. Treatment rules are from the 2021 edition; review against the 7th edition (2026) is pending. An agent passes if it is listed in any matching rule; the result is shown with the regimen and page, and offered as a suggestion for the “guideline compliant” field, which the surveyor sets. Only the choice of agent is checked, not dose or duration. Where the STG gives no regimen — neonatal sepsis and meningitis, and surgical prophylaxis outside obstetrics — six rules from the WHO Essential Medicines List 2023 and the WHO surgical site infection guidelines are used and labelled as WHO. A Tanzanian rule always takes precedence. Where neither applies (for example medical prophylaxis), the result is “not assessable”. The rules can be exported, edited from a newer STG and loaded back.</p>
+    <p>For each patient on an antimicrobial, the recorded diagnosis (WHO PPS code), age group (neonate &lt; 28 days, child, adult) and indication select the matching rules transcribed from the Tanzania STG/NEMLIT 2021: 50 rules, each citing its section and printed page. Treatment rules are from the 2021 edition; review against the 7th edition (2026) is pending. An agent passes if it is listed in any matching rule; the result is shown with the regimen and page, and offered as a suggestion for the “guideline compliant” field, which the surveyor sets. Only the choice of agent is checked, not dose or duration. Where the STG gives no regimen (neonatal sepsis and meningitis, and surgical prophylaxis outside obstetrics), six rules from the WHO Essential Medicines List 2023 and the WHO surgical site infection guidelines are used and labelled as WHO. A Tanzanian rule always takes precedence. Where neither applies (for example medical prophylaxis), the result is “not assessable”. The rules can be exported, edited from a newer STG and loaded back.</p>
     <h4 class="sans" style="color:var(--navy-deep);">Appropriateness</h4>
     <p>Rated per patient by the survey team in categories adapted from Australia's National Antimicrobial Prescribing Survey: optimal, adequate, suboptimal, inadequate, not assessable, with reasons for the last two. <b>Appropriate = (optimal + adequate) / assessable patients</b>, reported with a Wilson 95% interval.</p>
     <h4 class="sans" style="color:var(--navy-deep);">Empiric vs targeted, biomarkers</h4>
@@ -210,7 +211,7 @@ p<sub>e</sub> = &Sigma;<sub>c</sub> (share of surveyor A answering c) &times; (s
     <p>A second surveyor re-surveys a random 10% of patients in every ward (fixed seed per survey, so the list can be reprinted). Records are matched by patient code; for each field, pairs where both surveyors answered are compared. Strength follows Landis &amp; Koch (0.61&ndash;0.80 substantial, &gt; 0.80 almost perfect); kappa is reported with percent agreement because it falls when nearly all answers are the same.</p>
     <h4 class="sans" style="color:var(--navy-deep);">Pharmacy pre-fill</h4>
     <p>An antimicrobial counts as given on survey day when <b>dispensing date &le; survey date &le; dispensing date + duration</b> (duration from the dosage text, minimum one day). With an admission register, a patient is included if admitted before the survey day (or at or before 08:00 on it, when a time is recorded) and not discharged before it. Patients not on an antimicrobial are kept only as a count. Pre-filled patients are marked for checking at the bedside.</p>
-    <div class="citebox"><b>Applies in:</b> PPS Pro 3.3 — Data entry, Survey dashboard, Data quality, Training &amp; agreement, Ward feedback, Trend report. <b>Sources:</b> Tanzania STG/NEMLIT 2021; WHO EML 2023; WHO Global Guidelines for the Prevention of Surgical Site Infection (2016/2018); NAPS (Australian Commission on Safety and Quality in Health Care); Landis &amp; Koch, Biometrics 1977.</div>
+    <div class="citebox"><b>Applies in:</b> PPS Pro 3.3: Data entry, Survey dashboard, Data quality, Training &amp; agreement, Ward feedback, Trend report. <b>Sources:</b> Tanzania STG/NEMLIT 2021; WHO EML 2023; WHO Global Guidelines for the Prevention of Surgical Site Infection (2016/2018); NAPS (Australian Commission on Safety and Quality in Health Care); Landis &amp; Koch, Biometrics 1977.</div>
   </section>
 
   <a href="index.html" class="back-link">&larr; Back to home</a>
