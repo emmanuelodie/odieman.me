@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Emmanuel Thomas">
+<meta name="description" content="Register for AMS Pro, PPS Pro and VigiWard, then install them on your computer as an app that works without internet.">
+<meta name="theme-color" content="#132646">
+<title>Odieman Tools app</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+.app{max-width:760px;margin:0 auto;padding:0 22px 40px;}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--paper-line);margin-bottom:18px;flex-wrap:wrap;}
+.top img{height:42px;width:auto;}
+.top .who{font-size:14px;color:var(--ink-soft);text-align:right;}
+.note{border-radius:8px;padding:10px 14px;font-size:14px;margin:0 0 14px;}
+.note.preview{background:#FFF4E0;border:1px solid #F0C98A;color:#6B3E00;}
+.note.off{background:#EEF3FA;border:1px solid #C9D6EA;color:var(--navy-deep);}
+.note.ok{background:#E8F4F1;border:1px solid #B9DCD5;color:#0B5554;}
+.note.bad{background:#FDECEA;border:1px solid #F2B8B5;color:#8A1C14;}
+.panes{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start;}
+.card{background:#fff;border:1px solid var(--paper-line);border-radius:10px;padding:18px 20px;}
+.card h2{font-size:19px;margin:0 0 4px;color:var(--navy-deep);}
+.card p.sub{margin:0 0 14px;font-size:14px;color:var(--ink-soft);}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;}
+.f .wide{grid-column:1/-1;}
+.f label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink);}
+.f label.chk{flex-direction:row;align-items:flex-start;gap:8px;}
+.f label.chk input{margin-top:3px;}
+.f input:not([type=checkbox]),.f select,.f textarea{font:inherit;font-size:16px;padding:9px 10px;border:1px solid #cfcabe;border-radius:6px;background:#fff;color:var(--ink);width:100%;}
+.f fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;}
+.f legend{font-size:14px;padding:0;margin-bottom:6px;}
+.opt{color:var(--ink-soft);font-weight:normal;}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden;}
+.err{color:#B42318;font-size:14px;margin:10px 0 0;min-height:1px;}
+.btn{cursor:pointer;border:0;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;}
+.tools{display:grid;gap:12px;margin:14px 0;}
+.tool{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border:1px solid var(--paper-line);border-radius:10px;padding:14px 18px;flex-wrap:wrap;}
+.tool h3{margin:0;font-size:17px;color:var(--navy-deep);}
+.tool p{margin:2px 0 0;font-size:14px;color:var(--ink-soft);}
+.tool .st{font-size:13px;margin-top:4px;}
+.tool .st.up{color:var(--ochre);font-weight:600;}
+.tool .acts{display:flex;gap:8px;flex-wrap:wrap;}
+.tool .btn{font-size:14px;padding:8px 14px;}
+.link{background:none;border:0;padding:0;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer;}
+.small{font-size:13px;color:var(--ink-soft);}
+details.priv{margin-top:26px;font-size:14px;color:var(--ink-soft);}
+details.priv summary{cursor:pointer;color:var(--navy-deep);font-weight:600;}
+details.priv li{margin:4px 0;}
+.codebox{font-family:Consolas,monospace;font-size:22px;letter-spacing:1px;color:var(--navy-deep);background:#F4F1EA;border-radius:6px;padding:8px 12px;display:inline-block;margin:6px 0;}
+@media (max-width:700px){.panes{grid-template-columns:1fr;}.f{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="sans">
+<div class="app">
+  <div class="top">
+    <a href="../index.html"><img src="../odieman-logo.png" alt="Odieman Health Tools"></a>
+    <div class="who" id="who"></div>
+  </div>
+
+  <p class="note preview" id="previewNote" hidden><b>Preview.</b> Sign-ups here stay in this browser and nothing is sent. Codes show on screen instead of arriving by email, and the tools are the public demo copies.</p>
+  <p class="note off" id="offNote" hidden>You are offline. The tools already on this device still open. Downloads and update checks wait until you are back online.</p>
+  <p class="note" id="msg" hidden role="status"></p>
+
+  <!-- Not signed in -->
+  <section id="vStart" hidden>
+    <h1 style="font-size:clamp(26px,4vw,34px);margin:6px 0 6px;">AMS Pro, PPS Pro and VigiWard on your computer</h1>
+    <p style="margin:0 0 18px;color:var(--ink-soft);">Register once and get a personal code by email. Sign in with your email and code, and the tools install here as an app that opens without internet.</p>
+    <div class="panes">
+      <div class="card">
+        <h2>New here? Register</h2>
+        <p class="sub">Free for Tanzania&rsquo;s government health facilities and institutions. Everyone else by licence.</p>
+        <form id="fReg" class="f" novalidate>
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <label>Your role<input name="role" required placeholder="e.g. pharmacist"></label>
+          <label class="wide">Facility or organisation<input name="org" required autocomplete="organization"></label>
+          <label class="wide">Type
+            <select name="type" required>
+              <option value="">Choose one&hellip;</option>
+              <option value="gov-facility">Government health facility in Tanzania</option>
+              <option value="gov-institution">Government institution in Tanzania (ministry, RHMT/CHMT, agency, public training institution)</option>
+              <option value="private">Private or faith-based facility</option>
+              <option value="ngo">NGO or international organisation</option>
+              <option value="research">Research project or programme</option>
+              <option value="abroad">Outside Tanzania</option>
+            </select>
+          </label>
+          <label>Region and district, or country<input name="place" required placeholder="e.g. Mbeya, Kyela"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email" placeholder="your code is sent here"></label>
+          <label class="wide"><span>Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel"></label>
+          <fieldset class="wide"><legend>Tools you need</legend>
+            <label class="chk"><input type="checkbox" name="tool" value="ams" checked> AMS Pro</label>
+            <label class="chk"><input type="checkbox" name="tool" value="pps" checked> PPS Pro</label>
+            <label class="chk"><input type="checkbox" name="tool" value="vw" checked> VigiWard</label>
+          </fieldset>
+          <label class="wide"><span>How will you use them? <span class="opt">(optional)</span></span><textarea name="use" rows="2"></textarea></label>
+          <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="chk wide"><input type="checkbox" name="agree" required> I have read the <a href="../get/index.html#request" target="_blank" rel="noopener">licence</a> and the privacy note below, and I will use the tools under the licence.</label>
+          <div class="wide"><p class="err" id="regErr" role="alert"></p><button type="submit" class="btn primary">Register</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Have a code? Sign in</h2>
+        <p class="sub">Use the email you registered with and the code we sent you.</p>
+        <form id="fIn" class="f" novalidate>
+          <label class="wide">Email<input name="email" type="email" required autocomplete="email"></label>
+          <label class="wide">Your code<input name="code" required autocomplete="off" autocapitalize="characters" placeholder="ODM-XXXX-XXXX" spellcheck="false"></label>
+          <div class="wide"><p class="err" id="inErr" role="alert"></p><button type="submit" class="btn primary">Sign in</button></div>
+        </form>
+        <p class="small" style="margin-top:14px;">Lost your code? Register again with the same email and it is sent again.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- After registering -->
+  <section id="vSent" hidden>
+    <div class="card" id="sentBody"></div>
+  </section>
+
+  <!-- Signed in -->
+  <section id="vHome" hidden>
+    <h1 style="font-size:clamp(24px,3.6vw,30px);margin:4px 0 2px;" id="hello"></h1>
+    <p style="margin:0;color:var(--ink-soft);" id="helloSub"></p>
+    <div class="row" id="installRow" hidden>
+      <button class="btn primary" id="btnInstall" hidden>Install as an app</button>
+      <span class="small" id="installHint"></span>
+    </div>
+    <div class="tools" id="toolList"></div>
+    <div class="row">
+      <button class="btn ghost" id="btnCheck">Check for updates</button>
+      <button class="link" id="btnOut">Sign out</button>
+    </div>
+    <p class="small" style="margin-top:14px;">Your work is saved in the data folder you choose inside each tool, on this computer. Signing out or removing a tool never deletes it.</p>
+  </section>
+
+  <details class="priv" id="privacy">
+    <summary>Privacy note</summary>
+    <ul>
+      <li><b>What we keep:</b> the details you type when you register (name, role, facility, type, region, email, optional phone and how you will use the tools), your code, and the dates you download, install or check for updates.</li>
+      <li><b>Why:</b> to send your code, to tell you about updates and fixes, to agree a licence where one is needed, and to count how many facilities use the tools.</li>
+      <li><b>Where:</b> in a private Google Sheet belonging to Emmanuel Thomas. It is not shared, sold or published. Counts shown in public are totals only, never names.</li>
+      <li><b>Not collected:</b> no patient data. The tools work offline and your hospital data stays on your computer, in the folder you choose.</li>
+      <li><b>Your choice:</b> write to Emmanuel at any time to see, correct or delete your details. Deleting them also cancels your code.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* ---- Settings ---- */
+  // The address of the Google script that keeps the register. Empty = preview mode (nothing is sent anywhere).
+  var API = '';
+  var TOOLS = [
+    { key: 'ams', name: 'AMS Pro', blurb: 'Antibiotic use, AWaRe, DDD and DOT, run charts and reports', demo: '../tools/Odieman_AMS_Pro.html' },
+    { key: 'pps', name: 'PPS Pro', blurb: 'WHO point prevalence surveys, ward feedback and trend tests', demo: '../tools/Odieman_PPS_Pro.html' },
+    { key: 'vw', name: 'VigiWard', blurb: 'Suspected adverse reactions in the wards, ready for TMDA', demo: '../tools/VigiWard.html' }
+  ];
+  var PREVIEW = !API;
+  var K_SESSION = 'odm-app-session', K_HAVE = 'odm-app-tools', CACHE = 'odm-tools';
+
+  /* ---- Small helpers ---- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function show(id) { ['vStart', 'vSent', 'vHome'].forEach(function (v) { $(v).hidden = v !== id; }); }
+  function say(text, kind) { var m = $('msg'); if (!text) { m.hidden = true; return; } m.className = 'note ' + (kind || 'ok'); m.innerHTML = text; m.hidden = false; }
+  function normCode(c) { c = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.indexOf('ODM') === 0) c = c.slice(3); return c.length === 8 ? 'ODM-' + c.slice(0, 4) + '-' + c.slice(4) : ''; }
+  function count(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) {} }
+  function tool(key) { return TOOLS.filter(function (t) { return t.key === key; })[0]; }
+
+  /* ---- Talking to the register ---- */
+  function api(action, data) {
+    if (PREVIEW) return mock(action, data);
+    var req;
+    if (action === 'register') {
+      req = fetch(API, { method: 'POST', body: JSON.stringify(data) }); // sent as plain text: no extra permission step for the browser
+    } else {
+      var q = Object.keys(data || {}).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]); }).join('&');
+      req = fetch(API + '?action=' + action + (q ? '&' + q : ''));
+    }
+    return req.then(function (r) { if (!r.ok) throw new Error('The register did not answer (' + r.status + ').'); return r.json(); });
+  }
+
+  // Preview only: the same answers the real register gives, kept in this browser.
+  function mock(action, d) {
+    var users = get('odm-mock-users', {});
+    var V = { ams: '5.14', pps: '4.4', vw: '3.20' };
+    return new Promise(function (res) { setTimeout(res, 350); }).then(function () {
+      if (action === 'register') {
+        var email = d.email.toLowerCase(), u = users[email];
+        if (!u) {
+          var A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', c = '';
+          for (var i = 0; i < 8; i++) c += A[Math.floor(Math.random() * A.length)];
+          var gov = d.type === 'gov-facility' || d.type === 'gov-institution';
+          u = users[email] = { code: 'ODM-' + c.slice(0, 4) + '-' + c.slice(4), status: gov ? 'active' : 'pending', name: d.name, org: d.org, tools: d.tools };
+          put('odm-mock-users', users);
+          return { ok: true, status: u.status, again: false, previewCode: u.code };
+        }
+        return { ok: true, status: u.status, again: true, previewCode: u.code };
+      }
+      var me = users[(d.email || '').toLowerCase()];
+      if (!me || me.code !== d.code) return { ok: false, error: 'That email and code do not match. Check both and try again.' };
+      if (me.status !== 'active') return { ok: false, revoked: me.status === 'revoked', error: me.status === 'pending' ? 'Your registration is waiting for Emmanuel to agree the licence. Your code works once he approves it.' : 'This code is no longer active. Please contact Emmanuel.' };
+      var list = me.tools.map(function (k) { return { key: k, version: V[k] }; });
+      if (action === 'signin' || action === 'check') return { ok: true, name: me.name, org: me.org, tools: list };
+      if (action === 'tool') return fetch(tool(d.tool).demo).then(function (r) { return r.text(); }).then(function (html) { return { ok: true, version: V[d.tool], html: html }; });
+      if (action === 'event') return { ok: true };
+      return { ok: false, error: 'Unknown request.' };
+    });
+  }
+
+  /* ---- Register ---- */
+  $('fReg').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, err = $('regErr'); err.textContent = '';
+    var d = {};
+    ['name', 'role', 'org', 'type', 'place', 'email', 'phone', 'use', 'website'].forEach(function (k) { d[k] = (f.elements[k].value || '').trim(); });
+    d.tools = [].filter.call(f.querySelectorAll('input[name=tool]'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    var missing = ['name', 'role', 'org', 'type', 'place', 'email'].filter(function (k) { return !d[k]; });
+    if (missing.length) { err.textContent = 'Please fill in every field except phone and how you will use them.'; f.elements[missing[0]].focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Please check your email address: your code is sent there.'; f.elements.email.focus(); return; }
+    if (!d.tools.length) { err.textContent = 'Please tick at least one tool.'; return; }
+    if (!f.elements.agree.checked) { err.textContent = 'Please confirm you have read the licence and the privacy note.'; f.elements.agree.focus(); return; }
+    var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Sending…';
+    api('register', d).then(function (r) {
+      if (!r.ok) throw new Error(r.error || 'The registration did not go through.');
+      count('app-register-' + d.type, 'App registration');
+      var first = esc(d.name.split(' ')[0]), html;
+      if (r.status === 'active') {
+        html = '<h2>Thank you, ' + first + '</h2><p>' + (r.again ? 'You were already registered, so your code has been sent again' : 'Your code is on its way') + ' to <b>' + esc(d.email) + '</b>. It can take a few minutes, and it may land in Spam or Promotions.</p>';
+      } else {
+        html = '<h2>Thank you, ' + first + '</h2><p>For your type of organisation the tools come with a written licence. Emmanuel has your details and will write to <b>' + esc(d.email) + '</b> to agree it. Your code is emailed to you once he approves it.</p>';
+      }
+      if (PREVIEW && r.status === 'active') html += '<p class="small">Preview: the real version emails this code. Here it is:</p><div class="codebox">' + esc(r.previewCode) + '</div>';
+      html += '<div class="row"><button class="btn primary" id="goIn">I have my code: sign in</button></div>';
+      $('sentBody').innerHTML = html; show('vSent'); say('');
+      $('goIn').onclick = function () { $('fIn').elements.email.value = d.email; if (PREVIEW && r.status === 'active') $('fIn').elements.code.value = r.previewCode; show('vStart'); $('fIn').elements.code.focus(); };
+    }).catch(function (x) { err.textContent = x.message || 'The registration did not go through. Please try again.'; })
+      .then(function () { b.disabled = false; b.textContent = 'Register'; });
+  });
+
+  /* ---- Sign in / out ---- */
+  $('fIn').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, err = $('inErr'); err.textContent = '';
+    var email = f.elements.email.value.trim().toLowerCase(), code = normCode(f.elements.code.value);
+    if (!email || !code) { err.textContent = 'Please type your email and your code, which looks like ODM-XXXX-XXXX.'; return; }
+    var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Checking…';
+    api('signin', { email: email, code: code }).then(function (r) {
+      if (!r.ok) throw new Error(r.error);
+      put(K_SESSION, { email: email, code: code, name: r.name, org: r.org, tools: r.tools, since: new Date().toISOString() });
+      count('app-signin', 'App sign-in'); say(''); home(r.tools);
+    }).catch(function (x) { err.textContent = x.message || 'Sign-in did not work. Please try again.'; })
+      .then(function () { b.disabled = false; b.textContent = 'Sign in'; });
+  });
+
+  $('btnOut').onclick = function () {
+    if (!confirm('Sign out on this computer?\n\nThe tools are removed from this app. Your saved work in your data folders stays, and you can sign in again with your email and code.')) return;
+    var s = get(K_SESSION, null);
+    if (s && navigator.onLine) api('event', { email: s.email, code: s.code, event: 'signout' }).catch(function () {});
+    caches.delete(CACHE).catch(function () {}).then(function () {
+      localStorage.removeItem(K_SESSION); localStorage.removeItem(K_HAVE);
+      $('who').textContent = ''; show('vStart'); say('You are signed out. The tools were removed from this app on this computer.', 'ok');
+    });
+  };
+
+  /* ---- Tools on this device ---- */
+  function home(latest) {
+    var s = get(K_SESSION, null); if (!s) { show('vStart'); return; }
+    $('who').innerHTML = esc(s.name) + '<br>' + esc(s.org);
+    $('hello').textContent = 'Hello, ' + s.name.split(' ')[0];
+    $('helloSub').textContent = 'Signed in as ' + s.email + ' for ' + s.org + '.';
+    var have = get(K_HAVE, {}), allowed = latest || s.tools || [];
+    $('toolList').innerHTML = allowed.map(function (a) {
+      var t = tool(a.key); if (!t) return '';
+      var h = have[a.key], st, acts;
+      if (!h) { st = 'Not on this computer yet.'; acts = '<button class="btn primary" data-get="' + a.key + '">Download</button>'; }
+      else {
+        var newer = a.version && a.version !== h.version;
+        st = '<span class="st' + (newer ? ' up' : '') + '">' + (newer ? 'Version ' + esc(a.version) + ' is out. You have ' + esc(h.version) + '.' : 'Version ' + esc(h.version) + ' is on this computer.') + '</span>';
+        acts = '<button class="btn primary" data-open="' + a.key + '">Open</button>' + (newer ? '<button class="btn ghost" data-get="' + a.key + '">Update</button>' : '') + '<button class="link" data-rm="' + a.key + '">Remove</button>';
+      }
+      return '<div class="tool"><div><h3>' + esc(t.name) + '</h3><p>' + esc(t.blurb) + '</p><div class="st">' + st + '</div></div><div class="acts">' + acts + '</div></div>';
+    }).join('');
+    show('vHome'); installUI();
+  }
+
+  $('toolList').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var s = get(K_SESSION, null); if (!s) return;
+    if (b.dataset.open) { window.open('open/' + b.dataset.open + '.html' + (PREVIEW ? '?demo=1' : ''), '_blank'); return; }
+    if (b.dataset.rm) {
+      var k = b.dataset.rm;
+      caches.open(CACHE).then(function (c) { return c.delete('open/' + k + '.html'); }).then(function () {
+        var have = get(K_HAVE, {}); delete have[k]; put(K_HAVE, have); home(s.tools); say(tool(k).name + ' was removed from this computer. Your saved work stays in its data folder.', 'ok');
+      });
+      return;
+    }
+    if (b.dataset.get) {
+      if (!navigator.onLine) { say('Downloading needs internet. Please try again when you are online.', 'bad'); return; }
+      var key = b.dataset.get; b.disabled = true; b.textContent = 'Downloading…';
+      api('tool', { email: s.email, code: s.code, tool: key }).then(function (r) {
+        if (!r.ok) throw new Error(r.error);
+        return caches.open(CACHE).then(function (c) {
+          return c.put('open/' + key + '.html', new Response(r.html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+        }).then(function () {
+          var have = get(K_HAVE, {}); have[key] = { version: r.version, saved: new Date().toISOString() }; put(K_HAVE, have);
+          count('app-download-' + key, 'App download'); say(tool(key).name + ' ' + esc(r.version) + ' is ready on this computer and opens without internet.', 'ok'); home(s.tools);
+        });
+      }).catch(function (x) { say(esc(x.message || 'The download did not finish. Please try again.'), 'bad'); home(s.tools); });
+    }
+  });
+
+  $('btnCheck').onclick = function () {
+    var s = get(K_SESSION, null); if (!s) return;
+    if (!navigator.onLine) { say('Checking for updates needs internet.', 'bad'); return; }
+    api('check', { email: s.email, code: s.code }).then(function (r) {
+      if (!r.ok) throw new Error(r.error);
+      s.tools = r.tools; put(K_SESSION, s); home(r.tools);
+      var have = get(K_HAVE, {}), n = r.tools.filter(function (a) { return have[a.key] && have[a.key].version !== a.version; }).length;
+      say(n ? n + ' update' + (n > 1 ? 's are' : ' is') + ' ready. Press Update on each tool.' : 'Everything on this computer is up to date.', 'ok');
+    }).catch(function (x) { say(esc(x.message || 'The update check did not work.'), 'bad'); });
+  };
+
+  /* ---- Installing the app itself ---- */
+  var promptEvt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); promptEvt = e; installUI(); });
+  window.addEventListener('appinstalled', function () {
+    promptEvt = null; installUI(); count('app-installed', 'App installed');
+    var s = get(K_SESSION, null); if (s) api('event', { email: s.email, code: s.code, event: 'install' }).catch(function () {});
+  });
+  function installUI() {
+    var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    $('btnInstall').hidden = !promptEvt;
+    $('installHint').textContent = standalone ? '' : promptEvt ? 'Puts Odieman Tools on your desktop and start menu, like any other program.'
+      : ios ? 'On iPhone or iPad: tap Share, then Add to Home Screen. The tools work best on a computer.'
+      : 'To install, open this page in Google Chrome or Microsoft Edge and use Install in the address bar.';
+    $('installRow').hidden = standalone;
+  }
+  $('btnInstall').onclick = function () { if (!promptEvt) return; promptEvt.prompt(); promptEvt.userChoice.then(function () { promptEvt = null; installUI(); }); };
+
+  /* ---- Start ---- */
+  function net() { $('offNote').hidden = navigator.onLine; }
+  window.addEventListener('online', net); window.addEventListener('offline', net); net();
+  $('previewNote').hidden = !PREVIEW;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  var miss = new URLSearchParams(location.search).get('missing');
+  var sess = get(K_SESSION, null);
+  if (sess) {
+    home(sess.tools);
+    if (miss && tool(miss.replace('.html', ''))) say(tool(miss.replace('.html', '')).name + ' is not on this computer yet. Press Download.', 'bad');
+    if (navigator.onLine) api('check', { email: sess.email, code: sess.code }).then(function (r) {
+      if (r.ok) { sess.tools = r.tools; put(K_SESSION, sess); home(r.tools); }
+      else if (r.revoked) caches.delete(CACHE).then(function () { localStorage.removeItem(K_SESSION); localStorage.removeItem(K_HAVE); $('who').textContent = ''; show('vStart'); say(esc(r.error), 'bad'); });
+    }).catch(function () {});
+  } else show('vStart');
+})();
+</script>
+<script data-goatcounter="https://emmanuelodie94.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
