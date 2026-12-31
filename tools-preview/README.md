@@ -1,1 +1,1 @@
-Preview copies of AMS Pro 5.15, PPS Pro 4.5 and VigiWard 3.21 with the optional Jade theme. Not linked from the site; the live demos in /tools stay as they are until the owner approves.
+Preview copies of AMS Pro 5.16, PPS Pro 4.5 and VigiWard 3.22. AMS Pro and VigiWard have the new light look; the optional Jade theme stays in all three. Not linked from the site; the live demos in /tools stay as they are until the owner approves.
