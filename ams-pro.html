@@ -39,7 +39,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / AMS Pro</p>
 
   <section class="page-hero">
-    <span class="tag sans">v5.14 &middot; ~3.0 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v5.15 &middot; ~3.0 MB &middot; single file &middot; offline</span>
     <h1>AMS Pro</h1>
     <p class="lede">&ldquo;What was the DDD of ceftriaxone for the last three months?&rdquo; The AMS chairperson put that question to the committee&rsquo;s assistant secretary. The answer was in the pharmacy export, line by line, but working it out by hand took many hours. In AMS Pro it takes seconds: it is the Quick answer at the top of the Dashboard.</p>
     <p class="lede">AMS Pro reads the exports your hospital system already produces (pharmacy dispensing, admissions, laboratory and culture results) and builds the stewardship work from them: AWaRe and consumption analysis, an antibiogram, trend charts with control limits, patient review lists, CRFs and reports for the AMS committee.</p>
@@ -117,20 +117,16 @@
     </div>
   </section>
 
-  <section id="new514">
-    <h2>New in 5.14</h2>
-    <p class="section-note">December 2026. Every automatic verdict in AMS Pro was tested on simulated months in which nothing really changed, to see how often it still said &ldquo;change&rdquo;. Where it said so too often, the rule or the words were tightened. No figure on the sample hospital changes. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+  <section id="new515">
+    <h2>New in 5.15</h2>
+    <p class="section-note">December 2026. A look you can choose, and a cleaner top bar. The calculations were not touched. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
     <div class="module-row">
-      <h4><i>Did It Work?</i> holds back when the months move together</h4>
-      <p>When one month leans on the next (a Durbin&ndash;Watson value below 1.5, which the page already printed), the verdict now reads &ldquo;Not clear&rdquo; instead of a confident yes or no. With fewer than 12 months on a side, a &ldquo;yes&rdquo; asks you to check that the change holds. In simulated wards with related months and no real change, a false &ldquo;yes&rdquo; fell from about 16 in 100 to 11&ndash;13.</p>
+      <h4>An optional Jade look</h4>
+      <p>A small Jade button in the top bar turns the screens a deep moonlit green with a fine grain, and turns them back. Jade is off unless you press it; the tool remembers your choice on that computer, and a link ending in <code>?theme=jade</code> opens it with Jade on.</p>
     </div>
     <div class="module-row">
-      <h4>Run charts with fewer false alarms</h4>
-      <p>One point per month by default, the &ldquo;6 rising or falling&rdquo; rule removed, and a shift needs a run of 8 (more on long charts). Before, about two in three steady weekly charts showed a red point by chance; a steady monthly chart now shows one about once in ten, and the page says so. A red point is a reason to look for a cause, not proof of a change.</p>
-    </div>
-    <div class="module-row">
-      <h4>No colour without evidence</h4>
-      <p>The resistance trend is coloured rising or falling only when its 95% band leaves out &ldquo;no change&rdquo;. Before, every trend took a colour from its sign alone. With no data loaded, no tile shows 0% and no page says a target was missed.</p>
+      <h4>No bright line beside the menu</h4>
+      <p>The scrollbars now take the dark colours of the page, so no light strip shows beside the menu or at the right edge. The top line reads &ldquo;Antibiotic stewardship from your hospital&rsquo;s own records&rdquo;.</p>
     </div>
   </section>
 
@@ -141,7 +137,23 @@
 
   <section id="earlier">
     <details class="history">
-      <summary>Earlier versions: what changed in 5.13 and before</summary>
+      <summary>Earlier versions: what changed in 5.14 and before</summary>
+    <section id="new514">
+      <h2>New in 5.14</h2>
+      <p class="section-note">December 2026. Every automatic verdict in AMS Pro was tested on simulated months in which nothing really changed, to see how often it still said &ldquo;change&rdquo;. Where it said so too often, the rule or the words were tightened. No figure on the sample hospital changes. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+      <div class="module-row">
+        <h4><i>Did It Work?</i> holds back when the months move together</h4>
+        <p>When one month leans on the next (a Durbin&ndash;Watson value below 1.5, which the page already printed), the verdict now reads &ldquo;Not clear&rdquo; instead of a confident yes or no. With fewer than 12 months on a side, a &ldquo;yes&rdquo; asks you to check that the change holds. In simulated wards with related months and no real change, a false &ldquo;yes&rdquo; fell from about 16 in 100 to 11&ndash;13.</p>
+      </div>
+      <div class="module-row">
+        <h4>Run charts with fewer false alarms</h4>
+        <p>One point per month by default, the &ldquo;6 rising or falling&rdquo; rule removed, and a shift needs a run of 8 (more on long charts). Before, about two in three steady weekly charts showed a red point by chance; a steady monthly chart now shows one about once in ten, and the page says so. A red point is a reason to look for a cause, not proof of a change.</p>
+      </div>
+      <div class="module-row">
+        <h4>No colour without evidence</h4>
+        <p>The resistance trend is coloured rising or falling only when its 95% band leaves out &ldquo;no change&rdquo;. Before, every trend took a colour from its sign alone. With no data loaded, no tile shows 0% and no page says a target was missed.</p>
+      </div>
+    </section>
     <section id="new513">
       <h2>New in 5.13</h2>
       <p class="section-note">December 2026. A calmer first screen and one answer where there were two. No figure on the sample hospital changes. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>

@@ -110,7 +110,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Odieman AMS Pro v5.14 (demo)</title>
+<title>Odieman AMS Pro v5.15 (demo)</title>
 <style>
 :root{
   --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --line:#2b3340;
@@ -122,6 +122,9 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
 header{background:linear-gradient(135deg,#11161f,#0d1117);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:50}
+html{scrollbar-color:var(--line) var(--bg)}
+#sidebar{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px;border:2px solid var(--bg)}#sidebar::-webkit-scrollbar{width:6px}#sidebar::-webkit-scrollbar-track{background:transparent}#sidebar::-webkit-scrollbar-thumb{border:0}
 .logo{font-size:20px;font-weight:800;letter-spacing:.5px}
 .logo b{color:var(--accent)}
 .tag{color:var(--muted);font-size:12px}
@@ -426,7 +429,7 @@ html.odm-present #v-hub .panel table{display:block;overflow-x:auto;max-width:100
 <body>
 <header>
   <div class="logo">Odieman <b>AMS&nbsp;Pro</b></div>
-  <div class="tag">Offline Antimicrobial Stewardship Suite &mdash; Data Entry, Bulk Ingestion &amp; Reporting&nbsp;&middot;&nbsp;v5.14</div>
+  <div class="tag">Antibiotic stewardship from your hospital&rsquo;s own records&nbsp;&middot;&nbsp;offline&nbsp;&middot;&nbsp;v5.15</div>
   <div class="spacer"></div>
   <button id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation" title="Toggle navigation">&#9776;</button>
   <div id="backup-badge" class="bbadge" onclick="backupBadgeClick()" title="Backup status — click to manage">&#9211; No backup yet</div>
@@ -31069,6 +31072,7 @@ function renderGuide(){
       <tr><td><b>Procedures / services</b></td><td>Product Name / Procedure</td><td>Patient ID, Sub Department Name, Ordered Date, Price</td><td>Surgical prophylaxis continued beyond 24&nbsp;h (Time-out), Patient Master</td></tr>
     </tbody></table></div>
     <div class="notice" style="margin-top:12px"><b>Most important rule:</b> the ward names in the admissions file must be written exactly as the <i>Department</i> names in the dispensing file. That is how AMS Pro links bed-days to dispensing and decides which wards are in scope.</div>
+    <div class="notice good" style="margin-top:10px">New in 5.15 (December 2026): <b>a calmer top line and an optional Jade theme</b>. The line beside the name now says plainly what AMS Pro does, and the scrollbars match the dark pages instead of showing as a bright strip. A small <b>Jade</b> button at the top switches to a green look and back; the choice stays on this computer. No figure changes.</div>
     <div class="notice good" style="margin-top:10px">New in 5.14 (December 2026): <b>fewer false alarms</b>. Did It Work? no longer calls a change when neighbouring months move together (Durbin&ndash;Watson below 1.5); it says so and holds the verdict back. The run charts start with one point per month, and a point is marked only when it is outside the limits or part of a long run on one side; the &ldquo;6 rising or falling&rdquo; rule is gone, because it marked many steady charts by chance (about 1 in 4 with weekly points) and found real changes no sooner. The Resistance trend colours a rise or fall only when its 95% band leaves out zero. With no data loaded, the Dashboard, the Decision brief, the Reports and the run charts show a dash instead of 0% and no longer call a target missed.</div>
     <div class="notice good" style="margin-top:10px">New in 5.13 (December 2026): <b>a shorter menu to start with</b>: 14 modules, and the others one click away under <i>More</i> at the bottom of the menu (<i>View &middot; Change</i> still sets the menu for each person). The Dashboard shows <b>one Access figure</b>; the other ways of counting it are folded away beneath. <b>Did It Work? is the one page for judging an intervention</b>, with one verdict: the former Intervention Impact analyses (patients admitted to a ward, a ward&rsquo;s consumption table, quarters, season) are folded at the bottom of that page and use the same statistics. The <b>antibiogram on screen follows the same CLSI M39 rules as the printed one</b>: R* for resistance by nature, a dot where a result is not reported, a flag where fewer than 30 isolates were tested, and the period counted back from the latest result; the printed antibiogram uses the period chosen on screen. All three Odieman tools now carry <b>the same built-in drug list (WHO AWaRe 2025 &middot; Odieman list 2026.2)</b>: two antibiotic names joined by a hyphen (Ceftriaxone-Sulbactam) are read as the combination, and the list&rsquo;s other names (Bactrim, Tazocin, Benzathine penicillin, Penicillin V and more) are recognised.</div>
     <div class="notice good" style="margin-top:10px">New in 5.12 (December 2026): <b>DDD and DOT per 1,000 patient-days</b> count inpatient dispensing only (also on Intervention Impact, Did It Work? and the Watch &amp; Reserve trend), in the months that both the dispensing and the admission files cover, and DOT counts each patient&rsquo;s antibiotic day once. The built-in AWaRe groups now follow WHO AWaRe 2025 (reference list 2026.2), so streptomycin and kanamycin are Watch. WHO DDDs now also cover co-trimoxazole, Ampiclox, ceftriaxone-sulbactam and co-amoxiclav suspensions with a bottle volume. Did It Work? gives no verdict when the earlier trend, carried forward, becomes impossible, and its confidence intervals are never narrower than the ordinary ones. The Watch &amp; Reserve trend for one ward uses that ward&rsquo;s own bed-days, and says so when the ward is not in the admissions file. The printed antibiogram needs 30 isolates tested with each antibiotic.</div>
@@ -36411,7 +36415,7 @@ ESAFE.main(()=>save());
   function tzs(n){return n==null?"—":"TZS "+fmt(n);}
 
   ODM_SHOW.init({
-    tool:"ams",name:"AMS Pro",version:"5.14",mark:"AMS",sampleTool:"ams",
+    tool:"ams",name:"AMS Pro",version:"5.15",mark:"AMS",sampleTool:"ams",
     accent:"#2f81f7",accent2:"#79b8ff",soft:"rgba(47,129,247,.20)",soft2:"rgba(47,129,247,.08)",
     kicker:"Antimicrobial stewardship",tagline:"Three years of a hospital's own exports, read in minutes: how much, which antibiotics, where, at what cost, and what the laboratory sees.",
     hospital:"Demo Regional Referral Hospital",layout:"Afya eHMS export layout",hospitalName:function(){return (DB.facility&&DB.facility.name)||"";},hasData:function(){return scopedPharmacyTx().length>0;},
@@ -36632,6 +36636,38 @@ ESAFE.main(()=>save());
   window.__ofxRun=run;
 })();
 
+</script>
+<style id="odt-jade-css">
+.odt-jbtn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font:600 12px/1.4 inherit;cursor:pointer;
+ border:1px solid rgba(127,140,150,.45);background:transparent;color:inherit;white-space:nowrap}
+.odt-jbtn i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6f0d6 0,#7fe0c0 35%,#0b5443 80%);display:inline-block}
+html.odt-jade .odt-jbtn{border-color:#2a7c62;box-shadow:inset 0 0 0 1px rgba(127,224,192,.35)}
+@media print{html.odt-jade body{background:#fff!important}.odt-jbtn{display:none!important}}
+
+html.odt-jade{--bg:#062c24;--panel:#0b3a30;--panel2:#104a3c;--line:#1c5a49;--muted:#a3c4b8;--accent:#1e9c79;--accent2:#178466;--teal:#5fd3b3;color-scheme:dark}
+html.odt-jade body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 80% 12%,rgba(246,240,214,.20) 0,rgba(246,240,214,.07) 5%,transparent 13%),radial-gradient(ellipse 75% 16% at 28% 47%,rgba(140,205,175,.20),transparent 70%),radial-gradient(ellipse 60% 10% at 70% 52%,rgba(140,205,175,.14),transparent 70%),linear-gradient(180deg,#063a2f 0%,#0b5443 32%,#2a7c62 49%,#155c48 57%,#0a4236 76%,#062c24 100%);background-attachment:fixed}
+html.odt-jade header{background:linear-gradient(120deg,rgba(5,52,42,.94),rgba(14,92,72,.90) 60%,rgba(30,118,92,.88));border-bottom-color:#2a7c62}
+html.odt-jade .logo b{color:#7fe0c0}
+html.odt-jade #sidebar{background:rgba(6,44,36,.93);border-right-color:#1c5a49}
+html.odt-jade #sidebar button:not(.navgroup-h).on{border-left-color:#5fd3b3;background:rgba(30,118,92,.35)}
+html.odt-jade a{color:#7fe0c0}
+</style>
+<script id="odt-jade-js">
+(function(){
+  var K="odieman.theme", H=document.documentElement;
+  function on(){ try{ if(/[?&]theme=jade\b/.test(location.search)) return true; return localStorage.getItem(K)==="jade"; }catch(e){ return false; } }
+  function apply(v){ H.classList.toggle("odt-jade",!!v); var b=document.getElementById("odt-jbtn"); if(b){ b.setAttribute("aria-pressed",v?"true":"false"); b.title=v?"Jade theme is on. Press for the usual look.":"Jade theme: a green look. Press to try it."; } }
+  function add(){
+    if(document.getElementById("odt-jbtn")) return;
+    var host=document.querySelector("header"); if(!host) return;
+    var b=document.createElement("button"); b.type="button"; b.id="odt-jbtn"; b.className="odt-jbtn noprint"; b.innerHTML="<i aria-hidden=\"true\"></i>Jade";
+    b.onclick=function(){ var v=!H.classList.contains("odt-jade"); try{ localStorage.setItem(K,v?"jade":""); }catch(e){} apply(v); };
+    var sp=host.querySelector(".spacer"); if(sp&&sp.nextSibling) host.insertBefore(b,sp.nextSibling); else host.appendChild(b);
+    apply(H.classList.contains("odt-jade"));
+  }
+  apply(on());
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ add(); setTimeout(add,1500); }); else { add(); setTimeout(add,1500); }
+})();
 </script>
 </body>
 </html>

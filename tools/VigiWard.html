@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  VigiWard — Hospital Pharmacovigilance · v3.20 (Active PV / Signal Detection)
+  VigiWard — Hospital Pharmacovigilance · v3.21 (Active PV / Signal Detection)
   © 2024–2026 Emmanuel Thomas. All rights reserved.
   Sole author & developer: Emmanuel Thomas · Tanga RRH, Tanzania
   emmanuelodie94@gmail.com · "VigiWard" is an unregistered trademark (™) of the author.
@@ -856,6 +856,7 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
     </div>
   </div>
 
+  <div class="card" id="g-new321"><h2>What&#39;s new in v3.21 (December 2026)</h2><ul><li><b>An optional Jade theme.</b> A small <b>Jade</b> button at the top switches to a soft green look and back; the choice stays on this computer. No figure changes.</li></ul></div>
   <div class="card" id="g-new320"><h2>What's new in v3.20 (December 2026)</h2><ul><li><b>Spike alerts need more than a small p.</b> Each medicine and reaction is tested month by month, about 270 tests in the sample hospital, and with that many a few small p-values come by chance alone (about 3 below 0.01). An alert now also needs a Benjamini–Hochberg q-value below 0.05, so that no more than about 1 in 20 of the alerts listed is expected to be a chance finding. A month with a small p that misses this is listed under the table as likely chance. In the sample hospital the planted ceftriaxone cluster (August 2025) is still an alert; the enalapril month (October 2025, p 0.005, q 0.68) is now listed as likely chance.</li><li><b>Hotspots leave out routine co-prescribing.</b> The department and medicine hotspots on the Watch-list no longer count an acid suppressant after an NSAID or a laxative after an opioid, the pairs that v3.19 already shows as Weak because they are usually prescribed together on purpose. Before, these pairs alone put the orthopaedic and surgical wards, diclofenac, tramadol and morphine at the top.</li><li><b>NCD control shows its numbers.</b> <i>BP controlled</i> and <i>Glycaemia at target</i> say how many patients each percentage is of. Glycaemia at target is read from HbA1c or fasting glucose only: a random glucose cannot show control.</li></ul></div>
   <div class="card" id="g-new319"><h2>What's new in v3.19 (December 2026)</h2><ul><li><b>Fewer routine signals.</b> An acid suppressant (PPI or H2 blocker) after an NSAID, and a laxative after an opioid, are usually prescribed together on purpose, so these two patterns are now always Weak signals. They stay in the list and keep any review already saved; the Moderate and Strong signals left are the ones worth a closer look. The E2B(R2) draft and the VigiFlow worksheet still include every case a reviewer confirmed or recorded as serious.</li><li><b>Opens on the Watch-list.</b> Once data are loaded (the sample hospital, <i>Drop every file</i>, or a copy with saved data) VigiWard opens on the Watch-list, the few patients to look at first. On the Overview, the method panels and report downloads are folded under one heading: click it to open them.</li><li><b>One antibiotic list for all Odieman tools.</b> The built-in AWaRe list is now WHO AWaRe 2025 · Odieman list 2026.2 (WHO AWaRe 2025 groups, WHO ATC/DDD Index 2026), the same list AMS Pro and PPS Pro use, carried inside the file, so no internet is needed. Brand names such as Augmentin, Septrin, Flagyl and Ampiclox are recognised. Combinations WHO does not recommend, such as Ampiclox, show as Not recommended; ceftazidime-avibactam is Reserve; streptomycin and kanamycin are Watch; fosfomycin and minocycline follow the route (injection or by mouth).</li></ul></div>
   <div class="card" id="g-new318"><h2>What's new in v3.18 (December 2026)</h2><ul><li><b>Strong signals now follow the medicine in time.</b> A lab result supports a signal only if it was taken after the medicine started (on a later day; for glucose also the same day, if the sample was taken at least 4 hours after the dispensing time), within 30 days of the last dispensing (60 days for ALT/AST), and was not already abnormal before that course, unless it then clearly worsened (rose to 1.5 times the earlier value; a high potassium rose by 1 mmol/L or reached 6.5; a low result fell by 15% or more). For a drug interaction it counts from the day both medicines had been dispensed, while both were still being dispensed. Results taken before the medicine, or months later, no longer make a signal Strong. Review decisions saved for a signal that is no longer found are kept, but are not shown.</li><li><b>Lab names.</b> Fasting Blood Glucose and FBS are read as glucose (they were read as AST). Creatine kinase (CK) is no longer read as creatinine, and G6PD is no longer read as glucose.</li><li><b>Death in the TMDA draft</b> is filled in only when the patient died within the outcome window after the reaction, as the E2B file already does. An earlier death, or one long after, is left for the reporter.</li><li><b>E2B file.</b> A case is marked serious when the automatic flag or any seriousness criterion a reviewer recorded says so, so the file never lists a criterion under a case marked not serious. All labels say E2B(R2), the format the file is written in; the VigiFlow worksheet keeps the field numbers of the VigiFlow entry screens, and its seriousness column now shows only what a reviewer recorded.</li><li><b>Line list.</b> <i>Export line list</i> asks before adding hospital numbers and initials (for finding charts inside the hospital). Patient codes can be traced back to the hospital number, so keep the data folder and any file with codes inside the hospital.</li><li><b>NCD control.</b> <i>BP controlled</i> now counts patients on blood-pressure medicines (below 140/90, the WHO HEARTS measure), and <i>Glycaemia at target</i> counts patients on diabetes medicines.</li><li><b>Allergy flags</b> (adrenaline the same day; an antihistamine or hydrocortisone in the next days) now also look at meropenem, piperacillin-tazobactam, vancomycin, quinolones, macrolides, co-trimoxazole and other antibiotics.</li><li>A sequence ratio with no reverse pairs shows its upper limit as &infin; instead of a very long number.</li><li><b>Sample hospital.</b> The sample files are now read straight into memory; some browsers could not hold the largest one (10.5 MB) the old way, and the demo stopped. If a file still cannot be read, the message names the file and the reason, and a missing laboratory, deaths or readings file no longer stops the rest from loading.</li></ul></div>
@@ -1025,7 +1026,7 @@ html.odm-present .suite-nav .arm-btn,html.odm-present .suite-nav .navgrp,html.od
       <li><b>Known biases.</b> Dispensing is not administration; outpatients may not take or may buy medicines elsewhere; rescue drugs have other indications; incomplete exports (departments missing in some months) distort rates; "first dose" means first in the data, not first ever.</li>
     </ul>
     <p style="font-size:12.5px;color:var(--ink-faint)"><strong>© 2024–2026 Emmanuel Thomas. All rights reserved.</strong> “VigiWard” is an unregistered trademark (™) of the author.</p>
-    <div class="ref">Cite as: Odindo, E. T. (2026). VigiWard: Hospital Pharmacovigilance (Version 3.20) [Computer software]. Tanga, Tanzania.</div>
+    <div class="ref">Cite as: Odindo, E. T. (2026). VigiWard: Hospital Pharmacovigilance (Version 3.21) [Computer software]. Tanga, Tanzania.</div>
   </div>
 </section>
 
@@ -5543,7 +5544,7 @@ function vmdReportLines(){const ph=DB.pharmacy||[],M=vmdMonths(ph),q=DB.qa||{},L
  if(lim.length){L.push({p:"Limits found by VigiWard's data check (Minimum data):"});lim.forEach(x=>L.push({b:`${x.name}: ${String(x.detail).replace(/<[^>]+>/g,'')}`}));}
  else L.push({p:"VigiWard's data check (Minimum data) found no limits."});
  return L}
-const VW_VER='3.20', VRC_FORM='adr_case_review';
+const VW_VER='3.21', VRC_FORM='adr_case_review';
 const VRC_METHOD=[['LAB','Lab-supported'],['DDI','Drug interaction'],['CLUSTER','Cluster'],['CASCADE','Cascade'],['STOPSWITCH','Stop/switch']];
 const VRC_STRENGTH=[['WEAK','Possible'],['MODERATE','Probable'],['STRONG','Certain']].map(([c,k])=>[c,SIG_STRENGTH[k],k]);
 const VRC_SEV=[['MILD','Mild','mild'],['MODERATE','Moderate','moderate'],['SEVERE','Severe','severe']];
@@ -7110,7 +7111,7 @@ ESAFE.main(()=>save());
   function lc1(t){ t=String(t||""); return /^[A-Z][a-z]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t; }
 
   ODM_SHOW.init({
-    tool:"vw", name:"VigiWard", version:"3.20", mark:"VW", sampleTool:"vigiward",
+    tool:"vw", name:"VigiWard", version:"3.21", mark:"VW", sampleTool:"vigiward",
     accent:"#0f766e", accent2:"#5eead4", soft:"rgba(20,184,166,.24)", soft2:"rgba(20,184,166,.08)",
     kicker:"Hospital pharmacovigilance",
     tagline:"Suspected drug reactions, found in the pharmacy's own dispensing data.",
@@ -7671,6 +7672,34 @@ ESAFE.main(()=>save());
   window.__ofxRun=run;
 })();
 
+</script>
+<style id="odt-jade-css">
+.odt-jbtn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font:600 12px/1.4 inherit;cursor:pointer;
+ border:1px solid rgba(127,140,150,.45);background:transparent;color:inherit;white-space:nowrap}
+.odt-jbtn i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6f0d6 0,#7fe0c0 35%,#0b5443 80%);display:inline-block}
+html.odt-jade .odt-jbtn{border-color:#2a7c62;box-shadow:inset 0 0 0 1px rgba(127,224,192,.35)}
+@media print{html.odt-jade body{background:#fff!important}.odt-jbtn{display:none!important}}
+
+html.odt-jade{--bg:#d9ece3;--accent:#0b6b55;--accent-soft:#dcefe6;--line:#cfe2d8}
+html.odt-jade body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 82% 10%,rgba(255,252,236,.95) 0,rgba(255,252,236,.45) 5%,transparent 14%),radial-gradient(ellipse 75% 16% at 28% 46%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,#c3e0d2 0%,#d9ece3 30%,#eef6f2 48%,#e2f0e9 60%,#cfe6db 82%,#c0ddcf 100%);background-attachment:fixed}
+html.odt-jade .suite-nav{background:linear-gradient(120deg,rgba(236,246,241,.92),rgba(214,236,225,.90));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid #2a7c62}
+</style>
+<script id="odt-jade-js">
+(function(){
+  var K="odieman.theme", H=document.documentElement;
+  function on(){ try{ if(/[?&]theme=jade\b/.test(location.search)) return true; return localStorage.getItem(K)==="jade"; }catch(e){ return false; } }
+  function apply(v){ H.classList.toggle("odt-jade",!!v); var b=document.getElementById("odt-jbtn"); if(b){ b.setAttribute("aria-pressed",v?"true":"false"); b.title=v?"Jade theme is on. Press for the usual look.":"Jade theme: a green look. Press to try it."; } }
+  function add(){
+    if(document.getElementById("odt-jbtn")) return;
+    var host=document.querySelector(".suite-nav"); if(!host) return;
+    var b=document.createElement("button"); b.type="button"; b.id="odt-jbtn"; b.className="odt-jbtn noprint"; b.innerHTML="<i aria-hidden=\"true\"></i>Jade";
+    b.onclick=function(){ var v=!H.classList.contains("odt-jade"); try{ localStorage.setItem(K,v?"jade":""); }catch(e){} apply(v); };
+    host.appendChild(b);
+    apply(H.classList.contains("odt-jade"));
+  }
+  apply(on());
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ add(); setTimeout(add,1500); }); else { add(); setTimeout(add,1500); }
+})();
 </script>
 </body>
 </html>

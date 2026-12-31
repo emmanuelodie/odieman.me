@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob: https://emmanuelodie.github.io; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#13737a"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<!-- Odieman PPS Pro v4.4 - DEMO VERSION. Runs on simulated sample data only.
+<!-- Odieman PPS Pro v4.5 - DEMO VERSION. Runs on simulated sample data only.
      (c) 2024-2026 Emmanuel Thomas. All rights reserved.
      The full version is licensed to named holders only; copying or modifying this file is not permitted. -->
 <script>
@@ -376,7 +376,7 @@ html.odm-present #reportBody table{display:block;overflow-x:auto;max-width:100%}
 <body>
 <div class="app">
 <aside>
-  <div class="logo"><b>Odieman PPS Pro</b><span>Point Prevalence Survey · v4.4</span></div>
+  <div class="logo"><b>Odieman PPS Pro</b><span>Point Prevalence Survey · v4.5</span></div>
   <nav id="nav"></nav>
 </aside>
 <main>
@@ -4723,7 +4723,7 @@ function vGuide() {
    Hospitals (WHO/EMP/IAU/2018.01): Hospital, Ward, Patient, Indication and Antibiotic levels with WHO variable
    names and codes. Values PPS Pro does not collect are left blank; every value that had to be converted or
    guessed is listed on the Check sheet. Written here, offline, as an Excel workbook or as one CSV per level. */
-const PPS_VER = "4.4";
+const PPS_VER = "4.5";
 const WHO_WT = [
   ["AMW", "Adult medical ward"],
   ["ASW", "Adult surgical ward"],
@@ -25951,21 +25951,23 @@ Object.entries({
   if (!(k in SW)) SW[k] = v;
 });
 </script>
-<script>/* Kiswahili for the texts of v4.4 */
+<script>/* Kiswahili for the texts of v4.4 and v4.5 (v4.5: read again and made plainer) */
 Object.entries({
   "New in v4.4": "Mapya katika v4.4",
-  "Plainer words on what chance can do.": "Maneno wazi zaidi kuhusu kile bahati inaweza kufanya.",
-  "Plainer words on change: a figure in bold, or a change called clear, is now described as “beyond what chance usually does”, not “more than chance does”. Each figure is tested on its own at the 95% level, so among many figures one can still look like a change by chance. The key messages, the chart of all figures and the methods in the report now say so.":
-    "Maneno wazi zaidi kuhusu mabadiliko: takwimu iliyokolezwa, au badiliko linaloitwa wazi, sasa linaelezwa kama “zaidi ya kile bahati hufanya kwa kawaida”, si “zaidi ya bahati tu”. Kila takwimu inapimwa peke yake kwa kiwango cha 95%, hivyo kati ya takwimu nyingi moja bado inaweza kuonekana kama badiliko kwa bahati tu. Ujumbe mkuu, chati ya takwimu zote na sehemu ya mbinu katika ripoti sasa zinasema hivyo.",
-  "No figure and no test changed: the sample hospital's results are the same as in v4.3.":
-    "Hakuna takwimu wala kipimo kilichobadilika: matokeo ya hospitali ya mfano ni yale yale kama katika v4.3.",
-  "Bold: beyond what chance usually does.": "Herufi nzito: zaidi ya kile bahati hufanya kwa kawaida.",
-  "beyond what chance usually does": "zaidi ya kile bahati hufanya kwa kawaida",
-  "No change since {0} is clearly beyond what chance usually does.": "Tangu {0} hakuna badiliko lililo wazi zaidi ya kile bahati hufanya kwa kawaida.",
-  "In points. Dark: beyond what chance usually does; among this many figures, one can be dark by chance alone. A line that crosses zero can be chance. The line is the 95% range of the difference, by chance alone.":
-    "Kwa pointi. Nyeusi: zaidi ya kile bahati hufanya kwa kawaida; kati ya takwimu nyingi hivi, moja inaweza kuwa nyeusi kwa bahati tu. Mstari unaovuka sifuri unaweza kuwa bahati tu. Mstari ni mipaka ya 95% ya tofauti, kwa bahati tu.",
+  "Plainer words on what chance can do.": "Maneno rahisi zaidi kuhusu kile ambacho bahati tu inaweza kuleta.",
+  "Plainer words on change: a figure in bold, or a change called clear, is now described as “beyond what chance usually does”, not “more than chance does”. Each figure is tested on its own at the 95% level, so among many figures one can still look like a change by chance. The key messages, the chart of all figures and the methods in the report now say so.": "Maneno rahisi zaidi kuhusu mabadiliko: takwimu iliyoandikwa kwa herufi nzito, au mabadiliko yanayoitwa wazi, sasa yanaelezwa kama “zaidi ya kinachotokea kwa kawaida kwa bahati tu”, badala ya “zaidi ya bahati tu”. Kila takwimu inapimwa peke yake kwa kiwango cha uhakika cha 95%, hivyo kati ya takwimu nyingi, moja bado inaweza kuonekana kama mabadiliko kwa bahati tu. Ujumbe mkuu, chati ya takwimu zote na sehemu ya mbinu katika ripoti sasa zinasema hivyo.",
+  "No figure and no test changed: the sample hospital's results are the same as in v4.3.": "Hakuna takwimu wala kipimo kilichobadilika: matokeo ya hospitali ya mfano ni yale yale ya v4.3.",
+  "Bold: beyond what chance usually does.": "Herufi nzito: zaidi ya kinachotokea kwa kawaida kwa bahati tu.",
+  "beyond what chance usually does": "zaidi ya kinachotokea kwa kawaida kwa bahati tu",
+  "No change since {0} is clearly beyond what chance usually does.": "Tangu {0}, hakuna mabadiliko yaliyo wazi zaidi ya kinachotokea kwa kawaida kwa bahati tu.",
+  "In points. Dark: beyond what chance usually does; among this many figures, one can be dark by chance alone. A line that crosses zero can be chance. The line is the 95% range of the difference, by chance alone.": "Kwa pointi. Rangi iliyokolea: zaidi ya kinachotokea kwa kawaida kwa bahati tu; kati ya takwimu nyingi hivi, moja inaweza kukolea kwa bahati tu. Mstari unaovuka sifuri unaweza kuwa bahati tu. Mstari ni mipaka ya 95% ya tofauti, kwa bahati tu.",
+  "New in v4.5": "Mapya katika v4.5",
+  "An optional Jade theme.": "Mandhari ya hiari ya Jade.",
+  "A small Jade button at the top switches to a green look and back; the choice stays on this computer.": "Kitufe kidogo cha Jade juu hubadilisha mwonekano kuwa wa kijani na kurudisha; chaguo lako hubaki kwenye kompyuta hii.",
+  "The Kiswahili words added in v4.4 were read again and made plainer.": "Maneno ya Kiswahili yaliyoongezwa katika v4.4 yamesomwa tena na kufanywa rahisi zaidi.",
+  "No figure and no test changed: the sample hospital's results are the same as in v4.4.": "Hakuna takwimu wala kipimo kilichobadilika: matokeo ya hospitali ya mfano ni yale yale ya v4.4.",
 }).forEach(([k, v]) => {
-  if (!(k in SW)) SW[k] = v;
+  SW[k] = v;
 });
 </script>
 <script>/* ============ v4.0 RX: a treatment line as it is written on the chart ============
@@ -46290,7 +46292,7 @@ const HELP = {
   ],
   overview: [
     "The latest survey next to the ones before.|Read the sentence at the top. A figure in bold changed beyond what chance usually does.|Charts over time shows each figure on its own chart.",
-    "Utafiti wa karibuni pamoja na zilizotangulia.|Soma sentensi iliyo juu. Takwimu iliyokolezwa imebadilika zaidi ya kile bahati hufanya kwa kawaida.|Chati za mabadiliko kwa muda zinaonyesha kila takwimu kwenye mchoro wake.",
+    "Utafiti wa karibuni pamoja na zilizotangulia.|Soma sentensi iliyo juu. Takwimu iliyoandikwa kwa herufi nzito imebadilika zaidi ya kinachotokea kwa kawaida kwa bahati tu.|Chati za mabadiliko kwa muda zinaonyesha kila takwimu kwenye mchoro wake.",
     ["trends"],
   ],
   trends: [
@@ -46923,6 +46925,12 @@ const GUIDE = (() => {
     const grid = `<div class="gd-n">${NEW.map(([a, b, c, d]) => `<div><h4>${tr(a)}</h4><p>${tr(b)}</p><ul><li>${tr(c)}</li><li>${tr(d)}</li></ul></div>`).join("")}</div>`;
     return `<p>${tr("Press a name to open its place. Without a survey of your own, open the sample hospital first.")}</p><ul class="gd-w">${WAYS.map(([k, t, d]) => `<li><button type="button" class="st-link" data-gopen="${k}">${tr(t)}</button><span>${tr(d)}</span></li>`).join("")}</ul><p>${tr("Surveys made with earlier versions open as they are, and a restore point is kept before the change. Do not go back to an older version with the same data.")}</p>${more("Every change in v4.0, in full", grid + ul(FULL))}${more("Earlier versions", old)}`;
   };
+  /* v4.5: an optional Jade theme; the v4.4 Kiswahili read again */
+  const NEW45 = [
+    "A small Jade button at the top switches to a green look and back; the choice stays on this computer.",
+    "The Kiswahili words added in v4.4 were read again and made plainer.",
+    "No figure and no test changed: the sample hospital's results are the same as in v4.4.",
+  ];
   /* v4.4: plainer words on what chance can do; no figure or test changed */
   const NEW44 = [
     "Plainer words on change: a figure in bold, or a change called clear, is now described as “beyond what chance usually does”, not “more than chance does”. Each figure is tested on its own at the 95% level, so among many figures one can still look like a change by chance. The key messages, the chart of all figures and the methods in the report now say so.",
@@ -46996,6 +47004,7 @@ const GUIDE = (() => {
     ["g8", "Every page", "What each page is for, and what to press first.", every],
     ["g9", "Codes in the files", "The short codes in CSV, REDCap and Stata files.", codes],
     ["g10", "What this tool is, and is not", "Where the method comes from, and its limits.", () => ul(ISNOT)],
+    ["g17", "New in v4.5", "An optional Jade theme.", () => ul(NEW45)],
     ["g16", "New in v4.4", "Plainer words on what chance can do.", () => ul(NEW44)],
     ["g15", "New in v4.3", "One drug list for the three tools, and a note on guideline answers.", () => ul(NEW43)],
     ["g14", "New in v4.2", "Two corrections to the counting, fuller exports and updates.", () => ul(NEW42)],
@@ -47006,7 +47015,7 @@ const GUIDE = (() => {
   function view() {
     const G = (UI.gd = UI.gd || { g1: 1 }),
       all = PARTS.every((p) => G[p[0]]);
-    return `<!--What's new in v4.4--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
+    return `<!--What's new in v4.5--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
   ${PARTS.map(([id, t, s, b], i) => `<details class="gd-s" id="${id}" ${G[id] ? "open" : ""}><summary><i>${i + 1}</i><b>${tr(t)}</b><span>${tr(s)}</span></summary><div class="gd-b">${b()}</div></details>`).join("")}</div>`;
   }
   document.addEventListener(
@@ -50315,6 +50324,25 @@ const APP = (() => {
 })();
 </script>
 <script>startApp();
+</script>
+<script>/* v4.5: the optional Jade theme (off unless chosen) */
+(function(){var st=document.createElement("style");st.id="odt-jade-css";st.textContent="\n.odt-jbtn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font:600 12px/1.4 inherit;cursor:pointer;\n border:1px solid rgba(127,140,150,.45);background:transparent;color:inherit;white-space:nowrap}\n.odt-jbtn i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6f0d6 0,#7fe0c0 35%,#0b5443 80%);display:inline-block}\nhtml.odt-jade .odt-jbtn{border-color:#2a7c62;box-shadow:inset 0 0 0 1px rgba(127,224,192,.35)}\n@media print{html.odt-jade body{background:#fff!important}.odt-jbtn{display:none!important}}\n\nhtml.odt-jade[data-mode=light] body,html.odt-jade:not([data-mode]) body{background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"),radial-gradient(circle at 82% 10%,rgba(255,252,236,.95) 0,rgba(255,252,236,.45) 5%,transparent 14%),radial-gradient(ellipse 75% 16% at 28% 46%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,#c3e0d2 0%,#d9ece3 30%,#eef6f2 48%,#e2f0e9 60%,#cfe6db 82%,#c0ddcf 100%);background-attachment:fixed}\nhtml.odt-jade[data-mode=dark] body{background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"),radial-gradient(circle at 80% 12%,rgba(246,240,214,.20) 0,rgba(246,240,214,.07) 5%,transparent 13%),radial-gradient(ellipse 75% 16% at 28% 47%,rgba(140,205,175,.20),transparent 70%),radial-gradient(ellipse 60% 10% at 70% 52%,rgba(140,205,175,.14),transparent 70%),linear-gradient(180deg,#063a2f 0%,#0b5443 32%,#2a7c62 49%,#155c48 57%,#0a4236 76%,#062c24 100%);background-attachment:fixed}\nhtml.odt-jade[data-mode=light] .topbar,html.odt-jade:not([data-mode]) .topbar{background:linear-gradient(120deg,rgba(236,246,241,.92),rgba(214,236,225,.90));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}\nhtml.odt-jade[data-mode=dark] .topbar{background:linear-gradient(120deg,rgba(5,52,42,.94),rgba(14,92,72,.90) 60%,rgba(30,118,92,.88))}\nhtml.odt-jade body aside{background:linear-gradient(180deg,#063a2f,#0b5443 55%,#0a4236)!important;color:#d6efe5!important;border-right-color:#1c5a49!important}\nhtml.odt-jade body aside *{color:#d6efe5!important}\nhtml.odt-jade body aside button[aria-current],html.odt-jade body aside .cur,html.odt-jade body aside button.on{background:rgba(127,224,192,.20)!important}\nhtml.odt-jade body aside button:hover{background:rgba(127,224,192,.12)!important}\nhtml.odt-jade main{background:transparent}\n";document.head.appendChild(st);})();
+
+(function(){
+  var K="odieman.theme", H=document.documentElement;
+  function on(){ try{ if(/[?&]theme=jade\b/.test(location.search)) return true; return localStorage.getItem(K)==="jade"; }catch(e){ return false; } }
+  function apply(v){ H.classList.toggle("odt-jade",!!v); var b=document.getElementById("odt-jbtn"); if(b){ b.setAttribute("aria-pressed",v?"true":"false"); b.title=v?"Jade theme is on. Press for the usual look.":"Jade theme: a green look. Press to try it."; } }
+  function add(){
+    if(document.getElementById("odt-jbtn")) return;
+    var host=document.querySelector(".topbar"); if(!host) return;
+    var b=document.createElement("button"); b.type="button"; b.id="odt-jbtn"; b.className="odt-jbtn noprint"; b.innerHTML="<i aria-hidden=\"true\"></i>Jade";
+    b.onclick=function(){ var v=!H.classList.contains("odt-jade"); try{ localStorage.setItem(K,v?"jade":""); }catch(e){} apply(v); };
+    var m=document.getElementById("md-mode"); if(m&&m.parentNode) m.parentNode.insertBefore(b,m.nextSibling); else host.appendChild(b);
+    apply(H.classList.contains("odt-jade"));
+  }
+  apply(on());
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ add(); setTimeout(add,1500); }); else { add(); setTimeout(add,1500); }
+})();
 </script>
 </body>
 </html>
