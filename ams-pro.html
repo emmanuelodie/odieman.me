@@ -39,7 +39,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / AMS Pro</p>
 
   <section class="page-hero">
-    <span class="tag sans">v5.15 &middot; ~3.0 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v5.16 &middot; ~3.0 MB &middot; single file &middot; offline</span>
     <h1>AMS Pro</h1>
     <p class="lede">&ldquo;What was the DDD of ceftriaxone for the last three months?&rdquo; The AMS chairperson put that question to the committee&rsquo;s assistant secretary. The answer was in the pharmacy export, line by line, but working it out by hand took many hours. In AMS Pro it takes seconds: it is the Quick answer at the top of the Dashboard.</p>
     <p class="lede">AMS Pro reads the exports your hospital system already produces (pharmacy dispensing, admissions, laboratory and culture results) and builds the stewardship work from them: AWaRe and consumption analysis, an antibiogram, trend charts with control limits, patient review lists, CRFs and reports for the AMS committee.</p>
@@ -101,7 +101,7 @@
     </div>
     <div class="module-row">
       <h4>AMS operations</h4>
-      <p><strong>Dashboard &middot; OPD vs Inpatients &middot; Ward AMS Projects &middot; AMS Ward Rounds &middot; Antibiotic Time-out &middot; Bug&ndash;drug Check &middot; Consumption &middot; Cost &amp; Impact &middot; Analytics &middot; Run Charts &middot; Did It Work? (with Intervention Impact folded inside) &middot; Driver Zones &middot; Resistance Trend &middot; What's Working &middot; Discrepancy &middot; PDCA</strong>: a caesarean-section prophylaxis project from baseline to end-term report, ward round forms and their monthly results, the daily review list (IV &ge;3 days, double anaerobic cover, long courses, Reserve without culture, prophylaxis beyond 24 h), mismatches between culture results and the antibiotic given, Laney p&prime; control charts, trend lines with confidence bands, spend by AWaRe tier, and recognition for wards and prescribers doing well.</p>
+      <p><strong>Dashboard &middot; OPD vs Inpatients &middot; Ward AMS Projects &middot; AMS Ward Rounds &middot; Antibiotic Time-out &middot; Bug&ndash;drug Check &middot; Consumption &middot; Cost &amp; Impact &middot; Run Charts (with the resistance trend) &middot; Did It Work? &middot; What's Working &middot; Improvement cases (PDCA)</strong>: a caesarean-section prophylaxis project from baseline to end-term report, ward round forms and their monthly results, the daily review list (IV &ge;3 days, double anaerobic cover, long courses, Reserve without culture, prophylaxis beyond 24 h), mismatches between culture results and the antibiotic given, Laney p&prime; control charts, trend lines with confidence bands, spend by AWaRe tier, and recognition for wards and prescribers doing well.</p>
     </div>
     <div class="module-row">
       <h4>Reporting &amp; indicators</h4>
@@ -117,16 +117,20 @@
     </div>
   </section>
 
-  <section id="new515">
-    <h2>New in 5.15</h2>
-    <p class="section-note">December 2026. A look you can choose, and a cleaner top bar. The calculations were not touched. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+  <section id="new516">
+    <h2>New in 5.16</h2>
+    <p class="section-note">December 2026. Every page was checked for figures that could mislead a committee, and the look now matches PPS Pro. DDD, DOT and the Access share on the sample hospital are unchanged. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
     <div class="module-row">
-      <h4>An optional Jade look</h4>
-      <p>A small Jade button in the top bar turns the screens a deep moonlit green with a fine grain, and turns them back. Jade is off unless you press it; the tool remembers your choice on that computer, and a link ending in <code>?theme=jade</code> opens it with Jade on.</p>
+      <h4>Figures that say what they count</h4>
+      <p>Ward rounds and findings now come from the AMS Ward Rounds records (73 rounds and 226 findings on the sample hospital, where reports said 0). AMR-2 counts culture results only, AMR-1 is named as a dispensed-quantity check, and the WHO/INRUD injection share uses outpatients. The CRF 03 no longer fills in guideline adherence: a person does. The stock discrepancy page is gone, because it is not what AMS Pro is for.</p>
     </div>
     <div class="module-row">
-      <h4>No bright line beside the menu</h4>
-      <p>The scrollbars now take the dark colours of the page, so no light strip shows beside the menu or at the right edge. The top line reads &ldquo;Antibiotic stewardship from your hospital&rsquo;s own records&rdquo;.</p>
+      <h4>No claim the data cannot carry</h4>
+      <p><i>Did It Work?</i> gives one verdict, without a separate p-value beside it. Ward AMS Projects compare the median month of each phase with the time series&rsquo; own answer, not two single months. Projections on assumed rates are gone from the pages and reports.</p>
+    </div>
+    <div class="module-row">
+      <h4>Calmer pages, one look</h4>
+      <p>One Access figure, AWaRe groups read-only, Import and Save a backup always at the top, and a More menu of 11 pages instead of 17. The light PPS Pro look, with the same AWaRe colours and marks, a dark mode button, and Jade still there as an option.</p>
     </div>
   </section>
 
@@ -137,7 +141,19 @@
 
   <section id="earlier">
     <details class="history">
-      <summary>Earlier versions: what changed in 5.14 and before</summary>
+      <summary>Earlier versions: what changed in 5.15 and before</summary>
+    <section id="new515">
+      <h2>New in 5.15</h2>
+      <p class="section-note">December 2026. A look you can choose, and a cleaner top bar. The calculations were not touched. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+      <div class="module-row">
+        <h4>An optional Jade look</h4>
+        <p>A small Jade button in the top bar turns the screens a deep moonlit green with a fine grain, and turns them back. Jade is off unless you press it; the tool remembers your choice on that computer, and a link ending in <code>?theme=jade</code> opens it with Jade on.</p>
+      </div>
+      <div class="module-row">
+        <h4>No bright line beside the menu</h4>
+        <p>The scrollbars now take the dark colours of the page, so no light strip shows beside the menu or at the right edge. The top line reads &ldquo;Antibiotic stewardship from your hospital&rsquo;s own records&rdquo;.</p>
+      </div>
+    </section>
     <section id="new514">
       <h2>New in 5.14</h2>
       <p class="section-note">December 2026. Every automatic verdict in AMS Pro was tested on simulated months in which nothing really changed, to see how often it still said &ldquo;change&rdquo;. Where it said so too often, the rule or the words were tightened. No figure on the sample hospital changes. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
