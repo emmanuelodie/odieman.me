@@ -39,7 +39,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / VigiWard</p>
 
   <section class="page-hero">
-    <span class="tag sans">v3.22 &middot; ~1.8 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v3.23 &middot; ~1.9 MB &middot; single file &middot; offline</span>
     <h1>VigiWard</h1>
     <p class="lede">At one referral hospital, most adverse drug reaction forms came from a single window: the CTC pharmacy, where one pharmaceutical technician collected most of them. When that technician was busy, reporting stopped. The wards, where most reactions happen, sent very few.</p>
     <p class="lede">VigiWard looks for those missing reactions in data the hospital already keeps: pharmacy dispensing, laboratory results and the deaths register. It ranks the patients most worth a chart review and turns the cases a pharmacist confirms into draft TMDA reports. The name says where the gap is biggest: pharmacovigilance in the wards.</p>
@@ -121,30 +121,62 @@
     </div>
   </section>
 
-  <section id="new322">
-    <h2>New in 3.22</h2>
-    <p class="section-note">December 2026. Every page was checked for figures that could mislead a ward, a committee or TMDA, and the look now matches PPS Pro. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+  <section id="new323">
+    <h2>New in 3.23</h2>
+    <p class="section-note">January 2027. Measured against TMDA&rsquo;s reporting, strong African programmes and WHO&rsquo;s global tools, then rebuilt where it fell short. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
     <div class="module-row">
-      <h4>Safer files for TMDA</h4>
-      <p>One E2B draft export, which leaves out premedication patterns, writes patient initials only when you tick the box and never writes the hospital number. &ldquo;Serious&rdquo; is set only by a reviewer or by a death in the window, and the automatic strength reads Weak, Moderate or Strong, never a WHO-UMC causality word.</p>
+      <h4>Kidney and liver flags by the clinical definitions</h4>
+      <p>Kidney injury is graded by KDIGO against the patient&rsquo;s own earlier creatinine; liver injury by the international criteria, with Hy&rsquo;s law when bilirubin is there. One value with nothing to compare is a Moderate signal, not a Strong one, so on the sample hospital Strong signals fall from 79 to 57. Low sodium, anaemia, low platelets and statin muscle injury (by CK) are new.</p>
     </div>
     <div class="module-row">
-      <h4>One way of counting</h4>
-      <p>Premedication patterns and dismissed signals are never counted, and routine co-prescribing is counted apart. On the sample hospital the committee report now reads 351 suspected reactions in 338 patients (62.5 per 1,000), the Watch-list says the same 338, and the action reads &ldquo;report the 16 confirmed&rdquo;. The ward huddle no longer calls an ACE-inhibitor cough an allergy.</p>
+      <h4>Lab results in any layout, and the one result that decides</h4>
+      <p>One test per row or one column per test, units converted, each result matched to a patient by ID with the unmatched IDs listed. On any flag a reviewer can enter the result from the chart: it supports or weakens the reaction, and never confirms it by itself.</p>
     </div>
     <div class="module-row">
-      <h4>Right dates and readings</h4>
-      <p>The deaths register is read by its column names, patients who died are marked on the Watch-list, interaction signals carry the date of their evidence, and NCD combination rules need the two medicines within 30 days (the triple whammy reads 30, as on the renal page). Each patient keeps the latest dated blood-pressure reading; the home-made risk score is gone.</p>
+      <h4>Combinations that make treatment fail</h4>
+      <p>Rifampicin with dolutegravir, protease inhibitors or nevirapine; enzyme inducers with contraceptives; artemether-lumefantrine with efavirenz or rifampicin; dolutegravir with iron or antacids. Also co-trimoxazole with ACE inhibitors, more QT pairs, and six new prescribing cascades, among them amlodipine to furosemide and dolutegravir to a new diabetes medicine.</p>
     </div>
     <div class="module-row">
-      <h4>Calmer pages, one look</h4>
-      <p>Settings folded on the Hub, one row of links in the Guide, all downloads on one card, and the light PPS Pro look with line icons instead of emoji. On a phone, one Menu button and a Watch-list of cards. Jade is still there as an option.</p>
+      <h4>Case assessment and every kind of report</h4>
+      <p>WHO-UMC from its own criteria beside Naranjo, RUCAM for liver cases, ALDEN for SJS/TEN, preventability and severity. Each TMDA draft carries a completeness score, asks for what is missing and leaves &ldquo;serious&rdquo; blank until a person decides. Medication errors, product-quality problems and therapeutic failure have their own forms.</p>
+    </div>
+    <div class="module-row">
+      <h4>Statistics and WHO indicators</h4>
+      <p>A CUSUM watch on the newest months, time to onset by rule, an estimate of how many reactions go unreported, and WHO&rsquo;s indicators per 1,000 admissions with a ward funnel plot.</p>
+    </div>
+    <div class="module-row">
+      <h4>From the hospital to TMDA and the region</h4>
+      <p>A TMDA batch file, a duplicate check, and a de-identified hospital summary that a region can merge across hospitals. Sending stays with the reporter; a direct feed into TMDA&rsquo;s systems would need TMDA&rsquo;s agreement.</p>
+    </div>
+    <div class="module-row">
+      <h4>Any hospital&rsquo;s files, in layers, in Kiswahili</h4>
+      <p>Fill the standard template for each file and every analysis runs at once, or load the export as it is and VigiWard maps the columns; <i>Minimum data</i> shows what each missing piece would unlock. International references, a national pack (Tanzania, Kenya, Uganda or any country) and the hospital&rsquo;s own rules, each flag naming its layer. Menus in Kiswahili, the odieman mark, and a self-test.</p>
     </div>
   </section>
 
   <section id="earlier">
     <details class="history">
-      <summary>Earlier versions: what changed in 3.21 and before</summary>
+      <summary>Earlier versions: what changed in 3.22 and before</summary>
+    <section id="new322">
+      <h2>New in 3.22</h2>
+      <p class="section-note">December 2026. Every page was checked for figures that could mislead a ward, a committee or TMDA, and the look now matches PPS Pro. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+      <div class="module-row">
+        <h4>Safer files for TMDA</h4>
+        <p>One E2B draft export, which leaves out premedication patterns, writes patient initials only when you tick the box and never writes the hospital number. &ldquo;Serious&rdquo; is set only by a reviewer or by a death in the window, and the automatic strength reads Weak, Moderate or Strong, never a WHO-UMC causality word.</p>
+      </div>
+      <div class="module-row">
+        <h4>One way of counting</h4>
+        <p>Premedication patterns and dismissed signals are never counted, and routine co-prescribing is counted apart. On the sample hospital the committee report now reads 351 suspected reactions in 338 patients (62.5 per 1,000), the Watch-list says the same 338, and the action reads &ldquo;report the 16 confirmed&rdquo;. The ward huddle no longer calls an ACE-inhibitor cough an allergy.</p>
+      </div>
+      <div class="module-row">
+        <h4>Right dates and readings</h4>
+        <p>The deaths register is read by its column names, patients who died are marked on the Watch-list, interaction signals carry the date of their evidence, and NCD combination rules need the two medicines within 30 days (the triple whammy reads 30, as on the renal page). Each patient keeps the latest dated blood-pressure reading; the home-made risk score is gone.</p>
+      </div>
+      <div class="module-row">
+        <h4>Calmer pages, one look</h4>
+        <p>Settings folded on the Hub, one row of links in the Guide, all downloads on one card, and the light PPS Pro look with line icons instead of emoji. On a phone, one Menu button and a Watch-list of cards. Jade is still there as an option.</p>
+      </div>
+    </section>
     <section id="new321">
       <h2>New in 3.21</h2>
       <p class="section-note">December 2026. A look you can choose. The calculations were not touched. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>

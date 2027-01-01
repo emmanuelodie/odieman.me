@@ -9056,10 +9056,10 @@ window.VW3 = window.VW3 || {};
   window.vmdRender = vmdRender;
 
   /* the Hub's column card ends with the three most useful missing pieces */
-  V.topUnlocks = k => V.readiness().F.filter(f => !f.have).slice(0, k || 3);
+  V.topUnlocks = k => V.readiness().F.filter(f => !f.have && ['Age', 'Sex', 'Ward or department', 'Dose and frequency', 'Diagnosis'].includes(f.piece)).slice(0, k || 3);
   const _seen = window.vwPharmSeen;
   window.vwPharmSeen = function () { _seen.apply(this, arguments); setTimeout(() => { const el = document.getElementById('ph-map'); if (!el || !el.firstElementChild) return; const U = V.topUnlocks(3);
-    el.firstElementChild.insertAdjacentHTML('beforeend', `<div class="vw-crit" style="margin-top:8px">${U.length ? 'To get more from this hospital\'s data, add: ' + U.map(u => `<b>${esc(u.piece.toLowerCase())}</b> (${esc(u.unlocks.charAt(0).toLowerCase() + u.unlocks.slice(1))})`).join('; ') + '. ' : 'Every piece of data VigiWard uses is there. '}<a href="#" onclick="go('mindata');return false">See what each file unlocks →</a></div>`); }, 0); };
+    el.firstElementChild.insertAdjacentHTML('beforeend', `<div class="vw-crit" style="margin-top:8px">${U.length ? 'To get more from this hospital\'s data, add: ' + U.map(u => `<b>${esc(u.piece.toLowerCase())}</b> (${esc(u.unlocks.charAt(0).toLowerCase() + u.unlocks.slice(1))})`).join('; ') + '. ' : 'The dispensing file has every column VigiWard uses. '}<a href="#" onclick="go('mindata');return false">See what each file unlocks →</a></div>`); }, 0); };
 })();
 
 </script>
