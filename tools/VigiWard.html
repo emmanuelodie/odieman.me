@@ -7333,9 +7333,13 @@ ESAFE.main(()=>save());
         return out.slice(0,3); } }
     },
     outputs:[
-      { fmt:"TMDA", color:"#9a6700", title:"TMDA ADR report", std:"The TMDA online form, field by field, for the first confirmed serious case",
-        run:async function(){ var s=pickTmda(); if(!s) throw new Error("no case"); tmdaReport(s.id); await ODM_SHOW_wait(150); tmdaDownload(); closeTmda(); } },
-      { fmt:"PRINT", color:"#b7950b", title:"TMDA Yellow Form", std:"The paper ADR form (revised 2021), filled in and ready to print",
+      { fmt:"TMDA", color:"#9a6700", title:"TMDA report for every case", std:"The TMDA online form, field by field, for each confirmed case; those not yet sent first",
+        run:async function(){ var d=VW3.draftsAllDl(); if(!d) throw new Error("no confirmed case"); return d.n+" cases in "+d.pts+" patients: "+(d.n-d.sent)+" not yet sent, "+d.sent+" already reported"; } },
+      { fmt:"CSV", color:"#9a6700", title:"TMDA batch file", std:"Cases not yet sent, one row each in the order of TMDA's form, with a completeness score",
+        run:async function(){ var r=VW3.batch(); if(!r.length) return "Every confirmed case is already reported"; VW3.batchDl(); return r.length+" cases ready to send"; } },
+      { fmt:"CSV", color:"#0f766e", title:"Patient watch-list", std:"Every patient with a suspected reaction, ranked by how likely it is, with the evidence to check in the chart",
+        run:async function(){ var l=watchList(); if(!l.length) throw new Error("no patient"); exportWatch(); return l.length+" patients, ranked"; } },
+      { fmt:"PRINT", color:"#b7950b", title:"TMDA Yellow Form (example case)", std:"The paper ADR form (revised 2021), filled in for the first confirmed serious case, ready to print",
         run:async function(){ var s=pickTmda(); if(!s) throw new Error("no case"); tmdaReport(s.id); await ODM_SHOW_wait(100);
           var ow=window.open, got=null; window.open=function(){ got=ow.apply(window,arguments); return got; };
           try{ tmdaYellowForm(); } finally { window.open=ow; closeTmda(); }
@@ -8611,6 +8615,17 @@ window.VW3 = window.VW3 || {};
     TMDA_SIG = keep; return rows;
   };
   V.batchDl = () => { const r = V.batch(); if (!r.length) { toast('No confirmed cases waiting to be sent'); return; } dlFile('vigiward_tmda_batch_' + dateStamp() + '.csv', csvFrom(r), 'text/csv'); toast(r.length + ' cases in the batch file'); };
+  /* every confirmed case as a TMDA draft, not yet sent first; used by the Showcase and the National feed page */
+  V.draftsAll = () => {
+    const keep = TMDA_SIG, sent = x => !!(DB.triage[x.key || sigKey(x)] || {}).reported;
+    const R = V.ready().slice().sort((a, b) => (sent(a) - sent(b)) || ((b.serious ? 1 : 0) - (a.serious ? 1 : 0)));
+    const pts = new Set(R.map(x => x.pid)).size, nSent = R.filter(sent).length;
+    const head = 'TMDA ADR REPORT DRAFTS: every confirmed case\n' + R.length + ' confirmed case(s) in ' + pts + ' patient(s): ' + (R.length - nSent) + ' not yet sent, ' + nSent + ' already reported to TMDA.\nEach draft follows the TMDA online form (SQRT). Check every entry against the patient file before sending.';
+    const parts = R.map((x, i) => { TMDA_SIG = x; let t = ''; try { t = buildTmdaText(false); } catch (e) { t = '(this draft could not be written: ' + e.message + ')'; } return 'CASE ' + (i + 1) + ' OF ' + R.length + ' · patient ' + x.pid + ' · ' + x.pt + ' · ' + (sent(x) ? 'already reported to TMDA' : 'not yet sent') + '\n\n' + t; });
+    TMDA_SIG = keep;
+    return { n: R.length, pts, sent: nSent, text: [head].concat(parts).join('\n\n' + '='.repeat(72) + '\n\n') };
+  };
+  V.draftsAllDl = () => { const d = V.draftsAll(); if (!d.n) { toast('No confirmed case yet'); return null; } dlFile('vigiward_tmda_drafts_all_confirmed_' + dateStamp() + '.txt', d.text, 'text/plain'); return d; };
   V.draftsDl = () => { const keep = TMDA_SIG; const L = V.ready().filter(x => !(DB.triage[x.key || sigKey(x)] || {}).reported).map(x => { TMDA_SIG = x; return buildTmdaText(false); }); TMDA_SIG = keep; if (!L.length) { toast('No confirmed cases waiting to be sent'); return; } dlFile('vigiward_tmda_drafts_' + dateStamp() + '.txt', L.join('\n\n' + '='.repeat(72) + '\n\n'), 'text/plain'); };
 
   /* ---------- de-identified hospital summary: counts only, no patient codes ---------- */
