@@ -1,1 +1,1 @@
-Preview copies. AMS Pro 5.16, PPS Pro 4.6 and VigiWard 3.22 are the same as the live demos in /tools. Not linked from the site.
+Preview copies. AMS Pro 5.16, PPS Pro 4.7 and VigiWard 3.22 are the same as the live demos in /tools. Not linked from the site.

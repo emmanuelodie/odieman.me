@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob: https://emmanuelodie.github.io; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#13737a"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<!-- Odieman PPS Pro v4.6 - DEMO VERSION. Runs on simulated sample data only.
+<!-- Odieman PPS Pro v4.7 - DEMO VERSION. Runs on simulated sample data only.
      (c) 2024-2026 Emmanuel Thomas. All rights reserved.
      The full version is licensed to named holders only; copying or modifying this file is not permitted. -->
 <script>
@@ -377,7 +377,7 @@ html.odm-present #reportBody table{display:block;overflow-x:auto;max-width:100%}
 <body>
 <div class="app">
 <aside>
-  <div class="logo"><b>Odieman PPS Pro</b><span>Point Prevalence Survey · v4.6</span></div>
+  <div class="logo"><b>Odieman PPS Pro</b><span>Point Prevalence Survey · v4.7</span></div>
   <nav id="nav"></nav>
 </aside>
 <main>
@@ -385,7 +385,7 @@ html.odm-present #reportBody table{display:block;overflow-x:auto;max-width:100%}
     <h1 id="ptitle">Overview</h1>
     <span class="pill" id="safeBadge" style="display:none" title="Backup" onclick="SAFE.click()"></span>
     <button type="button" id="btnAsk" onclick="ASK.open()" title="Ask the survey, or find a patient or a page"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><span class="w">Ask or find</span><kbd>/</kbd></button>
-    <span class="seg" id="langSeg" role="group" aria-label="Language"><button type="button" onclick="setLang('en')">EN</button><button type="button" onclick="setLang('sw')">SW</button></span>
+    <span class="seg" id="langSeg" role="group" aria-label="Language"><button type="button" data-l="en" onclick="setLang('en')">EN</button><button type="button" data-l="sw" onclick="setLang('sw')">SW</button><button type="button" data-l="fr" onclick="setLang('fr')">FR</button><button type="button" data-l="pt" onclick="setLang('pt')">PT</button></span>
     <span class="pill" id="folderPill" title="Data folder"><span class="dot" id="folderDot"></span><span id="folderTxt">No data folder</span></span>
     <button class="btn ghost" id="btnFolder" hidden>Open data folder</button>
     <button class="btn ghost" id="btnImport">Import files</button>
@@ -3082,7 +3082,7 @@ function reportHTML() {
  <h2>7. Empiric or targeted treatment (${esc(S.at(-1).id)})</h2>${txCard(S.at(-1), 1)}
  <h2>8. Appropriateness (${esc(S.at(-1).id)})</h2>${apprCard(S.at(-1), 1)}
  <h2>9. Comparison with published Tanzanian surveys</h2>${benchCard(S.at(-1), 1)}
- <h2>10. Methods note</h2><p>Surveys followed the WHO point prevalence survey methodology: all inpatients present on the ward at 08:00 on the survey day were included. Antimicrobials were classified with the ${awView() === "TZP" ? "Tanzania STG/NEMLIT 7th Edition, 2026 national AWaRe grouping as printed (WHO only for antibiotics it does not list; national targets: " + TZ_TARGETS + ")" : awView() === "TZ" ? "Tanzania STG/NEMLIT 7th Edition, 2026 national AWaRe grouping, checked against WHO (WHO where not listed, contradictory or less strict; national targets: " + TZ_TARGETS + ")" : "WHO AWaRe list"} and the WHO ATC/DDD index. Trends were tested with the Cochran–Armitage test for trend using time in years; 95% confidence intervals use the Wilson method. Surgical prophylaxis duration uses the WHO PPS codes (single dose, one day, more than one day); WHO surgical site infection guidelines (2016, 2018) recommend not continuing prophylaxis after the operation. Age groups: neonates under 28 days, children 28 days to 17 years, adults 18 years and over. Results are aggregate; no patient identifiers are reported.</p>${mdReportHTML()}</div>`;
+ <h2>10. Methods note</h2><p>Surveys followed the WHO point prevalence survey methodology: all inpatients present on the ward at 08:00 on the survey day were included. Antimicrobials were classified with the ${awView() === "TZP" ? NAT_NAME + " national AWaRe grouping as printed (WHO only for antibiotics it does not list; national targets: " + TZ_TARGETS + ")" : awView() === "TZ" ? NAT_NAME + " national AWaRe grouping, checked against WHO (WHO where not listed, contradictory or less strict; national targets: " + TZ_TARGETS + ")" : "WHO AWaRe list"} and the WHO ATC/DDD index. ${typeof GP !== "undefined" ? esc(GP.basisLine(S.at(-1))) : ""} Trends were tested with the Cochran–Armitage test for trend using time in years; 95% confidence intervals use the Wilson method. Surgical prophylaxis duration uses the WHO PPS codes (single dose, one day, more than one day); WHO surgical site infection guidelines (2016, 2018) recommend not continuing prophylaxis after the operation. Age groups: neonates under 28 days, children 28 days to 17 years, adults 18 years and over. Results are aggregate; no patient identifiers are reported.</p>${mdReportHTML()}</div>`;
 }
 function vReport() {
   if (sortedA().length < 2) return DB.surveys.length ? `<div class="warnbox">The trend report needs at least two surveys.</div>` : noData();
@@ -4735,7 +4735,7 @@ function vGuide() {
    Hospitals (WHO/EMP/IAU/2018.01): Hospital, Ward, Patient, Indication and Antibiotic levels with WHO variable
    names and codes. Values PPS Pro does not collect are left blank; every value that had to be converted or
    guessed is listed on the Check sheet. Written here, offline, as an Excel workbook or as one CSV per level. */
-const PPS_VER = "4.6";
+const PPS_VER = "4.7";
 const WHO_WT = [
   ["AMW", "Adult medical ward"],
   ["ASW", "Adult surgical ward"],
@@ -8077,7 +8077,7 @@ function wardSheet(s, ward) {
  ${good.length ? `<h2>Going well</h2><ul>${good.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
  <h2>Actions agreed with the ward team</h2><div class="lines"><div>1.</div><div>2.</div><div>3.</div></div>
  <p class="m">Discussed on ____________ with ______________________ (ward in-charge) and ______________________ (AMS team).</p>
- <div class="ft">Aggregate figures from the WHO-method point prevalence survey; no patient or prescriber is identified. AWaRe: ${awView() === "TZP" ? "Tanzania NEMLIT 2026, as printed" : awView() === "TZ" ? "Tanzania NEMLIT 2026, checked against WHO" : "WHO"}. Guideline check: ${esc(stgActive().edition)}${stgActive() === STG_BUILTIN ? " (review against the 7th edition, 2026, pending)" : ""}, with WHO guidance only where the STG has no regimen. ▲▼ compare with this ward's previous survey (green = better). Prepared ${fmtDate(today())}${DB.meta.author ? ` by ${esc(DB.meta.author)}` : ""} with Odieman PPS Pro.</div></section>`;
+ <div class="ft">Aggregate figures from the WHO-method point prevalence survey; no patient or prescriber is identified. AWaRe: ${awView() === "TZP" ? NAT_NAME + ", as printed" : awView() === "TZ" ? NAT_NAME + ", checked against WHO" : "WHO"}. ${typeof GP !== "undefined" ? esc(GP.basisLine(s, ward)) : "Guideline check: " + esc(stgActive().edition) + "."} ▲▼ compare with this ward's previous survey (green = better). Prepared ${fmtDate(today())}${DB.meta.author ? ` by ${esc(DB.meta.author)}` : ""} with Odieman PPS Pro.</div></section>`;
 }
 const FB_CSS = `.fbs{font:13px/1.45 "Segoe UI",Arial,sans-serif;color:#1b1f24;background:#fff;max-width:760px;margin:0 auto 24px;padding:22px 26px;border:1px solid #dde3e4;border-radius:8px}
 .fbs .hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #13737a;padding-bottom:10px;margin-bottom:10px}
@@ -9225,7 +9225,7 @@ document.addEventListener("mousedown", (e) => {
    is left out because PPS Pro reads it as cotrimoxazole; streptomycin, benzathine benzylpenicillin and the TB and
    leprosy medicines of 6.2.3 are not in the formulary.
    Stored data and the WHO PPS export always use WHO. */
-const TZ_BOOK = [
+let TZ_BOOK = [
   // [name as printed, group as printed, level of care, page]
   ["ampicillin", "Access", "A", 8],
   ["ampicillin + cloxacillin", "Access", "B", 8],
@@ -9266,9 +9266,12 @@ const TZ_BOOK = [
   ["levofloxacin", "Reserve", "S", 10],
   ["linezolid", "Reserve", "S", 10],
 ];
-const TZ_SRC = "Tanzania STG/NEMLIT 7th Edition, 2026, NEMLIT 6.2.1–6.2.3, printed pages 8–10";
-const TZ_TARGETS = "Access more than 60%, Watch 28% or less, Reserve 12% or less of total antibiotic use";
-const TZ_BK = (() => {
+let NAT_BOOK = "NEMLIT 2026",
+  NAT_NAME = "Tanzania NEMLIT 2026",
+  NAT_LAND = "Tanzania";
+let TZ_SRC = "Tanzania STG/NEMLIT 7th Edition, 2026, NEMLIT 6.2.1–6.2.3, printed pages 8–10";
+let TZ_TARGETS = "Access more than 60%, Watch 28% or less, Reserve 12% or less of total antibiotic use";
+let TZ_BK = (() => {
   const m = {};
   TZ_BOOK.forEach(([n, g, l, p]) => (m[stgKey(n)] = { g, l, p }));
   return m;
@@ -9286,7 +9289,7 @@ function awTzInfo(name, who) {
     return {
       ...base,
       used: who,
-      why: `NEMLIT 2026 (p.${b.p}) lists it as ${b.g}; WHO does not recommend this fixed-dose combination. PPS Pro uses WHO.`,
+      why: `${NAT_BOOK} (p.${b.p}) lists it as ${b.g}; WHO does not recommend this fixed-dose combination. PPS Pro uses WHO.`,
     };
   if (!w) return { ...base, used: b.g };
   if (b.g === w) return { ...base, used: w };
@@ -9294,13 +9297,13 @@ function awTzInfo(name, who) {
     return {
       ...base,
       used: w,
-      why: `NEMLIT 2026 (p.${b.p}) lists it as ${b.g}; WHO groups it as ${w}. PPS Pro never counts an antibiotic in a lower group than WHO.`,
+      why: `${NAT_BOOK} (p.${b.p}) lists it as ${b.g}; WHO groups it as ${w}. PPS Pro never counts an antibiotic in a lower group than WHO.`,
     };
   if (b.l === "A")
     return {
       ...base,
       used: w,
-      why: `NEMLIT 2026 (p.${b.p}) lists it as ${b.g}, but at level of care A (stocked at every dispensary), which contradicts the ${b.g} definition. WHO: ${w}. PPS Pro uses WHO.`,
+      why: `${NAT_BOOK} (p.${b.p}) lists it as ${b.g}, but at level of care A (stocked at every dispensary), which contradicts the ${b.g} definition. WHO: ${w}. PPS Pro uses WHO.`,
     };
   return { ...base, used: b.g, why: null, stricter: true };
 }
@@ -9319,7 +9322,7 @@ function awName(n) {
 function awSet(v) {
   DB.meta.awareView = v;
   _cache.clear();
-  log(`AWaRe view: ${v === "TZP" ? "Tanzania NEMLIT 2026, as printed" : v === "TZ" ? "Tanzania NEMLIT 2026, checked against WHO" : "WHO"}`);
+  log(`AWaRe view: ${v === "TZP" ? NAT_NAME + ", as printed" : v === "TZ" ? NAT_NAME + ", checked against WHO" : "WHO"}`);
   touch();
   render();
 }
@@ -9360,17 +9363,17 @@ function awCard(s) {
   });
   const ap = Object.entries(by).filter(([, v]) => v.i.stricter),
     ov = Object.entries(by).filter(([, v]) => v.i.why);
-  return `<div class="row" style="margin:0 0 8px">Count results in: <select class="sel" id="awView"><option value="WHO" ${awView() === "WHO" ? "selected" : ""}>WHO AWaRe</option><option value="TZP" ${awView() === "TZP" ? "selected" : ""}>Tanzania NEMLIT 2026, as printed</option><option value="TZ" ${awView() === "TZ" ? "selected" : ""}>Tanzania NEMLIT 2026, checked against WHO</option></select>
+  return `<div class="row" style="margin:0 0 8px">Count results in: <select class="sel" id="awView"><option value="WHO" ${awView() === "WHO" ? "selected" : ""}>WHO AWaRe</option><option value="TZP" ${awView() === "TZP" ? "selected" : ""}>${esc(NAT_NAME)}, as printed</option><option value="TZ" ${awView() === "TZ" ? "selected" : ""}>${esc(NAT_NAME)}, checked against WHO</option></select>
  <span class="muted">Stored data and the WHO PPS export always use WHO.</span></div>
- <div class="tablewrap"><table><tr><th>Group</th><th class="n">WHO AWaRe</th><th class="n">Tanzania, checked</th></tr>${rows}</table></div>
+ <div class="tablewrap"><table><tr><th>Group</th><th class="n">WHO AWaRe</th><th class="n">${esc(NAT_LAND)}, checked</th></tr>${rows}</table></div>
  ${ap.length ? `<p style="margin:8px 0 0"><b>Stricter national groups, followed:</b> ${ap.map(([k, v]) => `${esc(k)} ×${v.c} (WHO ${esc(v.w)} → ${esc(v.i.used)}, level ${v.i.level}, p.${v.i.page})`).join(" · ")}.</p>` : ""}
  ${
    ov.length
-     ? `<div class="warnbox" style="margin-top:8px"><b>Where the NEMLIT 2026 list is not followed:</b><ul style="margin:4px 0 0 18px">${ov.map(([k, v]) => `<li>${esc(k)} ×${v.c}: ${esc(v.i.why)}</li>`).join("")}</ul>
- <div class="muted" style="margin-top:4px">Applied exactly as printed, Access would be ${pct(P.Access / n, 0)} (WHO ${pct(W.Access / n, 0)}). Worth raising with the NEMLIT committee.</div></div>`
+     ? `<div class="warnbox" style="margin-top:8px"><b>Where the ${esc(NAT_BOOK)} list is not followed:</b><ul style="margin:4px 0 0 18px">${ov.map(([k, v]) => `<li>${esc(k)} ×${v.c}: ${esc(v.i.why)}</li>`).join("")}</ul>
+ <div class="muted" style="margin-top:4px">Applied exactly as printed, Access would be ${pct(P.Access / n, 0)} (WHO ${pct(W.Access / n, 0)}). Worth raising with the committee that keeps the national list.</div></div>`
      : ""
  }
- <p class="muted" style="margin-top:6px">${TZ_SRC}. Antibiotics not in those lists keep their WHO group. Goals, set for all human use in a country and not for one hospital: United Nations, 70% Access by 2030 (WHO grouping). Tanzania (STG/NEMLIT 2026): ${TZ_TARGETS}.</p>`;
+ <p class="muted" style="margin-top:6px">${TZ_SRC}. Antibiotics not in those lists keep their WHO group. Goals, set for all human use in a country and not for one hospital: United Nations, 70% Access by 2030 (WHO grouping). ${esc(NAT_LAND)} (${esc(NAT_BOOK)}): ${TZ_TARGETS}.</p>`;
 }
 
 /* ============================= v4.9: dispensing records split over several rows =============================
@@ -21888,7 +21891,7 @@ const SELFCHECK = (() => {
           DB.meta.awareView = "WHO";
           const w = awOf(a);
           DB.meta.awareView = "TZP";
-          const t = awOf(a);
+          const t = typeof GP !== "undefined" ? GP.withTz(() => awOf(a)) : awOf(a);
           return w === "Not recommended" && t === "Access";
         } finally {
           DB.meta.awareView = o;
@@ -22257,7 +22260,7 @@ const GLOSS = {
   PatientID: ["Hospital number of the patient", "Namba ya mgonjwa ya hospitali"],
   PatientCode: ["Survey code of the patient", "Kodi ya mgonjwa kwenye utafiti"],
   Gender: ["Gender", "Jinsia"],
-  AgeYear: ["Age in years (0 if under 2 years)", "Umri kwa miaka (0 kama ni chini ya miaka 2)"],
+  AgeYear: ["Age in years (from 2 years)", "Umri kwa miaka (kuanzia miaka 2)"],
   AgeMonth: ["Age in months, under 2 years", "Umri kwa miezi, chini ya miaka 2"],
   PreTermBirth: ["Born preterm", "Alizaliwa kabla ya wakati"],
   Child12YearWeight: ["Weight in kg, under 13 years", "Uzito kwa kilo, chini ya miaka 13"],
@@ -22354,7 +22357,7 @@ const ASKS = {
   PatientID: "The patient's hospital number.",
   PatientCode: "The survey code; each patient has another one.",
   Gender: "Female or male?",
-  AgeYear: "Age in full years; 0 if under 2 years.",
+  AgeYear: "Age in full years, from 2 years; under 2, give the months.",
   AgeMonth: "Age in months, only if under 2 years.",
   PreTermBirth: "Newborn only: born too early?",
   Child12YearWeight: "Under 13 years only: weight in kg.",
@@ -22733,9 +22736,12 @@ const SW = {
   "You have been through all of them.": "Umepitia yote.",
 };
 let LANG = "en";
-const tr = (s) => (LANG === "sw" ? SW[s] || s : s);
+/* v4.7: more languages; each is a map from the English words. French and Portuguese are built in; a country can load its own */
+const LMAP = { sw: SW, fr: {}, pt: {} };
+const LANGS = { en: "English", sw: "Kiswahili", fr: "Français", pt: "Português" };
+const tr = (s) => (LANG === "en" ? s : (LMAP[LANG] || {})[s] || s);
 function setLang(l) {
-  LANG = l === "sw" ? "sw" : "en";
+  LANG = LANGS[l] && (l === "en" || LMAP[l]) ? l : "en";
   DB.meta.lang = LANG;
   document.documentElement.lang = LANG;
   touch();
@@ -26088,6 +26094,151 @@ Object.entries({
   SW[k] = v;
 });
 </script>
+<script>/* v4.7: Kiswahili for the guideline layers, country packs, the pack builder and languages */
+Object.assign(SW, {
+  dated: "ya tarehe",
+  "Guideline check": "Ukaguzi wa mwongozo",
+  "suggestion only, you decide.": "ni pendekezo tu, wewe ndiye unaamua.",
+  "What it lists for this:": "Kinachoorodheshwa kwa hali hii:",
+  "Set “Guideline compliant” to": "Weka “Kufuata mwongozo” kuwa",
+  "use a .json pack or the Excel template": "tumia kifurushi cha .json au kiolezo cha Excel",
+  "This pack cannot be used:": "Kifurushi hiki hakiwezi kutumika:",
+  "Use this hospital policy?": "Utumie sera hii ya hospitali?",
+  "Use this country pack?": "Utumie kifurushi hiki cha nchi?",
+  rules: "kanuni",
+  "local names": "majina ya kienyeji",
+  Fingerprint: "Alama ya utambulisho",
+  "Worth a look:": "Inafaa kuangalia:",
+  "Hospital policy loaded": "Sera ya hospitali imepakiwa",
+  "Country pack loaded": "Kifurushi cha nchi kimepakiwa",
+  Diagnosis: "Utambuzi",
+  Age: "Umri",
+  Situation: "Hali",
+  Line: "Ngazi ya dawa",
+  "Agents listed": "Dawa zilizoorodheshwa",
+  Source: "Chanzo",
+  "No antibiotic indicated": "Hakuna haja ya antibiotiki",
+  "none loaded": "hakuna iliyopakiwa",
+  "Guidelines for the guideline check": "Miongozo ya ukaguzi wa mwongozo",
+  Layer: "Ngazi",
+  "In use": "Inayotumika",
+  Dated: "Tarehe",
+  Rules: "Kanuni",
+  Remove: "Ondoa",
+  "Back to the built-in Tanzania pack": "Rudi kwenye kifurushi cha Tanzania kilichomo",
+  "Use it": "Kitumie",
+  "Open the pack builder": "Fungua kiunda-kifurushi",
+  "Save the country pack (.json)": "Hifadhi kifurushi cha nchi (.json)",
+  "Excel template of the country pack": "Kiolezo cha Excel cha kifurushi cha nchi",
+  "Export rules (CSV)": "Toa kanuni (CSV)",
+  "Treatment rules are from the 2021 edition; review against the 7th edition (2026) is pending.":
+    "Kanuni za matibabu ni za toleo la 2021; ulinganisho na toleo la 7 (2026) bado unasubiriwa.",
+  "Rules of the national guideline": "Kanuni za mwongozo wa taifa",
+  "Rules of the hospital policy": "Kanuni za sera ya hospitali",
+  "WHO AWaRe antibiotic book: first-choice rules": "Kitabu cha WHO cha AWaRe cha antibiotiki: kanuni za chaguo la kwanza",
+  "Ready to use and to share.": "Tayari kutumika na kushirikishwa.",
+  Choose: "Chagua",
+  "Any ward": "Wodi yoyote",
+  "Any indication": "Sababu yoyote",
+  "e.g. Severe pneumonia in children": "mfano: Nimonia kali kwa watoto",
+  "e.g. First line": "mfano: Dawa ya kwanza",
+  "medicines, separated by ;": "dawa, zikitenganishwa kwa ;",
+  "section and page": "sehemu na ukurasa",
+  "note (optional)": "maelezo (si lazima)",
+  "Pack builder": "Kiunda-kifurushi",
+  Close: "Funga",
+  "Start from the pack in use": "Anza na kifurushi kinachotumika",
+  "Start an empty country pack": "Anza kifurushi kipya cha nchi",
+  "Start a hospital policy": "Anza sera ya hospitali",
+  "Kind of pack": "Aina ya kifurushi",
+  "National guideline (country pack)": "Mwongozo wa taifa (kifurushi cha nchi)",
+  "Hospital policy": "Sera ya hospitali",
+  "National guideline": "Mwongozo wa taifa",
+  "WHO rule in the national pack": "Kanuni ya WHO ndani ya kifurushi cha taifa",
+  "WHO AWaRe antibiotic book": "Kitabu cha WHO cha AWaRe cha antibiotiki",
+  "the hospital policy": "sera ya hospitali",
+  "the national guideline": "mwongozo wa taifa",
+  "the WHO AWaRe antibiotic book": "kitabu cha WHO cha AWaRe cha antibiotiki",
+  "Guideline rules": "Kanuni za mwongozo",
+  "Diagnosis (WHO code), age, indication": "Utambuzi (kodi ya WHO), umri, sababu ya tiba",
+  "Situation and line": "Hali na ngazi ya dawa",
+  "Medicines listed": "Dawa zilizoorodheshwa",
+  "Add a rule": "Ongeza kanuni",
+  "Add the WHO AWaRe book rules as a start": "Ongeza kanuni za kitabu cha WHO cha AWaRe kama mwanzo",
+  "National AWaRe groups, where the country differs from WHO": "Makundi ya AWaRe ya taifa, pale nchi inapotofautiana na WHO",
+  Medicine: "Dawa",
+  Group: "Kundi",
+  "Level of care": "Ngazi ya huduma",
+  Page: "Ukurasa",
+  "Add a medicine": "Ongeza dawa",
+  "Local and brand names": "Majina ya kienyeji na ya kibiashara",
+  "A name as doctors write it, and the medicine it means. A name that is not in any list is still asked about on the form, never guessed.":
+    "Jina kama madaktari wanavyoliandika, na dawa linayomaanisha. Jina lisilo kwenye orodha yoyote bado linaulizwa kwenye fomu, halibahatishwi.",
+  "Name as written": "Jina kama lilivyoandikwa",
+  "Add a name": "Ongeza jina",
+  "Add the names this copy has learned": "Ongeza majina ambayo nakala hii imejifunza",
+  "Use it here": "Kitumie hapa",
+  "Save the pack (.json)": "Hifadhi kifurushi (.json)",
+  "Save as Excel": "Hifadhi kama Excel",
+  "made in the pack builder": "kimeundwa kwenye kiunda-kifurushi",
+  "Stop using the hospital policy? The national guideline and the WHO book stay.":
+    "Acha kutumia sera ya hospitali? Mwongozo wa taifa na kitabu cha WHO vinabaki.",
+  "Go back to the built-in Tanzania pack (STG/NEMLIT)?": "Rudi kwenye kifurushi cha Tanzania kilichomo (STG/NEMLIT)?",
+  "The file does not say which language it is (the language row).": "Faili halisemi ni lugha gani (mstari wa language).",
+  "No translated words found in the file.": "Hakuna maneno yaliyotafsiriwa kwenye faili.",
+  "words translated. Use them?": "maneno yametafsiriwa. Yatumike?",
+  Languages: "Lugha",
+  Language: "Lugha",
+  Words: "Maneno",
+  "Save the words to finish": "Hifadhi maneno ili kukamilisha",
+  Use: "Tumia",
+  "Start a new language (Excel)": "Anza lugha mpya (Excel)",
+  "Load a language file": "Pakia faili la lugha",
+  "1. Hospital policy": "1. Sera ya hospitali",
+  "2. National guideline": "2. Mwongozo wa taifa",
+  "3. WHO AWaRe antibiotic book": "3. Kitabu cha WHO cha AWaRe cha antibiotiki",
+  "Used first, where it has a rule.": "Inatumika kwanza, pale ilipo na kanuni.",
+  "The country pack.": "Kifurushi cha nchi.",
+  "Only where the national guideline says nothing.": "Pale tu ambapo mwongozo wa taifa haujasema chochote.",
+  "Load a hospital policy": "Pakia sera ya hospitali",
+  "Load a country pack": "Pakia kifurushi cha nchi",
+  "PPS Pro looks for each prescription in three layers, in this order: the hospital's own policy, the national guideline, then the WHO AWaRe antibiotic book where the national guideline says nothing. Every check and every report names the layer, the date of the guideline and its fingerprint, so figures from two hospitals or two years can be compared. A country pack is one small file, loaded without internet.":
+    "PPS Pro inaangalia kila dawa iliyoandikwa katika ngazi tatu, kwa mpangilio huu: sera ya hospitali yenyewe, mwongozo wa taifa, kisha kitabu cha WHO cha AWaRe cha antibiotiki pale mwongozo wa taifa usiposema chochote. Kila ukaguzi na kila ripoti inataja ngazi, tarehe ya mwongozo na alama yake ya utambulisho, ili takwimu za hospitali mbili au miaka miwili zilinganishwe. Kifurushi cha nchi ni faili moja dogo, linalopakiwa bila intaneti.",
+  "Fill in the guideline as the book prints it, one rule for each situation, with its section and page. Nothing here changes PPS Pro until you press Use it here. Save the pack as a file to share it with other hospitals, by flash drive, e-mail or WhatsApp.":
+    "Jaza mwongozo kama kitabu kilivyouchapisha, kanuni moja kwa kila hali, pamoja na sehemu na ukurasa. Hakuna kinachobadilisha PPS Pro hadi ubonyeze Kitumie hapa. Hifadhi kifurushi kama faili ili kukishirikisha na hospitali nyingine, kwa flash, barua pepe au WhatsApp.",
+  "Kiswahili covers every screen. French and Portuguese cover the bedside form, the menu and the guideline check; other screens stay in English until a fuller translation is loaded. Any country can translate PPS Pro itself: save the words as an Excel file, fill in the second column, and load it back.":
+    "Kiswahili kinafunika kila ukurasa. Kifaransa na Kireno vinafunika fomu ya kitandani, menyu na ukaguzi wa mwongozo; kurasa nyingine zinabaki kwa Kiingereza hadi tafsiri kamili ipakiwe. Nchi yoyote inaweza kutafsiri PPS Pro yenyewe: hifadhi maneno kama faili la Excel, jaza safu ya pili, kisha lipakie tena.",
+  "Country (or hospital, for a hospital policy)": "Nchi (au hospitali, kwa sera ya hospitali)",
+  "Two-letter country code": "Kifupi cha nchi cha herufi mbili",
+  "Full name of the guideline": "Jina kamili la mwongozo",
+  "Short name": "Jina fupi",
+  Edition: "Toleo",
+  "Date published (year, or year-month-day)": "Tarehe ya kuchapishwa (mwaka, au mwaka-mwezi-siku)",
+  "Where it comes from: publisher, book, pages": "Kinatoka wapi: mchapishaji, kitabu, kurasa",
+  "Permission to use it": "Ruhusa ya kukitumia",
+  "Pack prepared by": "Kifurushi kimeandaliwa na",
+  "Name of the national AWaRe grouping": "Jina la mgawanyo wa AWaRe wa taifa",
+  "National targets for AWaRe": "Malengo ya taifa ya AWaRe",
+  "New in v4.7": "Mapya katika v4.7",
+  "Guidelines for any country, and two more languages.": "Miongozo ya nchi yoyote, na lugha mbili zaidi.",
+  "No rule in any of the guidelines in use for this diagnosis and age group.": "Hakuna kanuni katika miongozo inayotumika kwa utambuzi huu na kundi hili la umri.",
+  "Age not recorded: the regimen depends on the age group.": "Umri haukuandikwa: dawa inategemea kundi la umri.",
+  "Age in full years, from 2 years; under 2, give the months.": "Umri kwa miaka kamili, kuanzia miaka 2; chini ya miaka 2, andika miezi.",
+  "The guideline check looks in three layers: the hospital's own policy, the national guideline, then the WHO AWaRe antibiotic book where the national guideline says nothing. Every check and every report names the layer.":
+    "Ukaguzi wa mwongozo unaangalia ngazi tatu: sera ya hospitali yenyewe, mwongozo wa taifa, kisha kitabu cha WHO cha AWaRe cha antibiotiki pale mwongozo wa taifa usiposema chochote. Kila ukaguzi na kila ripoti inataja ngazi.",
+  "Country packs: one small file with a country's guideline rules, its own AWaRe groups and targets, and the local and brand names of medicines, with the source and the date. Load it in Settings, without internet. Tanzania's STG/NEMLIT is built in.":
+    "Vifurushi vya nchi: faili moja dogo lenye kanuni za mwongozo wa nchi, makundi yake ya AWaRe na malengo, na majina ya kienyeji na ya kibiashara ya dawa, pamoja na chanzo na tarehe. Kipakie kwenye Mipangilio, bila intaneti. STG/NEMLIT ya Tanzania imo tayari.",
+  "The pack builder (Settings) makes a country pack or a hospital policy from a form, or from an Excel template, with no coding. It checks every rule for a source and every medicine name before the pack is used.":
+    "Kiunda-kifurushi (Mipangilio) kinatengeneza kifurushi cha nchi au sera ya hospitali kutoka kwenye fomu, au kiolezo cha Excel, bila kuandika programu. Kinakagua kila kanuni kama ina chanzo na kila jina la dawa kabla kifurushi hakijatumika.",
+  "Every pack has a fingerprint, printed on the ward sheets and the reports, so two hospitals can see that they checked against the same pack.":
+    "Kila kifurushi kina alama ya utambulisho, inayochapishwa kwenye karatasi za wodi na ripoti, ili hospitali mbili zione kwamba zilikagua kwa kifurushi kimoja.",
+  "Where the national guideline has a rule but the WHO AWaRe book's first choices differ, the check also shows WHO's first choices. Where a medicine is not listed, it shows what the guideline does list.":
+    "Pale mwongozo wa taifa una kanuni lakini chaguo la kwanza la kitabu cha WHO cha AWaRe ni tofauti, ukaguzi unaonyesha pia chaguo la kwanza la WHO. Pale dawa haijaorodheshwa, unaonyesha kile ambacho mwongozo unaorodhesha.",
+  "French and Portuguese beside English and Kiswahili, for the bedside form, the menu and the guideline check. Any country can translate every screen itself: Settings, Languages.":
+    "Kifaransa na Kireno pamoja na Kiingereza na Kiswahili, kwa fomu ya kitandani, menyu na ukaguzi wa mwongozo. Nchi yoyote inaweza kutafsiri kila ukurasa yenyewe: Mipangilio, Lugha.",
+  "The sample hospital's figures and every guideline verdict are the same as in v4.6.": "Takwimu za hospitali ya mfano na kila uamuzi wa mwongozo ni sawa na katika v4.6.",
+});
+</script>
 <script>/* ============ v4.0 RX: a treatment line as it is written on the chart ============
    "Ceftriaxone 1g IV BD", "Benzylpenicillin 2MU IM 6hrly", "Amoxicillin 1x3", "Gentamicin 5mg/kg OD", "Metro 500mg TDS x 5/7".
    Returns dose and unit, times a day, route, and for a dose per kg the number to multiply. What is not written stays empty.
@@ -27101,10 +27252,10 @@ const COLLECT = (() => {
       m = t.match(/^(?:[A-Z][A-Z0-9+\-/]{0,6}:?|Pos|Neg)\s+([^(\s].*)$/);
     return m ? m[1].replace(/^./, (q) => q.toUpperCase()) : t;
   };
-  const LAB = (n) => (O().names === "who" && n[0] !== "_" ? (WHO_EXPH[n] || "").trim() || n : (GLOSS[n] || [n])[LANG === "sw" && GLOSS[n] ? 1 : 0]);
+  const LAB = (n) => (O().names === "who" && n[0] !== "_" ? (WHO_EXPH[n] || "").trim() || n : (GLOSS[n] ? (LANG === "sw" ? GLOSS[n][1] : tr(GLOSS[n][0])) : n));
   /* under a WHO variable name always a plain line, in both languages; when the label itself is plain words, only the hint */
   const sub = (n, hint) =>
-    O().names === "who" && n[0] !== "_" ? (LANG === "sw" ? (GLOSS[n] || [])[1] : ASKS[n]) || hint || "" : LANG === "sw" && GLOSS[n] ? "" : hint || "";
+    O().names === "who" && n[0] !== "_" ? (LANG === "sw" ? (GLOSS[n] || [])[1] : LANG !== "en" && GLOSS[n] ? tr(GLOSS[n][0]) : ASKS[n]) || hint || "" : LANG !== "en" && GLOSS[n] ? "" : hint || "";
   const ORG = [
     "Escherichia coli",
     "Klebsiella pneumoniae",
@@ -27801,7 +27952,7 @@ const COLLECT = (() => {
       }
       const c = stgCheck(p ? Object.assign({}, p, { on: "Y", abs: [{ name: n }] }) : null);
       if (c && c.sug && c.st !== "none" && c.st !== "wait")
-        h += `<div style="margin-top:6px;border-left:3px solid ${c.st === "yes" ? "var(--good)" : "var(--bad)"};padding-left:9px">${stgSay(c)}${c.note ? ` ${esc(tr(c.note))}` : ""} <button type="button" class="btn small ghost" data-c="fixv" data-n="GuidelinesCompliance" data-v="${c.sug === "Y" ? "Yes" : "No"}">${tr("Set GuidelinesCompliance to")} ${c.sug === "Y" ? "Yes" : "No"}</button> <span class="muted">${R(c.org === "WHO" ? "WHO" : stgActive().edition)}. ${tr("A suggestion; you decide.")}</span></div>`;
+        h += `<div style="margin-top:6px;border-left:3px solid ${c.st === "yes" ? "var(--good)" : "var(--bad)"};padding-left:9px">${stgSay(c)}${c.note ? ` ${esc(tr(c.note))}` : ""} <button type="button" class="btn small ghost" data-c="fixv" data-n="GuidelinesCompliance" data-v="${c.sug === "Y" ? "Yes" : "No"}">${tr("Set GuidelinesCompliance to")} ${c.sug === "Y" ? "Yes" : "No"}</button> <span class="muted">${R(c.layer ? tr(c.layer.name) + ": " + c.layer.title : c.org === "WHO" ? "WHO" : stgActive().edition)}. ${tr("A suggestion; you decide.")}</span></div>`;
     } else {
       const r = drugResolve(notes || n);
       if (r.how === "suggest")
@@ -29000,7 +29151,7 @@ const COLLECT = (() => {
           : kind === "ind" && p.w.inds.length > 1
             ? `${tr("Indication")} ${R(r.IndicationCounter)}: `
             : "",
-      lab = `<b>${of}${R(LANG === "sw" ? g[1] : g[0])}</b>${O().names === "who" ? ` <span class="muted">${brk(n)}</span>` : ""}`;
+      lab = `<b>${of}${R(LANG === "sw" ? g[1] : tr(g[0]))}</b>${O().names === "who" ? ` <span class="muted">${brk(n)}</span>` : ""}`;
     if (n === "IndicationCounters")
       return wrap(
         lab,
@@ -29524,8 +29675,7 @@ const COLLECT = (() => {
       ["false", "No"],
       ["true", "Yes"],
     ])}</div><div class="cf"><label>Language / Lugha</label><div class="seg">${[
-      ["en", "English"],
-      ["sw", "Kiswahili"],
+      ...Object.entries(LANGS).filter(([k]) => k === "en" || LMAP[k]),
     ]
       .map(([k, l]) => `<button type="button" class="${LANG === k ? "on" : ""}" data-c="lang" data-v="${k}">${l}</button>`)
       .join("")}</div></div></div>
@@ -37899,8 +38049,8 @@ const DASH = (() => {
           awView() === "WHO"
             ? tr("WHO groups")
             : awView() === "TZP"
-              ? tr("Tanzania NEMLIT 2026, as printed")
-              : tr("Tanzania NEMLIT 2026, checked against WHO");
+              ? NAT_NAME === "Tanzania NEMLIT 2026" ? tr("Tanzania NEMLIT 2026, as printed") : NAT_NAME + ", " + tr("as printed")
+              : NAT_NAME === "Tanzania NEMLIT 2026" ? tr("Tanzania NEMLIT 2026, checked against WHO") : NAT_NAME + ", " + tr("checked against WHO");
       if (!c.rx) return `<p class="muted">${tr("No antibiotic is recorded in this survey.")}</p>`;
       return (
         part(
@@ -38214,7 +38364,7 @@ const AWREF = (() => {
   <div class="row section noprint"><div class="seg" style="flex-wrap:wrap">${Object.entries(F)
     .map(([k, [l, t]]) => `<button class="${f === k ? "on" : ""}" onclick="AWREF.filter('${k}')">${l} ${all.filter(t).length}</button>`)
     .join("")}</div><input class="inp" placeholder="Find an antibiotic" value="${esc(q)}" onchange="AWREF.find(this.value)"></div>
-  <div class="tablewrap" style="max-height:640px"><table><tr><th>Antibiotic</th><th class="n">In my data</th><th>ATC</th><th>Group used</th><th>Tanzania NEMLIT 2026</th><th>WHO daily dose</th><th></th></tr>${L.map(
+  <div class="tablewrap" style="max-height:640px"><table><tr><th>Antibiotic</th><th class="n">In my data</th><th>ATC</th><th>Group used</th><th>${esc(NAT_NAME)}</th><th>WHO daily dose</th><th></th></tr>${L.map(
     (n) => {
       const m = FORMULARY[n],
         g = m.aware || "Not classified",
@@ -39818,7 +39968,7 @@ const methodHTML = (s, many) => {
   return `<p>${esc(m.head)}</p>${m.L.length ? `<ul>${m.L.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}<p>${esc(m.see)}</p>`;
 };
 const methodsHTML = (s, many) =>
-  `${methodHTML(s, many)}<p>Eligible by this method is every inpatient admitted before 08:00 and present on the ward on the survey day. Patients are counted from the patient form, indications from the indication records and antibiotics from the antibiotic records.</p><p>AWaRe groups: ${esc(LISTNAME(1))}. Shares are of antibiotics; medicines for tuberculosis, antifungals, antivirals and antimalarials are left out. Guideline compliance is counted as: ${esc({ pt: "patients whose antibiotics are all compliant", rxAll: "compliant prescriptions out of all prescriptions" }[DB.meta.guideBasis] || "compliant prescriptions out of those that could be judged")}, as judged by the survey team (PPS Pro's own check of the choice of drug: ${esc(RULESNAME(1))}). ${agreeTxt(s)} Daily doses use the WHO ATC/DDD index, adults only; implausible doses are left out.</p><p>${barTxt(s)} Intervals are 95% (Wilson); the answers of one patient count together, not one by one. ${many ? "With three or more surveys, a change is judged over all of them (Cochran–Armitage, on the real dates); with two, by their difference. Each figure is tested on its own at the 95% level, so among many figures one can look like a change by chance alone. " : ""}The chances that a change is real come from the numbers of the two surveys (Beta distributions with a Jeffreys prior); they are given from 9 in 10 on. A ward is named only when it is far outside what chance does to a ward of its size (998 in 1000), or outside (95 in 100) on the same side in two surveys running. A point prevalence survey is one day's picture: it does not measure resistance, outcomes or consumption over time, and the number of infections under treatment is not an infection rate.</p><p>PPS Pro was developed independently by Emmanuel Thomas. It has not been reviewed or endorsed by WHO.</p>`;
+  `${methodHTML(s, many)}<p>Eligible by this method is every inpatient admitted before 08:00 and present on the ward on the survey day. Patients are counted from the patient form, indications from the indication records and antibiotics from the antibiotic records.</p><p>AWaRe groups: ${esc(LISTNAME(1))}. Shares are of antibiotics; medicines for tuberculosis, antifungals, antivirals and antimalarials are left out. Guideline compliance is counted as: ${esc({ pt: "patients whose antibiotics are all compliant", rxAll: "compliant prescriptions out of all prescriptions" }[DB.meta.guideBasis] || "compliant prescriptions out of those that could be judged")}, as judged by the survey team (PPS Pro's own check of the choice of drug: ${esc(RULESNAME(1))}). ${agreeTxt(s)} Daily doses use the WHO ATC/DDD index, adults only; implausible doses are left out.</p><p>${barTxt(s)} Intervals are 95% (Wilson); the answers of one patient count together, not one by one. ${many ? "With three or more surveys, a change is judged over all of them (Cochran–Armitage, on the real dates); with two, by their difference. Each figure is tested on its own at the 95% level, so among many figures one can look like a change by chance alone. " : ""}The chances that a change is real come from the numbers of the two surveys (Beta distributions with a Jeffreys prior); they are given from 9 in 10 on. A ward is named only when it is far outside what chance does to a ward of its size (998 in 1000), or outside (95 in 100) on the same side in two surveys running. A point prevalence survey is one day's picture: it does not measure resistance, outcomes or consumption over time, and the number of infections under treatment is not an infection rate.</p><p>PPS Pro was developed independently by Emmanuel Thomas. It has not been reviewed or endorsed by WHO.</p>${typeof GP !== "undefined" && s && s.patients ? `<p>${esc(GP.basisLine(s))}</p>` : ""}`;
 
 /* what the tests cannot see */
 const INDEP =
@@ -46043,8 +46193,8 @@ const START = (() => {
     return x ? x[1] : "";
   }; /* a page has the same name here, in the menu and in the guide */
   const cur = () => getS(UI.sid) || sortedA().at(-1) || null;
-  if (DEMO && new URLSearchParams(location.search).get("lang") === "sw")
-    DB.meta.lang = "sw"; /* the sample hospital opens in the language that was chosen */
+  if (DEMO && ["sw", "fr", "pt"].includes(new URLSearchParams(location.search).get("lang")))
+    DB.meta.lang = new URLSearchParams(location.search).get("lang"); /* the sample hospital opens in the language that was chosen */
 
   const WHAT = [
     "A point prevalence survey (PPS) is a count on one day: on each ward, which inpatients are on an antibiotic, which one, and why.",
@@ -47260,6 +47410,16 @@ const GUIDE = (() => {
     const grid = `<div class="gd-n">${NEW.map(([a, b, c, d]) => `<div><h4>${tr(a)}</h4><p>${tr(b)}</p><ul><li>${tr(c)}</li><li>${tr(d)}</li></ul></div>`).join("")}</div>`;
     return `<p>${tr("Press a name to open its place. Without a survey of your own, open the sample hospital first.")}</p><ul class="gd-w">${WAYS.map(([k, t, d]) => `<li><button type="button" class="st-link" data-gopen="${k}">${tr(t)}</button><span>${tr(d)}</span></li>`).join("")}</ul><p>${tr("Surveys made with earlier versions open as they are, and a restore point is kept before the change. Do not go back to an older version with the same data.")}</p>${more("Every change in v4.0, in full", grid + ul(FULL))}${more("Earlier versions", old)}`;
   };
+  /* v4.7: guidelines for any country */
+  const NEW47 = [
+    "The guideline check looks in three layers: the hospital's own policy, the national guideline, then the WHO AWaRe antibiotic book where the national guideline says nothing. Every check and every report names the layer.",
+    "Country packs: one small file with a country's guideline rules, its own AWaRe groups and targets, and the local and brand names of medicines, with the source and the date. Load it in Settings, without internet. Tanzania's STG/NEMLIT is built in.",
+    "The pack builder (Settings) makes a country pack or a hospital policy from a form, or from an Excel template, with no coding. It checks every rule for a source and every medicine name before the pack is used.",
+    "Every pack has a fingerprint, printed on the ward sheets and the reports, so two hospitals can see that they checked against the same pack.",
+    "Where the national guideline has a rule but the WHO AWaRe book's first choices differ, the check also shows WHO's first choices. Where a medicine is not listed, it shows what the guideline does list.",
+    "French and Portuguese beside English and Kiswahili, for the bedside form, the menu and the guideline check. Any country can translate every screen itself: Settings, Languages.",
+    "The sample hospital's figures and every guideline verdict are the same as in v4.6.",
+  ];
   /* v4.6: closer to WHO's method, smarter while typing, and the official mark */
   const NEW46 = [
     "Hospital-acquired follows WHO's rule: from day 3 of the stay, or on day 1 or 2 only after a transfer from another hospital or a discharge in the last 48 hours. A stay in the last 90 days alone no longer counts.",
@@ -47354,6 +47514,7 @@ const GUIDE = (() => {
     ["g8", "Every page", "What each page is for, and what to press first.", every],
     ["g9", "Codes in the files", "The short codes in CSV, REDCap and Stata files.", codes],
     ["g10", "What this tool is, and is not", "Where the method comes from, and its limits.", () => ul(ISNOT)],
+    ["g19", "New in v4.7", "Guidelines for any country, and two more languages.", () => ul(NEW47)],
     ["g18", "New in v4.6", "Closer to WHO's method, smarter while typing.", () => ul(NEW46)],
     ["g17", "New in v4.5", "An optional Jade theme.", () => ul(NEW45)],
     ["g16", "New in v4.4", "Plainer words on what chance can do.", () => ul(NEW44)],
@@ -47366,7 +47527,7 @@ const GUIDE = (() => {
   function view() {
     const G = (UI.gd = UI.gd || { g1: 1 }),
       all = PARTS.every((p) => G[p[0]]);
-    return `<!--What's new in v4.6--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
+    return `<!--What's new in v4.7--><div id="gd"><div class="gd-t"><p>${tr("PPS Pro collects, cleans and analyses the WHO point prevalence survey (PPS) of antibiotic use in hospitals. Press a line to open it.")}</p><div class="row noprint"><button type="button" class="btn small ghost" data-gd="all">${tr(all ? "Close every part" : "Open every part")}</button><button type="button" class="btn small ghost" data-gd="print">${tr("Print the guide")}</button></div></div>
   ${PARTS.map(([id, t, s, b], i) => `<details class="gd-s" id="${id}" ${G[id] ? "open" : ""}><summary><i>${i + 1}</i><b>${tr(t)}</b><span>${tr(s)}</span></summary><div class="gd-b">${b()}</div></details>`).join("")}</div>`;
   }
   document.addEventListener(
@@ -48126,7 +48287,7 @@ const screenOnly = () => {
 };
 const render_v4 = render;
 render = function () {
-  LANG = DB.meta.lang === "sw" ? "sw" : "en";
+  LANG = DB.meta.lang && (DB.meta.lang === "en" || LMAP[DB.meta.lang]) ? DB.meta.lang : "en";
   if (!UI.scr) {
     UI.scr = 1;
     screenOnly();
@@ -48158,8 +48319,7 @@ render = function () {
   }
   const L = document.querySelectorAll("#langSeg button");
   if (L.length) {
-    L[0].classList.toggle("on", LANG === "en");
-    L[1].classList.toggle("on", LANG === "sw");
+    L.forEach((b) => b.classList.toggle("on", b.dataset.l === LANG));
   }
   if (back) {
     const b = document.querySelector(back);
@@ -50620,6 +50780,1445 @@ document.addEventListener(
     MD.after();
   };
 }
+</script>
+<script>/* ============ v4.7: guidelines for any country ============
+   The guideline check looks in three layers, in this order, and every result names the layer it came from:
+   1. the hospital's own antibiotic policy, when one is loaded;
+   2. the national guideline: a country pack (Tanzania's STG/NEMLIT is built in);
+   3. the WHO AWaRe antibiotic book, only where the national guideline says nothing for that situation.
+   A country pack is one small file (.json, or the Excel template) with the guideline rules, the country's own
+   AWaRe groups and targets, the local and brand names of medicines, and where all of it comes from and when.
+   It is loaded offline, from a flash drive or a phone, and its fingerprint is printed on every report, so two
+   hospitals can see that they checked against the same pack. The pack builder makes one without any coding.
+   WHO's own figures and the WHO file do not use any of this: they always count with WHO AWaRe. */
+const GP = (() => {
+  const FMT = "odieman-pps-guidelines";
+  const B4 = "WHO AWaRe antibiotic book, 2022: first-choice options for primary care (Bull World Health Organ 2023;101(4):290–296, box 4)",
+    B5 = "WHO AWaRe antibiotic book, 2022: first-choice options in hospital (Bull World Health Organ 2023;101(4):290–296, box 5)";
+  const w = (id, o) => Object.assign({ id, org: "WHOBOOK" }, o);
+  /* First choices only: the book's second choices are not in this list, so a second-choice agent shows as "not listed" and the surveyor decides. */
+  const BOOK = {
+    format: FMT,
+    formatVersion: 1,
+    layer: "who",
+    country: "WHO",
+    code: "WHO",
+    title: "WHO AWaRe antibiotic book",
+    short: "WHO AWaRe book",
+    edition: "2022, first-choice options",
+    published: "2022-12",
+    source:
+      "The WHO AWaRe (Access, Watch, Reserve) antibiotic book, WHO 2022, first-choice options as listed in boxes 4 and 5 of Bull World Health Organ 2023;101(4):290–296 (open access, CC BY 3.0 IGO).",
+    licence: "Summary of WHO's published first choices, with the source on every rule. WHO does not endorse PPS Pro.",
+    rules: [
+      w("WB-BR", { dx: "BRON", label: "Acute bronchitis or exacerbation of chronic lung disease", line: "First choice for an exacerbation of COPD", agents: "amoxicillin", src: B4, note: "Acute bronchitis: no antibiotic." }),
+      w("WB-ENT", { dx: "ENT", label: "Otitis media, pharyngitis, sinusitis", line: "First choice", agents: "amoxicillin; phenoxymethylpenicillin; amoxicillin + clavulanic acid", src: B4, note: "Pharyngitis: phenoxymethylpenicillin or amoxicillin. Sinusitis: amoxicillin or amoxicillin + clavulanic acid." }),
+      w("WB-PN1", { dx: "PNEU", age: "CHI; ADU", ind: "CAI", label: "Community-acquired pneumonia, mild", line: "First choice, mild", agents: "amoxicillin; phenoxymethylpenicillin", src: B4 }),
+      w("WB-PN2", { dx: "PNEU", age: "ADU", ind: "CAI", label: "Community-acquired pneumonia, severe", line: "First choice, severe", agents: "ceftriaxone; cefotaxime; clarithromycin", src: B5, note: "Ceftriaxone or cefotaxime, with clarithromycin." }),
+      w("WB-PN3", { dx: "PNEU", age: "CHI", ind: "CAI", label: "Community-acquired pneumonia in children, severe", line: "First choice, severe", agents: "ampicillin; amoxicillin; benzylpenicillin; gentamicin", src: B5, note: "Ampicillin, amoxicillin or benzylpenicillin, with gentamicin." }),
+      w("WB-PN4", { dx: "PNEU", age: "CHI; ADU", ind: "HAI", label: "Hospital-acquired pneumonia", line: "First choice", agents: "amoxicillin + clavulanic acid; ceftriaxone; cefotaxime; piperacillin + tazobactam", src: B5 }),
+      w("WB-SE1", { dx: "CSEP; BAC", age: "ADU", label: "Sepsis in adults", line: "First choice", agents: "ceftriaxone; cefotaxime; gentamicin; amikacin", src: B5, note: "Ceftriaxone or cefotaxime, with gentamicin or amikacin." }),
+      w("WB-SE2", { dx: "CSEP; BAC", age: "NEO; CHI", label: "Sepsis in neonates and children", line: "First choice", agents: "ampicillin; benzylpenicillin; gentamicin", src: B5, note: "Ampicillin or benzylpenicillin, with gentamicin." }),
+      w("WB-ME1", { dx: "CNS", age: "CHI; ADU", label: "Bacterial meningitis", line: "First choice", agents: "ceftriaxone; cefotaxime", src: B5 }),
+      w("WB-ME2", { dx: "CNS", age: "NEO", label: "Bacterial meningitis in neonates", line: "First choice", agents: "ampicillin; gentamicin", src: B5 }),
+      w("WB-GI", { dx: "GI", age: "NEO; CHI; ADU", label: "Bloody diarrhoea (dysentery) or enteric fever", line: "First choice", agents: "ciprofloxacin; azithromycin; ceftriaxone", src: B4, note: "Dysentery: ciprofloxacin. Enteric fever: ciprofloxacin, azithromycin or ceftriaxone." }),
+      w("WB-IA", { dx: "IA", label: "Intra-abdominal infection", line: "First choice", agents: "amoxicillin + clavulanic acid; ceftriaxone; cefotaxime; metronidazole; piperacillin + tazobactam", src: B5, note: "Mild: amoxicillin + clavulanic acid, or ceftriaxone or cefotaxime with metronidazole. Severe: piperacillin + tazobactam, or ceftriaxone or cefotaxime with metronidazole." }),
+      w("WB-CY", { dx: "CYS", label: "Lower urinary tract infection", line: "First choice", agents: "nitrofurantoin; sulfamethoxazole + trimethoprim; trimethoprim; amoxicillin + clavulanic acid", src: B4 }),
+      w("WB-PY", { dx: "PYE", label: "Upper urinary tract infection", line: "First choice", agents: "ciprofloxacin; ceftriaxone; cefotaxime; gentamicin; amikacin", src: B5, note: "Mild: ciprofloxacin. Severe: ceftriaxone or cefotaxime, with gentamicin or amikacin." }),
+      w("WB-BJ", { dx: "BJ", label: "Bone and joint infection", line: "First choice", agents: "cloxacillin", src: B5 }),
+      w("WB-SS1", { dx: "SST", label: "Skin and soft tissue infection, wound or burn infection", line: "First choice", agents: "amoxicillin + clavulanic acid; cefalexin; cloxacillin", src: B4 }),
+      w("WB-SS2", { dx: "SST", label: "Necrotising fasciitis", line: "First choice, severe", agents: "piperacillin + tazobactam; clindamycin; ceftriaxone; metronidazole", src: B5, note: "Piperacillin + tazobactam with clindamycin, or ceftriaxone with metronidazole." }),
+      w("WB-FN", { dx: "FN", label: "Febrile neutropenia", line: "First choice", agents: "amoxicillin + clavulanic acid; ciprofloxacin; piperacillin + tazobactam", src: B5, note: "Low risk: amoxicillin + clavulanic acid with ciprofloxacin. High risk: piperacillin + tazobactam." }),
+      w("WB-SP", { sp: 1, label: "Surgical prophylaxis", line: "First choice", agents: "cefazolin; metronidazole", src: B5, note: "Cefazolin, with metronidazole where anaerobes are expected; WHO advises one dose before the operation." }),
+    ],
+  };
+  const TZ0 = { aware: TZ_BOOK.map((x) => x.slice()), src: TZ_SRC, targets: TZ_TARGETS };
+  let TZB = null;
+  function tzPack(rules, title) {
+    const p = {
+      format: FMT,
+      formatVersion: 1,
+      layer: "national",
+      country: "Tanzania",
+      code: "TZ",
+      title: title || STG_BUILTIN.edition,
+      short: "Tanzania STG",
+      edition: "6th edition, 2021 (AWaRe groups from the 7th edition, 2026)",
+      published: "2021",
+      source: "Ministry of Health, Tanzania: Standard Treatment Guidelines and National Essential Medicines List (STG/NEMLIT); every rule gives its section and page.",
+      licence: "",
+      preparedBy: "Emmanuel Thomas",
+      bookName: "NEMLIT 2026",
+      awareName: "Tanzania NEMLIT 2026",
+      aware: TZ0.aware,
+      awareSource: TZ0.src,
+      targets: TZ0.targets,
+      names: {},
+      rules: rules || STG_BUILTIN.rules,
+    };
+    if (!rules) p.builtin = true;
+    return p;
+  }
+  const meta = () => (typeof DB !== "undefined" && DB.meta) || {};
+  function nat() {
+    const m = meta();
+    if (m.natPack && Array.isArray(m.natPack.rules)) return m.natPack;
+    if (m.stgRules && Array.isArray(m.stgRules.rules) && m.stgRules.rules.length)
+      return Object.assign(tzPack(m.stgRules.rules, m.stgRules.edition), { loaded: m.stgRules.imported, file: m.stgRules.file });
+    return TZB || (TZB = tzPack());
+  }
+  const hosp = () => {
+    const h = meta().hospPack;
+    return h && Array.isArray(h.rules) ? h : null;
+  };
+  const useBook = () => meta().whoBook !== false;
+  /* a short fingerprint of what a pack says (not of its file), so that two copies can be compared at a glance */
+  function fp(p) {
+    if (!p) return "";
+    const core = JSON.stringify([
+      p.country || "",
+      p.code || "",
+      p.edition || "",
+      p.published || "",
+      (p.rules || []).map((r) => [r.org || "", r.dx || "", r.age || "", r.ind || "", r.sp ? 1 : 0, r.ward || "", r.noAbx ? 1 : 0, r.agents || "", r.src || ""]),
+      p.aware || [],
+      Object.entries(p.names || {}).sort(),
+    ]);
+    let h = 0x811c9dc5;
+    for (let i = 0; i < core.length; i++) {
+      h ^= core.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    const x = h.toString(16).toUpperCase().padStart(8, "0");
+    return x.slice(0, 4) + "-" + x.slice(4);
+  }
+  const title = (p) => (p ? p.title || [p.country, p.short].filter(Boolean).join(" ") || "?" : "");
+  /* the national AWaRe groups and targets of the pack in use replace Tanzania's in the AWaRe views */
+  let synced = "";
+  function sync() {
+    const N = nat(),
+      k = fp(N) + "|" + (N.awareName || "");
+    if (k === synced) return;
+    synced = k;
+    const A = Array.isArray(N.aware) ? N.aware : [];
+    TZ_BOOK = A.map((x) => [String(x[0] || ""), String(x[1] || ""), String(x[2] || ""), x[3] ?? ""]).filter((x) => x[0] && (AW_RANK[x[1]] || x[1] === "Not recommended"));
+    TZ_BK = {};
+    TZ_BOOK.forEach(([n, g, l, pg]) => (TZ_BK[stgKey(n)] = { g, l, p: pg }));
+    TZ_SRC = N.awareSource || N.source || title(N);
+    TZ_TARGETS = N.targets || "none given in the pack";
+    NAT_LAND = N.country || "National";
+    NAT_BOOK = N.bookName || N.short || N.country || "national list";
+    NAT_NAME = N.awareName || `${N.country || ""} ${N.short || ""}`.trim() || "National list";
+    if (typeof _cache !== "undefined") _cache.clear();
+  }
+  /* runs fn with the built-in Tanzania groups, whatever pack is in use (for the self-check) */
+  function withTz(fn) {
+    const k = [TZ_BOOK, TZ_BK];
+    TZ_BOOK = TZ0.aware;
+    TZ_BK = {};
+    TZ_BOOK.forEach(([n, g, l, pg]) => (TZ_BK[stgKey(n)] = { g, l, p: pg }));
+    try {
+      return fn();
+    } finally {
+      [TZ_BOOK, TZ_BK] = k;
+    }
+  }
+  /* ---- the check ---- */
+  function match(R, p) {
+    const g = ageGroup(p);
+    return /^SP[123]$/.test(p.ind)
+      ? R.filter((r) => r.sp && (!r.ward || stgList(r.ward).includes(p.wardType || "MIX")))
+      : R.filter(
+          (r) =>
+            !r.sp &&
+            stgList(r.dx).includes(String(p.dx || "").split("-")[0]) &&
+            stgList(r.age || "CHI; ADU").includes(g) &&
+            (!r.ind || stgList(r.ind).includes(p.ind)),
+        );
+  }
+  const LAYER = {
+    hosp: ["Hospital policy", "the hospital policy"],
+    nat: ["National guideline", "the national guideline"],
+    natwho: ["WHO rule in the national pack", "WHO guidance"],
+    book: ["WHO AWaRe antibiotic book", "the WHO AWaRe antibiotic book"],
+  };
+  function layers(p) {
+    const H = hosp(),
+      N = nat(),
+      L = [];
+    if (H) L.push({ k: "hosp", pack: H, rules: match(H.rules, p) });
+    L.push({ k: "nat", pack: N, rules: match(N.rules.filter((r) => r.org !== "WHO"), p) });
+    L.push({ k: "natwho", pack: N, rules: match(N.rules.filter((r) => r.org === "WHO"), p) });
+    if (useBook()) L.push({ k: "book", pack: BOOK, rules: match(BOOK.rules, p) });
+    return L;
+  }
+  function info(L) {
+    const P = L.pack;
+    return { k: L.k, name: LAYER[L.k][0], title: title(P), edition: P.edition || "", date: P.published || "", fp: fp(P), country: P.country || "" };
+  }
+  /* the words for "the STG" in a message: Tanzania keeps the words it always had */
+  const bk = (k, P) => (k === "nat" && (P.code === "TZ" || P.country === "Tanzania") ? "the STG" : LAYER[k][1]);
+  function rulesFor(p) {
+    const L = layers(p).find((x) => x.rules.length);
+    const a = L ? L.rules.slice() : [];
+    a.layer = L || null;
+    return a;
+  }
+  const listed = (rules) => {
+    const seen = new Set();
+    return rules
+      .filter((r) => !r.noAbx)
+      .map((r) => `${r.line}: ${stgList(r.agents).join(", ")} (${r.src})`)
+      .filter((x) => !seen.has(x) && seen.add(x))
+      .slice(0, 4);
+  };
+  function check(p) {
+    if (!p || p.on !== "Y" || !namedRx(p.abs).length) return null;
+    const g = ageGroup(p);
+    if (!/^SP[123]$/.test(p.ind) && !p.dx) return { st: "wait", msg: "Choose the diagnosis (and indication) to see the STG check." };
+    const rules = rulesFor(p),
+      L = rules.layer;
+    if (!rules.length) {
+      let why = "No STG rule in PPS Pro for this diagnosis and age group.";
+      if (g === "NEO") why = "Neither the STG/NEMLIT nor the WHO rules in PPS Pro cover this diagnosis in neonates; no automatic check.";
+      else if (g === "UNK") why = "Age not recorded — the STG regimen depends on the age group.";
+      if (!(nat().code === "TZ" || nat().country === "Tanzania"))
+        why = g === "UNK" ? "Age not recorded: the regimen depends on the age group." : "No rule in any of the guidelines in use for this diagnosis and age group.";
+      return { st: "none", msg: why, sug: "NA", layer: null };
+    }
+    const lay = info(L),
+      who = L.k === "natwho" || L.k === "book",
+      org = who ? "WHO" : "TZ",
+      b = bk(L.k, L.pack);
+    const alt = () => {
+      if (L.k !== "nat" && L.k !== "hosp") return "";
+      const W = useBook() ? match(BOOK.rules, p) : [];
+      if (!W.length) return "";
+      const ag = [...new Set(W.flatMap((r) => stgList(r.agents)))];
+      const mine = namedRx(p.abs).map((a) => stgKey(a.name));
+      if (mine.every((k) => ag.some((x) => stgKey(x) === k))) return "";
+      return `WHO AWaRe antibiotic book, first choices here: ${ag.join(", ")}.`;
+    };
+    if (rules.some((r) => r.noAbx)) {
+      const r = rules.find((r) => r.noAbx);
+      return {
+        st: "no",
+        org,
+        layer: lay,
+        msg: `${b === "the STG" ? "The STG" : cap(b)} says antibiotics are not indicated for ${esc(r.label.toLowerCase())} (${esc(r.src)}).`,
+        sw: () => ["The STG says antibiotics are not indicated for {0} ({1}).", esc(tr(r.label.toLowerCase())), esc(r.src)],
+        note: r.note,
+        lines: [],
+        listed: [],
+        sug: "N",
+        rules,
+      };
+    }
+    const hit = {};
+    namedRx(p.abs).forEach((a) => {
+      const k = stgKey(a.name);
+      hit[a.name] = rules.find((r) => stgList(r.agents).some((x) => stgKey(x) === k)) || null;
+    });
+    const out = Object.entries(hit)
+      .filter(([, r]) => !r)
+      .map(([n]) => n);
+    const lines = Object.entries(hit)
+      .filter(([, r]) => r)
+      .map(([n, r]) => `${esc(n)}: ${esc(r.label)} — ${esc(r.line.toLowerCase())} (${esc(r.src)})`);
+    let note = "";
+    if (/^SP3$/.test(p.ind) && who) note = "Prophylaxis for more than one day: WHO recommends one pre-operative dose and not continuing after the operation.";
+    else if (/^SP3$/.test(p.ind) && L.k === "nat" && bk(L.k, L.pack) === "the STG")
+      note =
+        "Prophylaxis for more than one day: the STG continues it for 3 days only for caesarean section in obstructed labour (§11.4, p.225); otherwise it gives a single dose (§11.8.2, p.238), as WHO advises.";
+    else if (/^SP3$/.test(p.ind)) note = "Prophylaxis for more than one day: WHO recommends one pre-operative dose and not continuing after the operation.";
+    const targeted = Object.values(hit).some((r) => r && /targeted|specialist/i.test(r.line));
+    const what = /^SP[123]$/.test(p.ind)
+      ? L.k === "nat" && b === "the STG"
+        ? "obstetric surgical prophylaxis"
+        : "surgical prophylaxis"
+      : (DX[p.dx] || p.dx).toLowerCase() + (g !== "UNK" ? " in " + AGEG.find((x) => x[0] === g)[1].toLowerCase() : "");
+    const whatT = () =>
+      /^SP[123]$/.test(p.ind) ? tr(what) : tr((DX[p.dx] || p.dx).toLowerCase()) + (g !== "UNK" ? " " + tr("in " + AGEG.find((x) => x[0] === g)[1].toLowerCase()) : "");
+    const bb = b === "the STG" ? b : b === "WHO guidance" ? b : b;
+    if (out.length)
+      return {
+        st: "no",
+        org,
+        layer: lay,
+        msg: `Not listed in ${bb} for ${esc(what)}: <b>${out.map(esc).join(", ")}</b>.`,
+        sw: () => ["Not listed in {0} for {1}: {2}.", tr(bb), esc(whatT()), `<b>${out.map(esc).join(", ")}</b>`],
+        lines,
+        listed: listed(rules),
+        alt: alt(),
+        note,
+        sug: "N",
+        rules,
+      };
+    return {
+      st: "yes",
+      org,
+      layer: lay,
+      msg: `All agents are listed in ${bb} for this diagnosis${targeted ? " — some only as targeted/specialist options: confirm a culture or specialist decision" : ""}.`,
+      sw: () => [
+        targeted
+          ? "All agents are listed in {0} for this diagnosis, some only as targeted or specialist options: confirm a culture or a specialist decision."
+          : "All agents are listed in {0} for this diagnosis.",
+        tr(bb),
+      ],
+      lines,
+      listed: [],
+      alt: alt(),
+      note,
+      sug: "Y",
+      rules,
+    };
+  }
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  /* the line under a check: which layer, which pack, how old */
+  function layerLine(c) {
+    if (!c || !c.layer) return "";
+    const l = c.layer;
+    return `${tr(l.name)}: ${l.title}${l.edition ? ", " + l.edition : ""}${l.date ? " · " + tr("dated") + " " + l.date : ""}`;
+  }
+  function box(c) {
+    if (!c) return "";
+    const col = { yes: "#2e7d4f", no: "#b23b3b", none: "#8a9699", wait: "#8a9699" }[c.st];
+    const head = c.layer ? `${esc(tr("Guideline check"))} · ${esc(tr(c.layer.name))}` : esc(tr("Guideline check"));
+    return `<div style="border-left:4px solid ${col};padding:8px 12px;background:var(--bg,#f6f7f7);margin:10px 0;border-radius:4px;font-size:13.5px;line-height:1.5">
+ <b>${head}</b> · ${esc(tr("suggestion only, you decide."))}${c.layer ? `<div class="muted" style="font-size:12px">${esc(layerLine(c))}</div>` : ""}${stgSay(c)}${c.lines && c.lines.length ? `<div class="muted" style="margin-top:4px">${c.lines.join("<br>")}</div>` : ""}${
+      c.listed && c.listed.length ? `<div style="margin-top:4px"><b>${esc(tr("What it lists for this:"))}</b><br>${c.listed.map(esc).join("<br>")}</div>` : ""
+    }${c.alt ? `<div class="muted" style="margin-top:4px">${esc(c.alt)}</div>` : ""}${c.note ? `<div style="margin-top:4px">${esc(tr(c.note))}</div>` : ""}
+ ${c.sug ? `<div style="margin-top:6px"><button type="button" class="btn small ghost" data-stguse="${c.sug}">${esc(tr("Set “Guideline compliant” to"))} ${esc(tr(c.sug === "Y" ? "Yes" : c.sug === "N" ? "No" : "Not assessable"))}</button></div>` : ""}</div>`;
+  }
+  /* which layers a survey's checks came from, for every report */
+  function basis(s, ward) {
+    const P = ((s && s.patients) || []).filter((p) => (ward == null || p.ward === ward) && absOf(p).length);
+    const n = { hosp: 0, nat: 0, natwho: 0, book: 0, none: 0 };
+    P.forEach((p) => {
+      const c = check(Object.assign({}, p, { on: "Y" }));
+      if (c && c.layer && (c.st === "yes" || c.st === "no")) n[c.layer.k]++;
+      else n.none++;
+    });
+    return n;
+  }
+  function basisLine(s, ward) {
+    const N = nat(),
+      H = hosp(),
+      n = s ? basis(s, ward) : null,
+      k = (x) => (n ? ` (${n[x]} ${n[x] === 1 ? "patient" : "patients"})` : "");
+    const parts = [];
+    if (H && (!n || n.hosp)) parts.push(`hospital policy ${title(H)}${H.published ? ", dated " + H.published : ""}, fingerprint ${fp(H)}${k("hosp")}`);
+    parts.push(
+      `${title(N)}${N.published && !title(N).includes(N.published) ? ", dated " + N.published : ""}, fingerprint ${fp(N)}${n ? ` (${n.nat + n.natwho} ${n.nat + n.natwho === 1 ? "patient" : "patients"}${n.natwho ? `, ${n.natwho} of them by the WHO rules in that pack` : ""})` : ""}`,
+    );
+    if (useBook() && (!n || n.book)) parts.push(`the WHO AWaRe antibiotic book (2022) where the national guideline is silent${k("book")}`);
+    return `Guideline check against ${parts.join("; ")}.${n && n.none ? ` No rule for ${n.none} ${n.none === 1 ? "patient" : "patients"}.` : ""}${N.builtin ? " Treatment rules are from the 2021 edition; review against the 7th edition (2026) is pending." : ""}`;
+  }
+  /* ---- local and brand names in the packs ---- */
+  let nmIx = null,
+    nmKey = "";
+  function names() {
+    const H = hosp(),
+      N = nat(),
+      key = fp(N) + fp(H);
+    if (nmIx && nmKey === key) return nmIx;
+    const byKey = {};
+    Object.keys(FORMULARY).forEach((k) => (byKey[stgKey(k)] = byKey[stgKey(k)] || k));
+    const m = {};
+    [N, H].forEach((P) =>
+      Object.entries((P && P.names) || {}).forEach(([a, g]) => {
+        const t = FORMULARY[g] ? g : byKey[stgKey(g)];
+        if (t) m[String(a).trim().toLowerCase()] = t;
+      }),
+    );
+    nmKey = key;
+    return (nmIx = m);
+  }
+  const nameOf = (t) => names()[String(t || "").trim().toLowerCase()] || "";
+  /* ---- checking a pack before it is used ---- */
+  function validate(P) {
+    const E = [],
+      W = [];
+    if (!P || typeof P !== "object") return { E: ["Not a guideline pack."], W };
+    if (!P.country) E.push("The country (or hospital) is not named.");
+    if (!P.edition && !P.published) W.push("No edition or date: reports could not say how old the pack is.");
+    const R = Array.isArray(P.rules) ? P.rules : [];
+    if (!R.length && !(P.aware || []).length) E.push("The pack has no rules and no AWaRe groups.");
+    const known = new Set(Object.keys(FORMULARY).map(stgKey)),
+      unk = new Set(),
+      nosrc = [],
+      badDx = [];
+    R.forEach((r, i) => {
+      if (!r.src) nosrc.push(r.id || i + 1);
+      if (!r.sp && !stgList(r.dx).length) badDx.push(r.id || i + 1);
+      stgList(r.dx).forEach((d) => DX[d] || DX[d.split("-")[0]] || badDx.push(`${r.id || i + 1} (${d})`));
+      if (!r.noAbx) stgList(r.agents).forEach((a) => known.has(stgKey(a)) || unk.add(a));
+    });
+    if (nosrc.length) W.push(`${nosrc.length} rule(s) give no source (section and page): ${nosrc.slice(0, 8).join(", ")}.`);
+    if (badDx.length) E.push(`Diagnosis codes not in WHO's list (Annex IV): ${[...new Set(badDx)].slice(0, 8).join(", ")}.`);
+    if (unk.size) W.push(`Medicine names PPS Pro does not know, so they never match a prescription: ${[...unk].slice(0, 10).join(", ")}.`);
+    (P.aware || []).forEach((x) => {
+      if (!["Access", "Watch", "Reserve", "Not recommended"].includes(x[1])) E.push(`AWaRe group "${x[1]}" for ${x[0]}: use Access, Watch, Reserve or Not recommended.`);
+    });
+    return { E, W };
+  }
+  const clean = (P, layer) => {
+    const o = {
+      format: FMT,
+      formatVersion: 1,
+      layer,
+      country: String(P.country || "").trim(),
+      code: String(P.code || "").trim().toUpperCase(),
+      title: String(P.title || "").trim(),
+      short: String(P.short || "").trim(),
+      edition: String(P.edition || "").trim(),
+      published: String(P.published || "").trim(),
+      source: String(P.source || "").trim(),
+      licence: String(P.licence || "").trim(),
+      preparedBy: String(P.preparedBy || "").trim(),
+      bookName: String(P.bookName || "").trim(),
+      awareName: String(P.awareName || "").trim(),
+      awareSource: String(P.awareSource || "").trim(),
+      targets: String(P.targets || "").trim(),
+      aware: (P.aware || []).filter((x) => x && x[0]).map((x) => [String(x[0]).trim(), String(x[1] || "").trim(), String(x[2] || "").trim(), String(x[3] ?? "").trim()]),
+      names: Object.fromEntries(Object.entries(P.names || {}).filter(([a, g]) => a && g).map(([a, g]) => [String(a).trim(), String(g).trim()])),
+      rules: (P.rules || [])
+        .filter((r) => r && (r.agents || r.noAbx))
+        .map((r, i) => {
+          const x = {
+            id: String(r.id || `R${i + 1}`),
+            dx: String(r.dx || ""),
+            age: String(r.age || ""),
+            ind: String(r.ind || ""),
+            ward: String(r.ward || ""),
+            label: String(r.label || ""),
+            line: String(r.line || "Listed"),
+            agents: String(r.agents || ""),
+            src: String(r.src || ""),
+            note: String(r.note || ""),
+          };
+          if (r.org === "WHO") x.org = "WHO";
+          if (r.sp) x.sp = 1;
+          if (r.noAbx) x.noAbx = 1;
+          Object.keys(x).forEach((k) => x[k] === "" && delete x[k]);
+          x.agents = x.agents || "";
+          x.label = x.label || "";
+          return x;
+        }),
+    };
+    if (!o.title) o.title = [o.country, o.short || (layer === "hospital" ? "hospital policy" : "guideline"), o.edition].filter(Boolean).join(" ");
+    Object.keys(o).forEach((k) => o[k] === "" && !["country", "title"].includes(k) && delete o[k]);
+    return o;
+  };
+  /* ---- files: the pack as .json, or as the Excel template (sheets About, Rules, AWaRe, Names) ---- */
+  const ABOUT = [
+    ["country", "Country (or hospital, for a hospital policy)"],
+    ["code", "Two-letter country code"],
+    ["title", "Full name of the guideline"],
+    ["short", "Short name"],
+    ["edition", "Edition"],
+    ["published", "Date published (year, or year-month-day)"],
+    ["source", "Where it comes from: publisher, book, pages"],
+    ["licence", "Permission to use it"],
+    ["preparedBy", "Pack prepared by"],
+    ["bookName", "Short name of the national medicines list"],
+    ["awareName", "Name of the national AWaRe grouping"],
+    ["awareSource", "Source of the national AWaRe groups"],
+    ["targets", "National targets for AWaRe"],
+  ];
+  function toXlsx(P) {
+    const wb = XLSX.utils.book_new();
+    wb.Props = { Title: title(P), Author: P.preparedBy || (typeof DB !== "undefined" && DB.meta.author) || "" };
+    const sh = (n, rows) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), n);
+    sh("About", [["field", "value", "what it is"], ...ABOUT.map(([k, l]) => [k, P[k] || "", l]), ["format", FMT, "do not change"]]);
+    sh("Rules", [STG_COLS, ...(P.rules || []).map((r) => [r.id, r.org || "", r.dx || "", r.age || "", r.ind || "", r.sp ? "Y" : "", r.ward || "", r.noAbx ? "Y" : "", r.label || "", r.line || "", r.agents || "", r.src || "", r.note || ""])]);
+    sh("AWaRe", [["medicine", "group", "level_of_care", "page"], ...(P.aware || [])]);
+    sh("Names", [["name_as_written", "medicine"], ...Object.entries(P.names || {})]);
+    sh("Codes", [
+      ["list", "code", "meaning"],
+      ...Object.entries(DX).map(([k, v]) => ["diagnosis_codes", k, v]),
+      ...AGEG.filter((a) => a[0] !== "UNK").map((a) => ["age_groups", a[0], a[1] + " " + a[2]]),
+      ...["CAI", "HAI", "MP"].map((k) => ["indication_codes", k, INDN[k]]),
+      ...Object.entries(WTN).map(([k, v]) => ["ward_types", k, v]),
+    ]);
+    return XLSX.write(wb, { type: "array", bookType: "xlsx" });
+  }
+  async function fromFile(file) {
+    const nm = file.name.toLowerCase();
+    if (/\.json$/.test(nm)) {
+      const j = JSON.parse(await file.text());
+      if (j.format && j.format !== FMT) throw new Error("this file is not a PPS Pro guideline pack");
+      return j;
+    }
+    if (/\.xlsx?$/.test(nm)) {
+      const wb = XLSX.read(await file.arrayBuffer(), { type: "array" }),
+        get = (n) => {
+          const k = wb.SheetNames.find((x) => x.toLowerCase() === n.toLowerCase());
+          return k ? XLSX.utils.sheet_to_json(wb.Sheets[k], { header: 1, raw: false, defval: "" }).filter((r) => r.some((x) => String(x).trim())) : null;
+        };
+      const A = get("About");
+      if (!A) return null; /* an older rules file: the old reader takes it */
+      const P = {};
+      A.slice(1).forEach((r) => {
+        const k = String(r[0]).trim();
+        if (ABOUT.some((x) => x[0] === k)) P[k] = String(r[1]).trim();
+      });
+      const Rr = get("Rules") || [];
+      const h = (Rr[0] || []).map((x) => String(x).trim().toLowerCase()),
+        c = (k) => h.indexOf(k);
+      P.rules = Rr.slice(1).map((r, i) => {
+        const v = (k) => (c(k) >= 0 ? String(r[c(k)] ?? "").trim() : "");
+        return {
+          id: v("id") || `R${i + 1}`,
+          org: /^who/i.test(v("source_body")) ? "WHO" : undefined,
+          noAbx: /^y/i.test(v("no_antibiotic")) ? 1 : 0,
+          dx: v("diagnosis_codes"),
+          age: v("age_groups"),
+          ind: v("indication_codes"),
+          sp: /^y/i.test(v("surgical_prophylaxis")) ? 1 : 0,
+          ward: v("ward_types"),
+          label: v("context"),
+          line: v("line"),
+          agents: v("agents"),
+          src: v("source"),
+          note: v("note"),
+        };
+      });
+      P.aware = (get("AWaRe") || []).slice(1).map((r) => [r[0], r[1], r[2], r[3]]);
+      P.names = Object.fromEntries((get("Names") || []).slice(1).map((r) => [String(r[0]).trim(), String(r[1]).trim()]));
+      return P;
+    }
+    return null;
+  }
+  async function load(file, layer) {
+    try {
+      const raw = await fromFile(file);
+      if (!raw) {
+        if (layer === "national") return stgImport(file);
+        return toast(`${file.name}: ${tr("use a .json pack or the Excel template")}`);
+      }
+      const P = clean(raw, layer),
+        V = validate(P);
+      if (V.E.length) return alert(`${file.name}\n\n${tr("This pack cannot be used:")}\n- ${V.E.join("\n- ")}`);
+      const msg = `${layer === "hospital" ? tr("Use this hospital policy?") : tr("Use this country pack?")}\n\n${title(P)}\n${P.country}${P.edition ? " · " + P.edition : ""}${P.published ? " · " + tr("dated") + " " + P.published : ""}\n${P.rules.length} ${tr("rules")} · ${P.aware.length} ${tr("AWaRe groups")} · ${Object.keys(P.names).length} ${tr("local names")}\n${tr("Fingerprint")}: ${fp(P)}${V.W.length ? `\n\n${tr("Worth a look:")}\n- ${V.W.join("\n- ")}` : ""}`;
+      if (!confirm(msg)) return;
+      P.loaded = new Date().toISOString();
+      P.file = file.name;
+      if (layer === "hospital") DB.meta.hospPack = P;
+      else {
+        DB.meta.natPack = P;
+        delete DB.meta.stgRules;
+      }
+      log(`${layer === "hospital" ? "Hospital policy" : "Country pack"} loaded from ${file.name}: ${title(P)}, fingerprint ${fp(P)}`);
+      changed();
+      toast(layer === "hospital" ? tr("Hospital policy loaded") : tr("Country pack loaded"));
+    } catch (e) {
+      toast(`${file.name}: ${e.message}`);
+    }
+  }
+  function changed() {
+    synced = "";
+    nmIx = null;
+    sync();
+    if (typeof _cache !== "undefined") _cache.clear();
+    touch();
+    render();
+  }
+  const slug = (s) =>
+    String(s || "pack")
+      .normalize("NFKD")
+      .replace(/[^\w]+/g, "_")
+      .replace(/^_|_$/g, "");
+  function save(P, kind) {
+    const base = `PPS_guidelines_${slug(P.country)}_${slug(P.edition || P.published || today())}`;
+    const out = clean(P, P.layer || "national");
+    if (kind === "xlsx") return saveOut(base + ".xlsx", new Uint8Array(toXlsx(out)), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    out.fingerprint = fp(out);
+    out.saved = today();
+    return saveOut(base + ".json", JSON.stringify(out, null, 1), "application/json");
+  }
+  return { FMT, BOOK, withTz, nat, hosp, useBook, fp, title, sync, layers, rulesFor, check, box, basis, basisLine, layerLine, nameOf, names, validate, clean, load, save, changed, tzPack };
+})();
+
+/* the old names keep working: every part of PPS Pro that asks for the STG check now gets the three layers */
+function stgActive() {
+  const N = GP.nat();
+  return N.builtin ? STG_BUILTIN : { edition: GP.title(N), rules: N.rules, imported: N.loaded, file: N.file };
+}
+function stgRulesFor(p) {
+  return GP.rulesFor(p);
+}
+function stgCheck(p) {
+  return GP.check(p);
+}
+function stgBoxHTML(c) {
+  return GP.box(c);
+}
+function stgSay(c) {
+  return LANG === "en" ? c.msg : c.sw ? trx(...c.sw()) : tr(c.msg);
+}
+function RULESNAME(en) {
+  const t = en ? (x) => x : tr,
+    N = GP.nat();
+  return N.builtin
+    ? t("rules of the STG/NEMLIT 2021")
+    : `${N.country ? N.country + ", " : ""}${GP.title(N)}${N.published ? ", " + t("dated") + " " + N.published : ""}, ${t("loaded on")} ${N.loaded ? fmtDate(String(N.loaded).slice(0, 10)) : "?"}`;
+}
+{
+  const dn0 = drugName;
+  drugName = function (n) {
+    const r = dn0(n);
+    if (!r || FORMULARY[r]) return r;
+    return GP.nameOf(n) || r;
+  };
+  const dr0 = drugResolve;
+  drugResolve = function (t) {
+    const g = GP.nameOf(t);
+    if (g && !FORMULARY[String(t || "").trim()]) return { name: g, how: "exact" };
+    return dr0(t);
+  };
+  const r0 = render;
+  render = function () {
+    GP.sync();
+    return r0.apply(this, arguments);
+  };
+}
+</script>
+<script>/* ============ v4.7: the guideline layers in Settings, and the pack builder ============ */
+function gpRuleTable(R) {
+  const ag = { CHI: "Children", ADU: "Adults", NEO: "Neonates" };
+  return `<div class="tablewrap" style="max-height:420px"><table><tr><th>${tr("Diagnosis")}</th><th>${tr("Age")}</th><th>${tr("Situation")}</th><th>${tr("Line")}</th><th>${tr("Agents listed")}</th><th>${tr("Source")}</th></tr>${R.map(
+    (r) =>
+      `<tr><td>${r.sp ? tr("Surgical prophylaxis") : stgList(r.dx).map((d) => esc(tr(DX[d] || d))).join(", ")}${r.ind ? ` <span class="muted">(${esc(r.ind)})</span>` : ""}</td><td>${
+        r.sp ? esc(WTN[r.ward] || r.ward || "") : stgList(r.age || "CHI; ADU").map((a) => esc(tr(ag[a] || a))).join(", ")
+      }</td><td>${esc(r.label || "")}${r.note ? `<div class="muted" style="font-size:12px">${esc(r.note)}</div>` : ""}</td><td>${esc(r.line || "")}</td><td>${
+        r.noAbx ? `<i>${tr("No antibiotic indicated")}</i>` : stgList(r.agents).map(esc).join(", ")
+      }</td><td style="font-size:12px">${r.org === "WHO" ? '<span class="tag nc">WHO</span> ' : ""}${esc(r.src || "")}</td></tr>`,
+  ).join("")}</table></div>`;
+}
+function stgCard() {
+  const N = GP.nat(),
+    H = GP.hosp(),
+    B = GP.BOOK;
+  const row = (name, what, P, extra) =>
+    `<tr><td><b>${esc(tr(name))}</b><div class="muted" style="font-size:12px">${esc(tr(what))}</div></td><td>${
+      P ? `${esc(GP.title(P))}${P.country && !GP.title(P).includes(P.country) ? ` <span class="muted">(${esc(P.country)})</span>` : ""}` : `<span class="muted">${esc(tr("none loaded"))}</span>`
+    }</td><td>${P ? esc(P.published || "?") : ""}</td><td class="n">${P ? (P.rules || []).length : ""}</td><td><code>${P ? GP.fp(P) : ""}</code></td><td>${extra}</td></tr>`;
+  const inp = (layer, label) => `<label class="btn small ghost" style="cursor:pointer">${esc(tr(label))}<input type="file" data-gpin="${layer}" accept=".json,.xlsx,.xls,.csv" hidden></label>`;
+  return `<div class="card" id="gpCard" style="grid-column:1/-1"><h3>${tr("Guidelines for the guideline check")}</h3><div class="sub">${tr(
+    "PPS Pro looks for each prescription in three layers, in this order: the hospital's own policy, the national guideline, then the WHO AWaRe antibiotic book where the national guideline says nothing. Every check and every report names the layer, the date of the guideline and its fingerprint, so figures from two hospitals or two years can be compared. A country pack is one small file, loaded without internet.",
+  )}</div>
+ <div class="tablewrap"><table><tr><th>${tr("Layer")}</th><th>${tr("In use")}</th><th>${tr("Dated")}</th><th class="n">${tr("Rules")}</th><th>${tr("Fingerprint")}</th><th></th></tr>
+ ${row("1. Hospital policy", "Used first, where it has a rule.", H, `${inp("hospital", "Load a hospital policy")}${H ? ` <button class="btn small ghost" data-gp="delhosp">${tr("Remove")}</button>` : ""}`)}
+ ${row("2. National guideline", "The country pack.", N, `${inp("national", "Load a country pack")}${N.builtin ? "" : ` <button class="btn small ghost" data-gp="tz">${tr("Back to the built-in Tanzania pack")}</button>`}`)}
+ ${row(
+   "3. WHO AWaRe antibiotic book",
+   "Only where the national guideline says nothing.",
+   B,
+   `<label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" data-gp="book" ${GP.useBook() ? "checked" : ""}> ${tr("Use it")}</label>`,
+ )}</table></div>
+ <div class="row" style="margin:10px 0"><button class="btn small" data-gp="builder">${tr("Open the pack builder")}</button><button class="btn small ghost" data-gp="savejson">${tr("Save the country pack (.json)")}</button><button class="btn small ghost" data-gp="savexlsx">${tr("Excel template of the country pack")}</button><button class="btn small ghost" data-act="stgexport">${tr("Export rules (CSV)")}</button></div>
+ ${N.builtin ? `<p class="muted" style="font-size:12.5px">${tr("Treatment rules are from the 2021 edition; review against the 7th edition (2026) is pending.")}</p>` : ""}
+ <details><summary>${tr("Rules of the national guideline")} (${N.rules.length})</summary>${gpRuleTable(N.rules)}</details>
+ ${H ? `<details><summary>${tr("Rules of the hospital policy")} (${H.rules.length})</summary>${gpRuleTable(H.rules)}</details>` : ""}
+ <details><summary>${tr("WHO AWaRe antibiotic book: first-choice rules")} (${B.rules.length})</summary><p class="muted" style="font-size:12.5px">${esc(B.source)} ${esc(B.licence)}</p>${gpRuleTable(B.rules)}</details></div>`;
+}
+
+/* ---- the pack builder: a form, no coding; the result is a pack file to share ---- */
+const GPB = (() => {
+  let d = null,
+    el = null;
+  const ag3 = [
+    ["NEO", "Neonates"],
+    ["CHI", "Children"],
+    ["ADU", "Adults"],
+  ];
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  function open(start) {
+    const N = GP.nat();
+    d =
+      start === "blank"
+        ? { layer: "national", country: "", code: "", title: "", short: "", edition: "", published: "", source: "", licence: "", preparedBy: DB.meta.author || "", rules: [], aware: [], names: {} }
+        : copy(GP.clean(N, "national"));
+    if (start === "hospital") {
+      const H = GP.hosp();
+      d = H ? copy(GP.clean(H, "hospital")) : { layer: "hospital", country: (DB.meta.hospital || "").trim(), title: "", edition: "", published: today(), source: "", rules: [], aware: [], names: {} };
+    }
+    d.namesL = Object.entries(d.names || {});
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "gpB";
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-modal", "true");
+      el.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(10,20,25,.45);overflow:auto;padding:20px 12px";
+      document.body.appendChild(el);
+      el.addEventListener("input", onInput);
+      el.addEventListener("change", onInput);
+      el.addEventListener("click", onClick);
+    }
+    el.hidden = false;
+    draw();
+  }
+  const close = () => el && (el.hidden = true);
+  const v = (x) => esc(x == null ? "" : String(x));
+  function pack() {
+    const P = Object.assign({}, d);
+    P.names = Object.fromEntries((d.namesL || []).filter(([a, g]) => String(a).trim() && String(g).trim()));
+    delete P.namesL;
+    return GP.clean(P, d.layer || "national");
+  }
+  function checks() {
+    const P = pack(),
+      V = GP.validate(P);
+    return `<b>${tr("Fingerprint")}: <code>${GP.fp(P)}</code></b> · ${P.rules.length} ${tr("rules")} · ${P.aware.length} ${tr("AWaRe groups")} · ${Object.keys(P.names).length} ${tr("local names")}${
+      V.E.length ? `<div style="color:var(--bad,#b23b3b);margin-top:4px">${V.E.map((x) => "• " + esc(x)).join("<br>")}</div>` : ""
+    }${V.W.length ? `<div style="color:#9a6a00;margin-top:4px">${V.W.map((x) => "• " + esc(x)).join("<br>")}</div>` : ""}${!V.E.length && !V.W.length ? `<div style="color:var(--good,#2e7d4f);margin-top:4px">✓ ${tr("Ready to use and to share.")}</div>` : ""}`;
+  }
+  function ruleRow(r, i) {
+    const sel = (k, opts, val) => `<select data-gr="${i}" data-k="${k}" class="sel">${opts.map(([a, b]) => `<option value="${v(a)}" ${a === (val || "") ? "selected" : ""}>${v(b)}</option>`).join("")}</select>`;
+    const kind = r.sp ? "SP" : stgList(r.dx)[0] || "";
+    const ages = stgList(r.age || "CHI; ADU");
+    return `<tr>
+ <td>${sel("kind", [["", tr("Choose")], ["SP", tr("Surgical prophylaxis")], ...Object.entries(DX).filter(([k]) => !/^(PROK|PROF)$/.test(k)).map(([k, x]) => [k, `${k} · ${tr(x)}`])], kind)}${
+      r.sp
+        ? `<div style="margin-top:4px">${sel("ward", [["", tr("Any ward")], ...Object.entries(WTN)], r.ward)}</div>`
+        : `<div style="margin-top:4px;font-size:12px">${ag3.map(([k, l]) => `<label style="margin-right:6px"><input type="checkbox" data-gr="${i}" data-k="age" data-v="${k}" ${ages.includes(k) ? "checked" : ""}> ${tr(l)}</label>`).join("")}</div><div style="margin-top:4px">${sel("ind", [["", tr("Any indication")], ["CAI", tr("Community-acquired")], ["HAI", tr("Hospital-acquired")], ["MP", tr("Medical prophylaxis")]], r.ind)}</div>`
+    }</td>
+ <td><input type="text" data-gr="${i}" data-k="label" value="${v(r.label)}" placeholder="${v(tr("e.g. Severe pneumonia in children"))}" style="width:100%"><input type="text" data-gr="${i}" data-k="line" value="${v(r.line)}" placeholder="${v(tr("e.g. First line"))}" style="width:100%;margin-top:4px"></td>
+ <td><label style="font-size:12px"><input type="checkbox" data-gr="${i}" data-k="noAbx" ${r.noAbx ? "checked" : ""}> ${tr("No antibiotic indicated")}</label><input type="text" list="gpMeds" data-gr="${i}" data-k="agents" value="${v(r.agents)}" placeholder="${v(tr("medicines, separated by ;"))}" style="width:100%;margin-top:4px" ${r.noAbx ? "disabled" : ""}></td>
+ <td><input type="text" data-gr="${i}" data-k="src" value="${v(r.src)}" placeholder="${v(tr("section and page"))}" style="width:100%"><input type="text" data-gr="${i}" data-k="note" value="${v(r.note)}" placeholder="${v(tr("note (optional)"))}" style="width:100%;margin-top:4px"></td>
+ <td><button type="button" class="btn small ghost" data-gb="delRule" data-i="${i}" aria-label="${v(tr("Remove"))}">✕</button></td></tr>`;
+  }
+  function draw() {
+    const f = (k, l, ph) => `<label style="display:block;font-size:12.5px;margin:0 0 8px">${esc(tr(l))}<input type="text" data-gf="${k}" value="${v(d[k])}" placeholder="${v(ph ? tr(ph) : "")}" style="display:block;width:100%;max-width:520px;padding:5px 8px"></label>`;
+    const meds = [...new Set(Object.keys(FORMULARY).map((k) => k.toLowerCase().replace(/-/g, " + ")))].sort();
+    el.innerHTML = `<div class="card" style="max-width:1100px;margin:0 auto;background:var(--card,#fff)">
+ <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">${tr("Pack builder")}</h3><button type="button" class="btn small ghost" data-gb="close">${tr("Close")}</button></div>
+ <p class="sub">${tr(
+   "Fill in the guideline as the book prints it, one rule for each situation, with its section and page. Nothing here changes PPS Pro until you press Use it here. Save the pack as a file to share it with other hospitals, by flash drive, e-mail or WhatsApp.",
+ )}</p>
+ <div class="row" style="margin-bottom:10px"><button type="button" class="btn small ghost" data-gb="startNat">${tr("Start from the pack in use")}</button><button type="button" class="btn small ghost" data-gb="startBlank">${tr("Start an empty country pack")}</button><button type="button" class="btn small ghost" data-gb="startHosp">${tr("Start a hospital policy")}</button></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 16px">
+ <label style="display:block;font-size:12.5px;margin:0 0 8px">${tr("Kind of pack")}<select data-gf="layer" class="sel" style="display:block"><option value="national" ${d.layer !== "hospital" ? "selected" : ""}>${tr("National guideline (country pack)")}</option><option value="hospital" ${d.layer === "hospital" ? "selected" : ""}>${tr("Hospital policy")}</option></select></label>
+ ${f("country", "Country (or hospital, for a hospital policy)", "e.g. Kenya")}${f("code", "Two-letter country code", "e.g. KE")}${f("title", "Full name of the guideline", "e.g. Kenya National Guidelines for Antimicrobial Use")}${f("short", "Short name", "e.g. Kenya guidelines")}${f("edition", "Edition", "e.g. 2nd edition")}${f(
+   "published",
+   "Date published (year, or year-month-day)",
+   "e.g. 2024",
+ )}${f("source", "Where it comes from: publisher, book, pages", "e.g. Ministry of Health, pages 12–80")}${f("licence", "Permission to use it", "e.g. public document of the Ministry")}${f("preparedBy", "Pack prepared by")}</div>
+ <h4 style="margin:14px 0 6px">${tr("Guideline rules")} (${d.rules.length})</h4>
+ <div class="tablewrap" style="max-height:none"><table><tr><th style="min-width:210px">${tr("Diagnosis (WHO code), age, indication")}</th><th>${tr("Situation and line")}</th><th>${tr("Medicines listed")}</th><th>${tr("Source")}</th><th></th></tr>${d.rules.map(ruleRow).join("")}</table></div>
+ <div class="row" style="margin:6px 0 12px"><button type="button" class="btn small ghost" data-gb="addRule">${tr("Add a rule")}</button><button type="button" class="btn small ghost" data-gb="fromBook">${tr("Add the WHO AWaRe book rules as a start")}</button></div>
+ <h4 style="margin:14px 0 6px">${tr("National AWaRe groups, where the country differs from WHO")} (${d.aware.length})</h4>
+ ${f("awareName", "Name of the national AWaRe grouping", "e.g. Kenya EML 2023")}${f("targets", "National targets for AWaRe", "e.g. Access 60% or more")}
+ <div class="tablewrap"><table><tr><th>${tr("Medicine")}</th><th>${tr("Group")}</th><th>${tr("Level of care")}</th><th>${tr("Page")}</th><th></th></tr>${d.aware
+   .map(
+     (x, i) =>
+       `<tr><td><input type="text" list="gpMeds" data-ga="${i}" data-c="0" value="${v(x[0])}"></td><td><select class="sel" data-ga="${i}" data-c="1">${["Access", "Watch", "Reserve", "Not recommended"].map((g) => `<option ${x[1] === g ? "selected" : ""}>${g}</option>`).join("")}</select></td><td><input type="text" data-ga="${i}" data-c="2" value="${v(x[2])}" size="6"></td><td><input type="text" data-ga="${i}" data-c="3" value="${v(x[3])}" size="5"></td><td><button type="button" class="btn small ghost" data-gb="delAw" data-i="${i}">✕</button></td></tr>`,
+   )
+   .join("")}</table></div><div class="row" style="margin:6px 0 12px"><button type="button" class="btn small ghost" data-gb="addAw">${tr("Add a medicine")}</button></div>
+ <h4 style="margin:14px 0 6px">${tr("Local and brand names")} (${d.namesL.length})</h4>
+ <p class="muted" style="font-size:12.5px;margin:0 0 6px">${tr("A name as doctors write it, and the medicine it means. A name that is not in any list is still asked about on the form, never guessed.")}</p>
+ <div class="tablewrap"><table><tr><th>${tr("Name as written")}</th><th>${tr("Medicine")}</th><th></th></tr>${d.namesL
+   .map((x, i) => `<tr><td><input type="text" data-gn="${i}" data-c="0" value="${v(x[0])}"></td><td><input type="text" list="gpMeds" data-gn="${i}" data-c="1" value="${v(x[1])}"></td><td><button type="button" class="btn small ghost" data-gb="delName" data-i="${i}">✕</button></td></tr>`)
+   .join("")}</table></div><div class="row" style="margin:6px 0 12px"><button type="button" class="btn small ghost" data-gb="addName">${tr("Add a name")}</button><button type="button" class="btn small ghost" data-gb="learned">${tr("Add the names this copy has learned")}</button></div>
+ <datalist id="gpMeds">${meds.map((m) => `<option value="${v(m)}">`).join("")}</datalist>
+ <div id="gpChk" class="note" style="margin:10px 0">${checks()}</div>
+ <div class="row"><button type="button" class="btn small" data-gb="use">${tr("Use it here")}</button><button type="button" class="btn small ghost" data-gb="json">${tr("Save the pack (.json)")}</button><button type="button" class="btn small ghost" data-gb="xlsx">${tr("Save as Excel")}</button><button type="button" class="btn small ghost" data-gb="close">${tr("Close")}</button></div></div>`;
+  }
+  const refreshChecks = () => {
+    const c = el.querySelector("#gpChk");
+    if (c) c.innerHTML = checks();
+  };
+  function onInput(e) {
+    const t = e.target;
+    if (t.dataset.gf) {
+      d[t.dataset.gf] = t.value;
+      if (t.dataset.gf === "layer" && e.type === "change") return draw();
+    } else if (t.dataset.gr != null) {
+      const r = d.rules[+t.dataset.gr],
+        k = t.dataset.k;
+      if (k === "kind") {
+        if (e.type !== "change") return;
+        if (t.value === "SP") {
+          r.sp = 1;
+          delete r.dx;
+        } else {
+          delete r.sp;
+          delete r.ward;
+          r.dx = t.value;
+        }
+        return draw();
+      }
+      if (k === "age") {
+        const s = new Set(stgList(r.age || "CHI; ADU"));
+        t.checked ? s.add(t.dataset.v) : s.delete(t.dataset.v);
+        r.age = ["NEO", "CHI", "ADU"].filter((x) => s.has(x)).join("; ");
+      } else if (k === "noAbx") {
+        r.noAbx = t.checked ? 1 : 0;
+        if (e.type === "change") return draw();
+      } else r[k] = t.value;
+    } else if (t.dataset.ga != null) d.aware[+t.dataset.ga][+t.dataset.c] = t.value;
+    else if (t.dataset.gn != null) d.namesL[+t.dataset.gn][+t.dataset.c] = t.value;
+    else return;
+    refreshChecks();
+  }
+  function onClick(e) {
+    const b = e.target.closest("[data-gb]");
+    if (!b) {
+      if (e.target === el) close();
+      return;
+    }
+    const i = +b.dataset.i,
+      P = () => pack();
+    switch (b.dataset.gb) {
+      case "close":
+        return close();
+      case "startNat":
+        return open();
+      case "startBlank":
+        return open("blank");
+      case "startHosp":
+        return open("hospital");
+      case "addRule":
+        d.rules.push({ id: `R${d.rules.length + 1}`, dx: "", age: "CHI; ADU", label: "", line: "First line", agents: "", src: "" });
+        return draw();
+      case "delRule":
+        d.rules.splice(i, 1);
+        return draw();
+      case "fromBook": {
+        const have = new Set(d.rules.map((r) => r.id));
+        GP.BOOK.rules.forEach((r) => have.has(r.id) || d.rules.push(Object.assign(JSON.parse(JSON.stringify(r)), { org: "WHO" })));
+        return draw();
+      }
+      case "addAw":
+        d.aware.push(["", "Watch", "", ""]);
+        return draw();
+      case "delAw":
+        d.aware.splice(i, 1);
+        return draw();
+      case "addName":
+        d.namesL.push(["", ""]);
+        return draw();
+      case "delName":
+        d.namesL.splice(i, 1);
+        return draw();
+      case "learned": {
+        const have = new Set(d.namesL.map((x) => String(x[0]).toLowerCase()));
+        Object.entries(DB.meta.userAliases || {}).forEach(([a, g]) => have.has(a) || d.namesL.push([a, g]));
+        return draw();
+      }
+      case "json":
+        return GP.save(P(), "json");
+      case "xlsx":
+        return GP.save(P(), "xlsx");
+      case "use": {
+        const p = P(),
+          V = GP.validate(p);
+        if (V.E.length) return alert(`${tr("This pack cannot be used:")}\n- ${V.E.join("\n- ")}`);
+        if (!confirm(`${p.layer === "hospital" ? tr("Use this hospital policy?") : tr("Use this country pack?")}\n\n${GP.title(p)} · ${tr("Fingerprint")} ${GP.fp(p)}${V.W.length ? `\n\n${tr("Worth a look:")}\n- ${V.W.join("\n- ")}` : ""}`)) return;
+        p.loaded = new Date().toISOString();
+        p.file = tr("made in the pack builder");
+        if (p.layer === "hospital") DB.meta.hospPack = p;
+        else {
+          DB.meta.natPack = p;
+          delete DB.meta.stgRules;
+        }
+        log(`${p.layer === "hospital" ? "Hospital policy" : "Country pack"} made in the pack builder: ${GP.title(p)}, fingerprint ${GP.fp(p)}`);
+        close();
+        return GP.changed();
+      }
+    }
+  }
+  return { open, close, pack: () => d && pack() };
+})();
+
+/* Settings: the buttons of the guideline card */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-gp]");
+  if (!b || b.tagName === "INPUT") return;
+  const N = GP.nat();
+  switch (b.dataset.gp) {
+    case "builder":
+      return GPB.open();
+    case "savejson":
+      return GP.save(GP.clean(N, "national"), "json");
+    case "savexlsx":
+      return GP.save(GP.clean(N, "national"), "xlsx");
+    case "delhosp":
+      if (confirm(tr("Stop using the hospital policy? The national guideline and the WHO book stay."))) {
+        delete DB.meta.hospPack;
+        log("Hospital policy removed");
+        GP.changed();
+      }
+      return;
+    case "tz":
+      if (confirm(tr("Go back to the built-in Tanzania pack (STG/NEMLIT)?"))) {
+        delete DB.meta.natPack;
+        delete DB.meta.stgRules;
+        log("Country pack: back to the built-in Tanzania pack");
+        GP.changed();
+      }
+      return;
+  }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.dataset && t.dataset.gp === "book") {
+    DB.meta.whoBook = !!t.checked;
+    log(t.checked ? "WHO AWaRe antibiotic book used where the national guideline is silent" : "WHO AWaRe antibiotic book not used");
+    return GP.changed();
+  }
+  if (t.dataset && t.dataset.gpin && t.files && t.files[0]) {
+    const f = t.files[0];
+    t.value = "";
+    GP.load(f, t.dataset.gpin);
+  }
+});
+</script>
+<script>/* ============ v4.7: French and Portuguese, and language packs ============
+   Built in: the bedside form (every WHO field in plain words and its answers), the menu, the guideline check and the
+   pack builder. The rest of PPS Pro stays in English in these two languages until a fuller pack is loaded.
+   Any country can translate every screen itself: Settings → Languages saves all the English words in one Excel file,
+   and the filled-in file is loaded back, without internet. Rows: [English, Français, Português]. */
+const LANG_FR_PT = [
+  // WHO fields in plain words
+  ["Hospital name or number", "Nom ou numéro de l'hôpital", "Nome ou número do hospital"],
+  ["Short code of the hospital", "Code court de l'hôpital", "Código curto do hospital"],
+  ["First day of the survey", "Premier jour de l'enquête", "Primeiro dia do inquérito"],
+  ["Last day of the survey", "Dernier jour de l'enquête", "Último dia do inquérito"],
+  ["Hospital group", "Groupe hospitalier", "Grupo hospitalar"],
+  ["Code of the hospital group", "Code du groupe hospitalier", "Código do grupo hospitalar"],
+  ["All sites of the group included", "Tous les sites du groupe inclus", "Todos os locais do grupo incluídos"],
+  ["Level of the hospital", "Niveau de l'hôpital", "Nível do hospital"],
+  ["Speciality", "Spécialité", "Especialidade"],
+  ["Ownership", "Statut (public ou privé)", "Propriedade"],
+  ["Total beds", "Nombre total de lits", "Total de camas"],
+  ["Acute care beds", "Lits de soins aigus", "Camas de cuidados agudos"],
+  ["Intensive care beds", "Lits de soins intensifs", "Camas de cuidados intensivos"],
+  ["High-risk beds", "Lits à haut risque", "Camas de alto risco"],
+  ["Admissions per year", "Admissions par an", "Internamentos por ano"],
+  ["Patient-days per year", "Journées-patients par an", "Dias de internamento por ano"],
+  ["Beds included in the survey", "Lits inclus dans l'enquête", "Camas incluídas no inquérito"],
+  ["Eligible patients", "Patients éligibles", "Doentes elegíveis"],
+  ["Included patients", "Patients inclus", "Doentes incluídos"],
+  ["How patients were sampled", "Comment les patients ont été choisis", "Como os doentes foram escolhidos"],
+  ["Ward number or name", "Numéro ou nom du service", "Número ou nome da enfermaria"],
+  ["Ward", "Service", "Enfermaria"],
+  ["Surveyor on this ward", "Enquêteur dans ce service", "Inquiridor nesta enfermaria"],
+  ["Day this ward was surveyed", "Jour de l'enquête dans ce service", "Dia do inquérito nesta enfermaria"],
+  ["Type of ward", "Type de service", "Tipo de enfermaria"],
+  ["All patients on the ward", "Tous les patients du service", "Todos os doentes da enfermaria"],
+  ["Eligible patients (admitted before 08:00)", "Patients éligibles (admis avant 08h00)", "Doentes elegíveis (internados antes das 08:00)"],
+  ["Specialties of the ward", "Spécialités du service", "Especialidades da enfermaria"],
+  ["Hospital number of the patient", "Numéro hospitalier du patient", "Número hospitalar do doente"],
+  ["Survey code of the patient", "Code d'enquête du patient", "Código do doente no inquérito"],
+  ["Gender", "Sexe", "Sexo"],
+  ["Age in years (from 2 years)", "Âge en années (à partir de 2 ans)", "Idade em anos (a partir dos 2 anos)"],
+  ["Age in months, under 2 years", "Âge en mois, moins de 2 ans", "Idade em meses, menos de 2 anos"],
+  ["Born preterm", "Né prématuré", "Nascido prematuro"],
+  ["Weight in kg, under 13 years", "Poids en kg, moins de 13 ans", "Peso em kg, menos de 13 anos"],
+  ["Birth weight in kg", "Poids de naissance en kg", "Peso ao nascer em kg"],
+  ["Date of admission", "Date d'admission", "Data de internamento"],
+  ["Surgery since admission", "Chirurgie depuis l'admission", "Cirurgia desde o internamento"],
+  ["Type of surgery", "Type de chirurgie", "Tipo de cirurgia"],
+  ["Central line", "Cathéter central", "Cateter central"],
+  ["Cannula (peripheral line)", "Cathéter périphérique", "Cateter periférico"],
+  ["Urinary catheter", "Sonde urinaire", "Algália (cateter urinário)"],
+  ["Breathing tube", "Sonde d'intubation", "Tubo endotraqueal"],
+  ["On an antibiotic today", "Sous antibiotique aujourd'hui", "Com antibiótico hoje"],
+  ["Number of antibiotics", "Nombre d'antibiotiques", "Número de antibióticos"],
+  ["Malaria", "Paludisme", "Malária"],
+  ["Tuberculosis", "Tuberculose", "Tuberculose"],
+  ["HIV", "VIH", "VIH"],
+  ["On antiretroviral treatment", "Sous traitement antirétroviral", "Em tratamento antirretroviral"],
+  ["CD4 count", "Taux de CD4", "Contagem de CD4"],
+  ["McCabe score (severity of underlying illness)", "Score de McCabe (gravité de la maladie sous-jacente)", "Escala de McCabe (gravidade da doença de base)"],
+  ["Malnutrition", "Malnutrition", "Desnutrição"],
+  ["Chronic lung disease (COPD)", "Maladie pulmonaire chronique (BPCO)", "Doença pulmonar crónica (DPOC)"],
+  ["Transferred from another hospital", "Transféré d'un autre hôpital", "Transferido de outro hospital"],
+  ["Transferred from a facility that is not a hospital", "Transféré d'une structure qui n'est pas un hôpital", "Transferido de uma unidade que não é hospital"],
+  ["In hospital in the last 90 days", "Hospitalisé dans les 90 derniers jours", "Internado nos últimos 90 dias"],
+  ["Type of indication", "Type d'indication", "Tipo de indicação"],
+  ["How long the surgical prophylaxis runs", "Durée de l'antibioprophylaxie chirurgicale", "Duração da profilaxia cirúrgica"],
+  ["Site of the operation", "Site de l'opération", "Local da operação"],
+  ["Site of the infection", "Site de l'infection", "Local da infeção"],
+  ["Day the treatment started", "Jour de début du traitement", "Dia de início do tratamento"],
+  ["Reason written in the notes", "Motif écrit dans le dossier", "Motivo escrito no processo"],
+  ["Sample taken for culture", "Prélèvement pour culture", "Amostra colhida para cultura"],
+  ["Type of sample", "Type de prélèvement", "Tipo de amostra"],
+  ["Result of the culture", "Résultat de la culture", "Resultado da cultura"],
+  ["Susceptibility result", "Résultat de l'antibiogramme", "Resultado do antibiograma"],
+  ["Organism found", "Germe trouvé", "Microrganismo encontrado"],
+  ["Type of resistance", "Type de résistance", "Tipo de resistência"],
+  ["Second organism found", "Deuxième germe trouvé", "Segundo microrganismo encontrado"],
+  ["Third organism found", "Troisième germe trouvé", "Terceiro microrganismo encontrado"],
+  ["Second type of resistance", "Deuxième type de résistance", "Segundo tipo de resistência"],
+  ["Third type of resistance", "Troisième type de résistance", "Terceiro tipo de resistência"],
+  ["Stop or review date written", "Date d'arrêt ou de réévaluation écrite", "Data de suspensão ou revisão escrita"],
+  ["Name as written in the notes", "Nom écrit dans le dossier", "Nome escrito no processo"],
+  ["Generic name", "Nom générique", "Nome genérico"],
+  ["Second ingredient", "Deuxième composant", "Segundo componente"],
+  ["Third ingredient", "Troisième composant", "Terceiro componente"],
+  ["For which indication", "Pour quelle indication", "Para que indicação"],
+  ["Written by its generic name", "Prescrit en nom générique", "Prescrito pelo nome genérico"],
+  ["Day this antibiotic started", "Jour de début de cet antibiotique", "Dia de início deste antibiótico"],
+  ["One dose", "Une dose", "Uma dose"],
+  ["Dose of the second ingredient", "Dose du deuxième composant", "Dose do segundo componente"],
+  ["Unit of the dose", "Unité de la dose", "Unidade da dose"],
+  ["Doses per day", "Doses par jour", "Doses por dia"],
+  ["Route", "Voie", "Via"],
+  ["Type of injection", "Type d'injection", "Tipo de injeção"],
+  ["Prescriber", "Prescripteur", "Prescritor"],
+  ["Changed from injection to tablets", "Passage de l'injection aux comprimés", "Mudança de injetável para comprimidos"],
+  ["Doses missed", "Doses manquées", "Doses falhadas"],
+  ["Why doses were missed", "Pourquoi des doses ont été manquées", "Porque foram falhadas doses"],
+  ["Follows the guideline", "Conforme au guide", "Segue a norma"],
+  ["Empirical, or directed by a result", "Empirique, ou guidé par un résultat", "Empírico, ou dirigido por um resultado"],
+  ["Comments", "Commentaires", "Comentários"],
+  // answers and the words around the form
+  ["Yes", "Oui", "Sim"],
+  ["No", "Non", "Não"],
+  ["Unknown", "Inconnu", "Desconhecido"],
+  ["Not applicable", "Sans objet", "Não aplicável"],
+  ["Not assessable", "Non évaluable", "Não avaliável"],
+  ["No information", "Pas d'information", "Sem informação"],
+  ["Not available", "Non disponible", "Não disponível"],
+  ["Show them", "Les afficher", "Mostrá-las"],
+  ["Show it", "L'afficher", "Mostrá-la"],
+  ["Close the questions that do not apply", "Fermer les questions sans objet", "Fechar as perguntas que não se aplicam"],
+  ["Put back", "Remettre", "Repor"],
+  ["Back to the Cleaning desk", "Retour au bureau de nettoyage", "Voltar à mesa de limpeza"],
+  ["day/month/year", "jour/mois/année", "dia/mês/ano"],
+  ["Open the calendar", "Ouvrir le calendrier", "Abrir o calendário"],
+  ["It will not be saved.", "Cela ne sera pas enregistré.", "Não será guardado."],
+  ["It was not saved.", "Cela n'a pas été enregistré.", "Não foi guardado."],
+  ["a day", "par jour", "por dia"],
+  ["Before you leave", "Avant de partir", "Antes de sair"],
+  ["Next patient", "Patient suivant", "Doente seguinte"],
+  ["Leave empty", "Laisser vide", "Deixar vazio"],
+  ["Not in the notes", "Pas dans le dossier", "Não consta do processo"],
+  ["No main answer is missing now", "Plus aucune réponse principale ne manque", "Já não falta nenhuma resposta principal"],
+  ["No indication is recorded", "Aucune indication enregistrée", "Nenhuma indicação registada"],
+  ["No antibiotic is recorded", "Aucun antibiotique enregistré", "Nenhum antibiótico registado"],
+  ["Enter the indication", "Saisir l'indication", "Introduzir a indicação"],
+  ["Enter another antibiotic", "Saisir un autre antibiotique", "Introduzir outro antibiótico"],
+  ["Newborn girl", "Nouveau-née (fille)", "Recém-nascida"],
+  ["Newborn boy", "Nouveau-né (garçon)", "Recém-nascido"],
+  ["under 1 month", "moins d'1 mois", "menos de 1 mês"],
+  ["under 2 years", "moins de 2 ans", "menos de 2 anos"],
+  ["medical ward", "service de médecine", "enfermaria de medicina"],
+  ["surgical ward", "service de chirurgie", "enfermaria de cirurgia"],
+  ["high-risk ward", "service à haut risque", "enfermaria de alto risco"],
+  ["intensive care", "soins intensifs", "cuidados intensivos"],
+  ["children's medical ward", "pédiatrie médicale", "pediatria médica"],
+  ["children's surgical ward", "chirurgie pédiatrique", "cirurgia pediátrica"],
+  ["children's high-risk ward", "pédiatrie à haut risque", "pediatria de alto risco"],
+  ["children's intensive care", "soins intensifs pédiatriques", "cuidados intensivos pediátricos"],
+  ["newborn ward", "néonatologie", "neonatologia"],
+  ["newborn intensive care", "soins intensifs néonatals", "cuidados intensivos neonatais"],
+  ["mixed ward", "service mixte", "enfermaria mista"],
+  ["Not on an antibiotic today", "Pas sous antibiotique aujourd'hui", "Sem antibiótico hoje"],
+  ["On an antibiotic", "Sous antibiotique", "Com antibiótico"],
+  ["by mouth", "par voie orale", "por via oral"],
+  ["by inhalation", "par inhalation", "por inalação"],
+  ["through the rectum", "par voie rectale", "por via retal"],
+  ["by injection", "par injection", "por injeção"],
+  ["into a muscle", "intramusculaire", "intramuscular"],
+  ["into a vein", "intraveineuse", "intravenosa"],
+  ["every second day", "un jour sur deux", "dia sim, dia não"],
+  ["once a day", "une fois par jour", "uma vez por dia"],
+  ["twice a day", "deux fois par jour", "duas vezes por dia"],
+  ["three times a day", "trois fois par jour", "três vezes por dia"],
+  ["four times a day", "quatre fois par jour", "quatro vezes por dia"],
+  ["six times a day", "six fois par jour", "seis vezes por dia"],
+  ["one dose", "une dose", "uma dose"],
+  ["for one day", "pendant un jour", "durante um dia"],
+  ["for more than one day", "pendant plus d'un jour", "durante mais de um dia"],
+  ["million units", "millions d'unités", "milhões de unidades"],
+  ["to prevent infection after surgery", "pour prévenir l'infection après chirurgie", "para prevenir infeção após cirurgia"],
+  ["to prevent infection", "pour prévenir une infection", "para prevenir infeção"],
+  ["for another reason", "pour une autre raison", "por outro motivo"],
+  ["community-acquired", "communautaire", "adquirida na comunidade"],
+  ["hospital-acquired", "nosocomiale", "adquirida no hospital"],
+  ["Community acquired infection", "Infection communautaire", "Infeção adquirida na comunidade"],
+  ["Hospital associated infection", "Infection associée aux soins", "Infeção associada aos cuidados de saúde"],
+  ["Surgical prophylaxis", "Antibioprophylaxie chirurgicale", "Profilaxia cirúrgica"],
+  ["Medical prophylaxis", "Prophylaxie médicale", "Profilaxia médica"],
+  ["Multiple doses on 1 day", "Plusieurs doses sur 1 jour", "Várias doses num dia"],
+  ["Multiple doses on more than 1 day", "Plusieurs doses sur plus d'1 jour", "Várias doses em mais de um dia"],
+  ["Specialist physician", "Médecin spécialiste", "Médico especialista"],
+  ["Non-specialist physician", "Médecin non spécialiste", "Médico não especialista"],
+  ["Stock out", "Rupture de stock", "Rutura de stock"],
+  ["Patient not purchased", "Non acheté par le patient", "Não comprado pelo doente"],
+  ["Other reason", "Autre raison", "Outro motivo"],
+  ["Multiple reasons", "Plusieurs raisons", "Vários motivos"],
+  ["Directed treatment", "Traitement documenté", "Tratamento dirigido"],
+  ["Empirical treatment", "Traitement empirique", "Tratamento empírico"],
+  ["None used", "Aucun utilisé", "Nenhum usado"],
+  ["White cell count", "Numération leucocytaire", "Contagem de leucócitos"],
+  // diagnoses (WHO Annex IV, as PPS Pro names them)
+  ["Pneumonia", "Pneumonie", "Pneumonia"],
+  ["Bronchitis / LRTI", "Bronchite / infection respiratoire basse", "Bronquite / infeção respiratória baixa"],
+  ["CNS infection", "Infection du système nerveux central", "Infeção do sistema nervoso central"],
+  ["Bacteraemia", "Bactériémie", "Bacteriemia"],
+  ["Clinical sepsis", "Sepsis clinique", "Sépsis clínica"],
+  ["Upper UTI / pyelonephritis", "Infection urinaire haute / pyélonéphrite", "Infeção urinária alta / pielonefrite"],
+  ["Lower UTI / cystitis", "Infection urinaire basse / cystite", "Infeção urinária baixa / cistite"],
+  ["Gastrointestinal infection", "Infection gastro-intestinale", "Infeção gastrointestinal"],
+  ["Intra-abdominal infection", "Infection intra-abdominale", "Infeção intra-abdominal"],
+  ["Skin & soft tissue", "Peau et tissus mous", "Pele e tecidos moles"],
+  ["Bone & joint", "Os et articulations", "Osso e articulação"],
+  ["Obstetric / gynaecological", "Obstétrique / gynécologique", "Obstétrica / ginecológica"],
+  ["Febrile neutropenia", "Neutropénie fébrile", "Neutropenia febril"],
+  ["Undefined site", "Site non défini", "Local não definido"],
+  ["Eye", "Œil", "Olho"],
+  ["Ear, nose, throat", "Oreille, nez, gorge", "Ouvido, nariz, garganta"],
+  ["Cardiovascular", "Cardiovasculaire", "Cardiovascular"],
+  ["Asymptomatic bacteriuria", "Bactériurie asymptomatique", "Bacteriúria assintomática"],
+  ["Sexually transmitted infection", "Infection sexuellement transmissible", "Infeção sexualmente transmissível"],
+  ["Neonates", "Nouveau-nés", "Recém-nascidos"],
+  ["Children", "Enfants", "Crianças"],
+  ["Adults", "Adultes", "Adultos"],
+  ["in neonates", "chez le nouveau-né", "em recém-nascidos"],
+  ["in children", "chez l'enfant", "em crianças"],
+  ["in adults", "chez l'adulte", "em adultos"],
+  // menu
+  ["Start here", "Commencer ici", "Começar aqui"],
+  ["Start", "Début", "Início"],
+  ["Collect", "Collecter", "Recolher"],
+  ["Enter the survey", "Saisir l'enquête", "Introduzir o inquérito"],
+  ["Short and other forms", "Formulaire court et autres", "Formulário curto e outros"],
+  ["Surveys and team files", "Enquêtes et fichiers de l'équipe", "Inquéritos e ficheiros da equipa"],
+  ["Clean", "Nettoyer", "Limpar"],
+  ["Cleaning desk", "Bureau de nettoyage", "Mesa de limpeza"],
+  ["Analyse", "Analyser", "Analisar"],
+  ["Survey results", "Résultats de l'enquête", "Resultados do inquérito"],
+  ["Over time", "Dans le temps", "Ao longo do tempo"],
+  ["Wards", "Services", "Enfermarias"],
+  ["Antibiotics", "Antibiotiques", "Antibióticos"],
+  ["Priorities and what-if", "Priorités et simulations", "Prioridades e simulações"],
+  ["Report and share", "Rapport et partage", "Relatório e partilha"],
+  ["Report on one page", "Rapport sur une page", "Relatório numa página"],
+  ["Ward sheets", "Fiches par service", "Fichas por enfermaria"],
+  ["Trend report", "Rapport des tendances", "Relatório de tendências"],
+  ["Full report", "Rapport complet", "Relatório completo"],
+  ["Poster for the notice board", "Affiche pour le tableau", "Cartaz para o quadro"],
+  ["WHO workbook", "Classeur OMS", "Livro de trabalho da OMS"],
+  ["Files for others", "Fichiers pour d'autres", "Ficheiros para outros"],
+  ["Help and settings", "Aide et paramètres", "Ajuda e definições"],
+  ["Help", "Aide", "Ajuda"],
+  ["User guide", "Guide d'utilisation", "Guia do utilizador"],
+  ["Training", "Formation", "Formação"],
+  ["Training and agreement", "Formation et concordance", "Formação e concordância"],
+  ["Minimum data", "Données minimales", "Dados mínimos"],
+  ["Settings", "Paramètres", "Definições"],
+  ["Several hospitals", "Plusieurs hôpitaux", "Vários hospitais"],
+  ["The AWaRe list", "La liste AWaRe", "A lista AWaRe"],
+  ["Backup", "Sauvegarde", "Cópia de segurança"],
+  ["Data folder", "Dossier des données", "Pasta de dados"],
+  // guideline check and country packs
+  ["Guideline check", "Vérification du guide", "Verificação da norma"],
+  ["suggestion only, you decide.", "simple suggestion, vous décidez.", "apenas uma sugestão, a decisão é sua."],
+  ["A suggestion; you decide.", "Une suggestion ; vous décidez.", "Uma sugestão; a decisão é sua."],
+  ["Hospital policy", "Politique de l'hôpital", "Política do hospital"],
+  ["National guideline", "Guide national", "Norma nacional"],
+  ["WHO rule in the national pack", "Règle OMS dans le pack national", "Regra da OMS no pacote nacional"],
+  ["WHO AWaRe antibiotic book", "Livre AWaRe des antibiotiques de l'OMS", "Livro AWaRe de antibióticos da OMS"],
+  ["the hospital policy", "la politique de l'hôpital", "a política do hospital"],
+  ["the national guideline", "le guide national", "a norma nacional"],
+  ["the STG", "le guide national", "a norma nacional"],
+  ["WHO guidance", "les recommandations de l'OMS", "as recomendações da OMS"],
+  ["the WHO AWaRe antibiotic book", "le livre AWaRe des antibiotiques de l'OMS", "o livro AWaRe de antibióticos da OMS"],
+  ["dated", "daté", "datado de"],
+  ["What it lists for this:", "Ce qu'il prévoit pour ce cas :", "O que prevê para este caso:"],
+  ["Set “Guideline compliant” to", "Mettre « Conforme au guide » à", "Pôr «Segue a norma» em"],
+  ["Not listed in {0} for {1}: {2}.", "Non prévu par {0} pour {1} : {2}.", "Não previsto para {1}, segundo {0}: {2}."],
+  ["All agents are listed in {0} for this diagnosis.", "Tous les médicaments sont prévus par {0} pour ce diagnostic.", "Todos os medicamentos estão previstos para este diagnóstico, segundo {0}."],
+  [
+    "All agents are listed in {0} for this diagnosis, some only as targeted or specialist options: confirm a culture or a specialist decision.",
+    "Tous les médicaments sont prévus par {0} pour ce diagnostic, certains seulement comme options ciblées ou de spécialiste : confirmez une culture ou une décision de spécialiste.",
+    "Todos os medicamentos estão previstos para este diagnóstico, segundo {0}, alguns só como opções dirigidas ou de especialista: confirme uma cultura ou uma decisão de especialista.",
+  ],
+  ["The STG says antibiotics are not indicated for {0} ({1}).", "Le guide dit que les antibiotiques ne sont pas indiqués pour {0} ({1}).", "A norma diz que os antibióticos não estão indicados para {0} ({1})."],
+  ["Choose the diagnosis (and indication) to see the STG check.", "Choisissez le diagnostic (et l'indication) pour voir la vérification.", "Escolha o diagnóstico (e a indicação) para ver a verificação."],
+  ["No rule in any of the guidelines in use for this diagnosis and age group.", "Aucune règle dans les guides utilisés pour ce diagnostic et ce groupe d'âge.", "Nenhuma regra nas normas em uso para este diagnóstico e grupo etário."],
+  ["Set GuidelinesCompliance to", "Mettre GuidelinesCompliance à", "Pôr GuidelinesCompliance em"],
+  ["Guidelines for the guideline check", "Guides pour la vérification", "Normas para a verificação"],
+  ["Layer", "Niveau", "Nível"],
+  ["In use", "Utilisé", "Em uso"],
+  ["Dated", "Date", "Data"],
+  ["Rules", "Règles", "Regras"],
+  ["rules", "règles", "regras"],
+  ["Fingerprint", "Empreinte", "Impressão digital"],
+  ["none loaded", "aucun chargé", "nenhum carregado"],
+  ["Use it", "L'utiliser", "Usá-lo"],
+  ["Load a hospital policy", "Charger une politique de l'hôpital", "Carregar uma política do hospital"],
+  ["Load a country pack", "Charger un pack national", "Carregar um pacote nacional"],
+  ["Remove", "Retirer", "Remover"],
+  ["Back to the built-in Tanzania pack", "Revenir au pack Tanzanie intégré", "Voltar ao pacote da Tanzânia incluído"],
+  ["Open the pack builder", "Ouvrir le créateur de pack", "Abrir o criador de pacotes"],
+  ["Save the country pack (.json)", "Enregistrer le pack national (.json)", "Guardar o pacote nacional (.json)"],
+  ["Excel template of the country pack", "Modèle Excel du pack national", "Modelo Excel do pacote nacional"],
+  ["Export rules (CSV)", "Exporter les règles (CSV)", "Exportar as regras (CSV)"],
+  ["Rules of the national guideline", "Règles du guide national", "Regras da norma nacional"],
+  ["Rules of the hospital policy", "Règles de la politique de l'hôpital", "Regras da política do hospital"],
+  ["WHO AWaRe antibiotic book: first-choice rules", "Livre AWaRe de l'OMS : règles de premier choix", "Livro AWaRe da OMS: regras de primeira escolha"],
+  ["Pack builder", "Créateur de pack", "Criador de pacotes"],
+  ["Close", "Fermer", "Fechar"],
+  ["Use it here", "L'utiliser ici", "Usar aqui"],
+  ["Save the pack (.json)", "Enregistrer le pack (.json)", "Guardar o pacote (.json)"],
+  ["Save as Excel", "Enregistrer en Excel", "Guardar em Excel"],
+  ["Add a rule", "Ajouter une règle", "Adicionar uma regra"],
+  ["Add a medicine", "Ajouter un médicament", "Adicionar um medicamento"],
+  ["Add a name", "Ajouter un nom", "Adicionar um nome"],
+  ["Local and brand names", "Noms locaux et noms de marque", "Nomes locais e comerciais"],
+  ["Name as written", "Nom tel qu'écrit", "Nome como escrito"],
+  ["Medicine", "Médicament", "Medicamento"],
+  ["Medicines listed", "Médicaments prévus", "Medicamentos previstos"],
+  ["Source", "Source", "Fonte"],
+  ["Diagnosis", "Diagnostic", "Diagnóstico"],
+  ["Age", "Âge", "Idade"],
+  ["Situation", "Situation", "Situação"],
+  ["Line", "Ligne", "Linha"],
+  ["Agents listed", "Médicaments prévus", "Medicamentos previstos"],
+  ["No antibiotic indicated", "Pas d'antibiotique indiqué", "Sem indicação para antibiótico"],
+  ["Use this country pack?", "Utiliser ce pack national ?", "Usar este pacote nacional?"],
+  ["Use this hospital policy?", "Utiliser cette politique de l'hôpital ?", "Usar esta política do hospital?"],
+  ["Country pack loaded", "Pack national chargé", "Pacote nacional carregado"],
+  ["Hospital policy loaded", "Politique de l'hôpital chargée", "Política do hospital carregada"],
+  ["This pack cannot be used:", "Ce pack ne peut pas être utilisé :", "Este pacote não pode ser usado:"],
+  ["Worth a look:", "À vérifier :", "A verificar:"],
+  ["Ready to use and to share.", "Prêt à utiliser et à partager.", "Pronto a usar e a partilhar."],
+  ["AWaRe groups", "groupes AWaRe", "grupos AWaRe"],
+  ["local names", "noms locaux", "nomes locais"],
+  ["Languages", "Langues", "Idiomas"],
+  // the short form and the WHO workbook form
+  ["Survey", "Enquête", "Inquérito"],
+  ["New survey", "Nouvelle enquête", "Novo inquérito"],
+  ["Survey date", "Date de l'enquête", "Data do inquérito"],
+  ["Patient code", "Code du patient", "Código do doente"],
+  ["Sex", "Sexe", "Sexo"],
+  ["Male", "Masculin", "Masculino"],
+  ["Female", "Féminin", "Feminino"],
+  ["Admitted today. On the ward at 08:00?", "Admis aujourd'hui. Dans le service à 08h00 ?", "Internado hoje. Estava na enfermaria às 08:00?"],
+  ["No, does not count", "Non, ne compte pas", "Não, não conta"],
+  ["Indication", "Indication", "Indicação"],
+  ["Community-acquired infection", "Infection communautaire", "Infeção adquirida na comunidade"],
+  ["Hospital-acquired infection", "Infection nosocomiale", "Infeção adquirida no hospital"],
+  ["Surgical prophylaxis, 1 dose", "Antibioprophylaxie chirurgicale, 1 dose", "Profilaxia cirúrgica, 1 dose"],
+  ["Surgical prophylaxis, 1 day", "Antibioprophylaxie chirurgicale, 1 jour", "Profilaxia cirúrgica, 1 dia"],
+  ["Surgical prophylaxis, >1 day", "Antibioprophylaxie chirurgicale, >1 jour", "Profilaxia cirúrgica, >1 dia"],
+  ["Surgical prophylaxis, duration not recorded", "Antibioprophylaxie chirurgicale, durée non notée", "Profilaxia cirúrgica, duração não registada"],
+  ["Other", "Autre", "Outro"],
+  ["Reason in notes", "Motif dans le dossier", "Motivo no processo"],
+  ["Culture taken", "Culture prélevée", "Cultura colhida"],
+  ["Stop/review date", "Date d'arrêt/réévaluation", "Data de suspensão/revisão"],
+  ["Appropriateness", "Pertinence", "Adequação"],
+  ["Optimal", "Optimal", "Ótimo"],
+  ["Adequate", "Adéquat", "Adequado"],
+  ["Suboptimal", "Sous-optimal", "Subótimo"],
+  ["Inadequate", "Inadéquat", "Inadequado"],
+  ["Parenteral", "Parentérale", "Parentérica"],
+  ["Oral", "Orale", "Oral"],
+  ["Rectal", "Rectale", "Retal"],
+  ["Code", "Code", "Código"],
+  ["On antibiotics", "Sous antibiotiques", "Com antibióticos"],
+  ["Edit", "Modifier", "Editar"],
+  ["Patients", "Patients", "Doentes"],
+  ["Count", "Compter", "Contar"],
+  ["no antibiotic", "pas d'antibiotique", "sem antibiótico"],
+  ["Send", "Envoyer", "Enviar"],
+  ["my file", "mon fichier", "o meu ficheiro"],
+  ["Who is entering?", "Qui saisit ?", "Quem está a introduzir?"],
+  ["Send my file to the secretary", "Envoyer mon fichier au secrétaire", "Enviar o meu ficheiro ao secretário"],
+  ["closed", "fermées", "fechadas"],
+  ["All sheets", "Toutes les feuilles", "Todas as folhas"],
+  ["One patient at a time", "Un patient à la fois", "Um doente de cada vez"],
+  ["List the ward first", "Lister d'abord le service", "Listar primeiro a enfermaria"],
+  ["Only count some patients", "Ne compter que certains patients", "Contar só alguns doentes"],
+  ["One step at a time", "Une étape à la fois", "Um passo de cada vez"],
+  ["All on one page", "Tout sur une page", "Tudo numa página"],
+  ["New patient", "Nouveau patient", "Novo doente"],
+  ["The ward where the patient lies.", "Le service où se trouve le patient.", "A enfermaria onde o doente está."],
+  ["The patient", "Le patient", "O doente"],
+  ["Patient", "Patient", "Doente"],
+  ["Antibiotic", "Antibiotique", "Antibiótico"],
+  ["Number", "Nombre", "Número"],
+  ["Can stay empty: the antibiotics you enter are counted", "Peut rester vide : les antibiotiques saisis sont comptés", "Pode ficar vazio: os antibióticos introduzidos são contados"],
+  ["Date", "Date", "Data"],
+  ["Surgery and devices", "Chirurgie et dispositifs", "Cirurgia e dispositivos"],
+  ["No to all of these", "Non à tout", "Não a tudo"],
+  ["Risk factors and recent care", "Facteurs de risque et soins récents", "Fatores de risco e cuidados recentes"],
+  ["No to all", "Non à tout", "Não a tudo"],
+  ["Unknown to all", "Inconnu pour tout", "Desconhecido para tudo"],
+  ["Hide these", "Masquer", "Ocultar"],
+  ["Score", "Score", "Pontuação"],
+  ["Hospital", "Hôpital", "Hospital"],
+  ["Save patient", "Enregistrer le patient", "Guardar o doente"],
+  ["Empty this form", "Vider ce formulaire", "Limpar este formulário"],
+  ["All wards", "Tous les services", "Todas as enfermarias"],
+  ["only those to complete", "seulement ceux à compléter", "só os que faltam completar"],
+  ["To complete", "À compléter", "Por completar"],
+  ["not on antibiotics", "sans antibiotique", "sem antibióticos"],
+  ["Open", "Ouvrir", "Abrir"],
+  ["Admitted on the survey day", "Admis le jour de l'enquête", "Internado no dia do inquérito"],
+  ["Not an antibiotic of the WHO survey", "Pas un antibiotique de l'enquête OMS", "Não é um antibiótico do inquérito da OMS"],
+  ["Options", "Options", "Opções"],
+  ["Answers", "Réponses", "Respostas"],
+  ["Drop-down lists", "Listes déroulantes", "Listas pendentes"],
+  ["Buttons to tap", "Boutons à toucher", "Botões para tocar"],
+  ["Labels", "Libellés", "Rótulos"],
+  ["WHO field names", "Noms des champs OMS", "Nomes dos campos da OMS"],
+  ["Plain words", "Mots simples", "Palavras simples"],
+  ["Questions that do not apply", "Questions sans objet", "Perguntas que não se aplicam"],
+  ["Hide", "Masquer", "Ocultar"],
+  ["Show all", "Tout afficher", "Mostrar tudo"],
+  ["My initials in new patient codes", "Mes initiales dans les nouveaux codes patients", "As minhas iniciais nos novos códigos de doentes"],
+  ["Open a WHO workbook or v1.7 backup", "Ouvrir un classeur OMS ou une sauvegarde v1.7", "Abrir um livro da OMS ou uma cópia v1.7"],
+  ["Download the workbook (.xlsx)", "Télécharger le classeur (.xlsx)", "Descarregar o livro (.xlsx)"],
+  ["Print paper forms", "Imprimer les formulaires papier", "Imprimir os formulários em papel"],
+  ["Count patients who are not on antibiotics", "Compter les patients sans antibiotique", "Contar os doentes sem antibióticos"],
+  ["Opens for a patient who is on antibiotics", "S'ouvre pour un patient sous antibiotique", "Abre-se para um doente com antibióticos"],
+  ["Find a code", "Chercher un code", "Procurar um código"],
+  ["Delete", "Supprimer", "Apagar"],
+  ["Language", "Langue", "Idioma"],
+  ["Words", "Mots", "Palavras"],
+  ["Use", "Utiliser", "Usar"],
+  ["Save the words to finish", "Enregistrer les mots à compléter", "Guardar as palavras para completar"],
+  ["Start a new language (Excel)", "Commencer une nouvelle langue (Excel)", "Começar um novo idioma (Excel)"],
+  ["Load a language file", "Charger un fichier de langue", "Carregar um ficheiro de idioma"],
+];
+(() => {
+  LANG_FR_PT.forEach(([e, f, p]) => {
+    LMAP.fr[e] = f;
+    LMAP.pt[e] = p;
+  });
+  /* the diagnoses are also written in small letters inside sentences */
+  Object.values(DX).forEach((e) => {
+    ["fr", "pt"].forEach((l) => {
+      const t = LMAP[l][e];
+      if (t && !LMAP[l][e.toLowerCase()]) LMAP[l][e.toLowerCase()] = t.charAt(0).toLowerCase() + t.slice(1);
+    });
+  });
+  /* language packs that this copy has loaded */
+  const lp = () => (DB.meta.langPacks = DB.meta.langPacks || {});
+  function install() {
+    Object.entries((typeof DB !== "undefined" && DB.meta && DB.meta.langPacks) || {}).forEach(([k, P]) => {
+      if (!P || !P.strings) return;
+      if (!LMAP[k]) LMAP[k] = {};
+      Object.assign(LMAP[k], P.strings);
+      if (!LANGS[k]) LANGS[k] = P.name || k;
+    });
+  }
+  /* every English word of PPS Pro that can be translated: the keys of the Kiswahili words, the French and Portuguese ones, and the WHO field names */
+  function allEnglish() {
+    const S = new Set([...Object.keys(SW), ...LANG_FR_PT.map((x) => x[0]), ...Object.values(GLOSS).map((x) => x[0])]);
+    return [...S].filter((x) => x && /[a-z]/i.test(x)).sort();
+  }
+  function saveSheet(lang) {
+    const L = allEnglish(),
+      M = LMAP[lang] || {};
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(
+      wb,
+      XLSX.utils.aoa_to_sheet([
+        ["language", lang === "xx" ? "" : lang, "two letters, e.g. am, ar, ha, rw"],
+        ["name", lang === "xx" ? "" : LANGS[lang] || "", "the name of the language in that language"],
+        ["format", "odieman-pps-language", "do not change"],
+        [],
+        ["english", "translation", "kiswahili (to help)"],
+        ...L.map((e) => [e, M[e] || "", SW[e] || ""]),
+      ]),
+      "Words",
+    );
+    return saveOut(`PPS_Pro_words_${lang}.xlsx`, new Uint8Array(XLSX.write(wb, { type: "array", bookType: "xlsx" })), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  }
+  async function loadSheet(file) {
+    try {
+      let lang = "",
+        name = "",
+        strings = {};
+      if (/\.json$/i.test(file.name)) {
+        const j = JSON.parse(await file.text());
+        lang = j.language || j.lang;
+        name = j.name;
+        strings = j.strings || {};
+      } else {
+        const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+        const R = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" });
+        R.forEach((r) => {
+          const a = String(r[0] || "").trim();
+          if (a === "language") lang = String(r[1] || "").trim();
+          else if (a === "name") name = String(r[1] || "").trim();
+        });
+        const h = R.findIndex((r) => String(r[0]).trim().toLowerCase() === "english");
+        R.slice(h + 1).forEach((r) => {
+          const e = String(r[0] || ""),
+            t = String(r[1] || "").trim();
+          if (e && t) strings[e] = t;
+        });
+      }
+      lang = String(lang || "")
+        .toLowerCase()
+        .replace(/[^a-z-]/g, "")
+        .slice(0, 8);
+      if (!lang || lang === "en") return toast(tr("The file does not say which language it is (the language row)."));
+      const n = Object.keys(strings).length;
+      if (!n) return toast(tr("No translated words found in the file."));
+      if (!confirm(`${name || lang}: ${n} / ${allEnglish().length} ${tr("words translated. Use them?")}`)) return;
+      lp()[lang] = { name: name || lang, strings, loaded: new Date().toISOString(), file: file.name };
+      install();
+      log(`Language pack loaded: ${name || lang}, ${n} words`);
+      touch();
+      setLang(lang);
+    } catch (e) {
+      toast(`${file.name}: ${e.message}`);
+    }
+  }
+  const card = () => {
+    const L = Object.entries(LANGS).filter(([k]) => k === "en" || LMAP[k]),
+      n = allEnglish().length,
+      cnt = (k) => (k === "en" ? n : allEnglish().filter((e) => (LMAP[k] || {})[e]).length);
+    return `<div class="card section" id="langCard"><h3>${tr("Languages")}</h3><p>${tr(
+      "Kiswahili covers every screen. French and Portuguese cover the bedside form, the menu and the guideline check; other screens stay in English until a fuller translation is loaded. Any country can translate PPS Pro itself: save the words as an Excel file, fill in the second column, and load it back.",
+    )}</p><div class="tablewrap"><table><tr><th>${tr("Language")}</th><th class="n">${tr("Words")}</th><th></th></tr>${L.map(
+      ([k, l]) =>
+        `<tr><td>${esc(l)} <span class="muted">${k}</span></td><td class="n">${cnt(k)} / ${n}</td><td>${k === "en" ? "" : `<button class="btn small ghost" data-lp="save" data-l="${k}">${tr("Save the words to finish")}</button>`} ${k === LANG ? "✓" : `<button class="btn small ghost" data-lp="use" data-l="${k}">${tr("Use")}</button>`}</td></tr>`,
+    ).join("")}</table></div><div class="row" style="margin-top:8px"><button class="btn small ghost" data-lp="save" data-l="xx">${tr("Start a new language (Excel)")}</button><label class="btn small ghost" style="cursor:pointer">${tr("Load a language file")}<input type="file" data-lpin="1" accept=".xlsx,.xls,.json" hidden></label></div></div>`;
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lp]");
+    if (!b) return;
+    if (b.dataset.lp === "save") saveSheet(b.dataset.l);
+    else setLang(b.dataset.l);
+  });
+  document.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset && t.dataset.lpin && t.files && t.files[0]) {
+      const f = t.files[0];
+      t.value = "";
+      loadSheet(f);
+    }
+  });
+  const vs = vSettings;
+  vSettings = function () {
+    install();
+    return vs() + card();
+  };
+  const r0 = render;
+  render = function () {
+    install();
+    const seg = document.getElementById("langSeg");
+    if (seg) {
+      const have = [...seg.querySelectorAll("button")].map((b) => b.dataset.l).join();
+      const want = Object.keys(LANGS).filter((k) => k === "en" || LMAP[k]);
+      if (have !== want.join())
+        seg.innerHTML = want.map((k) => `<button type="button" data-l="${k}" onclick="setLang('${k}')">${esc(k.toUpperCase())}</button>`).join("");
+    }
+    return r0.apply(this, arguments);
+  };
+  window.LANGPACK = { allEnglish, saveSheet, loadSheet, install };
+})();
 </script>
 
 <script>/* ============ v3.21: installable app (PWA) ============ */
