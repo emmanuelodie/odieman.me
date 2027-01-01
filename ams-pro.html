@@ -14,40 +14,50 @@
 <meta property="og:image:alt" content="A screen of the tool on simulated hospital data">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://emmanuelodie.github.io/odieman.me/videos/ams-pro-5.11-showcase.jpg">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#04241e">
+<link rel="preload" href="fonts/odieman-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20270102">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to the content</a>
 <header class="site">
   <div class="nav-inner">
-    <a href="index.html" class="brand"><img src="odieman-logo.png" width="181" height="50" alt="Odieman Health Tools"></a>
-    <nav class="links sans">
+    <a href="index.html" class="brand"><img src="brand/odieman-logo-no-tagline-on-dark.svg" width="148" height="46" alt="Odieman Health Tools"></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
+    <nav class="links" id="site-nav" aria-label="Main">
       <a href="index.html#tools">Tools</a>
-      <a href="methodology.html">Methodology</a>
-      <a href="technical.html">Technical</a>
       <a href="index.html#demo">Live demos</a>
       <a href="story.html">The story</a>
-      <a href="index.html#download">Get the tools</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="technical.html">Technical</a>
       <a href="index.html#about">About</a>
+      <a class="get" href="index.html#download">Get the tools</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <p class="crumb"><a href="index.html">Home</a> / Tools / AMS Pro</p>
-
-  <section class="page-hero">
-    <span class="tag sans">v5.17 &middot; ~3.0 MB &middot; single file &middot; offline</span>
+<main id="main">
+  <section class="page-hero grain">
+    <div class="moon" aria-hidden="true"></div>
+    <svg class="ridge" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9dcc6" stop-opacity=".42"/><stop offset="1" stop-color="#cfeadf" stop-opacity=".10"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1f7059"/><stop offset="1" stop-color="#5aa88f" stop-opacity=".25"/></linearGradient><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0a4537"/><stop offset=".62" stop-color="#17604e"/><stop offset="1" stop-color="#4b9a82" stop-opacity=".55"/></linearGradient></defs><path fill="url(#r1)" d="M0 300L0 257 12 256 24 254 36 254 48 254 60 254 72 253 84 255 96 256 108 255 120 254 132 252 144 249 156 244 168 243 180 240 192 238 204 236 216 236 228 236 240 236 252 235 264 233 276 229 288 228 300 226 312 227 324 226 336 227 348 227 360 228 372 230 384 234 396 238 408 241 420 242 432 243 444 243 456 245 468 245 480 245 492 243 504 242 516 240 528 237 540 233 552 232 564 230 576 228 588 226 600 223 612 221 624 217 636 215 648 215 660 215 672 216 684 217 696 218 708 219 720 221 732 222 744 223 756 224 768 223 780 223 792 224 804 225 816 226 828 226 840 224 852 221 864 219 876 217 888 212 900 207 912 202 924 202 936 203 948 204 960 205 972 204 984 199 996 196 1008 192 1020 188 1032 185 1044 184 1056 183 1068 181 1080 181 1092 180 1104 180 1116 182 1128 180 1140 173 1152 171 1164 168 1176 164 1188 160 1200 157 1212 157 1224 158 1236 162 1248 164 1260 164 1272 160 1284 159 1296 156 1308 155 1320 153 1332 149 1344 143 1356 142 1368 144 1380 145 1392 145 1404 149 1416 155 1428 165 1440 163 1452 165 1464 166 1476 168 1488 169 1500 171 1512 175 1524 179 1536 175 1548 172 1560 169 1572 164 1584 156 1596 154L1600 300Z"/><path fill="url(#r2)" d="M324 300L324 297 336 296 348 295 360 295 372 294 384 293 396 292 408 291 420 291 432 290 444 289 456 289 468 288 480 288 492 287 504 286 516 285 528 283 540 282 552 280 564 279 576 278 588 277 600 275 612 272 624 268 636 265 648 261 660 256 672 252 684 248 696 244 708 241 720 238 732 234 744 230 756 228 768 226 780 225 792 223 804 221 816 223 828 223 840 223 852 223 864 221 876 219 888 216 900 216 912 217 924 217 936 218 948 220 960 218 972 218 984 217 996 216 1008 214 1020 212 1032 209 1044 207 1056 206 1068 206 1080 205 1092 208 1104 207 1116 199 1128 192 1140 190 1152 188 1164 183 1176 186 1188 184 1200 188 1212 186 1224 181 1236 181 1248 178 1260 177 1272 177 1284 173 1296 171 1308 165 1320 163 1332 165 1344 162 1356 156 1368 148 1380 139 1392 137 1404 136 1416 129 1428 125 1440 129 1452 128 1464 125 1476 121 1488 114 1500 112 1512 108 1524 107 1536 102 1548 93 1560 94 1572 93 1584 89 1596 77L1600 300Z"/><path fill="url(#r3)" d="M1060 300L1060 299 1070 297 1080 294 1090 291 1100 288 1110 284 1120 281 1130 277 1140 274 1150 271 1160 268 1170 266 1180 264 1190 262 1200 258 1210 254 1220 250 1230 245 1240 240 1250 235 1260 230 1270 223 1280 218 1290 214 1300 211 1310 207 1320 205 1330 202 1340 199 1350 196 1360 193 1370 192 1380 190 1390 187 1400 185 1410 180 1420 177 1430 171 1440 166 1450 159 1460 156 1470 151 1480 146 1490 145 1500 142 1510 138 1520 132 1530 125 1540 114 1550 113 1560 110 1570 106 1580 104 1590 103 1600 99L1600 300Z"/></svg>
+    <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> / Tools / AMS Pro</p>
+    <span class="tag">v5.17 &middot; ~3.0 MB &middot; single file &middot; offline</span>
+    <svg class="glyph ams" viewBox="0 0 54 54" width="64" height="64" aria-hidden="true"><g stroke="#fff" stroke-width="4.4" stroke-linecap="round"><path d="M14 16h26" stroke="#f3c077"/><path d="M14 24.700h20M14 33.300h14M14 42h8"/></g></svg>
     <h1>AMS Pro</h1>
     <p class="lede">&ldquo;What was the DDD of ceftriaxone for the last three months?&rdquo; The AMS chairperson put that question to the committee&rsquo;s assistant secretary. The answer was in the pharmacy export, line by line, but working it out by hand took many hours. In AMS Pro it takes seconds: it is the Quick answer at the top of the Dashboard.</p>
     <p class="lede">AMS Pro reads the exports your hospital system already produces (pharmacy dispensing, admissions, laboratory and culture results) and builds the stewardship work from them: AWaRe and consumption analysis, an antibiogram, trend charts with control limits, patient review lists, CRFs and reports for the AMS committee.</p>
     <div class="cta-row">
-      <a href="tools/Odieman_AMS_Pro.html?demo=1" target="_blank" rel="noopener" class="btn primary sans">Open the live demo</a>
-      <a href="index.html#download" class="btn ghost sans">Request AMS Pro</a>
+      <a href="tools/Odieman_AMS_Pro.html?demo=1" target="_blank" rel="noopener" class="btn primary">Open the live demo</a>
+      <a href="index.html#download" class="btn ghost">Request AMS Pro</a>
+    </div>
     </div>
   </section>
+
+  <div class="wrap doc" data-side>
 
   <section class="watch" id="watch">
     <h2>See it work</h2>
@@ -82,12 +92,12 @@
     <h2>What it takes in, what it gives back</h2>
     <div class="two-col">
       <div>
-        <h4 class="sans" style="color:var(--navy-deep);font-size:16px;">Input</h4>
-        <p style="color:var(--ink-soft);font-size:15px;">A pharmacy dispensing export (item name, quantity and date, plus dosage, ward, price and prescriber where available), optionally with the admissions register, laboratory results with turnaround times, culture &amp; sensitivity results (or a WHONET isolate listing), a procedures or theatre report and the store&rsquo;s ward issue report. Several files per type are merged automatically, so three yearly exports become one three-year analysis.</p>
+        <h4>Input</h4>
+        <p>A pharmacy dispensing export (item name, quantity and date, plus dosage, ward, price and prescriber where available), optionally with the admissions register, laboratory results with turnaround times, culture &amp; sensitivity results (or a WHONET isolate listing), a procedures or theatre report and the store&rsquo;s ward issue report. Several files per type are merged automatically, so three yearly exports become one three-year analysis.</p>
       </div>
       <div>
-        <h4 class="sans" style="color:var(--navy-deep);font-size:16px;">Output</h4>
-        <p style="color:var(--ink-soft);font-size:15px;">AWaRe shares under WHO and Tanzania rules, DDD and DOT per 1,000 patient-days, monthly trends, run charts, an antibiogram with a printable A4 page, daily review lists, cost analysis, indicators and CRFs, and a Deep Report as an editable Word document and PowerPoint deck. For an improvement project it adds before&ndash;after tests and interrupted time series, and for ward rounds a printable form and a monthly round report.</p>
+        <h4>Output</h4>
+        <p>AWaRe shares under WHO and Tanzania rules, DDD and DOT per 1,000 patient-days, monthly trends, run charts, an antibiogram with a printable A4 page, daily review lists, cost analysis, indicators and CRFs, and a Deep Report as an editable Word document and PowerPoint deck. For an improvement project it adds before&ndash;after tests and interrupted time series, and for ward rounds a printable form and a monthly round report.</p>
       </div>
     </div>
   </section>
@@ -137,7 +147,7 @@
 
   <section id="zalha">
     <h2>Built around Dr Zalha Nuhu&rsquo;s questions</h2>
-    <p style="max-width:64ch;color:var(--ink-soft);font-size:15.5px;">AMS Pro follows the directions of Dr Zalha Nuhu, internal medicine specialist and chairperson of the antimicrobial stewardship team at Tanga Regional Referral Hospital, who has published on the hospital&rsquo;s stewardship work. Much of the tool is built around her knowledge and her wishes, with her consent. Emmanuel Thomas gives her questions a working form, and the tool is in part his thanks to her.</p>
+    <p class="section-note">AMS Pro follows the directions of Dr Zalha Nuhu, internal medicine specialist and chairperson of the antimicrobial stewardship team at Tanga Regional Referral Hospital, who has published on the hospital&rsquo;s stewardship work. Much of the tool is built around her knowledge and her wishes, with her consent. Emmanuel Thomas gives her questions a working form, and the tool is in part his thanks to her.</p>
   </section>
 
   <section id="earlier">
@@ -336,25 +346,65 @@
   <section>
     <h2>What has been checked</h2>
     <p class="section-note">From an independent recount against a real six-month raw pharmacy export:</p>
-    <table class="bench">
+    <div class="tscroll fit"><table class="bench">
       <tr><th>Metric</th><th>Result</th></tr>
       <tr><td>Dispensing-line count</td><td><span class="ok">Matched to within 0.04%</span> of an independent from-scratch recount</td></tr>
       <tr><td>DDD formula</td><td><span class="ok">Standard WHO ATC/DDD</span>: grams dispensed &divide; the WHO DDD for that drug and route</td></tr>
       <tr><td>Cost trend</td><td><span class="ok">Ordinary least squares</span>, labelled a trend, not a forecast; not drawn on fewer than 3 months of data</td></tr>
-    </table>
-    <p style="font-size:14.5px;color:var(--ink-soft);">Full detail on <a href="methodology.html">the methodology page</a>, including where an independent recount showed a gap worth reconciling (patient-count deduplication logic).</p>
-    <p style="font-size:14.5px;color:var(--ink-soft);">The C/S Prophylaxis Project and AMS Ward Rounds were each written a second time, separately, and the two versions compared figure by figure on simulated hospital exports: more than 30,000 checks, with no differences.</p>
+    </table></div>
+    <p class="kv">Full detail on <a href="methodology.html">the methodology page</a>, including where an independent recount showed a gap worth reconciling (patient-count deduplication logic).</p>
+    <p class="kv">The C/S Prophylaxis Project and AMS Ward Rounds were each written a second time, separately, and the two versions compared figure by figure on simulated hospital exports: more than 30,000 checks, with no differences.</p>
   </section>
 
   <a href="index.html" class="back-link">&larr; Back to home</a>
+  </div>
 </main>
 
-<footer class="wrap">
-  <div class="fline">
-    <span>&copy; 2026 Odieman Health Tools.</span>
-    <span>No patient data is collected by this website; visits are counted anonymously, without cookies (GoatCounter).</span>
+<footer class="foot grain">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="brand/odieman-logo-no-tagline-on-dark.svg" width="180" height="56" alt="odieman" loading="lazy">
+        <p>Offline tools for antibiotic stewardship, WHO point prevalence surveys and hospital pharmacovigilance.</p>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="ams-pro.html">AMS Pro</a></li>
+          <li><a href="pps-pro.html">PPS Pro</a></li>
+          <li><a href="vigiward.html">VigiWard</a></li>
+          <li><a href="index.html#demo">Live demos</a></li>
+          <li><a href="get/">Get the tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>How it works</h2>
+        <ul>
+          <li><a href="story.html">The story</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="technical.html">Technical documentation</a></li>
+          <li><a href="minimum-data.html">Minimum data</a></li>
+          <li><a href="checks.html">How every release is checked</a></li>
+          <li><a href="updates/">AWaRe and DDD list</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Emmanuel Thomas</h2>
+        <ul>
+          <li><a href="about.html">About the builder</a></li>
+          <li><a href="pst/">PST 2026: the talk</a></li>
+          <li><a href="https://wa.me/255759547025" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:emmanuelodie94@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fline">
+      <span>&copy; 2026 Odieman Health Tools.</span>
+      <span>No patient data is collected by this website; visits are counted anonymously, without cookies (GoatCounter).</span>
+    </div>
   </div>
 </footer>
+<script src="site.js?v=20270102"></script>
 
 <script>
 /* Visit counting: GoatCounter, no cookies, no personal data. Events record only which demo or tool was opened. */

@@ -6,52 +6,41 @@
 <title>Technical documentation — Odieman Health Tools</title>
 <meta name="description" content="What AMS Pro, PPS Pro and VigiWard read from a hospital system, where they keep their data, what they produce and the one connection they can make.">
 <meta name="author" content="Emmanuel Thomas">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#04241e">
+<link rel="preload" href="fonts/odieman-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20270102">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  .tscroll{overflow-x:auto;margin:14px 0;}
-  .tscroll table.bench{margin:0;min-width:560px;}
-  table.bench td code,.section-note code,.module-row code,.citebox code,li code{font-family:"Consolas","SF Mono",monospace;font-size:12.5px;background:#F4F2EC;padding:1px 4px;}
-  table.bench th.c,table.bench td.c{text-align:center;}
-  table.bench td.c{color:var(--teal);font-weight:700;}
-  .tree{white-space:pre !important;overflow-x:auto;font-size:13px;}
-  h3.sub{font-family:"Segoe UI",sans-serif;font-size:17px;color:var(--navy-deep);margin:34px 0 4px;}
-  details.more{font-family:"Segoe UI",sans-serif;font-size:14px;margin:10px 0 0;border:1px solid var(--paper-line);background:#fff;}
-  details.more summary{cursor:pointer;padding:10px 14px;color:var(--teal);font-weight:600;}
-  details.more > div{padding:0 14px 6px;}
-  ul.plain{font-family:"Segoe UI",sans-serif;font-size:14.5px;color:var(--ink-soft);padding-left:20px;line-height:1.65;max-width:72ch;}
-  ul.plain li{margin-bottom:6px;}
-  ul.plain b{color:var(--ink);}
-  section[id]{scroll-margin-top:140px;}
-  @media (max-width:760px){section[id]{scroll-margin-top:0;}}
-</style>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to the content</a>
 <header class="site">
   <div class="nav-inner">
-    <a href="index.html" class="brand"><img src="odieman-logo.png" width="181" height="50" alt="Odieman Health Tools"></a>
-    <nav class="links sans">
+    <a href="index.html" class="brand"><img src="brand/odieman-logo-no-tagline-on-dark.svg" width="148" height="46" alt="Odieman Health Tools"></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
+    <nav class="links" id="site-nav" aria-label="Main">
       <a href="index.html#tools">Tools</a>
-      <a href="methodology.html">Methodology</a>
-      <a href="technical.html">Technical</a>
       <a href="index.html#demo">Live demos</a>
       <a href="story.html">The story</a>
-      <a href="index.html#download">Get the tools</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="technical.html" aria-current="page">Technical</a>
       <a href="index.html#about">About</a>
+      <a class="get" href="index.html#download">Get the tools</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <p class="crumb"><a href="index.html">Home</a> / Technical documentation</p>
-
-  <section class="page-hero">
+<main id="main">
+  <section class="page-hero blue grain">
+    <div class="moon" aria-hidden="true"></div>
+    <svg class="ridge" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9dcc6" stop-opacity=".42"/><stop offset="1" stop-color="#cfeadf" stop-opacity=".10"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1f7059"/><stop offset="1" stop-color="#5aa88f" stop-opacity=".25"/></linearGradient><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0a4537"/><stop offset=".62" stop-color="#17604e"/><stop offset="1" stop-color="#4b9a82" stop-opacity=".55"/></linearGradient></defs><path fill="url(#r1)" d="M0 300L0 257 12 256 24 254 36 254 48 254 60 254 72 253 84 255 96 256 108 255 120 254 132 252 144 249 156 244 168 243 180 240 192 238 204 236 216 236 228 236 240 236 252 235 264 233 276 229 288 228 300 226 312 227 324 226 336 227 348 227 360 228 372 230 384 234 396 238 408 241 420 242 432 243 444 243 456 245 468 245 480 245 492 243 504 242 516 240 528 237 540 233 552 232 564 230 576 228 588 226 600 223 612 221 624 217 636 215 648 215 660 215 672 216 684 217 696 218 708 219 720 221 732 222 744 223 756 224 768 223 780 223 792 224 804 225 816 226 828 226 840 224 852 221 864 219 876 217 888 212 900 207 912 202 924 202 936 203 948 204 960 205 972 204 984 199 996 196 1008 192 1020 188 1032 185 1044 184 1056 183 1068 181 1080 181 1092 180 1104 180 1116 182 1128 180 1140 173 1152 171 1164 168 1176 164 1188 160 1200 157 1212 157 1224 158 1236 162 1248 164 1260 164 1272 160 1284 159 1296 156 1308 155 1320 153 1332 149 1344 143 1356 142 1368 144 1380 145 1392 145 1404 149 1416 155 1428 165 1440 163 1452 165 1464 166 1476 168 1488 169 1500 171 1512 175 1524 179 1536 175 1548 172 1560 169 1572 164 1584 156 1596 154L1600 300Z"/><path fill="url(#r2)" d="M324 300L324 297 336 296 348 295 360 295 372 294 384 293 396 292 408 291 420 291 432 290 444 289 456 289 468 288 480 288 492 287 504 286 516 285 528 283 540 282 552 280 564 279 576 278 588 277 600 275 612 272 624 268 636 265 648 261 660 256 672 252 684 248 696 244 708 241 720 238 732 234 744 230 756 228 768 226 780 225 792 223 804 221 816 223 828 223 840 223 852 223 864 221 876 219 888 216 900 216 912 217 924 217 936 218 948 220 960 218 972 218 984 217 996 216 1008 214 1020 212 1032 209 1044 207 1056 206 1068 206 1080 205 1092 208 1104 207 1116 199 1128 192 1140 190 1152 188 1164 183 1176 186 1188 184 1200 188 1212 186 1224 181 1236 181 1248 178 1260 177 1272 177 1284 173 1296 171 1308 165 1320 163 1332 165 1344 162 1356 156 1368 148 1380 139 1392 137 1404 136 1416 129 1428 125 1440 129 1452 128 1464 125 1476 121 1488 114 1500 112 1512 108 1524 107 1536 102 1548 93 1560 94 1572 93 1584 89 1596 77L1600 300Z"/><path fill="url(#r3)" d="M1060 300L1060 299 1070 297 1080 294 1090 291 1100 288 1110 284 1120 281 1130 277 1140 274 1150 271 1160 268 1170 266 1180 264 1190 262 1200 258 1210 254 1220 250 1230 245 1240 240 1250 235 1260 230 1270 223 1280 218 1290 214 1300 211 1310 207 1320 205 1330 202 1340 199 1350 196 1360 193 1370 192 1380 190 1390 187 1400 185 1410 180 1420 177 1430 171 1440 166 1450 159 1460 156 1470 151 1480 146 1490 145 1500 142 1510 138 1520 132 1530 125 1540 114 1550 113 1560 110 1570 106 1580 104 1590 103 1600 99L1600 300Z"/></svg>
+    <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> / Technical documentation</p>
     <span class="tag">Technical reference &middot; AMS Pro 5.14, PPS Pro 4.4 and VigiWard 3.20 &middot; December 2026</span>
     <h1>What the tools read, keep and produce</h1>
     <p class="lede">For the hospital ICT officer, the hospital-system team, the reviewer and the partner organisation: what each tool needs from your hospital system, where it keeps its data, what it hands back, and the one connection it can make. Written from the tools' own code. The statistics behind the figures are on the <a href="methodology.html">methodology page</a>.</p>
-    <p class="sans" style="font-size:14px;color:var(--ink-soft);">Jump to:
+    <p class="kv">Jump to:
       <a href="#glance">At a glance</a> &middot;
       <a href="#run">How a tool runs</a> &middot;
       <a href="#data">Data the tools read</a> &middot;
@@ -64,7 +53,10 @@
       <a href="#requirements">Requirements</a> &middot;
       <a href="#components">Built-in components</a>
     </p>
+    </div>
   </section>
+
+  <div class="wrap doc" data-side>
 
   <!-- ============================== AT A GLANCE ============================== -->
   <section id="glance">
@@ -88,13 +80,13 @@
   <section id="run">
     <h2>How a tool runs</h2>
     <p class="section-note">The same five steps in all three tools. Every step happens inside the browser on the computer in front of you.</p>
-    <div class="diagram">
+    <div class="house" data-label=""><div class="diagram">
       <div class="diag-box"><b>Your export</b>Excel or CSV from the hospital system</div>
       <div class="diag-arrow">→</div>
       <div class="diag-box"><b>The tool</b>reads, classifies, links, calculates</div>
       <div class="diag-arrow">→</div>
       <div class="diag-box"><b>Your data folder</b>database, backups, exports, reports</div>
-    </div>
+    </div></div>
     <p class="diag-off">No server in the middle. No upload. The export never leaves the computer.</p>
 
     <div style="margin-top:28px">
@@ -130,7 +122,7 @@
     <p class="section-note" style="margin-bottom:0">Several files per type are merged automatically (for example one export per year), and any single import can be undone. CSV reads much faster than Excel for very large files.</p>
     <div class="tscroll"><table class="bench">
       <tr><th>Import</th><th>Minimum columns</th><th>Recommended extra columns</th><th>What it adds</th></tr>
-      <tr><td>Pharmacy dispensing<br><span style="font-weight:400;font-size:12.5px;color:var(--ochre)">the one essential file</span></td><td>Item Name, Quantity, Date</td><td>Patient ID, Department/Ward, Dosage text (route; frequency; duration), Price, Prescriber, Age, Gender, Payment Type</td><td>AWaRe shares, DDD (strength in the item name &times; quantity), DOT (from &ldquo;Duration: 5 /7&rdquo;), consumption, cost, run charts, time-out flags, prescriber recognition</td></tr>
+      <tr><td>Pharmacy dispensing<br><span class="flag">the one essential file</span></td><td>Item Name, Quantity, Date</td><td>Patient ID, Department/Ward, Dosage text (route; frequency; duration), Price, Prescriber, Age, Gender, Payment Type</td><td>AWaRe shares, DDD (strength in the item name &times; quantity), DOT (from &ldquo;Duration: 5 /7&rdquo;), consumption, cost, run charts, time-out flags, prescriber recognition</td></tr>
       <tr><td>Admissions / ward</td><td>Patient ID or Ward</td><td>Ward, Date Admitted, Date Discharged, Bed Days, Diagnosis, Procedure, Caesarean Section, SSI Confirmed, Receiving Antibiotic</td><td>Bed-days denominator for DDD and DOT per 1,000 patient-days, ward scope, CRF02 (SSI after caesarean section), CRF03 roster, diagnosis profile</td></tr>
       <tr><td>Laboratory</td><td>Test name, with turnaround timestamps or flag columns</td><td>Patient Number, Sample Collected Time, Submission Time, TAT Expected (e.g. &ldquo;72Hrs&rdquo;)</td><td>Turnaround-time indicator, laboratory activity, culture use, the Reserve-without-culture check</td></tr>
       <tr><td>Culture &amp; sensitivity</td><td>Patient ID, Sample date, Organism, and S/I/R results</td><td>Specimen</td><td>Antibiogram (first isolate per patient, CLSI M39), empirical-therapy review, bug&ndash;drug mismatches</td></tr>
@@ -205,7 +197,7 @@
     <p class="section-note" style="margin-bottom:0">One file per type: export the whole period (for example three years) as a single file. Columns are found by their content. Patient names are removed on import.</p>
     <div class="tscroll"><table class="bench">
       <tr><th>File</th><th>Columns it needs</th><th>Helpful extras</th><th>What it adds</th></tr>
-      <tr><td>Pharmacy dispensing<br><span style="font-weight:400;font-size:12.5px;color:var(--ochre)">essential</span></td><td>Patient ID, Item Name, Date</td><td>Dosage text, Department, Age, Gender, Patient Name (used only for the TMDA initials, never saved)</td><td>All ADR signals, Watch-list, Spike alerts, Interactions, Ward huddle, Cardiometabolic audit, aDSM cohort</td></tr>
+      <tr><td>Pharmacy dispensing<br><span class="flag">essential</span></td><td>Patient ID, Item Name, Date</td><td>Dosage text, Department, Age, Gender, Patient Name (used only for the TMDA initials, never saved)</td><td>All ADR signals, Watch-list, Spike alerts, Interactions, Ward huddle, Cardiometabolic audit, aDSM cohort</td></tr>
       <tr><td>Lab results</td><td>Patient ID, test name, numeric value, date</td><td>Creatinine, ALT/AST, potassium, glucose, neutrophils and INR are the tests used</td><td>Lab-supported signals, monitoring gaps (e.g. an aminoglycoside without a creatinine), aDSM monitoring</td></tr>
       <tr><td>Deaths register</td><td>Patient ID, date of death</td><td>Cause of death</td><td>Flags suspected reactions in patients who later died (a time link, not a cause)</td></tr>
       <tr><td>BP / glucose readings</td><td>Patient ID and any of: Systolic, Diastolic, HbA1c, FBS, Cholesterol</td><td>Age, Sex, Smoker</td><td>Control and risk in the Cardiometabolic audit</td></tr>
@@ -429,14 +421,54 @@
   </section>
 
   <a href="index.html" class="back-link">&larr; Back to home</a>
+  </div>
 </main>
 
-<footer class="wrap">
-  <div class="fline">
-    <span>&copy; 2026 Odieman Health Tools.</span>
-    <span>No patient data is collected by this website; visits are counted anonymously, without cookies (GoatCounter).</span>
+<footer class="foot grain">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="brand/odieman-logo-no-tagline-on-dark.svg" width="180" height="56" alt="odieman" loading="lazy">
+        <p>Offline tools for antibiotic stewardship, WHO point prevalence surveys and hospital pharmacovigilance.</p>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="ams-pro.html">AMS Pro</a></li>
+          <li><a href="pps-pro.html">PPS Pro</a></li>
+          <li><a href="vigiward.html">VigiWard</a></li>
+          <li><a href="index.html#demo">Live demos</a></li>
+          <li><a href="get/">Get the tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>How it works</h2>
+        <ul>
+          <li><a href="story.html">The story</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="technical.html">Technical documentation</a></li>
+          <li><a href="minimum-data.html">Minimum data</a></li>
+          <li><a href="checks.html">How every release is checked</a></li>
+          <li><a href="updates/">AWaRe and DDD list</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Emmanuel Thomas</h2>
+        <ul>
+          <li><a href="about.html">About the builder</a></li>
+          <li><a href="pst/">PST 2026: the talk</a></li>
+          <li><a href="https://wa.me/255759547025" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:emmanuelodie94@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fline">
+      <span>&copy; 2026 Odieman Health Tools.</span>
+      <span>No patient data is collected by this website; visits are counted anonymously, without cookies (GoatCounter).</span>
+    </div>
   </div>
 </footer>
+<script src="site.js?v=20270102"></script>
 
 <script>
 /* Visit counting: GoatCounter, no cookies, no personal data. Events record only which demo or tool was opened. */

@@ -16,63 +16,96 @@
 <meta name="twitter:description" content="Offline browser tools for antimicrobial stewardship (AMS Pro), WHO point prevalence surveys (PPS Pro) and hospital pharmacovigilance (VigiWard). Free for Tanzania's government health facilities.">
 <meta name="twitter:image" content="https://emmanuelodie.github.io/odieman.me/brand/odieman-profile-picture.png">
 <title>Odieman Health Tools — AMS, PPS &amp; pharmacovigilance tools for African hospitals</title>
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#04241e">
+<link rel="preload" href="fonts/odieman-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20270102">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-.req{margin-top:22px;padding:20px 22px;border:1px solid var(--paper-line,#ddd8cc);border-radius:10px;}
-.req h3{margin:0 0 14px;font-size:18px;color:var(--navy-deep,#1d2f4f);}
-.req-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;}
-.req-grid .wide{grid-column:1/-1;}
-.req label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink,#222);}
-.req label.chk{flex-direction:row;align-items:flex-start;gap:8px;}
-.req label.chk input{margin-top:3px;}
-.req input:not([type=checkbox]),.req select,.req textarea{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--paper-line,#ccc);border-radius:6px;background:#fff;color:var(--ink,#222);width:100%;box-sizing:border-box;}
-.req input:focus,.req select:focus,.req textarea:focus{outline:2px solid var(--teal,#2a7f7a);outline-offset:1px;}
-.req fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;}
-.req legend{font-size:14px;padding:0;margin-bottom:6px;color:var(--ink,#222);}
-.req .opt{color:var(--ink-soft,#666);font-weight:normal;}
-.req-err{color:#B42318;font-size:14px;min-height:1px;margin:10px 0 6px;}
-.req-note{margin:12px 0 0;}
-.req .btn{cursor:pointer;border:0;}
-.req-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px;}
-.req-dl{margin:14px 0 0;padding:0;list-style:none;}
-.req-dl li{padding:8px 0;border-top:1px solid var(--paper-line,#ddd);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-.req-link{background:none;border:0;padding:0;font:inherit;color:var(--teal,#2a7f7a);text-decoration:underline;cursor:pointer;}
-@media (max-width:640px){.req{padding:16px;}.req-grid{grid-template-columns:1fr;}}
-</style>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to the content</a>
 <header class="site">
   <div class="nav-inner">
-    <a href="#" class="brand"><img src="odieman-logo.png" width="181" height="50" alt="Odieman Health Tools"></a>
-    <nav class="links sans">
+    <a href="#main" class="brand"><img src="brand/odieman-logo-no-tagline-on-dark.svg" width="148" height="46" alt="Odieman Health Tools"></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
+    <nav class="links" id="site-nav" aria-label="Main">
       <a href="#tools">Tools</a>
       <a href="#demo">Live demos</a>
       <a href="story.html">The story</a>
       <a href="methodology.html">Methodology</a>
       <a href="technical.html">Technical</a>
-      <a href="#download">Get the tools</a>
       <a href="#about">About</a>
+      <a class="get" href="#download">Get the tools</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main">
 
-  <section class="hero">
-    <p class="kicker sans">Built and tested on real hospital data in Tanzania</p>
-    <h1>The answers are already in the hospital system.</h1>
-    <p class="lede">The AMS committee asks how much ceftriaxone the wards used in the last three months. Every dispensing line is already recorded, yet someone still exports the file, cleans it and counts it by hand, and the answer reaches the committee days or weeks later. <b>AMS Pro</b>, <b>PPS Pro</b> and <b>VigiWard</b> read the exports your hospital system already produces and do the counting. They draft the reports for antimicrobial stewardship, WHO point prevalence surveys and pharmacovigilance, and your team checks them. Each is one file that runs offline. No IT department needed.</p>
-    <div class="cta-row">
-      <a href="#demo" class="btn primary sans">Try a live demo</a>
-      <a href="#download" class="btn ghost sans">Get the tools</a>
+  <section class="hero" aria-label="Introduction">
+    <div class="sky grain">
+      <svg class="ridge" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9dcc6" stop-opacity=".42"/><stop offset="1" stop-color="#cfeadf" stop-opacity=".10"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1f7059"/><stop offset="1" stop-color="#5aa88f" stop-opacity=".25"/></linearGradient><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0a4537"/><stop offset=".62" stop-color="#17604e"/><stop offset="1" stop-color="#4b9a82" stop-opacity=".55"/></linearGradient></defs><path fill="url(#r1)" d="M0 300L0 257 12 256 24 254 36 254 48 254 60 254 72 253 84 255 96 256 108 255 120 254 132 252 144 249 156 244 168 243 180 240 192 238 204 236 216 236 228 236 240 236 252 235 264 233 276 229 288 228 300 226 312 227 324 226 336 227 348 227 360 228 372 230 384 234 396 238 408 241 420 242 432 243 444 243 456 245 468 245 480 245 492 243 504 242 516 240 528 237 540 233 552 232 564 230 576 228 588 226 600 223 612 221 624 217 636 215 648 215 660 215 672 216 684 217 696 218 708 219 720 221 732 222 744 223 756 224 768 223 780 223 792 224 804 225 816 226 828 226 840 224 852 221 864 219 876 217 888 212 900 207 912 202 924 202 936 203 948 204 960 205 972 204 984 199 996 196 1008 192 1020 188 1032 185 1044 184 1056 183 1068 181 1080 181 1092 180 1104 180 1116 182 1128 180 1140 173 1152 171 1164 168 1176 164 1188 160 1200 157 1212 157 1224 158 1236 162 1248 164 1260 164 1272 160 1284 159 1296 156 1308 155 1320 153 1332 149 1344 143 1356 142 1368 144 1380 145 1392 145 1404 149 1416 155 1428 165 1440 163 1452 165 1464 166 1476 168 1488 169 1500 171 1512 175 1524 179 1536 175 1548 172 1560 169 1572 164 1584 156 1596 154L1600 300Z"/><path fill="url(#r2)" d="M324 300L324 297 336 296 348 295 360 295 372 294 384 293 396 292 408 291 420 291 432 290 444 289 456 289 468 288 480 288 492 287 504 286 516 285 528 283 540 282 552 280 564 279 576 278 588 277 600 275 612 272 624 268 636 265 648 261 660 256 672 252 684 248 696 244 708 241 720 238 732 234 744 230 756 228 768 226 780 225 792 223 804 221 816 223 828 223 840 223 852 223 864 221 876 219 888 216 900 216 912 217 924 217 936 218 948 220 960 218 972 218 984 217 996 216 1008 214 1020 212 1032 209 1044 207 1056 206 1068 206 1080 205 1092 208 1104 207 1116 199 1128 192 1140 190 1152 188 1164 183 1176 186 1188 184 1200 188 1212 186 1224 181 1236 181 1248 178 1260 177 1272 177 1284 173 1296 171 1308 165 1320 163 1332 165 1344 162 1356 156 1368 148 1380 139 1392 137 1404 136 1416 129 1428 125 1440 129 1452 128 1464 125 1476 121 1488 114 1500 112 1512 108 1524 107 1536 102 1548 93 1560 94 1572 93 1584 89 1596 77L1600 300Z"/><path fill="url(#r3)" d="M1060 300L1060 299 1070 297 1080 294 1090 291 1100 288 1110 284 1120 281 1130 277 1140 274 1150 271 1160 268 1170 266 1180 264 1190 262 1200 258 1210 254 1220 250 1230 245 1240 240 1250 235 1260 230 1270 223 1280 218 1290 214 1300 211 1310 207 1320 205 1330 202 1340 199 1350 196 1360 193 1370 192 1380 190 1390 187 1400 185 1410 180 1420 177 1430 171 1440 166 1450 159 1460 156 1470 151 1480 146 1490 145 1500 142 1510 138 1520 132 1530 125 1540 114 1550 113 1560 110 1570 106 1580 104 1590 103 1600 99L1600 300Z"/></svg>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1>The answers are already in the hospital system.</h1>
+          <p><b>AMS Pro</b>, <b>PPS Pro</b> and <b>VigiWard</b> read the exports your hospital system already produces and do the counting. They draft the reports for antimicrobial stewardship, WHO point prevalence surveys and pharmacovigilance, and your team checks them. Each is one file that runs offline. No IT department needed.</p>
+          <div class="cta-row">
+            <a href="#demo" class="btn primary">Try a live demo</a>
+            <a href="#download" class="btn ghost">Get the tools</a>
+          </div>
+          <p class="proof">Built and tested on real hospital data in Tanzania</p>
+        </div>
+        <div class="ask" id="ask">
+          <div class="moon" aria-hidden="true"></div>
+          <div class="ask-card">
+            <div class="ask-tabs" role="tablist" aria-label="One question for each tool">
+              <button type="button" role="tab" id="tab-ams" aria-controls="ask-ams" aria-selected="true">AMS Pro</button>
+              <button type="button" role="tab" id="tab-pps" aria-controls="ask-pps" aria-selected="false" tabindex="-1">PPS Pro</button>
+              <button type="button" role="tab" id="tab-vigi" aria-controls="ask-vigi" aria-selected="false" tabindex="-1">VigiWard</button>
+            </div>
+            <div class="ask-panels">
+              <div role="tabpanel" id="ask-ams" aria-labelledby="tab-ams">
+                <p class="ask-q">How much ceftriaxone did the wards use in the last three months?</p>
+                <div class="ask-a"><div><p class="ask-n">246.5<span>DDD</span></p><p class="ask-u">defined daily doses, July to September 2026</p></div><svg viewBox="0 0 176 126" role="img" aria-label="Month by month: July 98.5, August 98, September 50 DDD"><rect x="8" y="22.0" width="44" height="82.0" rx="5" fill="#0b5443"/><text class="v" x="30" y="15.0" text-anchor="middle">98.5</text><text x="30" y="121" text-anchor="middle">Jul</text><rect x="66" y="22.4" width="44" height="81.6" rx="5" fill="#0b5443"/><text class="v" x="88" y="15.4" text-anchor="middle">98</text><text x="88" y="121" text-anchor="middle">Aug</text><rect x="124" y="62.4" width="44" height="41.6" rx="5" fill="#0b5443" fill-opacity=".55"/><text class="v" x="146" y="55.4" text-anchor="middle">50</text><text x="146" y="121" text-anchor="middle">Sep</text></svg></div>
+                <p class="ask-b"><span>Counted from 268 dispensing lines</span><a href="tools/Odieman_AMS_Pro.html?demo=1" target="_blank" rel="noopener">Ask it yourself</a></p>
+              </div>
+              <div role="tabpanel" id="ask-pps" aria-labelledby="tab-pps" hidden>
+                <p class="ask-q">How many inpatients were on an antibiotic on survey day?</p>
+                <div class="ask-a"><div><p class="ask-n">45<span class="pc">%</span></p><p class="ask-u">110 of 247 inpatients, 21 July 2026</p></div><svg viewBox="0 0 176 126" role="img" aria-label="Five surveys: 66, 61, 51, 47 and 45 percent of inpatients on an antibiotic"><path d="M16 30.4L52 40.7L88 60.5L124 68.3L160 74.3" fill="none" stroke="#0b5443" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16" cy="30.4" r="4" fill="#0b5443"/><circle cx="52" cy="40.7" r="4" fill="#0b5443"/><circle cx="88" cy="60.5" r="4" fill="#0b5443"/><circle cx="124" cy="68.3" r="4" fill="#0b5443"/><circle cx="160" cy="74.3" r="5.5" fill="#b4560c"/><text class="v" x="8" y="19.4">66%</text><text class="v" x="169" y="62.3" text-anchor="end">45%</text><text x="8" y="121">Mar 2024</text><text x="172" y="121" text-anchor="end">Jul 2026</text></svg></div>
+                <p class="ask-b"><span>95% confidence interval 38.5% to 50.8%</span><a href="tools/Odieman_PPS_Pro.html?demo=1" target="_blank" rel="noopener">See the survey</a></p>
+              </div>
+              <div role="tabpanel" id="ask-vigi" aria-labelledby="tab-vigi" hidden>
+                <p class="ask-q">Did suspected reactions to any medicine suddenly rise?</p>
+                <div class="ask-a"><div><p class="ask-n">4<span>of 48</span></p><p class="ask-u">patients on ceftriaxone in August 2025 were given adrenaline or hydrocortisone the same day</p></div><svg viewBox="0 0 176 126" role="img" aria-label="Patients with a reaction signal, by month: 4 in August 2025, never more than 1 in any other month"><rect x="5.0" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="10.0" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="15.1" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="20.1" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="25.1" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="30.2" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="35.2" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="40.2" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="45.2" y="84.0" width="3.1" height="20.0" rx="1.5" fill="#0b5443"/><rect x="50.3" y="84.0" width="3.1" height="20.0" rx="1.5" fill="#0b5443"/><rect x="55.3" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="60.3" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="65.4" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="70.4" y="84.0" width="3.1" height="20.0" rx="1.5" fill="#0b5443"/><rect x="75.4" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="80.5" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="85.5" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="90.5" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="95.5" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="100.6" y="24.0" width="3.1" height="80.0" rx="1.5" fill="#b4560c"/><rect x="105.6" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="110.6" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="115.7" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="120.7" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="125.7" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="130.8" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="135.8" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="140.8" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="145.8" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="150.9" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="155.9" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><rect x="160.9" y="84.0" width="3.1" height="20.0" rx="1.5" fill="#0b5443"/><rect x="166.0" y="101.5" width="3.1" height="2.5" rx="1.5" fill="#0b5443" fill-opacity=".45"/><text class="v" x="92" y="36" text-anchor="end">Aug 2025</text><text x="5" y="121">2024</text><text x="172" y="121" text-anchor="end">2026</text></svg></div>
+                <p class="ask-b"><span>About 36 times the expected rate: a reason to check the batch</span><a href="tools/VigiWard.html?demo=1" target="_blank" rel="noopener">See the alert</a></p>
+              </div>
+            </div>
+            <p class="ask-note">Simulated data from the demo hospital</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="water grain">
+      <svg class="swell" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path stroke-width="1" d="M341 4h15M552 4h17M961 4h8M-19 5h21M375 5h12M1553 6h16M1298 6h16M983 7h11M976 7h24M797 8h22M1034 8h10M1173 9h20M442 9h10M1345 10h19M1110 11h28M1103 11h29M592 12h27M671 13h30M1366 13h12M178 14h15M1505 15h20M963 16h18M772 16h20M521 17h25M895 18h33M1051 19h34M1330 19h36M1034 20h16M1337 21h37M1408 22h27M1102 23h18M1291 24h28M416 24h14M1326 25h40M102 26h35M617 27h17M430 28h35M1356 29h15M943 30h15M1110 31h24M1369 32h44M769 33h45M455 34h17M920 35h15M276 35h28M937 36h20M28 37h43M462 38h47M1395 39h28M697 40h33M990 41h36M855 42h37M1465 43h34M650 44h41M340 46h27M1524 47h35M837 48h17M624 49h38"/><path stroke-width="1.3" d="M-8 50h40M971 51h19M964 52h35M1047 53h31M1091 54h46M-5 55h20M1042 56h56M362 57h36M908 58h31M542 60h31M551 61h43M441 62h34M1196 63h20M871 64h50M456 65h29M1246 66h30M260 68h38M1077 69h24M475 70h35M1294 71h40M1329 72h28M499 73h50M1376 75h41M320 76h26M807 77h30M1251 78h60M254 79h34M1252 81h52M1250 82h38M168 83h36M1230 84h35M514 86h42M632 87h42M1433 88h30M-33 89h70M1368 91h72M655 92h71M1444 93h35M1153 94h66M1021 96h50M422 97h41M324 98h27M902 99h39M1256 101h27M1406 102h62M1438 103h73M1399 105h56M-19 106h66M235 107h42M1021 109h54M622 110h78M939 111h45M364 113h75M724 114h70M523 115h37M815 117h73M234 118h72"/><path stroke-width="1.8" d="M1435 119h74M1278 121h27M966 122h78M40 123h43M390 125h59M637 126h56M1202 127h28M48 129h36M159 130h32M1520 132h81M98 133h60M465 134h48M522 136h69M899 137h52M266 139h50M158 140h65M1106 141h54M88 143h41M557 144h69M1212 146h55M1242 147h71M651 149h55M754 150h77M633 151h77M697 153h47M817 154h78M75 156h60M641 157h92M1458 159h57M1397 160h86M379 162h64M157 163h89M1020 165h95M1228 166h80M1134 167h73M125 169h75M-32 170h43M1199 172h36M107 173h40M1369 175h46M-2 176h95M154 178h96M1038 179h96M1484 181h77M1238 182h37M1188 184h73M1104 185h43M1158 187h106M58 189h60M862 190h99M347 192h49M360 193h83M1166 195h66M548 196h67M520 198h69M93 199h76M1517 201h69"/><path stroke-width="2.4" d="M1156 202h49M1065 204h97M1038 206h78M734 207h89M1396 209h49M113 210h98M1427 212h80M669 213h97M258 215h60M279 217h87M464 218h57M1066 220h118M433 221h98M621 223h111M895 225h61M308 226h41M727 228h72M236 229h70M475 231h106M190 233h126M727 234h92M709 236h113M1275 237h89M730 239h104M1331 241h76M1134 242h126M708 244h61M336 246h105M1041 247h128M1326 249h63M263 251h65M259 252h106M1334 254h124M368 255h122M461 257h81M1126 259h50M108 260h120M427 262h76M888 264h106M-29 265h75M658 267h89M296 269h99M1489 270h81M831 272h55M400 274h108M140 276h130M1414 277h54M1466 279h81M1196 281h119M433 282h111M1007 284h124M385 286h120M1498 287h112M818 289h57M750 291h81M1109 293h114M866 294h64M993 296h110"/></svg>
+      <svg class="boat" viewBox="0 0 120 74" aria-hidden="true"><path d="M6 44c16 9 32 12 54 12s38-4 54-13c-6 12-20 20-54 20S14 57 6 44z" fill="#04201f"/><path d="M70 47c-1-9-1-15 1-22 1-4 6-5 8-2 2 4 0 9-1 13l3 12z" fill="#04201f"/><circle cx="76" cy="15" r="4.800" fill="#04201f"/><path d="M76 27l-11 7-5-3" fill="none" stroke="#04201f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 6L50 66" stroke="#04201f" stroke-width="2.400" stroke-linecap="round"/><path d="M14 68h38M62 69h44M34 72h46" stroke="#04201f" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="wrap hero-grid">
+        <div class="under">
+          <p>The AMS committee asks how much ceftriaxone the wards used in the last three months. Every dispensing line is already recorded, yet someone still exports the file, cleans it and counts it by hand, and the answer reaches the committee days or weeks later.</p>
+          <p class="key" id="ask-key" aria-live="polite">Each bright line on the water is one of the 268 dispensing lines behind this answer.</p>
+        </div>
+        <div class="path">
+<div class="set on" data-set="ams" role="img" aria-label="268 bright lines of light on the water"><svg class="t1" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="1.1" d="M308 7.4h4M303 9.7h5M301 12.6h7M305 16.0h9M300 21.2h8M308 24.1h8M288 29.6h5M340 29.1h10M337 33.6h8M302 39.5h9"/><path stroke-width="1.6" d="M292 44.7h10M354 43.1h13M325 48.9h11M304 54.5h6M294 58.3h8M338 58.7h6M334 64.7h10M307 71.4h8M372 69.9h13M328 76.7h17M250 81.7h7M331 81.7h17M281 87.6h19M385 89.5h19"/><path stroke-width="2.1" d="M316 96.2h14M258 99.9h17M343 100.0h23M291 107.3h15M391 107.0h14M273 112.8h22M375 113.8h21M307 119.2h15M408 121.2h17M306 128.3h17M401 126.2h10M301 132.6h25M399 131.6h19M319 141.5h29M425 138.4h11M284 148.4h19M401 146.8h23"/><path stroke-width="2.7" d="M299 151.7h14M382 152.4h17M283 159.9h11M385 158.8h17M251 167.8h15M353 166.8h30M221 174.8h20M324 175.6h16M412 173.9h18M288 182.1h24M393 182.6h26M225 189.7h14M323 187.9h31M178 197.4h27M311 194.0h32M424 197.0h21M291 202.5h18M419 202.2h22M198 210.2h21M311 208.6h28M429 209.2h25"/><path stroke-width="3.3" d="M282 218.5h29M377 220.6h19M167 224.9h23M302 224.8h22M402 226.2h25M196 235.5h17M303 233.1h25M424 232.7h38M202 243.2h33M332 238.6h26M177 247.4h29M335 247.8h16M437 249.5h23M180 257.6h15M324 256.5h23M458 255.3h13M265 264.3h16M363 263.9h20M472 262.4h29M244 271.2h32M352 271.0h12M469 270.1h30M211 282.4h19M336 282.3h21M451 282.6h19M220 286.2h28M341 289.8h12M468 287.0h26"/></svg><svg class="t2" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="1.1" d="M316 8.0h4M315 10.3h3M312 12.6h6M322 16.0h5M317 21.0h7M327 24.7h8M305 29.4h8M296 34.6h12M356 34.2h10M324 37.8h6"/><path stroke-width="1.6" d="M310 42.9h14M293 49.9h8M346 49.1h8M325 53.0h15M307 60.5h8M280 64.0h9M356 64.5h8M328 70.2h7M260 77.3h17M362 76.2h11M269 81.7h11M367 82.9h20M317 89.4h14"/><path stroke-width="2.1" d="M262 93.5h22M338 95.2h22M290 100.1h10M386 101.1h18M322 107.2h10M224 113.8h12M311 114.5h11M232 121.4h21M338 120.2h18M243 125.3h12M347 125.6h10M230 133.0h19M340 133.7h13M230 139.0h29M358 140.2h12M216 146.1h11M327 145.8h12"/><path stroke-width="2.7" d="M234 151.7h15M327 154.5h12M213 161.1h17M311 158.7h23M423 161.5h23M280 166.5h13M401 167.0h26M252 175.7h22M349 176.3h23M208 183.1h29M334 183.5h22M435 180.6h27M262 187.0h20M379 187.1h24M226 195.4h15M363 194.3h22M198 205.8h27M337 202.2h23M459 204.0h14M243 210.1h30M347 212.2h21"/><path stroke-width="3.3" d="M197 217.2h30M324 216.9h17M418 220.3h31M211 227.1h29M332 226.7h25M443 225.4h20M225 234.8h18M345 233.6h18M145 238.7h13M251 241.0h14M382 240.6h31M232 251.0h30M374 246.9h13M468 249.8h26M214 255.5h27M376 257.5h19M170 263.2h26M293 262.6h12M406 265.2h26M161 271.5h20M301 270.4h14M389 271.4h20M126 277.5h33M244 278.7h30M373 279.2h12M142 288.0h26M261 289.7h19M378 289.5h29"/></svg><svg class="t3" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="1.1" d="M326 7.3h6M328 10.8h3M328 12.9h9M334 16.2h7M332 20.2h6M341 25.3h10M323 29.4h4M312 33.4h13M292 38.4h5M336 38.6h6"/><path stroke-width="1.6" d="M333 42.9h13M305 49.3h10M276 53.1h13M350 53.1h14M322 59.9h10M305 64.1h10M282 71.8h17M341 70.4h18M294 75.8h14M390 75.3h10M300 81.6h11M253 88.5h20M351 88.0h17"/><path stroke-width="2.1" d="M294 95.7h14M380 94.2h19M321 100.2h8M264 107.2h12M354 105.6h23M252 112.7h9M338 113.6h17M270 121.6h23M370 121.6h16M274 128.0h11M367 128.2h14M262 131.4h28M373 133.3h18M281 138.6h25M386 140.7h15M251 147.0h24M348 145.3h29"/><path stroke-width="2.7" d="M263 152.6h13M356 153.8h15M243 160.2h25M357 159.0h16M221 169.5h17M311 169.5h30M441 165.5h17M291 175.3h23M387 174.2h12M256 183.2h13M366 182.6h11M192 189.1h12M301 190.0h14M427 187.9h26M264 196.6h27M394 195.2h19M252 203.4h27M388 205.7h22M173 209.3h13M290 212.6h13M384 212.6h29"/><path stroke-width="3.3" d="M241 217.3h25M349 217.8h18M463 219.9h23M260 228.3h30M381 225.0h11M160 233.9h17M256 233.1h36M374 232.9h36M171 242.2h18M282 241.6h23M438 243.3h16M283 249.6h32M404 247.5h14M148 259.0h16M272 254.0h28M415 256.1h29M217 266.8h31M331 262.8h19M444 266.8h15M202 271.5h16M329 269.4h12M430 274.7h31M184 277.6h16M298 281.4h30M408 278.8h22M194 290.4h18M296 289.4h18M423 288.6h33"/></svg></div>
+<div class="set" data-set="pps" role="img" aria-label="247 lines on the water, 110 of them bright"><svg class="faint" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="1.1" d="M306 7.5h6M331 8.2h9M321 11.2h4M301 18.1h7M333 17.5h10M292 21.8h12M314 21.4h12M333 22.7h11M287 26.4h8M329 31.1h5M340 31.4h10M314 37.5h5M329 36.3h13M283 43.4h7M299 42.9h8M321 41.7h15M343 43.7h13"/><path stroke-width="1.6" d="M324 47.9h14M344 48.1h9M286 53.4h17M356 55.1h16M293 59.3h8M312 60.5h17M336 59.3h17M359 60.8h13M263 67.2h14M309 64.8h9M334 65.5h15M270 72.6h7M288 71.4h9M346 71.0h14M260 79.5h17M292 79.9h20M350 79.4h16M373 79.6h14M249 84.9h21M347 84.0h20M254 90.5h23M292 92.3h21M385 92.6h19"/><path stroke-width="2.1" d="M272 99.2h16M299 98.5h18M334 100.0h22M366 98.2h12M387 99.3h8M306 106.3h21M222 111.0h11M249 113.9h16M277 111.0h13M311 113.3h12M377 112.0h19M356 118.7h9M256 128.4h9M285 125.4h18M227 135.4h17M264 134.7h20M346 133.1h15M379 135.7h19M408 136.0h24M256 142.8h19M284 139.9h24M356 140.3h26M403 141.0h25M202 149.2h25M249 148.3h13"/><path stroke-width="2.7" d="M213 154.7h19M283 156.7h15M348 157.9h24M415 156.6h24M198 163.0h22M255 166.1h19M289 162.8h17M327 165.5h27M224 172.2h27M270 170.6h18M302 170.8h19M379 172.6h14M184 178.7h24M219 180.8h20M250 178.8h24M296 178.1h13M407 181.1h25M251 185.7h25M229 193.5h15M261 196.6h29M360 194.3h31M407 195.5h13M438 196.8h12M177 205.7h17M215 204.9h13M271 205.2h19M331 205.6h26M424 204.7h22M276 211.4h19M313 214.3h25M350 212.6h12M423 213.1h20"/><path stroke-width="3.3" d="M262 218.0h28M353 221.3h20M391 217.9h12M466 218.4h20M237 226.1h22M273 226.6h24M318 229.6h12M349 227.8h32M177 234.7h11M199 237.3h29M244 236.4h28M367 236.8h18M162 243.9h24M210 246.0h20M277 245.5h22M351 246.4h26M438 243.8h31M205 252.0h34M260 252.7h33M363 251.3h19M402 251.5h22M446 255.1h27M141 259.8h22M251 263.0h18M293 261.0h15M322 263.5h26M388 260.5h23M207 273.0h26M250 272.8h25M299 269.3h16M378 269.9h18M169 276.9h19M211 279.5h15M352 280.6h28M446 277.0h14M145 289.8h14M223 290.0h24M299 289.9h15M420 288.8h27M471 288.1h19"/></svg><svg class="t1" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="1.1" d="M318 8.0h7M300 13.3h8M316 17.8h7M288 32.9h14M348 37.0h7"/><path stroke-width="1.6" d="M310 53.2h11M363 65.9h7M323 79.5h7M382 85.7h20"/><path stroke-width="2.1" d="M250 106.7h11M371 104.9h23M283 120.8h9M380 119.6h24M360 127.7h12M215 139.8h27M316 149.6h20"/><path stroke-width="2.7" d="M254 158.5h14M236 164.8h10M197 171.7h16M319 181.3h22M222 186.0h19M361 188.1h25M313 197.3h32M380 205.5h24M386 212.8h17"/><path stroke-width="3.3" d="M224 221.6h25M167 225.9h21M436 229.6h22M408 234.8h19M309 245.7h19M303 254.8h13M217 262.0h14M148 269.6h12M411 269.9h26M269 277.0h27M479 280.0h27M331 290.2h27"/></svg><svg class="t2" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="1.1" d="M309 9.7h9M312 13.4h8M308 27.8h12M314 32.5h8"/><path stroke-width="1.6" d="M294 47.6h8M328 54.6h12M315 71.1h12M281 85.6h12M326 91.9h19"/><path stroke-width="2.1" d="M274 106.8h15M347 112.9h16M302 121.3h11M230 128.0h12M393 125.6h14M323 142.7h15M362 149.2h24"/><path stroke-width="2.7" d="M315 156.2h23M376 162.3h26M334 172.6h25M363 179.5h23M294 188.0h11M407 186.2h30M245 205.1h12M190 212.2h26M457 214.2h10"/><path stroke-width="3.3" d="M316 220.5h17M208 227.1h15M294 235.2h11M448 236.4h28M399 243.5h21M326 255.3h14M362 259.8h17M170 270.1h17M459 270.1h18M313 277.0h22M172 288.9h26M378 290.6h21"/></svg><svg class="t3" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="1.1" d="M335 11.1h5M327 13.1h5M332 26.9h8M298 36.3h6"/><path stroke-width="1.6" d="M310 48.4h8M286 65.3h10M375 73.5h8M311 85.6h17M364 91.1h13"/><path stroke-width="2.1" d="M339 107.1h23M249 120.3h23M321 120.4h17M319 128.5h22M306 135.0h25M286 150.0h13M395 150.4h27"/><path stroke-width="2.7" d="M388 156.9h12M418 163.0h14M410 172.2h28M182 185.8h13M328 187.8h15M188 196.2h15M306 203.3h10M230 212.0h26"/><path stroke-width="3.3" d="M202 220.7h12M431 222.2h16M394 230.3h20M325 234.4h27M250 245.4h16M159 253.4h36M176 262.4h25M433 262.9h30M340 269.9h13M239 280.9h22M398 281.5h22M267 289.7h16"/></svg></div>
+<div class="set" data-set="vigi" role="img" aria-label="48 lines on the water, 4 of them bright"><svg class="faint" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="1.1" d="M318 8.6h18M319 15.3h8M305 25.5h16M327 26.0h10M305 38.4h9"/><path stroke-width="1.6" d="M303 52.3h17M334 52.2h11M286 66.7h32M333 66.9h19M304 82.1h20M337 81.7h14"/><path stroke-width="2.1" d="M288 98.9h30M293 114.1h17M322 114.2h17M356 114.0h15M272 132.8h25M309 133.3h39M358 131.1h32M261 148.2h35M322 149.6h47M380 148.1h36"/><path stroke-width="2.7" d="M227 170.4h47M368 167.7h52M237 189.2h56M304 189.3h33M356 186.0h26M240 206.3h24M286 208.5h42M356 206.4h27"/><path stroke-width="3.3" d="M199 227.1h35M260 225.1h58M337 225.4h54M417 225.9h58M189 248.3h58M260 245.2h48M401 244.4h60M166 266.4h51M240 268.6h50M313 265.2h35M378 269.1h51M199 289.1h35M257 288.2h60M331 288.3h34M395 288.1h48"/></svg><svg class="t1" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="3.0" d="M326 38.9h10"/><path stroke-width="5.0" d="M334 248.9h48"/></svg><svg class="t2" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="3.9" d="M328 97.0h18"/></svg><svg class="t3" viewBox="0 0 520 300" aria-hidden="true"><path stroke-width="4.5" d="M298 169.4h42"/></svg></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="what" class="what-is" aria-labelledby="what-heading">
-    <div class="what-is-top">
+  <section id="what" class="band" aria-labelledby="what-heading">
+    <div class="wrap">
+      <div class="what-grid">
+      <div class="what-is-top">
       <p class="what-is-kicker sans" data-kicker-en="What is this all about?" data-kicker-sw="Hii yote inahusu nini?">What is this all about?</p>
       <div class="lang-switch sans" role="group" aria-label="Language / Lugha">
         <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button>
@@ -80,200 +113,249 @@
       </div>
     </div>
     <div class="what-panel" data-panel="en" lang="en">
-      <h2 id="what-heading">What is Odieman Health Tools?</h2>
-      <p class="what-lead">Three browser tools for hospital pharmacists, clinicians and health teams: to follow drug safety, audit antibiotic use and run antimicrobial stewardship. They work offline, so a weak connection does not stop them. Free for Tanzania&rsquo;s government health facilities and institutions.</p>
+      <div><h2 id="what-heading">What is Odieman Health Tools?</h2>
+      <p class="what-lead">Three browser tools for hospital pharmacists, clinicians and health teams: to follow drug safety, audit antibiotic use and run antimicrobial stewardship. They work offline, so a weak connection does not stop them. Free for Tanzania&rsquo;s government health facilities and institutions.</p></div>
       <ul class="what-tools">
-        <li><b>VigiWard</b>: hospital pharmacovigilance and adverse drug reaction (ADR) reporting.</li>
-        <li><b>PPS Pro</b>: WHO Point Prevalence Survey (PPS) and ward-level antibiotic audits.</li>
-        <li><b>AMS Pro</b>: antimicrobial stewardship dashboard (DDD, DOT, antibiograms, and WHO AWaRe metrics).</li>
+        <li><svg class="glyph vigi" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><g stroke-width="5" stroke-linecap="round" stroke="#fff"><path d="M12 39v-3M19.500 39v-5M27 39v-2M42 39v-4"/><path d="M34.500 39V15" stroke="#ffd88f"/></g></svg><span><b>VigiWard</b>Hospital pharmacovigilance and adverse drug reaction (ADR) reporting.</span></li>
+        <li><svg class="glyph pps" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><g fill="#fff"><circle cx="15" cy="16.0" r="2.7"/><circle cx="23" cy="16.0" r="2.7"/><circle cx="31" cy="16.0" r="2.7"/><circle cx="39" cy="16.0" r="2.7"/><circle cx="15" cy="23.4" r="2.7"/><circle cx="23" cy="23.4" r="2.7"/><circle cx="31" cy="23.4" r="2.7"/><circle cx="39" cy="23.4" r="2.7"/><circle cx="15" cy="30.8" r="2.7"/><circle cx="23" cy="30.8" r="2.7" fill-opacity=".34"/><circle cx="31" cy="30.8" r="2.7" fill-opacity=".34"/><circle cx="39" cy="30.8" r="2.7" fill-opacity=".34"/><circle cx="15" cy="38.2" r="2.7" fill-opacity=".34"/><circle cx="23" cy="38.2" r="2.7" fill-opacity=".34"/><circle cx="31" cy="38.2" r="2.7" fill-opacity=".34"/><circle cx="39" cy="38.2" r="2.7" fill-opacity=".34"/></g></svg><span><b>PPS Pro</b>WHO Point Prevalence Survey (PPS) and ward-level antibiotic audits.</span></li>
+        <li><svg class="glyph ams" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><g stroke="#fff" stroke-width="4.4" stroke-linecap="round"><path d="M14 16h26" stroke="#f3c077"/><path d="M14 24.700h20M14 33.300h14M14 42h8"/></g></svg><span><b>AMS Pro</b>Antimicrobial stewardship dashboard (DDD, DOT, antibiograms, and WHO AWaRe metrics).</span></li>
       </ul>
     </div>
     <div class="what-panel" data-panel="sw" lang="sw" hidden>
-      <h2>Odieman Health Tools ni nini?</h2>
-      <p class="what-lead">Ni mfumo wa zana za kidijitali zinazofanya kazi bila intaneti (offline-first) kwa ajili ya wafamasia wa hospitali, madaktari, na timu za afya, ili kusaidia kufuatilia usalama wa dawa, kufanya ukaguzi wa antibiotiki, na kuimarisha matumizi sahihi ya dawa.</p>
+      <div><h2>Odieman Health Tools ni nini?</h2>
+      <p class="what-lead">Ni mfumo wa zana za kidijitali zinazofanya kazi bila intaneti (offline-first) kwa ajili ya wafamasia wa hospitali, madaktari, na timu za afya, ili kusaidia kufuatilia usalama wa dawa, kufanya ukaguzi wa antibiotiki, na kuimarisha matumizi sahihi ya dawa.</p></div>
       <ul class="what-tools">
-        <li><b>VigiWard</b>: kurekodi na kuripoti madhara ya dawa (ADR) hospitalini.</li>
-        <li><b>PPS Pro</b>: kufanya tafiti za matumizi ya antibiotiki wodini kwa viwango vya WHO (Point Prevalence Survey).</li>
-        <li><b>AMS Pro</b>: dashibodi ya kufuatilia matumizi sahihi ya antibiotiki (DDD, DOT, antibiogram, na vipimo vya WHO AWaRe).</li>
+        <li><svg class="glyph vigi" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><g stroke-width="5" stroke-linecap="round" stroke="#fff"><path d="M12 39v-3M19.500 39v-5M27 39v-2M42 39v-4"/><path d="M34.500 39V15" stroke="#ffd88f"/></g></svg><span><b>VigiWard</b>Kurekodi na kuripoti madhara ya dawa (ADR) hospitalini.</span></li>
+        <li><svg class="glyph pps" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><g fill="#fff"><circle cx="15" cy="16.0" r="2.7"/><circle cx="23" cy="16.0" r="2.7"/><circle cx="31" cy="16.0" r="2.7"/><circle cx="39" cy="16.0" r="2.7"/><circle cx="15" cy="23.4" r="2.7"/><circle cx="23" cy="23.4" r="2.7"/><circle cx="31" cy="23.4" r="2.7"/><circle cx="39" cy="23.4" r="2.7"/><circle cx="15" cy="30.8" r="2.7"/><circle cx="23" cy="30.8" r="2.7" fill-opacity=".34"/><circle cx="31" cy="30.8" r="2.7" fill-opacity=".34"/><circle cx="39" cy="30.8" r="2.7" fill-opacity=".34"/><circle cx="15" cy="38.2" r="2.7" fill-opacity=".34"/><circle cx="23" cy="38.2" r="2.7" fill-opacity=".34"/><circle cx="31" cy="38.2" r="2.7" fill-opacity=".34"/><circle cx="39" cy="38.2" r="2.7" fill-opacity=".34"/></g></svg><span><b>PPS Pro</b>Kufanya tafiti za matumizi ya antibiotiki wodini kwa viwango vya WHO (Point Prevalence Survey).</span></li>
+        <li><svg class="glyph ams" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><g stroke="#fff" stroke-width="4.4" stroke-linecap="round"><path d="M14 16h26" stroke="#f3c077"/><path d="M14 24.700h20M14 33.300h14M14 42h8"/></g></svg><span><b>AMS Pro</b>Dashibodi ya kufuatilia matumizi sahihi ya antibiotiki (DDD, DOT, antibiogram, na vipimo vya WHO AWaRe).</span></li>
       </ul>
     </div>
-    <noscript>
+      </div>
+      <noscript>
       <style>
-        .what-is .lang-switch{display:none;}
-        .what-is .what-panel[hidden]{display:block;margin-top:22px;padding-top:18px;border-top:1px solid var(--paper-line,#E4E0D6);}
+        .lang-switch{display:none}
+        .what-panel[hidden]{display:grid;margin-top:30px}
       </style>
     </noscript>
-  </section>
 
-  <div class="stats sans">
-    <div class="stat"><span class="n">3</span><span class="l">tools in active hospital use</span></div>
-    <div class="stat"><span class="n">1 click</span><span class="l">to draft the committee report from the hospital's export, for the team to check</span></div>
-    <div class="stat"><span class="n">33</span><span class="l">months of open sample data to try every tool</span></div>
-    <div class="stat"><span class="n">0</span><span class="l">bytes of patient data leave your computer</span></div>
-  </div>
-
-  <section id="why">
-    <h2>Why these tools exist</h2>
-    <p class="section-note">Too much pharmacy data stops at collection. It is recorded, stored and summarised by hand, and reaches the committee days or weeks later. These tools carry the same data the rest of the way, to a decision.</p>
-    <div class="stats sans">
-      <div class="stat"><span class="n">Collect</span><span class="l">what the hospital system already records, plus the forms only people can fill in</span></div>
-      <div class="stat"><span class="n">Analyse</span><span class="l">AWaRe, DDD and DOT, prevalence, ADR signals: counted by the tool, checked by people</span></div>
-      <div class="stat"><span class="n">Report</span><span class="l">one click drafts the committee report, ward feedback, WHO and TMDA formats; people read and correct them</span></div>
-      <div class="stat"><span class="n">Decide</span><span class="l">which ward, which drug, which patient to act on first</span></div>
+      <div class="stats">
+        <div class="stat"><span class="n">3</span><span class="l">tools in active hospital use</span></div>
+        <div class="stat"><span class="n">1 click</span><span class="l">to draft the committee report from the hospital's export, for the team to check</span></div>
+        <div class="stat"><span class="n">33</span><span class="l">months of open sample data to try every tool</span></div>
+        <div class="stat"><span class="n">0</span><span class="l">bytes of patient data leave your computer</span></div>
+      </div>
     </div>
-    <p><b>Semi-automated, on purpose.</b> In real practice nothing is fully automatic. A pharmacist still enters what only people see, scores each suspected reaction with Naranjo or WHO-UMC, and reads every report before it goes out. The tools take away the counting and compiling, so that time goes to the wards.</p>
-    <p>Each tool page answers three questions: <b>what data it needs</b>, <b>what one click gives you</b> and <b>which decision it guides</b>. The live demos below show the answers on a simulated hospital.</p>
   </section>
 
-  <section id="tools">
-    <p class="whatsnew"><b>New in January 2027: AMS Pro 5.17, VigiWard 3.23 and PPS Pro 4.7.</b> AMS Pro reads a file in its standard template with no questions, or any other layout once you confirm its columns, and its <i>Data readiness</i> page says what each missing field or file would unlock. VigiWard grades kidney and liver flags by the clinical definitions, finds the HIV, TB and malaria combinations that make treatment fail, and reads any hospital&rsquo;s files. PPS Pro checks guidelines for any country. <a href="ams-pro.html#new517">What changed in AMS Pro</a> &middot; <a href="vigiward.html#new323">VigiWard</a> &middot; <a href="pps-pro.html#new47">PPS Pro</a>. December 2026: <a href="ams-pro.html#new516">AMS Pro 5.16</a>.</p>
-    <h2>The tools</h2>
-    <p class="section-note">Each is a single HTML file. Open it in Chrome or Edge on any hospital PC: nothing to install, no server, no internet.</p>
+  <section id="why" class="band mist">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>Why these tools exist</h2>
+        <p class="section-note">Too much pharmacy data stops at collection. It is recorded, stored and summarised by hand, and reaches the committee days or weeks later. These tools carry the same data the rest of the way, to a decision.</p>
+      </div>
+      <div class="steps4">
+        <div><svg viewBox="0 0 222 112" aria-hidden="true"><path d="M124 80h22M185 80h25M10 53h25M129 96h10M94 31h18M114 7h12M58 98h22M35 86h10M123 19h8M171 27h12M193 93h13M189 60h20M43 100h20M190 95h13M73 23h11M17 36h19M5 74h14M64 88h17M65 54h21M15 104h8M148 90h8M155 43h18M6 11h11M187 26h22M182 100h14M72 58h22"/></svg><h3>Collect</h3><p>what the hospital system already records, plus the forms only people can fill in</p></div>
+        <div><svg viewBox="0 0 222 112" aria-hidden="true"><path d="M14 12h175M14 29h133M14 46h106M14 63h76M14 80h49M14 97h30"/></svg><h3>Analyse</h3><p>AWaRe, DDD and DOT, prevalence, ADR signals: counted by the tool, checked by people</p></div>
+        <div><svg viewBox="0 0 222 112" aria-hidden="true"><path d="M58 6h72l22 22v78h-94z M130 6v22h22" stroke-linejoin="round"/><path d="M74 44h60M74 58h60M74 72h44M74 90h26"/></svg><h3>Report</h3><p>one click drafts the committee report, ward feedback, WHO and TMDA formats; people read and correct them</p></div>
+        <div class="lit"><svg viewBox="0 0 222 112" aria-hidden="true"><path d="M14 12h60M92 12h40M150 12h50M14 34h36M66 34h70M154 34h44M14 78h52M86 78h36M140 78h60M14 100h70M104 100h48M170 100h28"/><path d="M14 56h186" stroke="#b4560c" stroke-width="7"/></svg><h3>Decide</h3><p>which ward, which drug, which patient to act on first</p></div>
+      </div>
+      <div class="after-steps">
+        <p><b>Semi-automated, on purpose.</b> In real practice nothing is fully automatic. A pharmacist still enters what only people see, scores each suspected reaction with Naranjo or WHO-UMC, and reads every report before it goes out. The tools take away the counting and compiling, so that time goes to the wards.</p>
+        <p>Each tool page answers three questions: <b>what data it needs</b>, <b>what one click gives you</b> and <b>which decision it guides</b>. The live demos below show the answers on a simulated hospital.</p>
+      </div>
+    </div>
+  </section>
 
-    <div class="tool">
-      <span class="ver">v5.17</span>
+  <section id="tools" class="band">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>The tools</h2>
+        <p class="section-note">Each is a single HTML file. Open it in Chrome or Edge on any hospital PC: nothing to install, no server, no internet.</p>
+      </div>
+      <p class="whatsnew"><b>New in January 2027: AMS Pro 5.17, VigiWard 3.23 and PPS Pro 4.7.</b> AMS Pro reads a file in its standard template with no questions, or any other layout once you confirm its columns, and its <i>Data readiness</i> page says what each missing field or file would unlock. VigiWard grades kidney and liver flags by the clinical definitions, finds the HIV, TB and malaria combinations that make treatment fail, and reads any hospital&rsquo;s files. PPS Pro checks guidelines for any country. <a href="ams-pro.html#new517">What changed in AMS Pro</a> &middot; <a href="vigiward.html#new323">VigiWard</a> &middot; <a href="pps-pro.html#new47">PPS Pro</a>. December 2026: <a href="ams-pro.html#new516">AMS Pro 5.16</a>.</p>
+
+      <article class="tool" id="tool-ams">
+        <div class="tool-text">
+          <h3><a href="ams-pro.html">AMS Pro</a> <span class="ver">v5.17</span></h3>
+          <p>Antimicrobial stewardship from the hospital&rsquo;s own exports: pharmacy dispensing, admissions, laboratory and culture results. WHO AWaRe shares (with a Tanzania STG/NEMLIT view), DDD and DOT per 1,000 patient-days, a first-isolate antibiogram printable on one A4 page, Laney p&prime; run charts, antibiotic time-out and bug&ndash;drug review lists, AMS ward round forms, ward AMS projects on any ward (with the AMS secretary&rsquo;s CRF 03 where eHMS does not hold the ward&rsquo;s data) and a C/S prophylaxis engine with interrupted time series, cost &amp; impact, CRF forms, and editable Word and PowerPoint reports. <i>Did It Work?</i> writes its model as Stata files that re-run it.</p>
+          <ul class="facts"><li>26 pages</li><li>AWaRe WHO + Tanzania</li><li>antibiogram</li><li>run charts</li><li>ward rounds</li><li>Word &amp; PowerPoint</li><li>Stata</li><li>WHONET-ready</li></ul>
+          <div class="links-row"><a class="btn primary small" href="tools/Odieman_AMS_Pro.html?demo=1" target="_blank" rel="noopener">Live demo</a><a href="ams-pro.html">AMS Pro in detail</a></div>
+        </div>
+        <figure class="view light-jade grain"><img src="img/ams-pro-units-by-drug.webp" width="1360" height="1103" alt="AMS Pro, units dispensed by drug: ceftriaxone leads with 11,442, and the colour shows the WHO AWaRe group" loading="lazy" decoding="async"><figcaption>AMS Pro, Consumption page. Simulated hospital.</figcaption></figure>
+      </article>
+
+      <article class="tool" id="tool-pps">
+        <div class="tool-text">
+          <h3><a href="pps-pro.html">PPS Pro</a> <span class="ver">v4.7</span></h3>
+          <p>WHO point prevalence surveys from ward form to trend report: bedside entry, or start from Excel, the WHO PPS tables or the Afya eHMS pharmacy and admission exports. Every prescription checked against the Tanzania STG, adults, children and neonates, surgical prophylaxis, empiric vs targeted treatment, appropriateness, a one-page feedback sheet for each ward, and trend tests across survey rounds.</p>
+          <ul class="facts"><li>WHO PPS-aligned</li><li>Tanzania STG check</li><li>ward feedback</li><li>surveyor agreement (kappa)</li><li>Wilson 95% CI</li><li>REDCap &amp; Stata both ways</li></ul>
+          <div class="links-row"><a class="btn primary small" href="tools/Odieman_PPS_Pro.html?demo=1" target="_blank" rel="noopener">Live demo</a><a href="pps-pro.html">PPS Pro in detail</a></div>
+        </div>
+        <figure class="view light-blue grain"><img src="img/pps-pro-one-mark-per-patient.webp" width="1300" height="569" alt="PPS Pro, one mark per patient in each of nine wards: 110 of 247 on an antibiotic" loading="lazy" decoding="async"><img src="img/pps-pro-five-surveys.webp" width="1360" height="567" alt="PPS Pro, the latest survey beside the four before it" loading="lazy" decoding="async"><figcaption>PPS Pro, Survey results and Over time. Simulated hospital.</figcaption></figure>
+      </article>
+
+      <article class="tool" id="tool-vigi">
+        <div class="tool-text">
+          <h3><a href="vigiward.html">VigiWard</a> <span class="ver">v3.23</span></h3>
+          <p>Pharmacovigilance from routine data: suspected adverse-reaction signals (prescribing cascades, lab-supported, clusters, interactions), a ranked patient watch-list, spike alerts for possible bad batches, an NCD prescribing audit, TB/HIV active drug-safety monitoring, a pharmacology check on every flag, and draft TMDA and E2B reports. Flags go to REDCap for pharmacist case review, and the reviews come back as the share of each rule's flags that were real reactions.</p>
+          <ul class="facts"><li>Signal detection</li><li>KDIGO and Hy&rsquo;s law</li><li>treatment-failure combinations</li><li>spike alerts</li><li>NCD audit</li><li>aDSM</li><li>TMDA-ready</li><li>any hospital&rsquo;s files</li></ul>
+          <div class="links-row"><a class="btn primary small" href="tools/VigiWard.html?demo=1" target="_blank" rel="noopener">Live demo</a><a href="vigiward.html">VigiWard in detail</a></div>
+        </div>
+        <figure class="view light-dawn grain"><img src="img/vigiward-spike-alert.webp" width="1360" height="603" alt="VigiWard, a spike alert: ceftriaxone, August 2025, 4 of 48 patients, rate ratio 35.9" loading="lazy" decoding="async"><img src="img/vigiward-watch-board.webp" width="1360" height="761" alt="VigiWard, the medicines with most reaction signals, month by month" loading="lazy" decoding="async"><figcaption>VigiWard, Spike alerts page. Simulated hospital.</figcaption></figure>
+      </article>
+    </div>
+  </section>
+
+  <section id="suite" class="band lake grain">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>Three tools, one set of exports</h2>
+        <p class="section-note">The tools read the same exports a hospital system already produces. They were built around Afya eHMS, and read other systems&rsquo; exports when the columns match. GoTHoMIS support is being built in 2027, so GoTHoMIS facilities can take part in the validation; if partners validate the tools in 2027, GoTHoMIS facilities can start using them in 2028. Each takes only what it needs, so nothing is typed twice.</p>
+      </div>
+      <div class="suite">
+        <div class="col">
+          <div class="src" data-t="ams vigi">Pharmacy dispensing export<small>item, quantity, dosage, ward, date, price</small></div>
+          <div class="src" data-t="ams vigi">Laboratory results &amp; culture/sensitivity<small>test, value, turnaround time, organism, S/I/R</small></div>
+          <div class="src" data-t="ams">Admissions &amp; procedures<small>ward, bed-days, diagnosis, surgery</small></div>
+          <div class="src" data-t="vigi">Deaths register &middot; NCD readings<small>outcome, blood pressure, HbA1c</small></div>
+          <div class="src" data-t="pps">PPS ward forms<small>one survey day, every inpatient</small></div>
+        </div>
+        <div class="mid"><svg class="flow" viewBox="0 0 100 500" preserveAspectRatio="none" aria-hidden="true"><path class="ams" data-t="ams" d="M0 42C50 42 50 67 100 67"/><path class="vigi" data-t="vigi" d="M0 58C50 58 50 234 100 234"/><path class="ams" data-t="ams" d="M0 142C50 142 50 83 100 83"/><path class="vigi" data-t="vigi" d="M0 158C50 158 50 250 100 250"/><path class="ams" data-t="ams" d="M0 250C50 250 50 99 100 99"/><path class="vigi" data-t="vigi" d="M0 350C50 350 50 266 100 266"/><path class="pps" data-t="pps" d="M0 450C50 450 50 417 100 417"/></svg></div>
+        <div class="col">
+          <div class="dst" data-t="ams"><svg class="glyph ams" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><g stroke="#fff" stroke-width="4.4" stroke-linecap="round"><path d="M14 16h26" stroke="#f3c077"/><path d="M14 24.700h20M14 33.300h14M14 42h8"/></g></svg><b>AMS Pro</b><span>dispensing + admissions + lab + cultures &rarr; AWaRe, DDD/DOT, antibiogram, run charts, review lists, reports</span></div>
+          <div class="dst" data-t="vigi"><svg class="glyph vigi" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><g stroke-width="5" stroke-linecap="round" stroke="#fff"><path d="M12 39v-3M19.500 39v-5M27 39v-2M42 39v-4"/><path d="M34.500 39V15" stroke="#ffd88f"/></g></svg><b>VigiWard</b><span>dispensing + lab + deaths + readings &rarr; ADR signals, spike alerts, NCD audit, aDSM, TMDA reports</span></div>
+          <div class="dst" data-t="pps"><svg class="glyph pps" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true"><g fill="#fff"><circle cx="15" cy="16.0" r="2.7"/><circle cx="23" cy="16.0" r="2.7"/><circle cx="31" cy="16.0" r="2.7"/><circle cx="39" cy="16.0" r="2.7"/><circle cx="15" cy="23.4" r="2.7"/><circle cx="23" cy="23.4" r="2.7"/><circle cx="31" cy="23.4" r="2.7"/><circle cx="39" cy="23.4" r="2.7"/><circle cx="15" cy="30.8" r="2.7"/><circle cx="23" cy="30.8" r="2.7" fill-opacity=".34"/><circle cx="31" cy="30.8" r="2.7" fill-opacity=".34"/><circle cx="39" cy="30.8" r="2.7" fill-opacity=".34"/><circle cx="15" cy="38.2" r="2.7" fill-opacity=".34"/><circle cx="23" cy="38.2" r="2.7" fill-opacity=".34"/><circle cx="31" cy="38.2" r="2.7" fill-opacity=".34"/><circle cx="39" cy="38.2" r="2.7" fill-opacity=".34"/></g></svg><b>PPS Pro</b><span>PPS ward forms &rarr; prevalence, quality indicators and trends across survey rounds</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="band mist">
+    <div class="wrap">
+      <div class="film-row">
+        <figure class="video-featured home-trailer">
+          <video controls playsinline preload="none" poster="videos/home-three-tools.jpg" aria-label="Three tools in about a minute">
+            <source src="videos/home-three-tools.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Three tools in about a minute</b> &middot; 1 min 4 s &middot; simulated data</figcaption>
+        </figure>
+        <div>
+          <h2>Try them in your browser</h2>
+          <p class="section-note">Each demo opens the real tool loaded with 33 months (January 2024 &ndash; September 2026) of simulated data from a fictional hospital. Explore every page; nothing is saved and nothing leaves your browser. On a laptop, press <b>&#9733; Showcase</b> to watch the tool start empty and build its figures and reports as the hospital's files go in, the way it is shown in a talk; it is not made for a phone screen.</p>
+        </div>
+      </div>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="chart light-jade"><svg viewBox="0 0 340 176" role="img" aria-label="Access share of antibiotic use by quarter, from 36 percent in early 2024 to 60 percent in the third quarter of 2026"><defs><linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d6efe5" stop-opacity=".45"/><stop offset="1" stop-color="#d6efe5" stop-opacity="0"/></linearGradient></defs><path d="M14.0 120.3L44.4 109.8L74.8 102.2L105.2 113.2L135.6 94.4L166.0 96.9L196.4 88.9L226.8 83.7L257.2 76.8L287.6 51.3L318.0 54.8L318.0 152L14 152Z" fill="url(#ca)"/><path d="M14.0 120.3L44.4 109.8L74.8 102.2L105.2 113.2L135.6 94.4L166.0 96.9L196.4 88.9L226.8 83.7L257.2 76.8L287.6 51.3L318.0 54.8" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="14.0" cy="120.3" r="5" fill="#fff"/><circle cx="318.0" cy="54.8" r="7" fill="#f6f0d6"/><text class="big" x="12" y="86.3">36%</text><text class="big" x="324.0" y="37.8" text-anchor="end">60%</text><text x="12" y="172">early 2024</text><text x="326" y="172" text-anchor="end">Access share, mid 2026</text></svg></div>
+          <div class="demo-body">
+            <h3>AMS Pro</h3>
+            <p>29,300 dispensing lines, 5,200 admissions, 5,500 lab and 580 culture results. Watch the Access share of use rise from 36% to 60% and days of therapy nearly halve, with run charts showing which changes are statistically real and a daily list of injections that could be tablets.</p>
+            <span class="look">Look at: Dashboard &middot; Run Charts &middot; Antibiogram &middot; Time-out</span>
+            <a class="btn primary" href="tools/Odieman_AMS_Pro.html?demo=1" target="_blank" rel="noopener">Open AMS Pro demo</a>
+          </div>
+        </article>
+        <article class="demo-card">
+          <div class="chart light-dawn"><svg viewBox="0 0 340 176" role="img" aria-label="Patients with a reaction signal after ceftriaxone, by month: one month stands out, August 2025, with 4 of 48 patients"><rect x="5.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="15.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="25.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="35.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="45.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="55.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="65.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="75.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="85.0" y="123.5" width="6.2" height="26.5" rx="1.5" fill="#eef8f3"/><rect x="95.0" y="123.5" width="6.2" height="26.5" rx="1.5" fill="#eef8f3"/><rect x="105.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="115.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="125.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="135.0" y="123.5" width="6.2" height="26.5" rx="1.5" fill="#eef8f3"/><rect x="145.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="155.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="165.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="175.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="185.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="195.0" y="44.0" width="6.2" height="106.0" rx="1.5" fill="#ffd88f"/><rect x="205.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="215.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="225.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="235.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="245.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="255.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="265.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="275.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="285.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="295.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="305.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><rect x="315.0" y="123.5" width="6.2" height="26.5" rx="1.5" fill="#eef8f3"/><rect x="325.0" y="147.5" width="6.2" height="2.5" rx="1.5" fill="#eef8f3" fill-opacity=".45"/><text class="big" x="186" y="62" text-anchor="end">4 of 48</text><text x="186" y="84" text-anchor="end">August 2025</text><text x="5" y="172">January 2024</text><text x="336" y="172" text-anchor="end">September 2026</text></svg></div>
+          <div class="demo-body">
+            <h3>VigiWard</h3>
+            <p>49,000 dispensing lines from the wards, an NCD clinic and a CTC/TB clinic. Find the prescribing cascades, the lab-confirmed kidney injuries, and the simulated bad batch of ceftriaxone in August 2025. Simulated pharmacist reviews show how often each rule is right.</p>
+            <span class="look">Look at: Spike alerts &middot; Watch-list &middot; REDCap &amp; Stata &middot; aDSM</span>
+            <a class="btn primary" href="tools/VigiWard.html?demo=1" target="_blank" rel="noopener">Open VigiWard demo</a>
+          </div>
+        </article>
+        <article class="demo-card">
+          <div class="chart light-blue"><svg viewBox="0 0 340 176" role="img" aria-label="Five surveys: patients on an antibiotic fall from 66 to 45 percent while the Access share climbs from 45 to 72 percent"><path d="M52 128.3L111 109.4L170 93.3L229 66.3L288 44.6" fill="none" stroke="#f6f0d6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 63.5L111 79.0L170 109.1L229 120.9L288 129.8" fill="none" stroke="#9fe0f2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52" cy="128.3" r="4.5" fill="#f6f0d6"/><circle cx="111" cy="109.4" r="4.5" fill="#f6f0d6"/><circle cx="170" cy="93.3" r="4.5" fill="#f6f0d6"/><circle cx="229" cy="66.3" r="4.5" fill="#f6f0d6"/><circle cx="288" cy="44.6" r="4.5" fill="#f6f0d6"/><circle cx="52" cy="63.5" r="4.5" fill="#9fe0f2"/><circle cx="111" cy="79.0" r="4.5" fill="#9fe0f2"/><circle cx="170" cy="109.1" r="4.5" fill="#9fe0f2"/><circle cx="229" cy="120.9" r="4.5" fill="#9fe0f2"/><circle cx="288" cy="129.8" r="4.5" fill="#9fe0f2"/><text class="big" x="4" y="68.5" style="font-size:19px;fill:#9fe0f2">66%</text><text class="big" x="4" y="133.3" style="font-size:19px;fill:#f6f0d6">45%</text><text class="big" x="299" y="134.8" style="font-size:19px;fill:#9fe0f2">45%</text><text class="big" x="299" y="50.6" style="font-size:19px;fill:#f6f0d6">72%</text><text x="222" y="40" text-anchor="end" style="fill:#f6f0d6">Access share</text><text x="226" y="151" text-anchor="end" style="fill:#9fe0f2">patients on an antibiotic</text><text x="52" y="172">March 2024</text><text x="288" y="172" text-anchor="end">July 2026</text></svg></div>
+          <div class="demo-body">
+            <h3>PPS Pro</h3>
+            <p>Five survey rounds, about 250 inpatients each across nine wards. Antibiotic prevalence falls from 66% to 45% and the Access share climbs from 45% to 72%, while parenteral use barely moves. (The 60% and 70% Access goals were set for national use; at one hospital they are a reference point, not a pass mark.)</p>
+            <span class="look">Look at: Overview &middot; Survey dashboard &middot; Trends &middot; Ward feedback</span>
+            <a class="btn primary" href="tools/Odieman_PPS_Pro.html?demo=1" target="_blank" rel="noopener">Open PPS Pro demo</a>
+          </div>
+        </article>
+      </div>
+      <p class="demo-note">The demo hospital and its patients are fictional; the data is simulated for demonstration. Best viewed on a laptop or desktop in Chrome or Edge.</p>
+      <p class="whatsnew" style="margin:22px 0 0"><b>Not sure where to start?</b> <a href="story.html">Read the story</a>: the demo hospital&rsquo;s 33 months in seven short chapters, each figure linked to the screen in the demo that produced it.</p>
+    </div>
+  </section>
+
+  <section id="method" class="band">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>How the numbers are worked out</h2>
+        <p class="section-note">Each figure comes from a named statistical method. The <a href="methodology.html">methodology page</a> sets out the arithmetic, so a statistician can check it line by line.</p>
+      </div>
+      <div class="method-grid">
+        <div class="method-item">
+          <svg viewBox="0 0 340 176" role="img" aria-label="Whole hospital, 110 of 247 patients: interval 38.5 to 50.8 percent. Intensive Care Unit, 2 of 7 patients: interval 8.2 to 64.1 percent"><text class="v" x="5" y="22">Whole hospital: 110 of 247</text><path d="M5 42H335" stroke="var(--grid)" stroke-width="10" stroke-linecap="round"/><path d="M132.1 42H172.6" stroke="var(--plot)" stroke-width="10" stroke-linecap="round"/><circle cx="151.8" cy="42" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.5"/><text x="128.1" y="69" text-anchor="end">38.5%</text><text x="176.6" y="69" text-anchor="start">50.8%</text><text class="v" x="5" y="110">Intensive care: 2 of 7</text><path d="M5 130H335" stroke="var(--grid)" stroke-width="10" stroke-linecap="round"/><path d="M32.1 130H216.5" stroke="var(--s2)" stroke-width="10" stroke-linecap="round"/><circle cx="99.4" cy="130" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.5"/><text x="32.1" y="157" text-anchor="start">8.2%</text><text x="216.5" y="157" text-anchor="end">64.1%</text></svg>
+          <h3>Wilson score intervals</h3>
+          <p>Prevalence and other percentages carry a 95% confidence interval (<code>z=1.959964</code>, the exact value often rounded to 1.96), not a bare percentage, and a warning when the numbers are small.</p>
+        </div>
+        <div class="method-item">
+          <table class="lists"><tr><th>Medicine</th><th>WHO</th><th>Tanzania 2026</th></tr><tr><td>Meropenem</td><td><span class="badge watch">Watch</span></td><td><span class="badge reserve">Reserve</span></td></tr><tr><td>Vancomycin</td><td><span class="badge watch">Watch</span></td><td><span class="badge reserve">Reserve</span></td></tr><tr><td>Amikacin</td><td><span class="badge access">Access</span></td><td><span class="badge reserve">Reserve</span></td></tr></table>
+          <h3>WHO AWaRe beside the national list</h3>
+          <p>WHO's global Access/Watch/Reserve classification, with the Tanzania STG/NEMLIT 7th Edition, 2026 grouping shown side by side and checked against it. Every page says which list it used.</p>
+        </div>
+        <div class="method-item">
+          <svg viewBox="0 0 340 176" role="img" aria-label="Access share of antibiotic lines by month with control limits. Two months fall outside: February 2024 below and May 2026 above"><path d="M6.0 47.1L16.2 51.6L26.5 53.1L36.8 51.3L47.0 51.9L57.2 47.7L67.5 50.3L77.8 47.7L88.0 47.3L98.2 45.8L108.5 50.0L118.8 49.0L129.0 46.6L139.2 49.7L149.5 48.7L159.8 46.8L170.0 46.6L180.2 46.6L190.5 49.5L200.8 41.5L211.0 47.6L221.2 44.3L231.5 45.2L241.8 41.5L252.0 41.5L262.2 40.6L272.5 45.8L282.8 44.2L293.0 43.6L303.2 39.7L313.5 39.7L323.8 42.8L334.0 32.2L334.0 137.5L323.8 126.8L313.5 130.0L303.2 129.9L293.0 126.1L282.8 125.5L272.5 123.9L262.2 129.1L252.0 128.2L241.8 128.1L231.5 124.5L221.2 125.4L211.0 122.1L200.8 128.1L190.5 120.2L180.2 123.0L170.0 123.0L159.8 122.9L149.5 121.0L139.2 120.0L129.0 123.1L118.8 120.6L108.5 119.6L98.2 123.8L88.0 122.4L77.8 122.0L67.5 119.3L57.2 122.0L47.0 117.8L36.8 118.4L26.5 116.6L16.2 118.1L6.0 122.5Z" fill="var(--mist-2)"/><path d="M6 84.8H334" stroke="var(--line-strong)" stroke-width="1.5"/><path d="M6.0 119.3L16.2 119.0L26.5 100.0L36.8 84.9L47.0 117.7L57.2 111.7L67.5 95.6L77.8 87.0L88.0 109.8L98.2 118.7L108.5 116.1L118.8 86.4L129.0 106.7L139.2 69.9L149.5 64.8L159.8 97.8L170.0 90.1L180.2 84.3L190.5 78.3L200.8 71.7L211.0 90.8L221.2 72.5L231.5 75.5L241.8 69.4L252.0 55.3L262.2 61.8L272.5 51.3L282.8 51.7L293.0 26.3L303.2 53.0L313.5 59.9L323.8 45.4L334.0 46.8" fill="none" stroke="var(--plot)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.0" cy="119.3" r="3" fill="var(--plot)"/><circle cx="16.2" cy="119.0" r="6.5" fill="var(--s2)"/><circle cx="26.5" cy="100.0" r="3" fill="var(--plot)"/><circle cx="36.8" cy="84.9" r="3" fill="var(--plot)"/><circle cx="47.0" cy="117.7" r="3" fill="var(--plot)"/><circle cx="57.2" cy="111.7" r="3" fill="var(--plot)"/><circle cx="67.5" cy="95.6" r="3" fill="var(--plot)"/><circle cx="77.8" cy="87.0" r="3" fill="var(--plot)"/><circle cx="88.0" cy="109.8" r="3" fill="var(--plot)"/><circle cx="98.2" cy="118.7" r="3" fill="var(--plot)"/><circle cx="108.5" cy="116.1" r="3" fill="var(--plot)"/><circle cx="118.8" cy="86.4" r="3" fill="var(--plot)"/><circle cx="129.0" cy="106.7" r="3" fill="var(--plot)"/><circle cx="139.2" cy="69.9" r="3" fill="var(--plot)"/><circle cx="149.5" cy="64.8" r="3" fill="var(--plot)"/><circle cx="159.8" cy="97.8" r="3" fill="var(--plot)"/><circle cx="170.0" cy="90.1" r="3" fill="var(--plot)"/><circle cx="180.2" cy="84.3" r="3" fill="var(--plot)"/><circle cx="190.5" cy="78.3" r="3" fill="var(--plot)"/><circle cx="200.8" cy="71.7" r="3" fill="var(--plot)"/><circle cx="211.0" cy="90.8" r="3" fill="var(--plot)"/><circle cx="221.2" cy="72.5" r="3" fill="var(--plot)"/><circle cx="231.5" cy="75.5" r="3" fill="var(--plot)"/><circle cx="241.8" cy="69.4" r="3" fill="var(--plot)"/><circle cx="252.0" cy="55.3" r="3" fill="var(--plot)"/><circle cx="262.2" cy="61.8" r="3" fill="var(--plot)"/><circle cx="272.5" cy="51.3" r="3" fill="var(--plot)"/><circle cx="282.8" cy="51.7" r="3" fill="var(--plot)"/><circle cx="293.0" cy="26.3" r="6.5" fill="var(--s2)"/><circle cx="303.2" cy="53.0" r="3" fill="var(--plot)"/><circle cx="313.5" cy="59.9" r="3" fill="var(--plot)"/><circle cx="323.8" cy="45.4" r="3" fill="var(--plot)"/><circle cx="334.0" cy="46.8" r="3" fill="var(--plot)"/><text class="v" x="282.0" y="31.3" text-anchor="end">May 2026</text><text class="v" x="28.2" y="137.0">February 2024</text><text x="6" y="172">shaded: an ordinary month</text></svg>
+          <h3>Real change, or an ordinary month?</h3>
+          <p>Laney p&prime; control charts, Cochran&ndash;Armitage trend tests and exact Poisson spike tests tell a real change from the ordinary swing between months.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ready" class="band tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>Will the results stand?</h2>
+        <p class="section-note">Two pages for anyone deciding whether to trust these tools with their own hospital's data.</p>
+      </div>
+      <div class="doors">
+        <a class="door" href="minimum-data.html"><h3>Minimum data</h3>
+          <p>What each tool needs for each analysis, written down before you start. If your exports have it, the analysis is valid; if they do not, <i>Check my data</i> says what is missing instead of producing a weak figure.</p>
+          <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 24L24 6M10 6h14v14"/></svg></a>
+        <a class="door" href="checks.html"><h3>How every release is checked</h3>
+          <p>Each new version is compared with the one before it, figure by figure, and new calculations are worked out a second time, independently. What has been tested, and what has not yet, is stated.</p>
+          <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 24L24 6M10 6h14v14"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="offline" class="band lake grain">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>Why offline</h2>
+        <p class="section-note">Much hospital software in this region expects a steady connection and a server that someone maintains. These tools expect neither.</p>
+      </div>
+      <div class="house" data-label="Your computer">
+        <div class="diagram">
+          <div class="diag-box"><b>Your Excel / CSV export</b>loaded once, in the browser</div>
+          <div class="diag-arrow" aria-hidden="true">&rarr;</div>
+          <div class="diag-box"><b>The tool</b>runs entirely on your machine</div>
+          <div class="diag-arrow" aria-hidden="true">&rarr;</div>
+          <div class="diag-box"><b>Your data folder</b>saved automatically, backed up daily</div>
+        </div>
+      </div>
+      <p class="diag-off">There is no server in between, and no patient data is sent anywhere.</p>
+      <p style="margin:0">What each tool reads, where it keeps its data, what it produces and the one connection it can make: <a href="technical.html">technical documentation</a></p>
+    </div>
+  </section>
+
+  <section id="download" class="band">
+    <div class="wrap get-row">
       <div>
-        <h3><a href="ams-pro.html" style="color:inherit;text-decoration:none;">AMS Pro &rarr;</a></h3>
-        <p>Antimicrobial stewardship from the hospital&rsquo;s own exports: pharmacy dispensing, admissions, laboratory and culture results. WHO AWaRe shares (with a Tanzania STG/NEMLIT view), DDD and DOT per 1,000 patient-days, a first-isolate antibiogram printable on one A4 page, Laney p&prime; run charts, antibiotic time-out and bug&ndash;drug review lists, AMS ward round forms, ward AMS projects on any ward (with the AMS secretary&rsquo;s CRF 03 where eHMS does not hold the ward&rsquo;s data) and a C/S prophylaxis engine with interrupted time series, cost &amp; impact, CRF forms, and editable Word and PowerPoint reports. <i>Did It Work?</i> writes its model as Stata files that re-run it.</p>
-        <span class="facts">26 pages · AWaRe WHO + Tanzania · antibiogram · run charts · ward rounds · Word &amp; PowerPoint · Stata · WHONET-ready</span>
-        <div class="links-row"><a href="ams-pro.html">Details</a><a href="tools/Odieman_AMS_Pro.html?demo=1" target="_blank" rel="noopener">Live demo &nearr;</a></div>
-      </div>
-    </div>
-
-    <div class="tool">
-      <span class="ver">v4.7</span>
-      <div>
-        <h3><a href="pps-pro.html" style="color:inherit;text-decoration:none;">PPS Pro &rarr;</a></h3>
-        <p>WHO point prevalence surveys from ward form to trend report: bedside entry, or start from Excel, the WHO PPS tables or the Afya eHMS pharmacy and admission exports. Every prescription checked against the Tanzania STG, adults, children and neonates, surgical prophylaxis, empiric vs targeted treatment, appropriateness, a one-page feedback sheet for each ward, and trend tests across survey rounds.</p>
-        <span class="facts">WHO PPS-aligned · Tanzania STG check · ward feedback · surveyor agreement (kappa) · Wilson 95% CI · REDCap &amp; Stata both ways</span>
-        <div class="links-row"><a href="pps-pro.html">Details</a><a href="tools/Odieman_PPS_Pro.html?demo=1" target="_blank" rel="noopener">Live demo &nearr;</a></div>
-      </div>
-    </div>
-
-    <div class="tool">
-      <span class="ver">v3.23</span>
-      <div>
-        <h3><a href="vigiward.html" style="color:inherit;text-decoration:none;">VigiWard &rarr;</a></h3>
-        <p>Pharmacovigilance from routine data: suspected adverse-reaction signals (prescribing cascades, lab-supported, clusters, interactions), a ranked patient watch-list, spike alerts for possible bad batches, an NCD prescribing audit, TB/HIV active drug-safety monitoring, a pharmacology check on every flag, and draft TMDA and E2B reports. Flags go to REDCap for pharmacist case review, and the reviews come back as the share of each rule's flags that were real reactions.</p>
-        <span class="facts">Signal detection · KDIGO and Hy&rsquo;s law · treatment-failure combinations · spike alerts · NCD audit · aDSM · TMDA-ready · any hospital&rsquo;s files</span>
-        <div class="links-row"><a href="vigiward.html">Details</a><a href="tools/VigiWard.html?demo=1" target="_blank" rel="noopener">Live demo &nearr;</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="suite">
-    <h2>Three tools, one set of exports</h2>
-    <p class="section-note">The tools read the same exports a hospital system already produces. They were built around Afya eHMS, and read other systems&rsquo; exports when the columns match. GoTHoMIS support is being built in 2027, so GoTHoMIS facilities can take part in the validation; if partners validate the tools in 2027, GoTHoMIS facilities can start using them in 2028. Each takes only what it needs, so nothing is typed twice.</p>
-    <div class="suite">
-      <div class="col">
-        <div class="src">Pharmacy dispensing export<small>item, quantity, dosage, ward, date, price</small></div>
-        <div class="src">Laboratory results &amp; culture/sensitivity<small>test, value, turnaround time, organism, S/I/R</small></div>
-        <div class="src">Admissions &amp; procedures<small>ward, bed-days, diagnosis, surgery</small></div>
-        <div class="src">Deaths register &middot; NCD readings<small>outcome, blood pressure, HbA1c</small></div>
-        <div class="src">PPS ward forms<small>one survey day, every inpatient</small></div>
-      </div>
-      <div class="mid">&rarr;</div>
-      <div class="col">
-        <div class="dst"><b>AMS Pro</b><span>dispensing + admissions + lab + cultures &rarr; AWaRe, DDD/DOT, antibiogram, run charts, review lists, reports</span></div>
-        <div class="dst"><b>VigiWard</b><span>dispensing + lab + deaths + readings &rarr; ADR signals, spike alerts, NCD audit, aDSM, TMDA reports</span></div>
-        <div class="dst"><b>PPS Pro</b><span>PPS ward forms &rarr; prevalence, quality indicators and trends across survey rounds</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="demo">
-    <h2>Try them in your browser</h2>
-    <figure class="video-featured home-trailer">
-      <video controls playsinline preload="none" poster="videos/home-three-tools.jpg" aria-label="Three tools in about a minute">
-        <source src="videos/home-three-tools.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>Three tools in about a minute</b> &middot; 1 min 4 s &middot; simulated data</figcaption>
-    </figure>
-    <p class="section-note">Each demo opens the real tool loaded with 33 months (January 2024 &ndash; September 2026) of simulated data from a fictional hospital. Explore every page; nothing is saved and nothing leaves your browser. On a laptop, press <b>&#9733; Showcase</b> to watch the tool start empty and build its figures and reports as the hospital's files go in, the way it is shown in a talk; it is not made for a phone screen.</p>
-    <div class="demo-grid">
-      <div class="demo-card">
-        <h3>AMS Pro</h3>
-        <p>29,300 dispensing lines, 5,200 admissions, 5,500 lab and 580 culture results. Watch the Access share of use rise from 36% to 60% and days of therapy nearly halve, with run charts showing which changes are statistically real and a daily list of injections that could be tablets.</p>
-        <span class="look">Look at: Dashboard &middot; Run Charts &middot; Antibiogram &middot; Time-out</span>
-        <a class="btn primary sans" href="tools/Odieman_AMS_Pro.html?demo=1" target="_blank" rel="noopener">Open AMS Pro demo</a>
-      </div>
-      <div class="demo-card">
-        <h3>VigiWard</h3>
-        <p>49,000 dispensing lines from the wards, an NCD clinic and a CTC/TB clinic. Find the prescribing cascades, the lab-confirmed kidney injuries, and the simulated bad batch of ceftriaxone in August 2025. Simulated pharmacist reviews show how often each rule is right.</p>
-        <span class="look">Look at: Spike alerts &middot; Watch-list &middot; REDCap &amp; Stata &middot; aDSM</span>
-        <a class="btn primary sans" href="tools/VigiWard.html?demo=1" target="_blank" rel="noopener">Open VigiWard demo</a>
-      </div>
-      <div class="demo-card">
-        <h3>PPS Pro</h3>
-        <p>Five survey rounds, about 250 inpatients each across nine wards. Antibiotic prevalence falls from 66% to 45% and the Access share climbs from 45% to 72%, while parenteral use barely moves. (The 60% and 70% Access goals were set for national use; at one hospital they are a reference point, not a pass mark.)</p>
-        <span class="look">Look at: Overview &middot; Survey dashboard &middot; Trends &middot; Ward feedback</span>
-        <a class="btn primary sans" href="tools/Odieman_PPS_Pro.html?demo=1" target="_blank" rel="noopener">Open PPS Pro demo</a>
-      </div>
-    </div>
-    <p class="demo-note">The demo hospital and its patients are fictional; the data is simulated for demonstration. Best viewed on a laptop or desktop in Chrome or Edge.</p>
-    <p class="whatsnew" style="margin-top:18px"><b>Not sure where to start?</b> <a href="story.html">Read the story</a>: the demo hospital&rsquo;s 33 months in seven short chapters, each figure linked to the screen in the demo that produced it.</p>
-  </section>
-
-  <section id="method">
-    <h2>How the numbers are worked out</h2>
-    <p class="section-note">Each figure comes from a named statistical method. The <a href="methodology.html">methodology page</a> sets out the arithmetic, so a statistician can check it line by line.</p>
-    <div class="method-grid">
-      <div class="method-item">
-        <h4>Wilson score intervals</h4>
-        <p>Prevalence and other percentages carry a 95% confidence interval (<code>z=1.959964</code>, the exact value often rounded to 1.96), not a bare percentage, and a warning when the numbers are small.</p>
-      </div>
-      <div class="method-item">
-        <h4>WHO AWaRe beside the national list</h4>
-        <p>WHO's global Access/Watch/Reserve classification, with the Tanzania STG/NEMLIT 7th Edition, 2026 grouping shown side by side and checked against it. Every page says which list it used.</p>
-      </div>
-      <div class="method-item">
-        <h4>Real change, or an ordinary month?</h4>
-        <p>Laney p&prime; control charts, Cochran&ndash;Armitage trend tests and exact Poisson spike tests tell a real change from the ordinary swing between months.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="ready">
-    <h2>Will the results stand?</h2>
-    <p class="section-note">Two pages for anyone deciding whether to trust these tools with their own hospital's data.</p>
-    <div class="method-grid">
-      <div class="method-item">
-        <h4><a href="minimum-data.html">Minimum data &rarr;</a></h4>
-        <p>What each tool needs for each analysis, written down before you start. If your exports have it, the analysis is valid; if they do not, <i>Check my data</i> says what is missing instead of producing a weak figure.</p>
-      </div>
-      <div class="method-item">
-        <h4><a href="checks.html">How every release is checked &rarr;</a></h4>
-        <p>Each new version is compared with the one before it, figure by figure, and new calculations are worked out a second time, independently. What has been tested, and what has not yet, is stated.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="offline">
-    <h2>Why offline</h2>
-    <p class="section-note">Much hospital software in this region expects a steady connection and a server that someone maintains. These tools expect neither.</p>
-    <div class="diagram">
-      <div class="diag-box"><b>Your Excel / CSV export</b>loaded once, in the browser</div>
-      <div class="diag-arrow">→</div>
-      <div class="diag-box"><b>The tool</b>runs entirely on your machine</div>
-      <div class="diag-arrow">→</div>
-      <div class="diag-box"><b>Your data folder</b>saved automatically, backed up daily</div>
-    </div>
-    <p class="diag-off">There is no server in between, and no patient data is sent anywhere.</p>
-    <p class="kv" style="text-align:center;margin-top:14px">What each tool reads, where it keeps its data, what it produces and the one connection it can make: <a href="technical.html">technical documentation &rarr;</a></p>
-  </section>
-
-  <section id="download">
-    <h2>Get the tools</h2>
-    <p class="section-note">Free for Tanzania&rsquo;s government health facilities and institutions; for everyone else, by licence agreement (see below). Send a short request below and Emmanuel will send your licensed copies himself, by WhatsApp or email. Each copy is registered to your facility, and it is how news of updates and fixes reaches you. Each tool is a single file that opens in Google Chrome or Microsoft Edge, with its own user guide. The live demos run on simulated data only.</p>
-    <table class="dl">
+        <h2>Get the tools</h2>
+        <p class="section-note">Free for Tanzania&rsquo;s government health facilities and institutions; for everyone else, by licence agreement (see below). Send a short request and Emmanuel will send your licensed copies himself, by WhatsApp or email. Each copy is registered to your facility, and it is how news of updates and fixes reaches you. Each tool is a single file that opens in Google Chrome or Microsoft Edge, with its own user guide. The live demos run on simulated data only.</p>
+        <div class="tscroll"><table class="dl">
       <tr><th>Tool</th><th>Version</th><th>Size</th><th>Try first</th></tr>
       <tr><td>AMS Pro</td><td>v5.17</td><td>~3.0 MB</td><td class="demo"><a href="tools/Odieman_AMS_Pro.html?demo=1" target="_blank" rel="noopener">Live demo</a></td></tr>
       <tr><td>PPS Pro</td><td>v4.7</td><td>~3.5 MB</td><td class="demo"><a href="tools/Odieman_PPS_Pro.html?demo=1" target="_blank" rel="noopener">Live demo</a></td></tr>
       <tr><td>VigiWard</td><td>v3.23</td><td>~1.9 MB</td><td class="demo"><a href="tools/VigiWard.html?demo=1" target="_blank" rel="noopener">Live demo</a></td></tr>
       <tr><td>Complete suite, with the sample hospital</td><td>Nov 2026</td><td>~3.3 MB zip</td><td class="kv">on request</td></tr>
-    </table>
-
-    <form id="reqform" class="req sans" novalidate>
+    </table></div>
+      </div>
+      <div>
+        <form id="reqform" class="req sans" novalidate>
       <h3>Request the tools</h3>
       <div class="req-grid">
         <label>Your name<input name="name" required autocomplete="name"></label>
@@ -305,39 +387,88 @@
       <p class="kv req-note">Nothing you type here is sent to this website. It goes to Emmanuel only when you press <b>Send</b> on the next step, from your own WhatsApp or email. Your browser remembers your details so you don&rsquo;t retype them next time.</p>
     </form>
 
-    <div id="reqresult" class="req sans" hidden aria-live="polite"></div>
+        <div id="reqresult" class="req" hidden aria-live="polite"></div>
 
-    <noscript><p class="whatsnew">To request the tools, write on <a href="https://wa.me/255759547025">WhatsApp (+255 759 547 025)</a> or to <a href="mailto:emmanuelodie94@proton.me">emmanuelodie94@proton.me</a> with your name, role, facility and region.</p></noscript>
-
-    <div class="license" style="margin-top:22px;">
+        <noscript><p class="whatsnew">To request the tools, write on <a href="https://wa.me/255759547025">WhatsApp (+255 759 547 025)</a> or to <a href="mailto:emmanuelodie94@proton.me">emmanuelodie94@proton.me</a> with your name, role, facility and region.</p></noscript>
+      </div>
+    </div>
+    <div class="wrap terms">
+      <div class="license">
       <b>Licence.</b> Free of charge for government (public) health facilities and government institutions in Tanzania, for their own non-commercial use, with attribution to the author. All other use (private facilities, NGOs, international organisations, research projects and programmes, and any use outside Tanzania) is by written licence agreement with the author. Modification or redistribution requires the author&rsquo;s written consent. &copy; 2024&ndash;2026 Emmanuel Thomas. All rights reserved.
     </div>
-    <div class="whatsnew" style="margin-top:14px;">
-      <b>WHO, NGOs and programmes working in pharmacovigilance or antimicrobial stewardship:</b> the tools are available to you through a partnership or licence agreement: pilots in the facilities you support, adaptation to your reporting formats and indicators, multi-site use and training for your teams. Choose your organisation type in the form above, or <a href="#about">get in touch directly</a>.
+      <div class="whatsnew" style="margin:0">
+        <b>WHO, NGOs and programmes working in pharmacovigilance or antimicrobial stewardship:</b> the tools are available to you through a partnership or licence agreement: pilots in the facilities you support, adaptation to your reporting formats and indicators, multi-site use and training for your teams. Choose your organisation type in the form above, or <a href="#about">get in touch directly</a>.
+      </div>
     </div>
   </section>
 
-  <section id="about">
-    <h2>About</h2>
-    <p class="section-note"><a href="about.html">About the builder &rarr;</a> how the tools grew out of the antimicrobial stewardship committee at Tanga Regional Referral Hospital, and what changed there.</p>
-    <p class="section-note">Built by a pharmaceutical technician from years of hospital stewardship and pharmacovigilance work. The tools grew out of the day-to-day work of a hospital AMS committee, and they have been used on real hospital data, not only on simulated data.</p>
-    <p style="max-width:60ch;color:var(--ink-soft);">
-      Emmanuel Thomas<br>
-      <a href="mailto:emmanuelodie94@gmail.com">emmanuelodie94@gmail.com</a> &middot; <a href="mailto:emmanuelodie94@proton.me">emmanuelodie94@proton.me</a><br>
-      +255 620 799 907 &middot; +255 759 547 025 &middot; <a href="https://wa.me/255759547025?text=Hello%20Emmanuel%2C%20I%20saw%20the%20Odieman%20tools%20%28AMS%20Pro%2C%20PPS%20Pro%2C%20VigiWard%29%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">WhatsApp</a>
-    </p>
+  <section id="about" class="band mist">
+    <div class="wrap about-row">
+      <div aria-hidden="true"><img class="mark on-light" src="brand/odieman-mark.svg" width="148" height="160" alt="" loading="lazy"><img class="mark on-dark" src="brand/odieman-mark-on-dark.svg" width="148" height="160" alt="" loading="lazy"></div>
+      <div>
+        <h2>About</h2>
+        <p><a href="about.html">About the builder</a>: how the tools grew out of the antimicrobial stewardship committee at Tanga Regional Referral Hospital, and what changed there.</p>
+        <p>Built by a pharmaceutical technician from years of hospital stewardship and pharmacovigilance work. The tools grew out of the day-to-day work of a hospital AMS committee, and they have been used on real hospital data, not only on simulated data.</p>
+      </div>
+      <p class="who">
+        <b>Emmanuel Thomas</b>
+        <a href="mailto:emmanuelodie94@gmail.com">emmanuelodie94@gmail.com</a><br>
+        <a href="mailto:emmanuelodie94@proton.me">emmanuelodie94@proton.me</a><br>
+        +255 620 799 907 &middot; +255 759 547 025<br>
+        <a href="https://wa.me/255759547025?text=Hello%20Emmanuel%2C%20I%20saw%20the%20Odieman%20tools%20%28AMS%20Pro%2C%20PPS%20Pro%2C%20VigiWard%29%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">WhatsApp</a>
+      </p>
+    </div>
   </section>
 
 </main>
 
-<footer class="wrap">
-  <div class="fline">
-    <span>© 2026 Odieman Health Tools.</span>
-    <span>Presented at the 56th PST Scientific Conference, Mwanza, November 2026: <a href="pst/">the talk and the evidence</a>.</span>
-    <span>No patient data is collected by this website; visits are counted anonymously, without cookies (GoatCounter). Live demos run entirely in your browser.</span>
+<footer class="foot grain">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="brand/odieman-logo-no-tagline-on-dark.svg" width="180" height="56" alt="odieman" loading="lazy">
+        <p>Offline tools for antibiotic stewardship, WHO point prevalence surveys and hospital pharmacovigilance.</p>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="ams-pro.html">AMS Pro</a></li>
+          <li><a href="pps-pro.html">PPS Pro</a></li>
+          <li><a href="vigiward.html">VigiWard</a></li>
+          <li><a href="index.html#demo">Live demos</a></li>
+          <li><a href="get/">Get the tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>How it works</h2>
+        <ul>
+          <li><a href="story.html">The story</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="technical.html">Technical documentation</a></li>
+          <li><a href="minimum-data.html">Minimum data</a></li>
+          <li><a href="checks.html">How every release is checked</a></li>
+          <li><a href="updates/">AWaRe and DDD list</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Emmanuel Thomas</h2>
+        <ul>
+          <li><a href="about.html">About the builder</a></li>
+          <li><a href="pst/">PST 2026: the talk</a></li>
+          <li><a href="https://wa.me/255759547025" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:emmanuelodie94@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fline">
+      <span>© 2026 Odieman Health Tools.</span>
+      <span>Presented at the 56th PST Scientific Conference, Mwanza, November 2026: <a href="pst/">the talk and the evidence</a>.</span>
+      <span>No patient data is collected by this website; visits are counted anonymously, without cookies (GoatCounter). Live demos run entirely in your browser.</span>
+    </div>
   </div>
 </footer>
 
+<script src="site.js?v=20270102"></script>
 <script>
 (function(){
   var root=document.getElementById('what');

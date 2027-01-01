@@ -12900,9 +12900,9 @@ ESAFE.main(() => saveNow());
       el(
         "div",
         "top",
-        '<div class="mark">' +
-          esc(c.mark || c.name.slice(0, 3).toUpperCase()) +
-          '</div><div class="brand">Odieman ' +
+        '<div class="mark" role="img" aria-label="odieman" style="background:#fff"><img src="' +
+          ODIE_MARK_URL +
+          '" alt="" style="height:34px;width:auto;display:block"></div><div class="brand">Odieman ' +
           esc(c.name) +
           "<small>" +
           esc(c.version) +
