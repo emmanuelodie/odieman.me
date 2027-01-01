@@ -7333,9 +7333,9 @@ ESAFE.main(()=>save());
         return out.slice(0,3); } }
     },
     outputs:[
-      { fmt:"TMDA", color:"#9a6700", title:"TMDA reports, every confirmed case", std:"The TMDA online form, field by field, for each case a pharmacist confirmed; cases not yet sent come first",
+      { fmt:"TMDA", color:"#9a6700", title:"TMDA report for every case", std:"The TMDA online form, field by field, for each confirmed case; those not yet sent first",
         run:async function(){ var d=VW3.draftsAllDl(); if(!d) throw new Error("no confirmed case"); return d.n+" cases in "+d.pts+" patients: "+(d.n-d.sent)+" not yet sent, "+d.sent+" already reported"; } },
-      { fmt:"CSV", color:"#9a6700", title:"TMDA batch file", std:"The cases not yet sent, one row each in the order of TMDA's form, with each report's completeness score",
+      { fmt:"CSV", color:"#9a6700", title:"TMDA batch file", std:"Cases not yet sent, one row each in the order of TMDA's form, with a completeness score",
         run:async function(){ var r=VW3.batch(); if(!r.length) return "Every confirmed case is already reported"; VW3.batchDl(); return r.length+" cases ready to send"; } },
       { fmt:"CSV", color:"#0f766e", title:"Patient watch-list", std:"Every patient with a suspected reaction, ranked by how likely it is, with the evidence to check in the chart",
         run:async function(){ var l=watchList(); if(!l.length) throw new Error("no patient"); exportWatch(); return l.length+" patients, ranked"; } },
