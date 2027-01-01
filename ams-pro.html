@@ -39,7 +39,7 @@
   <p class="crumb"><a href="index.html">Home</a> / Tools / AMS Pro</p>
 
   <section class="page-hero">
-    <span class="tag sans">v5.16 &middot; ~3.0 MB &middot; single file &middot; offline</span>
+    <span class="tag sans">v5.17 &middot; ~3.0 MB &middot; single file &middot; offline</span>
     <h1>AMS Pro</h1>
     <p class="lede">&ldquo;What was the DDD of ceftriaxone for the last three months?&rdquo; The AMS chairperson put that question to the committee&rsquo;s assistant secretary. The answer was in the pharmacy export, line by line, but working it out by hand took many hours. In AMS Pro it takes seconds: it is the Quick answer at the top of the Dashboard.</p>
     <p class="lede">AMS Pro reads the exports your hospital system already produces (pharmacy dispensing, admissions, laboratory and culture results) and builds the stewardship work from them: AWaRe and consumption analysis, an antibiogram, trend charts with control limits, patient review lists, CRFs and reports for the AMS committee.</p>
@@ -109,7 +109,7 @@
     </div>
     <div class="module-row">
       <h4>Setup &amp; data</h4>
-      <p><strong>User Guide &middot; Minimum Data &middot; Decision brief &middot; Setup &middot; Dose Reference &middot; Data Entry &middot; Manual entry (any form) &middot; Import Hub</strong>: what each analysis needs and a check of the data loaded, a one-page brief for the committee, facility details, the AWaRe scheme, an editable WHO ATC/DDD dose reference, manual entry on any form, and an import hub that recognises messy real-world exports (title rows, repeated headers, missing columns) and can undo any single import.</p>
+      <p><strong>User Guide &middot; Data readiness &middot; Decision brief &middot; Setup &middot; Dose Reference &middot; Data Entry &middot; Manual entry (any form) &middot; Import Hub</strong>: what the data loaded can support and what one more field or file would add, with standard templates, a one-page brief for the committee, facility details, the AWaRe scheme, an editable WHO ATC/DDD dose reference, manual entry on any form, and an import hub that recognises messy real-world exports (title rows, repeated headers, missing columns), lets you match the columns of any other layout and save them as the hospital&rsquo;s profile, and can undo any single import.</p>
     </div>
     <div class="module-row">
       <h4>Saving</h4>
@@ -117,22 +117,23 @@
     </div>
   </section>
 
-  <section id="new516">
-    <h2>New in 5.16</h2>
-    <p class="section-note">December 2026. Every page was checked for figures that could mislead a committee, and the look now matches PPS Pro. DDD, DOT and the Access share on the sample hospital are unchanged. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+  <section id="new517">
+    <h2>New in 5.17</h2>
+    <p class="section-note">January 2027. Two ways to bring data in, and a page that says what the data loaded can support. The calculations were not touched: DDD, DOT, the Access share and the CSV exports on the sample hospital are the same as in 5.16. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
     <div class="module-row">
-      <h4>Figures that say what they count</h4>
-      <p>Ward rounds and findings now come from the AMS Ward Rounds records (73 rounds and 226 findings on the sample hospital, where reports said 0). AMR-2 counts culture results only, AMR-1 is named as a dispensed-quantity check, and the WHO/INRUD injection share uses outpatients. The CRF 03 no longer fills in guideline adherence: a person does. The stock discrepancy page is gone, because it is not what AMS Pro is for.</p>
+      <h4>A standard template for each file</h4>
+      <p>Each kind of file has a standard template with its minimum data set: which columns are required, which are recommended, and what one row is. A file laid out like the template is read with no questions. A template for a pharmacy consumption summary (drug and units) is new, and all templates download at once.</p>
     </div>
     <div class="module-row">
-      <h4>No claim the data cannot carry</h4>
-      <p><i>Did It Work?</i> gives one verdict, without a separate p-value beside it. Ward AMS Projects compare the median month of each phase with the time series&rsquo; own answer, not two single months. Projections on assumed rates are gone from the pages and reports.</p>
+      <h4>Any other layout: match your columns once</h4>
+      <p>For any other export, English or Kiswahili headings, AMS Pro shows the column it took for each field with a few sample values, and you change any that are wrong. The choice is saved as the hospital&rsquo;s profile, so the next file with the same headings is read by itself. Columns kept and left out are shown, and rows that cannot be used are counted with the reason. A file AMS Pro does not recognise now waits for you to match it instead of being turned away. Nothing it cannot find is made up.</p>
     </div>
     <div class="module-row">
-      <h4>Calmer pages, one look</h4>
-      <p>One Access figure, AWaRe groups read-only, Import and Save a backup always at the top, and a More menu of 11 pages instead of 17. The light PPS Pro look, with the same AWaRe colours and marks, a dark mode button, and Jade still there as an option.</p>
+      <h4>Data readiness</h4>
+      <p>The Minimum Data page is now <i>Data readiness</i>. Every analysis and every report or export is marked Ready, Limited or Not yet, and each gap has one line on what to add and what it would give, for example admissions with ward and date admitted for DDD and DOT per 1,000 patient-days.</p>
     </div>
   </section>
+
 
   <section id="zalha">
     <h2>Built around Dr Zalha Nuhu&rsquo;s questions</h2>
@@ -141,7 +142,23 @@
 
   <section id="earlier">
     <details class="history">
-      <summary>Earlier versions: what changed in 5.15 and before</summary>
+      <summary>Earlier versions: what changed in 5.16 and before</summary>
+    <section id="new516">
+      <h2>New in 5.16</h2>
+      <p class="section-note">December 2026. Every page was checked for figures that could mislead a committee, and the look now matches PPS Pro. DDD, DOT and the Access share on the sample hospital are unchanged. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
+      <div class="module-row">
+        <h4>Figures that say what they count</h4>
+        <p>Ward rounds and findings now come from the AMS Ward Rounds records (73 rounds and 226 findings on the sample hospital, where reports said 0). AMR-2 counts culture results only, AMR-1 is named as a dispensed-quantity check, and the WHO/INRUD injection share uses outpatients. The CRF 03 no longer fills in guideline adherence: a person does. The stock discrepancy page is gone, because it is not what AMS Pro is for.</p>
+      </div>
+      <div class="module-row">
+        <h4>No claim the data cannot carry</h4>
+        <p><i>Did It Work?</i> gives one verdict, without a separate p-value beside it. Ward AMS Projects compare the median month of each phase with the time series&rsquo; own answer, not two single months. Projections on assumed rates are gone from the pages and reports.</p>
+      </div>
+      <div class="module-row">
+        <h4>Calmer pages, one look</h4>
+        <p>One Access figure, AWaRe groups read-only, Import and Save a backup always at the top, and a More menu of 11 pages instead of 17. The light PPS Pro look, with the same AWaRe colours and marks, a dark mode button, and Jade still there as an option.</p>
+      </div>
+    </section>
     <section id="new515">
       <h2>New in 5.15</h2>
       <p class="section-note">December 2026. A look you can choose, and a cleaner top bar. The calculations were not touched. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
@@ -255,7 +272,7 @@
         <p>On the Antibiogram page: one page for the wards, built by the rules a laboratory would use. The first isolate per patient per organism (CLSI M39); organisms with fewer than 30 isolates greyed and not reported; intrinsic resistance printed as R* rather than counted (CLSI M100 Appendix B and the EUCAST expected resistant phenotypes); agents not reported for an organism or a specimen left blank, so nitrofurantoin appears for urine only; the AWaRe group on every column; the headline resistance figures (MRSA, third-generation-cephalosporin-resistant <i>E. coli</i> and <i>Klebsiella</i>, carbapenem resistance); the most used antibiotics next to their overall susceptibility; footnotes on the biases of a hospital antibiogram; signature lines for the laboratory and the AMS committee; and a pocket card to carry on the round.</p>
       </div>
       <div class="module-row">
-        <h4>Minimum Data and Check my data <span class="kv">(5.3)</span></h4>
+        <h4>Data readiness and Check my data <span class="kv">(5.3, named Data readiness in 5.17)</span></h4>
         <p>What AMS Pro needs for each analysis, file by file: the essential and recommended columns, the headings it recognises, and blank templates. <i>Check my data</i> reads the data loaded now and marks each analysis ready, limited, optional or not yet possible, with the reason and what to add. The reports carry the same check. <a href="minimum-data.html#ams">The minimum data for AMS Pro</a>.</p>
       </div>
       <div class="module-row">

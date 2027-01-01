@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <!-- Odieman AMS Pro - DEMO VERSION. Runs on simulated sample data only.
-     (c) 2024-2026 Emmanuel Thomas. All rights reserved.
+     (c) 2024-2027 Emmanuel Thomas. All rights reserved.
      The full version is licensed to named holders only; copying or modifying this file is not permitted. -->
 <script>
 (function(){
@@ -110,8 +110,9 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Emmanuel Thomas">
 <script>/* v5.16: light unless dark was chosen on this computer */try{document.documentElement.setAttribute("data-mode",localStorage.getItem("odieman_ams_mode")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-mode","light")}</script>
-<title>Odieman AMS Pro v5.16 (demo)</title>
+<title>Odieman AMS Pro v5.17 (demo)</title>
 <style>
 :root{ /* v5.16: the PPS Pro 4.x light colours (dark and Jade are options, set further down) */
   --bg:#F3F6F7; --panel:#FFFFFF; --panel2:#F6F8F9; --line:#E3E9EB; --line2:#C8D3D7;
@@ -511,7 +512,7 @@ html.odt-jade .kpi .v.big,html.odt-jade .linkfix,html.odt-jade #sidebar .viewbar
 <body>
 <header>
   <div class="logo"><svg class="odm-mark" viewBox="0 0 34 34" width="30" height="30" aria-hidden="true"><defs><linearGradient id="amslg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#19A9A5"/><stop offset="1" style="stop-color:#0A5A61"/></linearGradient></defs><rect width="34" height="34" rx="9.5" style="fill:url(#amslg)"/><path d="M8 16.500h18M9.5 16.500c.3 4.6 3 7.5 7.5 7.500s7.2-2.9 7.5-7.500M13 26.500h8M17 13V7.500M12.7 13.200L10 8.800M21.3 13.200L24 8.8" fill="none" style="stroke:#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Odieman <b>AMS&nbsp;Pro</b></span></div>
-  <div class="tag">Antibiotic stewardship from your hospital&rsquo;s own records&nbsp;&middot;&nbsp;offline&nbsp;&middot;&nbsp;v5.16</div>
+  <div class="tag">Antibiotic stewardship from your hospital&rsquo;s own records&nbsp;&middot;&nbsp;offline&nbsp;&middot;&nbsp;v5.17</div>
   <div class="spacer"></div>
   <button type="button" class="hbtn pri" onclick="go('hub')" title="Import Hub: drop the exports from the hospital system">Import files</button>
   <button type="button" class="hbtn" onclick="saveBackupNow()" title="Download everything in AMS Pro as one backup file (.json)">Save a backup</button>
@@ -23882,7 +23883,7 @@ function ensureDefaults(){
   if(!DB.facility)DB.facility=DEFAULT_DB.facility; if(!DB.metrics)DB.metrics=DEFAULT_DB.metrics;
   if(!DB.indicators)DB.indicators=DEFAULT_DB.indicators; if(!DB.consumption)DB.consumption=DEFAULT_DB.consumption;
   if(!DB.crf1)DB.crf1=DEFAULT_DB.crf1; if(!DB.crf2)DB.crf2=DEFAULT_DB.crf2; if(!DB.crf3)DB.crf3=DEFAULT_DB.crf3;
-  if(!DB.importLog)DB.importLog=[]; if(DB.metrics.bedDaysTotal===undefined)DB.metrics.bedDaysTotal="";
+  if(!DB.importLog)DB.importLog=[]; if(!DB.colProfiles||typeof DB.colProfiles!=="object"||Array.isArray(DB.colProfiles))DB.colProfiles={}; if(DB.metrics.bedDaysTotal===undefined)DB.metrics.bedDaysTotal="";
   if(DB.metrics.bedDaysSource===undefined)DB.metrics.bedDaysSource="";
   if(DB.metrics.dotSource===undefined)DB.metrics.dotSource="";
   if(DB.metrics.dddTotal===undefined)DB.metrics.dddTotal="";
@@ -24538,7 +24539,7 @@ function xlDateH(v){ const s=(""+(v==null?"":v)).trim(); if(!s) return s;
   return s; }
 
 /* ============================= NAV ============================= */
-const VIEWS=[["guide","User Guide"],["mindata","Minimum Data"],["brief","Decision brief"],["setup","Setup"],["doseref","Dose Reference"],["entry","Data Entry"],["mentry","Manual entry (any form)"],["hub","Import Hub"],["patients","Patients"],["prescriptions","Prescriptions"],["antibiogram","Antibiogram"],["wins","What's Working"],["dash","Dashboard"],["opdipd","OPD vs Inpatients"],["timeout","Antibiotic Time-out"],["bugdrug","Bug–drug Check"],["its","Did It Work?"],["csp","Ward AMS Projects"],["wr","AMS Ward Rounds"],["spc","Run Charts (SPC)"],["reports","Reports"],["indicators","Indicators"],["consumption","Consumption"],["economics","Cost & Impact"],["pdca","Improvement cases (PDCA)"],["inrud","WHO/INRUD Indicators"],["crf","CRF Forms"],["export","Export"]];
+const VIEWS=[["guide","User Guide"],["mindata","Data readiness"],["brief","Decision brief"],["setup","Setup"],["doseref","Dose Reference"],["entry","Data Entry"],["mentry","Manual entry (any form)"],["hub","Import Hub"],["patients","Patients"],["prescriptions","Prescriptions"],["antibiogram","Antibiogram"],["wins","What's Working"],["dash","Dashboard"],["opdipd","OPD vs Inpatients"],["timeout","Antibiotic Time-out"],["bugdrug","Bug–drug Check"],["its","Did It Work?"],["csp","Ward AMS Projects"],["wr","AMS Ward Rounds"],["spc","Run Charts (SPC)"],["reports","Reports"],["indicators","Indicators"],["consumption","Consumption"],["economics","Cost & Impact"],["pdca","Improvement cases (PDCA)"],["inrud","WHO/INRUD Indicators"],["crf","CRF Forms"],["export","Export"]];
 /* ============================= SIDEBAR NAV GROUPS ============================= */
 /* Groups the flat VIEWS list into the left-sidebar sections, ordered roughly as a monthly AMS
    workflow: data in, then AMS operations/analysis, then reporting, then setup/reference at the
@@ -26656,7 +26657,7 @@ async function generateDeepReportDocx(btnId){
       gaps.forEach(g=>children.push(new Paragraph({text:g,bullet:{level:0},spacing:{after:60}})));
       }
       const MDU=mdaReportLines(); children.push(H2("Data used and its limits")); MDU.sources.forEach(s=>children.push(P(s,{spacing:{after:80}})));
-      if(MDU.limits.length){ children.push(P("Limits found by AMS Pro's data check (Minimum Data):",{spacing:{after:60}})); MDU.limits.forEach(g=>children.push(new Paragraph({text:g,bullet:{level:0},spacing:{after:60}}))); }
+      if(MDU.limits.length){ children.push(P("Limits found by AMS Pro's data check (Data readiness):",{spacing:{after:60}})); MDU.limits.forEach(g=>children.push(new Paragraph({text:g,bullet:{level:0},spacing:{after:60}}))); }
       else children.push(P("AMS Pro's data check found no limits."));
     }
 
@@ -26893,7 +26894,7 @@ async function generateDeepReportPptx(btnId){
       du.addText("Data used and its limits",{x:0.5,y:0.3,w:12,h:0.6,fontSize:26,bold:true,color:BRAND});
       du.addText(MDU.sources.map(s=>({text:s+"\n",options:{fontSize:12,color:"333333",breakLine:true}})),{x:0.6,y:1.0,w:12,h:2.4,valign:"top",lineSpacingMultiple:1.2});
       du.addText((MDU.limits.length?MDU.limits.slice(0,8):["AMS Pro's data check found no limits."]).map(g=>({text:"• "+g+"\n",options:{fontSize:12,color:"333333",breakLine:true}})),{x:0.6,y:3.5,w:12,h:3.6,valign:"top",lineSpacingMultiple:1.2});
-      if(MDU.limits.length>8) du.addText(`+ ${MDU.limits.length-8} more — see Minimum Data`,{x:0.6,y:7.0,w:12,h:0.4,fontSize:11,italic:true,color:"888888"});
+      if(MDU.limits.length>8) du.addText(`+ ${MDU.limits.length-8} more — see Data readiness`,{x:0.6,y:7.0,w:12,h:0.4,fontSize:11,italic:true,color:"888888"});
     }
 
     const closing=pres.addSlide();
@@ -29491,10 +29492,10 @@ function gridRecords(grid,colIndex,startRow){
 }
 
 /* ---- per-category alias dictionaries for the simple / aggregate formats ---- */
-const ALIAS_PHARM_AGG={ drug:["antibiotic generic name","antimicrobial generic classification name","drug name","antibiotic name","generic name","medicine name","antimicrobial"],
+const ALIAS_PHARM_AGG={ drug:["antibiotic generic name","antimicrobial generic classification name","drug name","antibiotic name","generic name","medicine name","antimicrobial","jina la dawa","dawa"],
   cls:["aware categorization","aware category","aware class","category","classification"],
-  units:["dispensed units count","units dispensed","total number of clinical units dispensed","qty dispensed","quantity","units"],
-  ward:["ward","target ward name","department"], bedDays:["bed days","total evaluation bed days admissions","admissions"] };
+  units:["dispensed units count","units dispensed","total number of clinical units dispensed","qty dispensed","quantity","units","idadi","kiasi","idadi iliyotolewa"],
+  ward:["ward","target ward name","department","wodi"], bedDays:["bed days","total evaluation bed days admissions","admissions"] };
 const ALIAS_LAB={ patientId:["patient id","patient code","mrn","hospital number","registration"], sampleType:["specimen type","sample type","culture type"],
   department:["ward","department","clinic"],
   tatMet:["reported within tat","within tat","tat met","turnaround time met"],
@@ -29552,12 +29553,12 @@ function parseHrsExpr(v){
   if(unit.indexOf("d")===0) return n*24;
   return n;
 }
-const ALIAS_ADMIT={ patientId:["patient id","patient code","mrn","hospital number","patient number","patient no","registration"],
-  patientName:["patient name"], age:["age"], gender:["gender","sex"], ward:["ward","department"],
-  bedDays:["bed days","length of stay","los days","patient days","days"],
-  dateAdmitted:["date admitted","admission date","check in date","checked in date","check-in date"], dateDischarged:["date discharge","date discharged","discharge date"],
+const ALIAS_ADMIT={ patientId:["patient id","patient code","mrn","hospital number","patient number","patient no","registration","namba ya mgonjwa","nambari ya mgonjwa"],
+  patientName:["patient name","jina la mgonjwa"], age:["age","umri"], gender:["gender","sex","jinsia"], ward:["ward","department","wodi"],
+  bedDays:["bed days","length of stay","los days","patient days","days","siku za kulazwa"],
+  dateAdmitted:["date admitted","admission date","check in date","checked in date","check-in date","tarehe ya kulazwa"], dateDischarged:["date discharge","date discharged","discharge date","tarehe ya kuruhusiwa"],
   procedure:["procedure","procedure performed","surgery type"],
-  diagnosis:["diagnosis","chief complaint","final diagnosis"],
+  diagnosis:["diagnosis","chief complaint","final diagnosis","utambuzi"],
   cSection:["cesarean section","c section","caesarean section"],
   ssiConfirmed:["ssi confirmed","surgical site infection","ssi y n"],
   onAntibiotic:["receiving antibiotic","on antibiotics","antibiotic given","receiving ab"],
@@ -29584,6 +29585,7 @@ const ALIAS_PROCEDURE={
   servedBy:["served by"], servedDate:["served date"]
 };
 function parseProceduresGrid(grid){
+  if(window._cmForce) return window._cmForce.key==="procedures"?cmForcedLayout():null;
   const hit=findAnchorHeader(grid,["product name","procedure","procedure performed"]);
   if(!hit) return null;
   const headerRow=grid[hit.row]||[];
@@ -29595,11 +29597,11 @@ function parseProceduresGrid(grid){
 }
 /* ---- alias dictionary for the real line-item dispensing export (Patient/Item/Qty/Date/Department) ---- */
 const ALIAS_DISPENSE={
-  itemName:["item name","drug name"], quantity:["quantity","qty"], date:["date"], dosage:["dosage"],
-  department:["department","clinic","ward"], patientName:["patient name"],
-  patientId:["patient id","patient no","patient code","mrn","hospital number"],
-  paymentType:["payment type"], age:["age"], gender:["gender","sex"],
-  price:["price","unit price","selling price"],
+  itemName:["item name","drug name","jina la dawa","dawa","jina la bidhaa"], quantity:["quantity","qty","idadi","kiasi","idadi iliyotolewa"], date:["date","tarehe","tarehe ya kutoa"], dosage:["dosage"],
+  department:["department","clinic","ward","wodi","idara","kliniki"], patientName:["patient name","jina la mgonjwa"],
+  patientId:["patient id","patient no","patient code","mrn","hospital number","namba ya mgonjwa","nambari ya mgonjwa"],
+  paymentType:["payment type","aina ya malipo"], age:["age","umri"], gender:["gender","sex","jinsia"],
+  price:["price","unit price","selling price","bei"],
   prescriber:["prescriber","prescriber name","ordered by","consultant","consultant name","doctor","attending clinician","requested by"]
 };
 
@@ -29670,6 +29672,7 @@ function sniffLeadingColumns(grid,headerRowIdx,anchorCol,missing){
   return result;
 }
 function parseDispensingGrid(grid){
+  if(window._cmForce) return window._cmForce.key==="pharm:dispense"?cmForcedLayout():null;
   const hit=findItemNameHeader(grid);
   if(!hit) return null; // not this format
   const headerRow=grid[hit.row]||[];
@@ -29745,6 +29748,7 @@ function odieDmyToIso(s,order){ const m=(""+s).trim().match(ODIE_DMY); if(!m) re
    often, for whom) reported honestly as lab *activity*, not stretched into a clinical KPI it can't
    support. ---- */
 function parseLabLogGrid(grid){
+  if(window._cmForce) return window._cmForce.key==="lab:labeled_log"?cmForcedLayout():null;
   const hit=findAnchorHeader(grid,["product name","test name","investigation","test type"]);
   if(!hit) return null;
   const headerRow=grid[hit.row]||[];
@@ -29786,6 +29790,7 @@ function yesish2(v){ return yesish(v); }
    before the actual header row. Rather than assume headers sit at row 0, scan the first N rows
    and pick whichever one matches the most fields in the given alias dictionary. */
 function findBestHeaderRow(grid,aliasMap,scanRows){
+  if(window._cmForce) return cmForcedFor(aliasMap);
   const lim=Math.min(grid.length,scanRows||20);
   let best=null;
   for(let r=0;r<lim;r++){
@@ -29795,12 +29800,16 @@ function findBestHeaderRow(grid,aliasMap,scanRows){
   }
   return (best&&best.found.length)?best:null;
 }
-async function parseOneFile(cat,file){
+async function parseOneFile(cat,file,map){
   const grid=await readFirstGrid(file);
   if(!grid||grid.length<1) throw "Empty file.";
+  return cmParse(cat,file,grid,map||null);
+}
+/* v5.17: the reading itself, on a grid already read. cmParse calls it with or without a chosen column map. */
+function parseOneFileGrid(cat,file,grid){
   if(cat==="surgery"){ const L=parseSurgeryGrid(grid); if(!L) throw "Could not recognise this as a surgery list. Expected an operation (Surgery / Procedure) column and a date column, plus the patient number.";
     const scan=scanSurgeryRows(grid,L); if(!scan.rows.length) throw "No operations with a patient number and a readable date were found.";
-    return {mode:"surgery",fileName:file.name,records:scan.rows,found:L.found,missing:L.missing,info:scan}; }
+    return {mode:"surgery",fileName:file.name,records:scan.rows,found:L.found,missing:L.missing,info:scan,cm:L}; }
   if(cat==="whonet"){ const W=parseWhonetGrid(grid); if(!W) throw "Could not recognise this as a WHONET isolate listing. Expected a patient or laboratory number column, an organism column and antibiotic columns with R, I or S.";
     if(!W.isolates.length) throw W.zonesOnly?"The antibiotic columns hold zone diameters or MIC values, not R/I/S. Export the isolate listing with interpretations (R, I, S).":"No isolates with R/I/S results were found.";
     return {mode:"whonet",fileName:file.name,records:W.isolates,found:[],missing:[],info:W}; }
@@ -29811,14 +29820,14 @@ async function parseOneFile(cat,file){
     const hs=findBestHeaderRow(grid,ALIAS_PHARM_AGG);
     if(!hs||hs.found.indexOf("drug")<0||hs.found.indexOf("units")<0) throw "Could not recognise this as a pharmacy sheet. Expected either an 'Item Name' + 'Quantity' line-item export, or a drug/units summary sheet.";
     const records=gridRecords(grid,hs.colIndex,hs.headerRowIdx+1);
-    return {mode:"aggregate",fileName:file.name,records,found:hs.found,missing:hs.missing};
+    return {mode:"aggregate",fileName:file.name,records,found:hs.found,missing:hs.missing,cm:hs};
   }
   if(cat==="lab"){
     const hsFlag=findBestHeaderRow(grid,ALIAS_LAB);
     const hasFlag=hsFlag&&["tatMet","astDocumented","amrConfirmed","priorityPathogen","completeData"].some(f=>hsFlag.found.indexOf(f)>=0);
     if(hsFlag&&hsFlag.found.indexOf("sampleType")>=0 && hasFlag){
       const records=gridRecords(grid,hsFlag.colIndex,hsFlag.headerRowIdx+1);
-      return {mode:"tx",fileName:file.name,records,found:hsFlag.found,missing:hsFlag.missing};
+      return {mode:"tx",fileName:file.name,records,found:hsFlag.found,missing:hsFlag.missing,cm:hsFlag};
     }
     const hsTat=findBestHeaderRow(grid,ALIAS_TAT);
     if(hsTat&&hsTat.found.indexOf("collected")>=0 && hsTat.found.indexOf("reported")>=0){
@@ -29837,7 +29846,7 @@ async function parseOneFile(cat,file){
         return {patientId:r.patientId||"",sampleType:(r.sampleType||"").trim(),tatMet,isCultureBased:/cultur|c\s*&\s*s|sensitivity|genxpert|xpert/i.test(r.sampleType||""),
           astDocumented:"",isWatchReserve:"",amrConfirmed:"",priorityPathogen:"",completeData:"",date:d};
       }).filter(Boolean);
-      return {mode:"tat_log",fileName:file.name,records,found:hsTat.found,missing:hsTat.missing,
+      return {mode:"tat_log",fileName:file.name,records,found:hsTat.found,missing:hsTat.missing,cm:hsTat,
         stats:{scanned:rawRecords.length,computed,met,notMet,noExpected,skipped,minDate,maxDate}};
     }
     const layout=parseLabLogGrid(grid);
@@ -29856,7 +29865,7 @@ async function parseOneFile(cat,file){
        SUPPLEMENTARY: still imported, still used to enrich matching patients (diagnosis text etc),
        but it can never add a new patient to the roster. */
     const isPrimaryAdmission=hs.found.indexOf("ward")>=0 && (hs.found.indexOf("dateAdmitted")>=0||hs.found.indexOf("bedDays")>=0);
-    return {mode:"tx",fileName:file.name,records,found:hs.found,missing:hs.missing,isPrimaryAdmission};
+    return {mode:"tx",fileName:file.name,records,found:hs.found,missing:hs.missing,isPrimaryAdmission,cm:hs};
   }
   // cat==="diagnosis": a diagnosis-only export (e.g. Patient Number/Registration + Diagnosis text,
   // no Ward/Bed-days at all) — kept as its own Import Hub box, separate from Admissions/ward, so a
@@ -29868,7 +29877,7 @@ async function parseOneFile(cat,file){
     const hsD=findBestHeaderRow(grid,ALIAS_ADMIT);
     if(!hsD||hsD.found.indexOf("patientId")<0||hsD.found.indexOf("diagnosis")<0) throw "Could not recognise this as a diagnosis sheet. Expected a Patient ID/Registration column plus a Diagnosis column.";
     const records=gridRecords(grid,hsD.colIndex,hsD.headerRowIdx+1);
-    return {mode:"tx",fileName:file.name,records,found:hsD.found,missing:hsD.missing,isPrimaryAdmission:false};
+    return {mode:"tx",fileName:file.name,records,found:hsD.found,missing:hsD.missing,isPrimaryAdmission:false,cm:hsD};
   }
   // cat==="receipt": ward-level pharmaceutical stock receipts (a GRN/stock-receipt export), used
   // only for the C/S engine's stock-out check — never touches AWaRe/DDD/DOT.
@@ -29876,14 +29885,14 @@ async function parseOneFile(cat,file){
     const hsR=findBestHeaderRow(grid,ALIAS_RECEIPT);
     if(!hsR||hsR.found.indexOf("drug")<0||hsR.found.indexOf("qty")<0) throw "Could not recognise this as a ward stock-receipt sheet. Expected columns like Item Name and Quantity Received.";
     const records=gridRecords(grid,hsR.colIndex,hsR.headerRowIdx+1);
-    return {mode:"tx",fileName:file.name,records,found:hsR.found,missing:hsR.missing};
+    return {mode:"tx",fileName:file.name,records,found:hsR.found,missing:hsR.missing,cm:hsR};
   }
   // cat==="procedures": a billed procedures/services report — patient-linked, but not itself an
   // antibiotic, lab, or admission record; used only for per-patient enrichment (Patient Master).
   const layoutP=parseProceduresGrid(grid);
   if(!layoutP) throw "Could not recognise this as a procedures/services sheet. Expected a Product Name/Procedure column.";
   const recordsP=gridRecords(grid,layoutP.colIndex,layoutP.headerRowIdx+1);
-  return {mode:"tx",fileName:file.name,records:recordsP,found:layoutP.found,missing:layoutP.missing,inferred:layoutP.inferred};
+  return {mode:"tx",fileName:file.name,records:recordsP,found:layoutP.found,missing:layoutP.missing,inferred:layoutP.inferred,cm:layoutP};
 }
 /* push a parsed part's records into the working ground WITHOUT compiling/saving — used so multiple
    files (e.g. several team members' extracts for the same period) can be merged and compiled once. */
@@ -30020,11 +30029,13 @@ async function hubFiles(cat,fileList){
   }
   skipped.forEach(name=>errors.push({fileName:name,error:"Skipped — re-export as .csv for files this large."}));
   pendingHub[cat]={parts,errors};
+  { const hk=$("#hub-kinds"); if(hk&&parts.length) hk.open=true; }
   renderHubPreviewMulti(cat);
   renderStagingBar();
 }
-function formatLabel(mode){ return {dispense:"Line-item dispensing export (whole basket)",aggregate:"Drug/units summary sheet",tx:"Structured record sheet",labeled_log:"Lab test-order log",tat_log:"Turnaround-time (TAT) log",surgery:"Surgery list (theatre register)",whonet:"WHONET isolate listing"}[mode]||mode; }
+function formatLabel(mode){ return {dispense:"Line-item dispensing export (whole basket)",aggregate:"Drug/units summary sheet",tx:"Structured record sheet",labeled_log:"Lab test-order log",tat_log:"Turnaround-time (TAT) log",surgery:"Surgery list (theatre register)",whonet:"WHONET isolate listing",needmap:"not recognised by itself: columns to match"}[mode]||mode; }
 function renderPartDetail(part){
+  if(part.mode==="needmap") return "";
   if(part.mode==="surgery"){ const i=part.info; const cs=part.records.filter(r=>cspRe(cspS().csRe).test(r.operation)).length;
     return `<div class="row" style="margin:6px 0">${part.found.map(f=>`<span class="pill good">&#10003; ${esc(CSP_FIELD[f]||f)}</span>`).join("")}${part.missing.map(f=>`<span class="pill bad">&#10007; ${esc(CSP_FIELD[f]||f)}</span>`).join("")}</div>
       <div class="hint">${cs.toLocaleString()} caesarean section row(s) &middot; ${i.minDate||"?"} → ${i.maxDate||"?"} &middot; dates read ${i.order==="mdy"?"month-first":"day-first"}${i.cancelled?` &middot; ${i.cancelled} cancelled/postponed`:""}${i.skipped?` &middot; ${i.skipped} skipped (no patient number or date)`:""}</div>`; }
@@ -30062,17 +30073,19 @@ function renderPartDetail(part){
     </div>`;
 }
 function renderHubPreviewMulti(cat){
-  const p=pendingHub[cat]; const statusEl=$("#hub-status-"+cat);
+  const p=pendingHub[cat]; const statusEl=$("#hub-status-"+cat); if(!statusEl) return;
   if(!p || (!p.parts.length && !p.errors.length)){ statusEl.innerHTML=""; return; }
-  const totalRecords=p.parts.reduce((s,part)=>s+(part.scan?part.scan.tx.length:(part.records?part.records.length:0)),0);
+  const ready=p.parts.filter(x=>x.mode!=="needmap"), waiting=p.parts.length-ready.length;
+  const totalRecords=ready.reduce((s,part)=>s+(part.scan?part.scan.tx.length:(part.records?part.records.length:0)),0);
   const multi=p.parts.length>1;
   statusEl.innerHTML=`
     ${multi?`<div class="notice good">Merging ${p.parts.length} files into one combined report &mdash; this is exactly for the case where different team members each captured part of the same period.</div>`:""}
-    ${p.parts.map(part=>`<div class="ind-card"><b>${esc(part.fileName)}</b> &mdash; ${esc(formatLabel(part.mode))}, ${(part.scan?part.scan.tx.length:part.records.length).toLocaleString()} record(s)${renderPartDetail(part)}</div>`).join("")}
+    ${p.parts.map((part,i)=>`<div class="ind-card"><b>${esc(part.fileName)}</b> &mdash; ${esc(formatLabel(part.mode))}${part.mode==="needmap"?"":`, ${(part.scan?part.scan.tx.length:part.records.length).toLocaleString()} record(s)`}${renderPartDetail(part)}${cmPanel(cat,i)}</div>`).join("")}
     ${p.errors.map(e=>`<div class="notice err">${esc(e.fileName)} skipped &mdash; ${esc(e.error)}</div>`).join("")}
-    <div class="notice good" style="margin-top:10px">&#10003; Staged and ready &mdash; ${totalRecords.toLocaleString()} record(s) waiting. No need to apply this file alone: load your other files too, then use “Analyze all staged buckets now” above once everything's in.</div>
+    ${ready.length?`<div class="notice good" style="margin-top:10px">&#10003; Staged and ready &mdash; ${totalRecords.toLocaleString()} record(s) waiting. No need to apply this file alone: load your other files too, then use “Analyze all staged buckets now” above once everything's in.</div>`:""}
+    ${waiting?`<div class="notice warn" style="margin-top:10px">${waiting} file(s) wait for their columns to be matched. Nothing from ${waiting>1?"them":"it"} is imported until ${waiting>1?"they are":"it is"} read with the chosen columns.</div>`:""}
     <div class="row" style="margin-top:10px">
-      ${p.parts.length? `<button class="btn ghost" onclick="applyHubMulti('${cat}')">Apply just this file now</button>`:""}
+      ${ready.length? `<button class="btn ghost" onclick="applyHubMulti('${cat}')">Apply just this file now</button>`:""}
       <button class="btn ghost" onclick="pendingHub['${cat}']=null;renderHub();renderStagingBar()">Cancel</button>
     </div>`;
 }
@@ -30082,14 +30095,15 @@ function renderHubPreviewMulti(cat){
    once per bucket. applyHubMulti() (single-bucket "Apply now") calls this then compiles immediately. */
 function commitCategory(cat){
   const p=pendingHub[cat]; if(!p||!p.parts.length) return null;
+  const parts=p.parts.filter(x=>x.mode!=="needmap"), waiting=p.parts.filter(x=>x.mode==="needmap"); if(!parts.length) return null;
   const batchId="b"+Date.now()+Math.random().toString(36).slice(2,7);
   const notes=[]; let totalRecords=0;
-  p.parts.forEach(part=>{ const r=pushPart(cat,part,batchId); totalRecords+=r.records; notes.push(`${part.fileName}: ${r.note}`); });
-  const summary=`Merged ${p.parts.length} file(s), ${totalRecords.toLocaleString()} total record(s). ${notes.join(" | ")}`;
-  DB.importLog.unshift({ts:Date.now(),cat,fileName:p.parts.length>1?`${p.parts.length} files merged`:p.parts[0].fileName,rows:totalRecords,summary,batchId});
+  parts.forEach(part=>{ const r=pushPart(cat,part,batchId); totalRecords+=r.records; const h=part._cm&&part._cm.how; notes.push(`${part.fileName}: ${r.note}${h==="profile"?" (read with the saved column choices)":h==="hand"?" (read with columns chosen by hand)":""}`); });
+  const summary=`Merged ${parts.length} file(s), ${totalRecords.toLocaleString()} total record(s). ${notes.join(" | ")}`;
+  DB.importLog.unshift({ts:Date.now(),cat,fileName:parts.length>1?`${parts.length} files merged`:parts[0].fileName,rows:totalRecords,summary,batchId});
   DB.importLog=DB.importLog.slice(0,20);
-  pendingHub[cat]=null;
-  return {totalRecords,fileCount:p.parts.length};
+  pendingHub[cat]=waiting.length?{parts:waiting,errors:[]}:null;
+  return {totalRecords,fileCount:parts.length};
 }
 function applyHubMulti(cat){
   const r=commitCategory(cat); if(!r)return;
@@ -30107,7 +30121,7 @@ function analyzeAllStaged(){
   compileReport(); save(); buildNav(); renderHub();
   toast(`Analysis complete — merged ${results.length} bucket(s): ${results.join(", ")}`);
 }
-function pendingCats(){ return ["pharm","lab","admit","diagnosis","procedures","surgery","whonet","issue"].filter(c=>pendingHub[c]&&pendingHub[c].parts&&pendingHub[c].parts.length); }
+function pendingCats(){ return ["pharm","lab","admit","diagnosis","procedures","surgery","whonet","issue"].filter(c=>pendingHub[c]&&pendingHub[c].parts&&pendingHub[c].parts.some(x=>x.mode!=="needmap")); }
 function renderStagingBar(){
   const bar=$("#hub-staging-bar"); if(!bar) return;
   const cats=pendingCats();
@@ -30155,7 +30169,7 @@ function renderHub(){
       <div id="hub-status-${cat}" style="margin-top:12px"></div>
     </div>`;
   $("#v-hub").innerHTML=`
-  <div class="notice">Drop the exports from the hospital system in the box below. AMS Pro recognises each file and its columns; anything it cannot find is listed as a gap, never guessed. Several files of one kind (for example two months, or two people's extracts) are merged.</div>
+  <div class="notice">Drop the exports from the hospital system in the box below. A file in the standard template&rsquo;s layout (Data readiness) is read with no questions; for any other layout AMS Pro shows the columns it matched under <b>Match your columns</b>, and the choice can be saved as the hospital&rsquo;s profile. Nothing it cannot find is made up. Several files of one kind (for example two months, or two people's extracts) are merged.</div>
   ${hubAutoPanel()}
   <div id="hub-staging-bar"></div>
   ${pharmRepeatNotice()}
@@ -30265,7 +30279,7 @@ function exportJSON(){ dl("AMS_backup_"+new Date().toISOString().slice(0,10)+".j
 function importJSON(ev){ const f=ev.target.files[0]; if(!f)return; const r=new FileReader();
   r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.facility||!d.metrics)throw "not an AMS Pro backup"; if(!confirm("Replace ALL current data with this backup?"))return; safetyBackup("restore"); DB=d; ensureDefaults(); save(); buildNav(); go("dash"); toast("Backup restored"); }catch(e){ alert("Invalid file: "+e); } };
   r.readAsText(f); ev.target.value=""; }
-function wipe(){ if(!confirm("Reset to the built-in sample/demo data? Your current data will be lost unless backed up."+(saveDirHandle&&folderSyncStatus==="connected"?"\n\n(A safety copy is saved in the data folder's backups/ first.)":"")))return; safetyBackup("reset-to-sample"); DB=JSON.parse(JSON.stringify(DEFAULT_DB)); save(); buildNav(); go("setup"); toast("Reset to sample data"); }
+function wipe(){ if(!confirm("Reset to the built-in sample/demo data? Your current data will be lost unless backed up."+(saveDirHandle&&folderSyncStatus==="connected"?"\n\n(A safety copy is saved in the data folder's backups/ first.)":"")))return; safetyBackup("reset-to-sample"); const keepCP=DB&&DB.colProfiles; DB=JSON.parse(JSON.stringify(DEFAULT_DB)); if(keepCP) DB.colProfiles=keepCP; save(); buildNav(); go("setup"); toast("Reset to sample data"); }
 function eraseAll(){
   if(!confirm("Erase ALL data on this device — facility info, every pharmacy/lab/admission record, all CRF entries, indicators and consumption. The Dose Reference table (WHO DDD/STG values) is kept since that's configuration, not report data. This can't be undone unless you have a backup."+(saveDirHandle&&folderSyncStatus==="connected"?"\n\n(A safety copy is saved in the data folder's backups/ first.)":"")+" Continue?")) return;
   safetyBackup("erase-all");
@@ -30275,6 +30289,7 @@ function eraseAll(){
     importLog:[],
     doseRefEdition:DB.doseRefEdition,
     doseRef:DB.doseRef,
+    colProfiles:DB.colProfiles||{},
     pharmacyTx:[], labTx:[], admitTx:[],
     wardReceipts:[],
     procedureTx:[],
@@ -30606,6 +30621,10 @@ function renderGuide(){
       <tr><td><b>Procedures / services</b></td><td>Product Name / Procedure</td><td>Patient ID, Sub Department Name, Ordered Date, Price</td><td>Surgical prophylaxis continued beyond 24&nbsp;h (Time-out), Patient Master</td></tr>
     </tbody></table></div>
     <div class="notice" style="margin-top:12px"><b>Most important rule:</b> the ward names in the admissions file must be written exactly as the <i>Department</i> names in the dispensing file. That is how AMS Pro links bed-days to dispensing and decides which wards are in scope.</div>
+    <div class="notice good" style="margin-top:10px">New in 5.17 (January 2027): <b>two ways in for every file, and Data readiness</b>.
+    The standard way: each kind of file has a standard template with its minimum data set (Required and Recommended fields), and a file laid out like it is read with no questions. A consumption summary (drug and units) has its own template, and all templates download at once.
+    Any other layout: the Import Hub shows <b>Match your columns</b> for each file: the column AMS Pro took for each field it uses, a few sample values and a list of the file&rsquo;s own headings to change it. A file AMS Pro does not recognise by itself can now be matched by hand instead of being turned away. The choice can be saved as the hospital&rsquo;s profile and is then used by itself for the next file with the same headings (kept in backups). It also says how many columns are kept and left out, and counts the rows that cannot be used and why, with a list to download. Common Kiswahili headings are read (for example <i>Jina la dawa</i>, <i>Idadi</i>, <i>Tarehe</i>, <i>Wodi</i>, <i>Namba ya mgonjwa</i>).
+    <b>Data readiness</b> (the Minimum Data page, renamed): what runs with the data loaded now, and for everything else, one line on what to add and what it unlocks, for each analysis and for the reports and exports (Word, PowerPoint, the ATC/DDD export, indicators). No figure is worked out differently.</div>
     <div class="notice good" style="margin-top:10px">New in 5.16 (December 2026): <b>figures that say what they count, calmer pages and the family look</b>.
     The ward stock discrepancy page is removed. The CRF 03 is now one form, on Ward AMS Projects: the list of inpatients to complete by hand downloads it with the patients filled in and every answer from the notes left blank; AMS Pro no longer fills in guideline adherence or prophylaxis by itself.
     Ward rounds and findings on the Dashboard and in the reports are counted from AMS Ward Rounds (a number typed by hand still wins, and says so).
@@ -30623,8 +30642,8 @@ function renderGuide(){
 
   ${sec("modules","3. What each module shows",`
     <div class="tablewrap"><table><thead><tr><th>Module</th><th>What it shows</th><th>How to read / use it</th><th></th></tr></thead><tbody>
-      ${mod("mindata","Minimum Data","What each file and analysis needs, every heading the importer recognises, blank templates, and Check my data: a live check of the data loaded now.","Run Check my data before a report: each analysis is Ready, Limited (with the reason) or Not possible (with what to add). The reports print the same check under Challenges &amp; Data Gaps.")}
-      ${mod("brief","Decision brief","One printable page for the AMS committee: the headline figures exactly as the tool shows them (dispensing lines, Access, Watch and Reserve shares), whether the data meet the minimum, what it means in plain words, and a question for the committee to decide, never an instruction.","Print / Save as PDF from the browser&rsquo;s own print dialog. It is based on the data loaded now; see Minimum Data for what it does not cover.")}
+      ${mod("mindata","Data readiness","What runs with the data loaded now and what one more field or file would unlock; the standard template and minimum data set for each file; the column choices saved as the hospital&rsquo;s profile.","Open it before a report: each analysis, report and export is Ready, Limited or Not yet, with one line on what to add and what it unlocks. The reports print the same check under Challenges &amp; Data Gaps.")}
+      ${mod("brief","Decision brief","One printable page for the AMS committee: the headline figures exactly as the tool shows them (dispensing lines, Access, Watch and Reserve shares), whether the data meet the minimum, what it means in plain words, and a question for the committee to decide, never an instruction.","Print / Save as PDF from the browser&rsquo;s own print dialog. It is based on the data loaded now; see Data readiness for what it does not cover.")}
       ${mod("mentry","Manual entry (any form) &middot; from Data Entry","Fill in AMS Pro&rsquo;s own pharmacy-dispensing form, or load any REDCap project&rsquo;s data dictionary and fill in that form, with its branching logic.","Send the entries to a plain CSV, a REDCap import CSV, a labelled Stata file, a WHONET-ready file where the form has culture results, and/or (with AMS Pro&rsquo;s own form) straight into Data Entry. Nothing is sent anywhere.")}
       ${mod("dash","Dashboard","Headline figures: patients on antibiotics, AWaRe Access/Watch/Reserve, DDD and DOT per 1,000 patient-days, WHO vs Tanzania classification side by side, lab activity.","Start here every time. Access below 60&ndash;70% and DDD/DOT trends are the key stewardship signals.")}
       ${mod("patients","Patients","One line per patient joined across pharmacy, lab, admissions and procedures.","Look up a patient's full antibiotic exposure, cultures and stay in one place.")}
@@ -33862,12 +33881,227 @@ function viewApply(all){ const d=window._vwDraft; if(!d) return;
 function viewClose(){ const o=document.getElementById("vw-panel"); if(o) o.style.display="none"; const d=window._vwDraft; if(d&&d.first&&!(vwState()||{}).chosen) vwSave({chosen:false,seen:true}); window._vwDraft=null; }
 function viewFirstRun(){ const v=vwState(); if(v&&(v.chosen||v.seen)) return; viewPanel(true); }
 
+/* ===================== MATCH YOUR COLUMNS (v5.17) =====================
+   Two routes in. The standard route: a file laid out like the standard template (Data readiness page) is read
+   with no questions. The any-layout route: for any other file AMS Pro shows each field it uses, the column it
+   guessed, a few sample values and a list of the file's own headings to change it. The choice can be saved as
+   the hospital's profile (kept with the data, so it travels in backups) and is used by itself the next time a
+   file with the same headings is loaded. Only the chosen columns are read; nothing here changes how a figure is
+   worked out. */
+const CM_SPEC={
+ "pharm:dispense":{cat:"pharm",label:"Pharmacy dispensing: one line per item dispensed",alias:()=>ALIAS_DISPENSE,
+   must:["itemName","quantity"],req:["date"],rec:["patientId","department","dosage","price","prescriber","age","gender"]},
+ "pharm:aggregate":{cat:"pharm",label:"Pharmacy consumption summary: one row per drug, with the units used",alias:()=>ALIAS_PHARM_AGG,fields:["drug","units","ward","cls"],
+   must:["drug","units"],req:[],rec:["ward"]},
+ "admit":{cat:"admit",label:"Admissions: one row per admission",alias:()=>ALIAS_ADMIT,
+   must:["patientId|ward"],req:["ward","dateAdmitted|bedDays"],rec:["patientId","dateDischarged","diagnosis","age","gender"]},
+ "diagnosis":{cat:"diagnosis",label:"Diagnosis log: one row per patient's diagnosis",alias:()=>ALIAS_ADMIT,fields:["patientId","diagnosis"],
+   must:["patientId","diagnosis"],req:[],rec:[]},
+ "lab:tat_log":{cat:"lab",label:"Laboratory turnaround-time log: one row per test",alias:()=>ALIAS_TAT,
+   must:["collected","reported"],req:["sampleType"],rec:["patientId","expected"]},
+ "lab:labeled_log":{cat:"lab",label:"Laboratory test-order log: one row per test ordered",alias:()=>ALIAS_LABLOG,
+   must:["sampleType"],req:[],rec:["patientId","date","department"]},
+ "lab:tx":{cat:"lab",label:"Laboratory surveillance sheet: one row per sample, with Y/N columns",alias:()=>ALIAS_LAB,
+   must:["sampleType","tatMet|astDocumented|amrConfirmed|priorityPathogen|completeData"],req:[],rec:["patientId","department"]},
+ "procedures":{cat:"procedures",label:"Procedures / services: one row per billed procedure",alias:()=>ALIAS_PROCEDURE,
+   fields:["patientId","productName","subDept","orderedDate","quantity","price","age","gender","orderedBy","servedBy","servedDate","subTotal"],
+   must:["productName"],req:[],rec:["patientId","subDept","orderedDate"]},
+ "surgery":{cat:"surgery",label:"Surgery Patients Report: one row per operation",alias:()=>ALIAS_SURGERY,
+   must:["patientId|patientName","operation","date"],req:["patientId"],rec:["time","urgency","status"]},
+ "issue":{cat:"issue",label:"Store / ward issues: one row per issue of an item to a ward",alias:()=>ALIAS_RECEIPT,
+   must:["drug","qty"],req:[],rec:["ward","date","unitCost"]}
+};
+CM_SPEC.receipt=Object.assign({},CM_SPEC.issue,{cat:"receipt"});
+const CM_MODES={pharm:["pharm:dispense","pharm:aggregate"],lab:["lab:tat_log","lab:labeled_log","lab:tx"],admit:["admit"],diagnosis:["diagnosis"],procedures:["procedures"],surgery:["surgery"],issue:["issue"],receipt:["receipt"]};
+/* what a field is needed for, said where it is missing */
+const CM_USE={itemName:"every pharmacy figure",drug:"every pharmacy figure",quantity:"units, DDD and costs",units:"units and DDD",
+  date:"anything by month: Did It Work?, run charts, trends, the OPD/inpatient split and the C/S project",
+  patientId:"patients on antibiotics, Time-out, WHO/INRUD encounters, the bug–drug match and the C/S project",
+  department:"tables by ward and the ward scope",ward:"tables by ward, bed-days per ward",dosage:"DOT (the duration) and IV days",
+  price:"Cost & Impact",prescriber:"nothing shown by name; kept for the record",dateAdmitted:"bed-days, for rates per 1,000 patient-days",bedDays:"rates per 1,000 patient-days",
+  sampleType:"the laboratory tables",collected:"turnaround time (AMR-2)",reported:"turnaround time (AMR-2)",expected:"whether each result was on time",
+  operation:"the caesarean section cohort",diagnosis:"the diagnosis profile"};
+const CM_DATEF=new Set(["date","dateAdmitted","dateDischarged","orderedDate","servedDate","collected","reported"]);
+function cmFields(S){ return S.fields||Object.keys(S.alias()); }
+function cmKeyOf(cat,part){ return cat==="pharm"||cat==="lab"?cat+":"+part.mode:cat; }
+/* the level shown beside a field: Required (needed to read the file, or part of the minimum data set; "A or B" entries
+   count as required only in the minimum data set), Recommended, Optional */
+function cmLevel(S,f){ const one=S.must.some(e=>e===f), inReq=S.req.some(e=>e.split("|").indexOf(f)>=0); return one||inReq?"req":S.rec.indexOf(f)>=0?"rec":"opt"; }
+function cmMissing(S,ci,which){ return (S[which]||[]).filter(e=>!e.split("|").some(f=>ci[f]!=null)); }
+function cmEntryLabel(e){ return e.split("|").map(f=>mdaFieldLabel(f)).join(" or "); }
+function cmSig(row){ const h=[...new Set((row||[]).map(normH).filter(Boolean))]; return h.length>=2?h.sort().join("|"):""; }
+function cmWidth(grid,hr){ let w=0; for(let r=hr;r<Math.min(grid.length,hr+60);r++) w=Math.max(w,(grid[r]||[]).length); return w; }
+/* the column map a chosen map forces on the readers (see findBestHeaderRow, parseDispensingGrid and the others) */
+function cmForcedLayout(){ const F=window._cmForce, S=CM_SPEC[F.key], all=cmFields(S), ci={};
+  all.forEach(f=>{ if(F.colIndex[f]!=null) ci[f]=F.colIndex[f]; });
+  return {headerRowIdx:F.headerRowIdx,colIndex:ci,found:all.filter(f=>ci[f]!=null),missing:all.filter(f=>ci[f]==null),inferred:[],itemCol:ci.itemName,anchorCol:ci.sampleType,byHand:true}; }
+function cmForcedFor(aliasMap){ const S=CM_SPEC[window._cmForce.key]; return S&&S.alias()===aliasMap?cmForcedLayout():null; }
+/* a first guess for one kind of file, from the alias lists alone */
+function cmGuessSpec(key,grid){ const S=CM_SPEC[key], A=S.alias(), sub={}; cmFields(S).forEach(f=>{ if(A[f]) sub[f]=A[f]; });
+  const hs=findBestHeaderRow(grid,sub); if(!hs) return null;
+  return {key,headerRowIdx:hs.headerRowIdx,colIndex:Object.assign({},hs.colIndex),found:hs.found.slice()}; }
+function cmBestGuess(cat,grid){ let best=null;
+  (CM_MODES[cat]||[]).forEach(k=>{ const g=cmGuessSpec(k,grid); if(!g) return; g.ok=!cmMissing(CM_SPEC[k],g.colIndex,"must").length;
+    if(!best||(g.ok&&!best.ok)||(g.ok===best.ok&&g.found.length>best.found.length)) best=g; });
+  if(best) return best;
+  for(let r=0;r<Math.min(grid.length,25);r++){ if((grid[r]||[]).filter(c=>(""+(c==null?"":c)).trim()).length>=2) return {key:CM_MODES[cat][0],headerRowIdx:r,colIndex:{},found:[]}; }
+  return null; }
+/* saved profiles: DB.colProfiles["cat|sig"] = {cat, key, sig, fields:{field:{h:normalised heading, i:column}}, savedAt, names} */
+function cmProfiles(){ if(!DB.colProfiles||typeof DB.colProfiles!=="object") DB.colProfiles={}; return DB.colProfiles; }
+function cmProfileFor(cat,grid){ const P=cmProfiles(); if(!Object.keys(P).length) return null;
+  for(let r=0;r<Math.min(grid.length,25);r++){ const sig=cmSig(grid[r]); if(!sig) continue; const p=P[cat+"|"+sig]; if(!p||!CM_SPEC[p.key]) continue;
+    const row=(grid[r]||[]).map(normH), ci={};
+    Object.entries(p.fields||{}).forEach(([f,o])=>{ let i=o.h?row.indexOf(o.h):-1; if(i<0&&!o.h&&o.i!=null) i=o.i; if(i>=0) ci[f]=i; });
+    return {prof:p,map:{key:p.key,headerRowIdx:r,colIndex:ci}}; }
+  return null; }
+function cmProfileCat(grid){ const P=Object.values(cmProfiles()); if(!P.length) return null;
+  for(let r=0;r<Math.min(grid.length,25);r++){ const sig=cmSig(grid[r]); if(!sig) continue; const p=P.find(x=>x.sig===sig); if(p) return p.cat; }
+  return null; }
+function cmSaveProfile(cat,C){ const fields={}; Object.entries(C.colIndex).forEach(([f,i])=>{ if(i!=null) fields[f]={h:normH(C.headers[i]||""),i}; });
+  cmProfiles()[cat+"|"+C.sig]={cat,key:C.key,sig:C.sig,fields,savedAt:Date.now(),names:C.headers.filter(Boolean).slice(0,6)}; save(); }
+function cmForget(id){ const P=cmProfiles(); if(!P[id]) return; if(!confirm("Forget these saved column choices? Files with these headings will be matched again from the start.")) return; delete P[id]; save(); go(currentView); toast("Saved column choices removed."); }
+/* read one file: a saved profile first, then the usual reading; a file nobody recognises is offered for matching */
+function cmParse(cat,file,grid,map){
+  if(!CM_MODES[cat]) return parseOneFileGrid(cat,file,grid);
+  let how=map?"hand":"auto", prof=null;
+  if(!map){ const P=cmProfileFor(cat,grid); if(P&&!cmMissing(CM_SPEC[P.map.key],P.map.colIndex,"must").length){ map=P.map; prof=P.prof; how="profile"; } }
+  if(map){ let part=null, err=null; window._cmForce=map;
+    try{ part=parseOneFileGrid(cat,file,grid); }catch(e){ err=e; } finally{ window._cmForce=null; }
+    if(part) return cmDecorate(cat,file,grid,part,map,how,prof);
+    if(how==="hand") throw err; }
+  let part=null, err=null;
+  try{ part=parseOneFileGrid(cat,file,grid); }catch(e){ err=e; }
+  if(part){
+    /* a file with a drug, a quantity and a date on every row is dispensing lines, not a summary: read it as lines and ask */
+    if(cat==="pharm"&&part.mode==="aggregate"){ const g=cmGuessSpec("pharm:dispense",grid);
+      if(g&&g.colIndex.date!=null&&!cmMissing(CM_SPEC["pharm:dispense"],g.colIndex,"must").length){ let p2=null; window._cmForce=g;
+        try{ p2=parseOneFileGrid(cat,file,grid); }catch(e){} finally{ window._cmForce=null; }
+        if(p2) return cmDecorate(cat,file,grid,p2,g,"guess",null); } }
+    const L=part.layout||part.cm||{};
+    return cmDecorate(cat,file,grid,part,{key:cmKeyOf(cat,part),headerRowIdx:L.headerRowIdx||0,colIndex:Object.assign({},L.colIndex||{})},"auto",null); }
+  const g=cmBestGuess(cat,grid); if(!g) throw err;
+  if(g.ok){ /* the headings are there but the usual reading turned the file away: read it with the guessed columns and ask; a file that still gives nothing (for example a header with no rows) keeps its own message */
+    let p3=null; window._cmForce=g; try{ p3=parseOneFileGrid(cat,file,grid); }catch(e){} finally{ window._cmForce=null; }
+    if(p3) return cmDecorate(cat,file,grid,p3,g,"guess",null); throw err; }
+  return {mode:"needmap",fileName:file.name,records:[],found:[],missing:[],_file:file,_err:""+err,_cm:cmInfo(cat,grid,g,"needmap",null,null)}; }
+function cmDecorate(cat,file,grid,part,map,how,prof){ part._file=file; part._cm=cmInfo(cat,grid,map,how,part,prof); return part; }
+function cmInfo(cat,grid,map,how,part,prof){
+  const S=CM_SPEC[map.key], fields=cmFields(S), hr=map.headerRowIdx||0, W=cmWidth(grid,hr), hrow=grid[hr]||[];
+  const headers=[]; for(let i=0;i<W;i++) headers.push((""+(hrow[i]==null?"":hrow[i])).trim());
+  const samples=headers.map(()=>[]); const full=new Set();
+  for(let r=hr+1;r<Math.min(grid.length,hr+400)&&full.size<W;r++){ const row=grid[r]||[];
+    for(let i=0;i<W;i++){ if(full.has(i)) continue; const v=(""+(row[i]==null?"":row[i])).trim(); if(!v||samples[i].indexOf(v)>=0) continue; samples[i].push(v.length>40?v.slice(0,38)+"…":v); if(samples[i].length>=3) full.add(i); } }
+  const ci={}; fields.forEach(f=>{ if(map.colIndex[f]!=null) ci[f]=map.colIndex[f]; });
+  const found=part?(part.layout?part.layout.found:part.found)||[]:(map.found||[]);
+  const exact=how==="auto"?new Set(found):new Set(Object.keys(ci));
+  const need=[].concat(S.must,S.req);
+  const confident=how==="profile"||(how==="auto"&&need.every(e=>e.split("|").some(f=>ci[f]!=null&&exact.has(f))));
+  return {cat,key:map.key,hr,headers,samples,colIndex:ci,how,exact:[...exact],confident,sig:cmSig(hrow),open:!confident,
+    audit:part?cmAudit(cat,grid,map.key,hr,ci,part):null,profSaved:prof?prof.savedAt:null}; }
+/* rows that cannot be used, and why; only the chosen columns are looked at */
+function cmAudit(cat,grid,key,hr,ci,part){
+  const bad=[], counts={}, info=[]; let read=0;
+  const add=(r,why,vals)=>{ counts[why]=(counts[why]||0)+1; if(bad.length<3000) bad.push([r,why].concat(vals)); };
+  const cell=(row,f)=>ci[f]==null?"":(""+(row[ci[f]]==null?"":row[ci[f]])).trim();
+  const dateOk=(v,f)=>{ if(!v) return false; if(f==="collected"||f==="reported") return parseDT(v)!=null; return odieIsDate(xlDateH(v)); };
+  let cols=[];
+  if(key==="pharm:dispense"){ cols=["Item","Quantity","Date","Department"];
+    const g=odieJoinSplitRows(grid,{colIndex:ci,headerRowIdx:hr}), hItem=normH((grid[hr]||[])[ci.itemName]);
+    for(let r=hr+1;r<g.length;r++){ const row=g[r]||[]; const it=cell(row,"itemName"); if(!it||normH(it)===hItem) continue; read++;
+      const v=[it,cell(row,"quantity"),cell(row,"date"),cell(row,"department")];
+      if(num(row[ci.quantity])==null){ add(r+1,"no quantity (not read)",v); continue; }
+      if(ci.date!=null&&!dateOk(cell(row,"date"),"date")) add(r+1,"no readable date (kept; left out of anything by month)",v); }
+    if(ci.date==null) info.push("No date column: every line is kept, but nothing can be shown by month.");
+    const un={}; ((part.scan&&part.scan.tx)||[]).forEach(t=>{ if(!t.isAntibiotic&&!t.topical){ const k=(""+t.itemRaw).trim(); un[k]=(un[k]||0)+1; } });
+    const names=Object.keys(un); if(names.length){ const n=names.reduce((s,k)=>s+un[k],0);
+      info.push(`${n.toLocaleString()} line(s) with ${names.length.toLocaleString()} item name(s) not matched to an antibiotic: kept for the whole-basket indicators (WHO/INRUD). If an antibiotic is among them, AMS Pro has missed it: check the list.`);
+      names.sort((a,b)=>un[b]-un[a]).slice(0,1000).forEach(k=>{ if(bad.length<4000) bad.push([`${un[k]} line(s)`,"not matched to an antibiotic (kept for the whole basket)",k,"","",""]); }); } }
+  else if(key==="pharm:aggregate"){ cols=["Drug","Units","Ward"];
+    for(let r=hr+1;r<grid.length;r++){ const row=grid[r]||[]; const d=cell(row,"drug"); if(!d) continue; read++; const v=[d,cell(row,"units"),cell(row,"ward")];
+      if(isExcludedForm(d)){ add(r+1,"eye, ear or skin preparation (left out of AMS totals)",v); continue; }
+      if(num(row[ci.units])==null) add(r+1,"no quantity (read as 0 units)",v);
+      if(!extractGeneric(d)) add(r+1,"not matched to an antibiotic (read as Unclassified; check the name)",v); } }
+  else if(key==="admit"){ cols=["Ward","Date admitted","Bed days"];
+    for(let r=hr+1;r<grid.length;r++){ const row=grid[r]||[]; if(!row.some(c=>(""+(c==null?"":c)).trim())) continue; read++; const v=[cell(row,"ward"),cell(row,"dateAdmitted"),cell(row,"bedDays")];
+      if(ci.ward!=null&&!v[0]) add(r+1,"no ward (cannot count bed-days for a ward)",v);
+      if((ci.dateAdmitted!=null||ci.bedDays!=null)&&!dateOk(v[1],"dateAdmitted")&&num(row[ci.bedDays])==null) add(r+1,"no admission date or bed-days",v); }
+    if(ci.ward==null||(ci.dateAdmitted==null&&ci.bedDays==null)) info.push("Without a Ward column and a Date Admitted or Bed Days column this file adds detail to patients but no bed-days."); }
+  else { const S=CM_SPEC[key], single=S.must.filter(e=>e.indexOf("|")<0), dts=cmFields(S).filter(f=>CM_DATEF.has(f)&&ci[f]!=null);
+    const okD=key==="surgery"?(v=>cspDay(v)!=null):dateOk;
+    cols=single.concat(dts.filter(f=>single.indexOf(f)<0)).filter(f=>f!=="patientId"&&f!=="patientName").slice(0,4); const lab=cols.map(f=>mdaFieldLabel(f));
+    for(let r=hr+1;r<grid.length;r++){ const row=grid[r]||[]; if(!row.some(c=>(""+(c==null?"":c)).trim())) continue; read++; const v=cols.map(f=>cell(row,f));
+      const miss=single.find(f=>!cell(row,f)); if(miss){ add(r+1,"no "+mdaFieldLabel(miss).toLowerCase()+" (not read)",v); continue; }
+      const bd=dts.find(f=>cell(row,f)&&!okD(cell(row,f),f)); if(bd) add(r+1,"no readable "+mdaFieldLabel(bd).toLowerCase(),v); }
+    cols=lab; }
+  return {read,counts,info,cols,bad}; }
+/* ---------- the step on the Import Hub ---------- */
+function cmPart(cat,i){ const p=pendingHub[cat]; return p&&p.parts?p.parts[i]:null; }
+function cmPanel(cat,i){ const part=cmPart(cat,i), C=part&&part._cm; if(!C) return "";
+  const S=CM_SPEC[C.key], fields=cmFields(S), mm=cmMissing(S,C.colIndex,"must"), mr=cmMissing(S,C.colIndex,"req");
+  const colName=j=>C.headers[j]?`“${esc(C.headers[j])}”`:`column ${j+1} (no heading)`;
+  const kept=new Set(Object.values(C.colIndex)), left=C.headers.map((h,j)=>j).filter(j=>!kept.has(j)&&(C.headers[j]||C.samples[j].length));
+  const keptLine=`${kept.size} column${kept.size===1?"":"s"} kept, ${left.length} left out${left.length?` (not used by AMS Pro: ${left.slice(0,6).map(colName).join(", ")}${left.length>6?", …":""})`:""}.`;
+  const A=C.audit; let auditLine="";
+  if(A){ const ks=Object.keys(A.counts);
+    auditLine=`${A.read.toLocaleString()} row(s) read${ks.length?` · ${ks.map(k=>`${A.counts[k].toLocaleString()} ${esc(k)}`).join(" · ")}`:" · every row can be used"}`+
+      `${A.info.length?`<br>${A.info.map(esc).join("<br>")}`:""}${A.bad.length?` <button class="btn sm ghost" onclick="cmBadCSV('${cat}',${i})">&darr; List of these rows (CSV)</button>`:""}`; }
+  const summary=fields.filter(f=>C.colIndex[f]!=null&&cmLevel(S,f)==="req").map(f=>`${esc(mdaFieldLabel(f))} &rarr; ${colName(C.colIndex[f])}`).join(" · ");
+  let head;
+  if(part.mode==="needmap") head=`<b>Match your columns.</b> AMS Pro did not recognise this file by itself. Choose the column that holds each field; the ones marked Required are needed. Then read the file again.`;
+  else if(C.how==="profile") head=`&#10003; Using your saved column choices for this layout &middot; <span class="linkfix" onclick="cmOpen('${cat}',${i})">change</span>`;
+  else if(C.how==="hand") head=`&#10003; Read with your column choices${C.saved?", saved as the hospital's profile":""} &middot; <span class="linkfix" onclick="cmOpen('${cat}',${i})">change</span>`;
+  else if(C.confident) head=`&#10003; Columns look right: ${summary} &middot; <span class="linkfix" onclick="cmOpen('${cat}',${i})">change</span>`;
+  else head=`<b>Match your columns.</b> Check the columns AMS Pro guessed${mr.length?`; not found: ${mr.map(e=>esc(cmEntryLabel(e))).join(", ")}`:""}. Change any that are wrong, or import as it is.`;
+  const warn=mr.length&&part.mode!=="needmap"?`<div class="hint" style="margin-top:4px">&#9888; Without ${mr.map(e=>esc(cmEntryLabel(e))).join(" and ")}, AMS Pro cannot give ${[...new Set(mr.map(e=>CM_USE[e.split("|")[0]]).filter(Boolean))].map(esc).join("; ")}. Data readiness lists what this blocks.</div>`:"";
+  const lv={req:`<b>Required</b>`,rec:`Recommended`,opt:`<span class="hint">Optional</span>`};
+  const opts=j=>`<option value="">(none)</option>`+C.headers.map((h,k)=>`<option value="${k}"${j===k?" selected":""}>${h?esc(h):`column ${k+1} (no heading)`}</option>`).join("");
+  const order=fields.slice().sort((a,b)=>({req:0,rec:1,opt:2}[cmLevel(S,a)])-({req:0,rec:1,opt:2}[cmLevel(S,b)]));
+  const modes=(CM_MODES[cat]||[]).length>1?`<div class="row" style="margin:6px 0;align-items:center;gap:6px"><span class="hint">This file is:</span><select onchange="cmMode('${cat}',${i},this.value)">${CM_MODES[cat].map(k=>`<option value="${k}"${k===C.key?" selected":""}>${esc(CM_SPEC[k].label)}</option>`).join("")}</select></div>`:`<div class="hint" style="margin:6px 0">${esc(S.label)}</div>`;
+  const table=`${modes}<div class="tablewrap" style="max-height:none"><table><thead><tr><th>Field AMS Pro uses</th><th></th><th>Column in your file</th><th>Sample values</th></tr></thead><tbody>${order.map(f=>{ const j=C.colIndex[f], lev=cmLevel(S,f), guessed=j!=null&&C.how!=="hand"&&C.how!=="profile"&&C.exact.indexOf(f)<0;
+      return `<tr data-cmf="${f}"><td>${esc(mdaFieldLabel(f))}${j==null&&lev!=="opt"&&CM_USE[f]?`<div class="hint">for ${esc(CM_USE[f])}</div>`:""}</td><td>${lv[lev]}</td><td><select onchange="cmSet('${cat}',${i},'${f}',this.value)">${opts(j)}</select>${guessed?` <span class="pill infer">guessed</span>`:""}</td><td class="hint" style="white-space:normal">${j!=null?C.samples[j].map(esc).join(" · "):""}</td></tr>`; }).join("")}</tbody></table></div>
+    ${mm.length?`<div class="notice warn" style="margin-top:6px">Choose a column for ${mm.map(e=>esc(cmEntryLabel(e))).join(" and ")} to read this file.</div>`:""}
+    <div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><button class="btn sm" onclick="cmRead('${cat}',${i},false)"${mm.length?" disabled":""}>Read with these columns</button><button class="btn sm ghost" onclick="cmRead('${cat}',${i},true)"${mm.length?" disabled":""}>Read and save as the hospital&rsquo;s profile</button>${part.mode!=="needmap"&&C.open?`<button class="btn sm ghost" onclick="cmClose('${cat}',${i})">Close</button>`:""}</div>
+    <div class="hint" style="margin-top:4px">A saved profile is used by itself whenever a file with the same headings is loaded, and it is kept in backups. Saved profiles are listed on Data readiness.</div>`;
+  const oneClick=part.mode!=="needmap"&&!C.open&&C.how==="auto"&&C.confident?` <button class="btn sm green" onclick="applyHubMulti('${cat}')">Looks right &middot; Import</button>`:"";
+  return `<div class="cm-step" data-cm="${cat}-${i}" style="margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px">
+    <div>${head}${oneClick}</div>${warn}
+    <div class="hint" style="margin-top:4px">${part.mode==="needmap"?"":keptLine+" "}${auditLine}</div>
+    ${C.open||part.mode==="needmap"?table:""}</div>`; }
+function cmOpen(cat,i){ const p=cmPart(cat,i); if(p&&p._cm){ p._cm.open=true; renderHubPreviewMulti(cat); } }
+function cmClose(cat,i){ const p=cmPart(cat,i); if(p&&p._cm){ p._cm.open=false; renderHubPreviewMulti(cat); } }
+function cmSet(cat,i,f,v){ const p=cmPart(cat,i); if(!p||!p._cm) return; const C=p._cm;
+  if(v===""||v==null) delete C.colIndex[f];
+  else { const j=+v, was=Object.keys(C.colIndex).filter(k=>C.colIndex[k]===j&&k!==f); was.forEach(k=>{ delete C.colIndex[k]; }); C.colIndex[f]=j;
+    if(was.length) toast(`${esc(C.headers[j]?"“"+C.headers[j]+"”":"Column "+(j+1))} now holds ${esc(mdaFieldLabel(f))}, no longer ${was.map(k=>esc(mdaFieldLabel(k))).join(", ")}.`); }
+  C.open=true; C.changed=true; renderHubPreviewMulti(cat); }
+async function cmMode(cat,i,key){ const p=cmPart(cat,i); if(!p||!p._file||!CM_SPEC[key]) return;
+  try{ const grid=await readFirstGrid(p._file); const g=cmGuessSpec(key,grid)||{key,headerRowIdx:p._cm?p._cm.hr:0,colIndex:{},found:[]};
+    const C=cmInfo(cat,grid,g,"needmap",null,null); C.open=true; C.audit=p._cm?p._cm.audit:null; p._cm=C; renderHubPreviewMulti(cat); }
+  catch(e){ toast("The file could not be read again: "+esc(""+(e&&e.message||e))); } }
+async function cmRead(cat,i,saveProf){ const p=cmPart(cat,i); if(!p||!p._cm||!p._file) return; const C=p._cm, S=CM_SPEC[C.key];
+  const mm=cmMissing(S,C.colIndex,"must"); if(mm.length){ toast("Choose a column for "+mm.map(cmEntryLabel).join(" and ")+"."); return; }
+  let np; try{ np=await parseOneFile(cat,p._file,{key:C.key,headerRowIdx:C.hr,colIndex:Object.assign({},C.colIndex)}); }
+  catch(e){ toast("Not read with these columns: "+esc(""+(e&&e.message||e))); return; }
+  if(saveProf) cmSaveProfile(cat,C);
+  np._cm.saved=!!saveProf; np._cm.open=false; pendingHub[cat].parts[i]=np; renderHubPreviewMulti(cat); renderStagingBar();
+  toast(saveProf?"Read with your columns and saved as the hospital's profile.":"Read with your columns."); }
+function cmBadCSV(cat,i){ const p=cmPart(cat,i); if(!p||!p._cm||!p._cm.audit) return; const A=p._cm.audit;
+  const rows=[["Row","Why it cannot be used (fully)"].concat(A.cols)].concat(A.bad);
+  dl(`AMS_rows_not_used_${(p.fileName||"file").replace(/\.[^.]+$/,"").replace(/[^A-Za-z0-9_-]+/g,"_")}.csv`,toCSV(rows),"text/csv"); }
+/* the drop-all box: a file that no kind recognised can be read as a kind chosen from a list */
+async function hubAutoAs(k,cat){ const f=(window._hubAutoFiles||[])[k]; if(!f||!cat) return; const prev=pendingHub[cat];
+  await hubFiles(cat,[f]); const cur=pendingHub[cat];
+  if(prev&&prev.parts&&cur){ cur.parts=prev.parts.concat(cur.parts); cur.errors=(prev.errors||[]).concat(cur.errors||[]); renderHubPreviewMulti(cat); renderStagingBar(); }
+  const hk=$("#hub-kinds"); if(hk) hk.open=true; const st=$("#hub-status-"+cat); if(st&&st.scrollIntoView) st.scrollIntoView({behavior:"smooth",block:"start"}); }
+function cmStatusWord(cat,fileName){ const p=pendingHub[cat]; const part=p&&p.parts&&p.parts.find(x=>x.fileName===fileName); const C=part&&part._cm; if(!C) return "";
+  return part.mode==="needmap"?"columns to match below":C.how==="profile"?"":C.confident?"columns look right":"check the columns below"; }
+
 /* ===================== IMPORT HUB: DROP EVERYTHING AT ONCE =====================
    Each file is read once and sent to the box whose reader recognises most of its columns (the file name
    only breaks near-ties). Completed ward-round forms and a project's phase plan go straight to their pages.
    Nothing is merged until "Analyze all staged buckets" is clicked, so a file in the wrong box can still be
    cancelled there. */
-const HUB_AUTO_LABEL={pharm:"Pharmacy dispensing",admit:"Admissions / ward",lab:"Laboratory",procedures:"Procedures / services",surgery:"Surgery Patients Report",whonet:"Culture results",issue:"Store / ward issues",wr:"AMS Ward Rounds (completed forms)",cspPhases:"C/S Prophylaxis Project (phase plan)"};
+const HUB_AUTO_LABEL={diagnosis:"Diagnosis log",pharm:"Pharmacy dispensing",admit:"Admissions / ward",lab:"Laboratory",procedures:"Procedures / services",surgery:"Surgery Patients Report",whonet:"Culture results",issue:"Store / ward issues",wr:"AMS Ward Rounds (completed forms)",cspPhases:"C/S Prophylaxis Project (phase plan)"};
 const HUB_NAME_HINT=[["pharm",/dispens|pharm|medicat/i],["admit",/admis|inpatient|ward.?reg/i],["lab",/\blab|test.?log|\btat\b/i],["procedures",/proced|service/i],["surgery",/surg|theat|operat/i],["issue",/issue|store|receipt/i]];
 const hubRow=r=>(r||[]).map(h=>normH(h));
 async function hubDetect(file){
@@ -33875,14 +34109,19 @@ async function hubDetect(file){
   const top=grid.slice(0,12).map(hubRow); const has=(row,re)=>row.some(h=>re.test(h));
   if(top.some(r=>has(r,/^form( no| number)?$/)&&(has(r,/^agreed$/)||has(r,/^advice$/)))) return {cat:"wr",why:"form number, advice and agreed columns"};
   if(grid.length<=40&&top.some(r=>has(r,/^phase( name)?$/)&&has(r,/^(starts?|start date|from|begins)$/))) return {cat:"cspPhases",why:"phase and start-date columns"};
+  { const pc=cmProfileCat(grid); if(pc) return {cat:pc,why:"the headings match your saved column choices"}; }
   let W=null; try{ W=parseWhonetGrid(grid); }catch(e){}
   if(W&&W.isolates&&W.isolates.length) return {cat:"whonet",why:`${W.isolates.length.toLocaleString()} isolate(s) with R/I/S results`};
   const n=m=>{ try{ const h=findBestHeaderRow(grid,m); return h?h.found.length:0; }catch(e){ return 0; } };
   const sc={}; let L=null; try{ L=parseDispensingGrid(grid); }catch(e){}
-  sc.pharm=L?L.found.length:0; sc.admit=n(ALIAS_ADMIT); sc.lab=Math.max(n(ALIAS_LABLOG),n(ALIAS_TAT),n(ALIAS_LAB)); sc.procedures=n(ALIAS_PROCEDURE); sc.issue=n(ALIAS_RECEIPT);
+  sc.pharm=L?L.found.length:0; sc.admit=n(ALIAS_ADMIT); sc.lab=Math.max(n(ALIAS_LABLOG),n(ALIAS_TAT),n(ALIAS_LAB)); sc.procedures=n(ALIAS_PROCEDURE); sc.issue=n(ALIAS_RECEIPT); { const a=findBestHeaderRow(grid,ALIAS_PHARM_AGG), b=findBestHeaderRow(grid,ALIAS_DISPENSE);
+    if(a&&a.found.indexOf("drug")>=0&&a.found.indexOf("units")>=0){ sc.pharm=Math.max(sc.pharm,a.found.length); sc._sum=1; }
+    if(b&&b.found.indexOf("itemName")>=0&&b.found.indexOf("quantity")>=0) sc.pharm=Math.max(sc.pharm,b.found.length); }
   let S=null; try{ S=parseSurgeryGrid(grid); }catch(e){} sc.surgery=S?S.found.length:0;
   const cols={...sc}; HUB_NAME_HINT.forEach(([c,re])=>{ if(re.test(file.name)) sc[c]+=3; });
   const order=["pharm","admit","lab","procedures","surgery","issue"]; const best=order.reduce((a,c)=>sc[c]>sc[a]?c:a,order[0]);
+  if(cols[best]<3&&cols._sum) return {cat:"pharm",why:"drug and units columns (a consumption summary)"};
+  if(cols[best]<3){ const a=findBestHeaderRow(grid,ALIAS_ADMIT); if(a&&a.found.indexOf("patientId")>=0&&a.found.indexOf("diagnosis")>=0&&a.found.indexOf("ward")<0) return {cat:"diagnosis",why:"patient number and diagnosis columns"}; }
   if(cols[best]<3) return {cat:null,why:"its columns were not recognised"};
   return {cat:best,why:`${cols[best]} column(s) recognised`};
 }
@@ -33894,10 +34133,11 @@ async function hubAuto(fileList){
     if(d.cat&&d.cat!=="wr"&&d.cat!=="cspPhases") (groups[d.cat]=groups[d.cat]||[]).push(f); }
   for(const r of rows){ try{ if(r.d.cat==="wr") r.note=await wrImportFile(r.f); if(r.d.cat==="cspPhases") r.note=await cspPhasesImportFile(r.f); }catch(e){ r.note="not imported: "+(e&&e.message||e); } }
   for(const cat of Object.keys(groups)) await hubFiles(cat,groups[cat]);
+  window._hubAutoFiles=rows.map(r=>r.f);
   const ok=rows.filter(r=>r.d.cat).length;
   const staged=Object.keys(groups).length;
   window._hubAutoHtml=`<div class="notice ${ok===rows.length?"good":"warn"}" style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><span><b>${ok} of ${rows.length} file(s) sorted.</b> ${staged?"Each box below shows what it received.":""}</span>${staged?`<button class="btn green" style="white-space:nowrap" onclick="window._hubAutoHtml='';analyzeAllStaged()">Analyze now</button>`:""}</div>
-    <div class="tablewrap" style="margin-top:8px;max-height:320px"><table><thead><tr><th>File</th><th>Went to</th><th>Why</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.f.name)}</td><td>${r.d.cat?`<b>${esc(HUB_AUTO_LABEL[r.d.cat])}</b>`:`<span class="pill bad">not sorted</span>`}</td><td style="white-space:normal">${esc(r.note||r.d.why||"")}${r.d.cat?"":" — drop it in the matching box below"}</td></tr>`).join("")}</tbody></table></div>`;
+    <div class="tablewrap" style="margin-top:8px;max-height:320px"><table><thead><tr><th>File</th><th>Went to</th><th>Why</th></tr></thead><tbody>${rows.map((r,k)=>`<tr><td>${esc(r.f.name)}</td><td>${r.d.cat?`<b>${esc(HUB_AUTO_LABEL[r.d.cat])}</b>`:`<span class="pill bad">not sorted</span>`}</td><td style="white-space:normal">${esc(r.note||r.d.why||"")}${r.d.cat?(w=>w?" · "+esc(w):"")(cmStatusWord(r.d.cat,r.f.name)):` · <select onchange="hubAutoAs(${k},this.value)"><option value="">Read it as&hellip;</option>${Object.keys(CM_MODES).filter(c=>c!=="receipt").map(c=>`<option value="${c}">${esc(CAT_LABEL[c])}</option>`).join("")}</select>`}</td></tr>`).join("")}</tbody></table></div>`;
   if(el) el.innerHTML=window._hubAutoHtml; renderStagingBar();
 }
 function hubAutoPanel(){ return `<div class="panel" style="border-color:var(--accent)"><h2>Drop all your files at once</h2>
@@ -34313,6 +34553,11 @@ const MDA_FILES=[
   need:"Item name, quantity, date",rec:"Patient number, department/ward, dosage text (Route; Frequency; Duration), price, prescriber, age, gender",
   maps:[["Line-item export",()=>ALIAS_DISPENSE],["Drug/units summary sheet",()=>ALIAS_PHARM_AGG]],
   tpl:[["Patient ID","Item Name","Quantity","Dosage","Department","Date","Price","Prescriber"],["100234","Ceftriaxone Sodium Powder for Injection 1g Vial","1","Dosage: Injection 1g; Route: IV; Frequency: OD; Duration: 5 /7","Medical Ward","2026-11-05","2500","Dr A"]]},
+ {cat:"pharmsum",name:"Pharmacy consumption summary",tag:"when line-level dispensing is not available",row:"one drug: the units used in the period, for the whole hospital or one ward",
+  when:"A drug-name column and a units column, with no date on each row (a file with a date on every row is read as dispensing lines).",
+  need:"Drug name, units dispensed",rec:"Ward, AWaRe category",
+  maps:[["Consumption summary",()=>ALIAS_PHARM_AGG]],
+  tpl:[["Drug Name","Units Dispensed","Ward","AWaRe Category"],["Ceftriaxone Sodium Powder for Injection 1g Vial","420","Medical Ward","Watch"]]},
  {cat:"admit",name:"Admissions / ward log",tag:"for rates per 1,000 patient-days",row:"one admission (one stay)",
   when:"A Patient ID/Number column or a Ward column. Only a file with a Ward column and Date Admitted or Bed Days defines the wards and bed-days.",
   need:"Ward, and Date Admitted or Bed Days",rec:"Patient number, Date Discharged, Diagnosis, Procedure, Cesarean Section, SSI Confirmed, Receiving Antibiotic, age, gender",
@@ -34345,6 +34590,16 @@ const MDA_FILES=[
   maps:[["Store / ward issues",()=>ALIAS_RECEIPT]],
   tpl:[["Item Name","Quantity Issued","Issued To","Date Issued"],["Ceftriaxone 1g vial","50","Medical Ward","2026-11-01"]]}];
 function mdaFieldLabel(f){ return CAT_FIELDLABEL[f]||CSP_FIELD[f]||({labNo:"Laboratory number",specimen:"Specimen type",organism:"Organism",subDept:"Sub department",productName:"Product / procedure",orderedBy:"Ordered by",orderedDate:"Ordered date",subTotal:"Sub total",servedBy:"Served by",servedDate:"Served date",operation:"Operation"})[f]||f; }
+/* v5.17: every standard template at once (one CSV each), and the minimum data set read from the template itself */
+function mdaTemplatesAll(){ MDA_FILES.forEach((f,k)=>setTimeout(()=>mdaTemplate(f.cat),k*400)); toast(`${MDA_FILES.length} standard templates are downloading, one CSV file each.`); }
+const MDA_SPEC_OF={pharm:"pharm:dispense",pharmsum:"pharm:aggregate",admit:"admit",diagnosis:"diagnosis",lab:"lab:tat_log",procedures:"procedures",surgery:"surgery",issue:"issue"};
+function mdaMinSet(f){ const S=CM_SPEC[MDA_SPEC_OF[f.cat]];
+  if(!S) return `<div style="margin-top:6px;line-height:1.6"><b>Required</b>: ${f.need}. <b>Recommended</b>: ${f.rec}.</div>`;
+  const A=S.alias(), sub={}; cmFields(S).forEach(k=>{ if(A[k]) sub[k]=A[k]; }); const D=detectFields(f.tpl[0],sub), by={};
+  Object.entries(D.colIndex).forEach(([k,i])=>{ if(by[i]==null) by[i]=k; });
+  f.tpl[0].forEach((h,i)=>{ if(by[i]==null&&/patient (id|number|no)/i.test(h)&&cmFields(S).indexOf("patientId")>=0) by[i]="patientId"; });
+  const L={req:"<b>Required</b>",rec:"Recommended",opt:'<span class="hint">Optional</span>'};
+  return `<div class="hint" style="margin:6px 0 2px"><b>Minimum data set</b> &middot; one row is ${f.row}</div><div class="tablewrap" style="max-height:none"><table><thead><tr><th>Heading in the standard template</th><th></th><th>What it gives</th></tr></thead><tbody>${f.tpl[0].map((h,i)=>{ const k=by[i]; return `<tr><td style="font-family:monospace">${esc(h)}</td><td>${k?L[cmLevel(S,k)]:'<span class="hint">Optional</span>'}</td><td class="hint" style="white-space:normal">${k&&CM_USE[k]?esc(CM_USE[k]):""}</td></tr>`; }).join("")}</tbody></table></div>`; }
 function mdaTemplate(cat){ const f=MDA_FILES.find(x=>x.cat===cat); if(!f) return; const q=v=>/[",]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;
   dl(`AMS_template_${cat}.csv`,f.tpl[0].map(q).join(",")+"\r\n","text/csv"); }
 function mdaMonths(tx){ const s=new Set(); tx.forEach(t=>{ if(/^\d{4}-\d{2}/.test(t.date||"")) s.add(t.date.slice(0,7)); }); return [...s].sort(); }
@@ -34353,48 +34608,81 @@ function mdaCheck(){ const out=[], add=(id,name,page,st,detail,todo)=>out.push({
   const tx=scopedPharmacyTx(), ab=tx.filter(t=>t.drugMatched), n=ab.length, has=f=>ab.filter(f).length, pc=x=>n?Math.round(100*x/n)+"%":"–";
   const M=mdaMonths(ab), m=DB.metrics||{}, pid=has(t=>(""+(t.patientId||"")).trim()), dur=has(t=>t.days!==""&&t.days!=null&&+t.days>0), ddd=has(t=>t.dddContribution!=null), price=has(t=>t.price!=null&&t.price>0), dept=has(t=>(t.department||"").trim());
   const span=M.length?`${dwMonthLabel(M[0])} to ${dwMonthLabel(M[M.length-1])}`:"";
-  if(!tx.length) add("pharm","Pharmacy dispensing (the essential file)","hub","no","No dispensing lines are loaded.","Import the pharmacy dispensing export on the Import Hub: Item Name, Quantity and Date at least.");
+  if(!tx.length) add("pharm","Pharmacy dispensing (the essential file)","hub","no","No dispensing lines are loaded.","Add the pharmacy dispensing export (Item Name, Quantity and Date at least), or a consumption summary (drug and units), to get AWaRe shares, consumption, DDD and the reports.");
   else if(!n) add("pharm","Pharmacy dispensing (the essential file)","hub","no",`${tx.length.toLocaleString()} lines, but none matched a systemic antibiotic.`,"Check that the export is the pharmacy dispensing report with item names.");
   else add("pharm","Pharmacy dispensing (the essential file)","hub","ready",`${tx.length.toLocaleString()} lines, ${n.toLocaleString()} systemic antibiotic lines over ${M.length} month${M.length===1?"":"s"} (${span}). Patient number on ${pc(pid)}, department on ${pc(dept)}, a duration in the dosage text on ${pc(dur)}, a computable DDD on ${pc(ddd)}, a price on ${pc(price)}.`,"");
-  if(!n){ add("aware","AWaRe shares and consumption","dash","no","No antibiotic lines.","Import the pharmacy dispensing export."); }
+  if(!n){ add("aware","AWaRe shares and consumption","dash","no","No antibiotic lines.","Add the pharmacy dispensing export to get AWaRe shares and consumption."); }
   else { const un=(DB.consumption||[]).filter(c=>c.cls==="Unclassified"||!c.cls);
-    add("aware","AWaRe shares and consumption","dash",un.length?"limited":"ready",`${n.toLocaleString()} antibiotic lines.`+(un.length?` ${un.length} drug${un.length>1?"s have":" has"} no AWaRe group (${un.slice(0,4).map(c=>esc(c.drug)).join(", ")}${un.length>4?"…":""}).`:""),un.length?"Check those drugs on the Dose Reference tab.":""); }
+    add("aware","AWaRe shares and consumption","dash",un.length?"limited":"ready",`${n.toLocaleString()} antibiotic lines.`+(un.length?` ${un.length} drug${un.length>1?"s have":" has"} no AWaRe group (${un.slice(0,4).map(c=>esc(c.drug)).join(", ")}${un.length>4?"…":""}).`:""),un.length?"Give those drugs an AWaRe group on the Dose Reference tab to get complete AWaRe shares.":""); }
   const bd=m.bedDaysSource?` Bed-days: ${esc(m.bedDaysSource)}.`:"";
   if(!n) add("ddd","DDD per 1,000 patient-days","dash","no","No antibiotic lines.","");
-  else if(!m.dddTotal) add("ddd","DDD per 1,000 patient-days","dash","no","No dispensed antibiotic has a computable DDD.","Item names need the strength (e.g. 1g) and the drug a WHO DDD on the Dose Reference tab.");
-  else if(!m.dddPer1000) add("ddd","DDD per 1,000 patient-days","dash","limited",`DDD worked out for ${pc(ddd)} of antibiotic lines, but there is no bed-days denominator, so only the DDD total is shown.`,"Import admissions with Ward and Date Admitted or Bed Days, or set an estimate on Setup (beds × occupancy % × days).");
-  else add("ddd","DDD per 1,000 patient-days","dash",ddd<n?"limited":"ready",`DDD worked out for ${pc(ddd)} of antibiotic lines${ddd<n?"; lines without one add nothing, so the rate is a minimum":""}.`+bd,ddd<n?"Lines without a DDD are listed on Prescriptions; most lack a strength in the item name.":"");
+  else if(!m.dddTotal) add("ddd","DDD per 1,000 patient-days","dash","no","No dispensed antibiotic has a computable DDD.","Add the strength to the item names (e.g. 1g), and a WHO DDD for the drug on the Dose Reference tab, to get DDD.");
+  else if(!m.dddPer1000) add("ddd","DDD per 1,000 patient-days","dash","limited",`DDD worked out for ${pc(ddd)} of antibiotic lines, but there is no bed-days denominator, so only the DDD total is shown.`,"Add admissions with Ward and Date Admitted (or Bed Days), or an estimate on Setup (beds × occupancy % × days), to get DDD per 1,000 patient-days.");
+  else add("ddd","DDD per 1,000 patient-days","dash",ddd<n?"limited":"ready",`DDD worked out for ${pc(ddd)} of antibiotic lines${ddd<n?"; lines without one add nothing, so the rate is a minimum":""}.`+bd,ddd<n?"Add the strength to the item names of the lines listed on Prescriptions (most lines without a DDD lack it) to get a complete DDD rate.":"");
   if(!n) add("dot","DOT per 1,000 patient-days","dash","no","No antibiotic lines.","");
-  else if(!m.dotTotal) add("dot","DOT per 1,000 patient-days","dash","no","No dispensing line has a duration in its dosage text.","Export the dosage text with the dispensing report (e.g. “Duration: 5 /7”).");
-  else if(!m.dotPer1000) add("dot","DOT per 1,000 patient-days","dash","limited",`A duration is read for ${pc(dur)} of antibiotic lines, but there is no bed-days denominator.`,"Import admissions with bed-days, or set an estimate on Setup.");
+  else if(!m.dotTotal) add("dot","DOT per 1,000 patient-days","dash","no","No dispensing line has a duration in its dosage text.","Add the dosage text to the dispensing export (e.g. “Duration: 5 /7”) to get DOT.");
+  else if(!m.dotPer1000) add("dot","DOT per 1,000 patient-days","dash","limited",`A duration is read for ${pc(dur)} of antibiotic lines, but there is no bed-days denominator.`,"Add admissions with Ward and Date Admitted (or Bed Days), or an estimate on Setup, to get DOT per 1,000 patient-days.");
   else add("dot","DOT per 1,000 patient-days","dash",dur<n?"limited":"ready",`A duration is read for ${pc(dur)} of antibiotic lines${dur<n?"; the others add no days, so the rate is a minimum":""}.`+bd,"");
   { const S=dwSettings(), R=dwAnalyse(S), st=/^\d{4}-\d{2}$/.test(S.start||"");
-    if(!R.rows.length) add("its","Did It Work? (interrupted time series)","its","no",esc(R.msg||"No dated antibiotic dispensing lines."),"Import dated pharmacy dispensing.");
+    if(!R.rows.length) add("its","Did It Work? (interrupted time series)","its","no",esc(R.msg||"No dated antibiotic dispensing lines."),"Add dated pharmacy dispensing to get the before-and-after answer.");
     else if(st&&!R.c) add("its","Did It Work? (interrupted time series)","its","no",esc(R.msg||""),"Widen the analysis window, or choose another intervention month.");
     else if(st) add("its","Did It Work? (interrupted time series)","its",R.pre.length<8||R.post.length<8?"limited":"ready",`${R.pre.length} months before and ${R.post.length} after ${dwMonthLabel(S.start)}.`+(R.pre.length<8||R.post.length<8?" With fewer than 8 on a side the estimates are less steady.":""),"");
-    else { const k=R.rows.filter(r=>r.v!=null).length; add("its","Did It Work? (interrupted time series)","its",k<6?"no":"ready",`${k} month${k===1?"":"s"} with data.`+(k<6?" An interrupted time series needs at least 3 months before and 3 after the intervention (Cochrane EPOC).":" Choose the intervention month on the Did It Work? page."),k<6?"Load more months of dispensing.":""); } }
-  { const k=M.length; add("impact","Did It Work? · More ways to look","impact",k<6?"no":k<24?"limited":"ready",`${k} month${k===1?"":"s"} of dated antibiotic dispensing.`+(k<6?" At least 3 months before and 3 after are needed.":k<24?" Season adjustment needs at least 24 usable months.":""),k<24?"More months of dispensing.":""); }
+    else { const k=R.rows.filter(r=>r.v!=null).length; add("its","Did It Work? (interrupted time series)","its",k<6?"no":"ready",`${k} month${k===1?"":"s"} with data.`+(k<6?" An interrupted time series needs at least 3 months before and 3 after the intervention (Cochrane EPOC).":" Choose the intervention month on the Did It Work? page."),k<6?"Add more months of dispensing (at least 3 before and 3 after the change) to get the before-and-after answer.":""); } }
+  { const k=M.length; add("impact","Did It Work? · More ways to look","impact",k<6?"no":k<24?"limited":"ready",`${k} month${k===1?"":"s"} of dated antibiotic dispensing.`+(k<6?" At least 3 months before and 3 after are needed.":k<24?" Season adjustment needs at least 24 usable months.":""),k<6?"Add more months of dispensing (at least 3 before and 3 after) to get these views.":k<24?"Add months of dispensing up to 24 to get season adjustment.":""); }
   { const gran=(stewSettings().spcGran)||"month", s=spcSeries("access",gran), k=s.pts.length;
-    add("spc","Run charts (SPC)","spc",!k?"no":k<20?"limited":"ready",k?`${k} ${gran==="week"?"weekly":"monthly"} points.`+(k<20?" Fewer than 20: control limits are provisional.":""):"No dated antibiotic lines.",k<20&&k?(gran==="week"?"More weeks of dispensing.":"More months of dispensing."):""); }
+    add("spc","Run charts (SPC)","spc",!k?"no":k<20?"limited":"ready",k?`${k} ${gran==="week"?"weekly":"monthly"} points.`+(k<20?" Fewer than 20: control limits are provisional.":""):"No dated antibiotic lines.",k<20&&k?(gran==="week"?"Add more weeks of dispensing (20 points) to get firm control limits.":"Add more months of dispensing (20 points) to get firm control limits."):""); }
   { const iso=DB.isolates||[];
-    if(!iso.length) add("abg","Antibiogram","antibiogram","no","No culture results are loaded.","Import the WHONET isolate listing (R/I/S per antibiotic), or enter results on Bug–drug Check.");
+    if(!iso.length) add("abg","Antibiogram","antibiogram","no","No culture results are loaded.","Add a culture file (WHONET or an R/I/S sheet), or enter results on Bug–drug Check, to get the antibiogram and the bug–drug match.");
     else { const keep=DB.antibiogram; compileAntibiogram(); const A=DB.antibiogram; let cells=0,ok=0; Object.values(A.matrix||{}).forEach(r=>Object.values(r).forEach(c=>{ if(c&&c.pctS!=null){ cells++; if(!c.lowN) ok++; } })); DB.antibiogram=keep;
-      add("abg","Antibiogram","antibiogram",ok?"ready":"limited",`${A.isolateCount} first isolates (one per patient per organism) of ${iso.length}; ${ok} of ${cells} organism–antibiotic cells reach 30 isolates.`+(ok?"":" No cell reaches the CLSI M39 minimum of 30 isolates, so every percentage is unstable."),ok?"":"Combine more months or specimens."); } }
+      add("abg","Antibiogram","antibiogram",ok?"ready":"limited",`${A.isolateCount} first isolates (one per patient per organism) of ${iso.length}; ${ok} of ${cells} organism–antibiotic cells reach 30 isolates.`+(ok?"":" No cell reaches the CLSI M39 minimum of 30 isolates, so every percentage is unstable."),ok?"":"Add more months or specimens to get cells with 30 isolates."); } }
   { const iso=DB.isolates||[], ids=new Set(ab.map(t=>(""+(t.patientId||"")).trim()).filter(Boolean)), lk=iso.filter(i=>ids.has((""+(i.patientId||"")).trim())).length;
-    add("bugdrug","Bug–drug Check","bugdrug",!iso.length?"no":lk?"ready":"limited",!iso.length?"No culture results.":`${lk} of ${iso.length} isolates have a patient number that also appears in the dispensing data.`,!iso.length?"Import culture results.":lk?"":"Use the same patient numbers in the culture results and the dispensing export."); }
-  add("timeout","Antibiotic Time-out, Patients, Prescriptions","timeout",!pid?"no":dur<n?"limited":"ready",n?`Patient number on ${pc(pid)} of antibiotic lines; a duration on ${pc(dur)}.`:"No antibiotic lines.",!pid?"The dispensing export needs a patient number column for patient-level review.":"");
+    add("bugdrug","Bug–drug Check","bugdrug",!iso.length?"no":lk?"ready":"limited",!iso.length?"No culture results.":`${lk} of ${iso.length} isolates have a patient number that also appears in the dispensing data.`,!iso.length?"Add a culture file (WHONET or an R/I/S sheet) to get the bug–drug match.":lk?"":"Use the same patient numbers in the culture results and the dispensing export to get the match between cultures and the antibiotics given."); }
+  add("timeout","Antibiotic Time-out, Patients, Prescriptions","timeout",!pid?"no":dur<n?"limited":"ready",n?`Patient number on ${pc(pid)} of antibiotic lines; a duration on ${pc(dur)}.`:"No antibiotic lines.",!pid?"Add the patient number column to the dispensing export to get Time-out, Patients and Prescriptions.":"");
   { const lab=DB.labTx||[], tat=lab.filter(r=>r.tatMet==="Y"||r.tatMet==="N").length;
-    add("lab","Laboratory indicators (turnaround time, AMR-2)","indicators",!lab.length?"optional":tat?"ready":"limited",!lab.length?"No laboratory file loaded.":`${lab.length.toLocaleString()} laboratory records; ${tat.toLocaleString()} with a turnaround-time result.`,!lab.length?"Optional: the turnaround-time log (sample collected and result submission times).":tat?"":"A test-order log has no TAT flags; import the turnaround-time log."); }
+    add("lab","Laboratory indicators (turnaround time, AMR-2)","indicators",!lab.length?"optional":tat?"ready":"limited",!lab.length?"No laboratory file loaded.":`${lab.length.toLocaleString()} laboratory records; ${tat.toLocaleString()} with a turnaround-time result.`,!lab.length?"Optional: add the laboratory turnaround-time log (sample collected and result submission times) to get AMR-2 and turnaround times.":tat?"":"A test-order log has no turnaround times; add the turnaround-time log to get AMR-2."); }
   { const su=DB.surgeryTx||[], cs=su.filter(r=>cspRe(cspS().csRe).test(r.operation||"")).length;
-    { const Wp=((DB.wap||{}).projects||[]); const nW=Wp.reduce((s,p)=>s+(p.crf||[]).length,0); add("wap","Ward AMS Projects","csp",nW?"ready":"optional",nW?`${Wp.length} project(s), ${nW.toLocaleString()} CRF 03 record(s).`:"No CRF 03 records imported.",nW?"":"Optional: the AMS secretary's CRF 03 for the project ward and the ward's consumption sheet."); }
-    add("csp","C/S eHMS cohort engine","csp",!su.length?"optional":cs&&pid?"ready":"limited",!su.length?"No Surgery Patients Report loaded.":`${su.length.toLocaleString()} operations, ${cs.toLocaleString()} caesarean sections.`+(pid?"":" The dispensing export has no patient numbers, so prophylaxis cannot be linked."),!su.length?"Optional: the Surgery Patients Report, with dispensing from at least 7 days before the first operation.":""); }
-  { const W=(DB.wr&&DB.wr.rounds)||[]; add("wr","AMS Ward Rounds","wr",W.length?"ready":"optional",W.length?`${W.length} ward round${W.length>1?"s":""} entered.`:"No ward rounds entered.",W.length?"":"Optional: print the ward-round form, then enter or import the completed forms."); }
-  add("inrud","WHO/INRUD indicators","inrud",!tx.length?"no":tx.filter(t=>(""+(t.patientId||"")).trim()).length?"ready":"no",tx.length?`Whole basket: ${tx.length.toLocaleString()} lines (drugs and supplies).`:"No dispensing lines.",tx.length&&!tx.filter(t=>(""+(t.patientId||"")).trim()).length?"Encounters need a patient number on each line.":"");
-  add("cost","Cost & Impact","economics",!n||!price?"no":price<n?"limited":"ready",n?`Price on ${pc(price)} of antibiotic lines.`:"No antibiotic lines.",!price?"Export the price column with the dispensing report.":"");
-  { const dx=(DB.admitTx||[]).filter(a=>(a.diagnosis||"").trim()).length; add("dx","Diagnosis profile (Reports)","reports",dx?"ready":"optional",dx?`${dx.toLocaleString()} records with a diagnosis.`:"No diagnosis text loaded.",dx?"":"Optional: a diagnosis log or admissions with a Diagnosis column."); }
-  { const g=gapsReport(); add("reports","Reports (Word, PowerPoint, GHS-CQI, WHO standards)","reports",g.length?"limited":"ready",g.length?`${g.length} gap${g.length>1?"s":""} listed under Challenges & Data Gaps in the reports.`:"No gaps against the core report requirements.",g.length?"See the Import Hub › Synthesis & gaps.":""); }
+    { const Wp=((DB.wap||{}).projects||[]); const nW=Wp.reduce((s,p)=>s+(p.crf||[]).length,0); add("wap","Ward AMS Projects","csp",nW?"ready":"optional",nW?`${Wp.length} project(s), ${nW.toLocaleString()} CRF 03 record(s).`:"No CRF 03 records imported.",nW?"":"Optional: add the AMS secretary's CRF 03 for the project ward and the ward's consumption sheet to get a Ward AMS Project."); }
+    add("csp","C/S eHMS cohort engine","csp",!su.length?"optional":cs&&pid?"ready":"limited",!su.length?"No Surgery Patients Report loaded.":`${su.length.toLocaleString()} operations, ${cs.toLocaleString()} caesarean sections.`+(pid?"":" The dispensing export has no patient numbers, so prophylaxis cannot be linked."),!su.length?"Optional: add the Surgery Patients Report, with dispensing from at least 7 days before the first operation, to get the C/S prophylaxis cohort.":""); }
+  { const W=(DB.wr&&DB.wr.rounds)||[]; add("wr","AMS Ward Rounds","wr",W.length?"ready":"optional",W.length?`${W.length} ward round${W.length>1?"s":""} entered.`:"No ward rounds entered.",W.length?"":"Optional: enter or import the completed ward-round forms to get ward rounds and findings in the reports."); }
+  add("inrud","WHO/INRUD indicators","inrud",!tx.length?"no":tx.filter(t=>(""+(t.patientId||"")).trim()).length?"ready":"no",tx.length?`Whole basket: ${tx.length.toLocaleString()} lines (drugs and supplies).`:"No dispensing lines.",tx.length&&!tx.filter(t=>(""+(t.patientId||"")).trim()).length?"Add a patient number to each dispensing line to get the WHO/INRUD encounter indicators.":"");
+  add("cost","Cost & Impact","economics",!n||!price?"no":price<n?"limited":"ready",n?`Price on ${pc(price)} of antibiotic lines.`:"No antibiotic lines.",!price?"Add the price column to the dispensing export to get Cost & Impact.":"");
+  { const dx=(DB.admitTx||[]).filter(a=>(a.diagnosis||"").trim()).length; add("dx","Diagnosis profile (Reports)","reports",dx?"ready":"optional",dx?`${dx.toLocaleString()} records with a diagnosis.`:"No diagnosis text loaded.",dx?"":"Optional: add a diagnosis log, or admissions with a Diagnosis column, to get the diagnosis profile in the reports."); }
+  { const g=gapsReport(); add("reports","Reports (Word, PowerPoint, GHS-CQI, WHO standards)","reports",g.length?"limited":"ready",g.length?`${g.length} gap${g.length>1?"s":""} listed under Challenges & Data Gaps in the reports.`:"No gaps against the core report requirements.",g.length?"Fill the gaps listed on the Import Hub › Synthesis & gaps to get complete reports.":""); }
+  /* v5.17: the reports and exports, from the same counts */
+  { const bedOk=!!(m.dddPer1000||m.dotPer1000), dated=ab.filter(t=>/^\d{4}-\d{2}/.test(t.date||"")).length;
+    const rp=(id,name,what)=>{ if(!n) add(id,name,"reports","no","No antibiotic lines.",`Add the pharmacy dispensing export to get ${what}.`);
+      else if(!bedOk&&!dated) add(id,name,"reports","limited","Can be made now, without rates per 1,000 patient-days (no bed-days) and without anything by month (no dated lines).",`Add admissions with Ward and Date Admitted (or Bed Days), and the Date of each dispensing line, to get the rates per 1,000 patient-days and the trends by month in ${what}.`);
+      else if(!bedOk) add(id,name,"reports","limited","Can be made now, without rates per 1,000 patient-days (no bed-days).",`Add admissions with Ward and Date Admitted (or Bed Days), or an estimate on Setup, to get the rates per 1,000 patient-days in ${what}.`);
+      else if(!dated) add(id,name,"reports","limited","Can be made now, without anything by month (no dated lines).",`Add the Date of each dispensing line to get the trends by month in ${what}.`);
+      else add(id,name,"reports","ready","Can be made now with every section that applies.",""); };
+    rp("word","Committee report (Word)","the Word report"); rp("pptx","PowerPoint deck and 8-slide talk","the PowerPoint decks");
+    const dl_=has(t=>t.dddContribution!=null);
+    if(!n) add("glass","GLASS / AMU export (ATC and DDD)","export","no","No antibiotic lines.","Add the pharmacy dispensing export to get the ATC/DDD export for GLASS-AMU.");
+    else if(!dl_) add("glass","GLASS / AMU export (ATC and DDD)","export","limited","Every antibiotic is listed by ATC code and route, but no line has a computable DDD.","Add the strength to the item names (e.g. 1g) to get DDDs in the ATC/DDD export.");
+    else add("glass","GLASS / AMU export (ATC and DDD)","export",dl_<n?"limited":"ready",`Every antibiotic is listed by ATC code and route; ${pc(dl_)} of antibiotic lines have a DDD.`,dl_<n?"Add the strength to the remaining item names to get their DDDs in the export.":"");
+    const lab=DB.labTx||[], tat=lab.filter(r=>r.tatMet==="Y"||r.tatMet==="N").length;
+    if(!tx.length) add("indicators","Indicators (AMS, AMR, IPC)","indicators","no","No dispensing lines.","Add the pharmacy dispensing export to get the AMS indicators.");
+    else add("indicators","Indicators (AMS, AMR, IPC)","indicators",tat?"ready":"limited",tat?"The dispensing and laboratory indicators can be worked out.":"The dispensing indicators can be worked out; AMR-2 (results within the turnaround time) cannot.",tat?"":"Add the laboratory turnaround-time log to get AMR-2.");
+    /* a pharmacy file with no readable date: say what that blocks */
+    if(n&&!dated){ const T="Add the Date of each dispensing line (the export's date column; choose it under Match your columns on the Import Hub if it was not found) to get ";
+      out.forEach(x=>{ if(x.id==="pharm"){ x.st="limited"; x.detail+=" No line has a readable date."; x.todo=T+"anything by month: Did It Work?, run charts, trends and the OPD/inpatient split."; }
+        else if(x.id==="its"){ x.st="no"; x.todo=T+"the before-and-after answer."; }
+        else if(x.id==="impact"){ x.st="no"; x.todo=T+"these views."; }
+        else if(x.id==="spc"){ x.st="no"; x.todo=T+"run charts."; }
+        else if(x.id==="csp"&&x.st!=="optional"){ x.st="no"; x.todo=T+"the link from each operation to its prophylaxis."; } }); }
+    if(!n){ const G={ddd:"DDD",dot:"DOT",its:"the before-and-after answer",impact:"these views",spc:"run charts",timeout:"Time-out, Patients and Prescriptions",inrud:"the WHO/INRUD indicators",cost:"Cost & Impact"};
+      out.forEach(x=>{ if(G[x.id]&&x.st==="no") x.todo=`Add the pharmacy dispensing export${tx.length?" (with antibiotic item names)":""} to get ${G[x.id]}.`; }); }
+    out.forEach(x=>{ if((x.st==="limited"||x.st==="no")&&!x.todo) x.todo=MDA_TODO[x.id]||""; }); }
   return out; }
-const MDA_ST={ready:["Ready","good"],limited:["Limited","infer"],no:["Not possible","bad"],optional:["Optional","unc"]};
+const MDA_ST={ready:["Ready","good"],limited:["Limited","infer"],no:["Not yet","bad"],optional:["Optional","unc"]};
+/* a line for a Limited / Not yet row whose own check gives none */
+const MDA_TODO={ddd:"Add the pharmacy dispensing export, with the strength in the item names, to get DDD.",dot:"Add the duration to the dosage text of the remaining lines to get a complete DOT.",
+  its:"Add more months on each side of the change (8 or more) to get steadier estimates.",spc:"Add dated pharmacy dispensing to get run charts.",
+  timeout:"Add the duration to the dosage text to get days of therapy for each patient.",cost:"Add prices for the remaining lines to get complete costs.",
+  csp:"Add patient numbers to the dispensing export, and check the operation names on Ward AMS Projects, to link each caesarean section to its prophylaxis.",
+  aware:"Give those drugs an AWaRe group on the Dose Reference tab to get complete AWaRe shares.",abg:"Add more months or specimens to get cells with 30 isolates.",
+  bugdrug:"Add a culture file (WHONET or an R/I/S sheet) to get the bug–drug match.",inrud:"Add the pharmacy dispensing export, with a patient number on each line, to get the WHO/INRUD indicators."};
+const MDA_REPORT_IDS=["word","pptx","glass","indicators","reports","dx"];
 function renderBrief(){const el=$("#v-brief");if(!el)return;
   if(!DB.metrics.lastCompiled)compileReport();
   const m=DB.metrics,f=DB.facility||{};
@@ -34408,7 +34696,7 @@ function renderBrief(){const el=$("#v-brief");if(!el)return;
   if(noAbx)lines.push(`No antibiotic dispensing lines are loaded yet, so no AWaRe shares are given.`);
   if(accPct!=null&&currentAwareScheme()==="tanzania")lines.push(`Shares follow the Tanzania ${TZ_AWARE_EDITION} grouping (Setup). Tanzania's national targets: ${TZ_AWARE_TARGETS}.`);
   if(m.awareReserve)lines.push(`${pct1(m.awareReserve)} of lines are Reserve-group antibiotics — the first place stewardship review should look.`);
-  if(no+limited>0)lines.push(`${no+limited} of ${I.length} analyses on Minimum Data are limited or not yet possible from the data loaded — see Minimum Data for what to add.`);
+  if(no+limited>0)lines.push(`${no+limited} of ${I.length} analyses, reports and exports are limited or not yet possible from the data loaded — see Data readiness for what to add.`);
   const q=noAbx?"Load the pharmacy dispensing export on the Import Hub first; this brief then fills itself in.":accOk?"Does the committee want to check this result holds across all wards in scope, not just the busiest ones?":"Access-group use is below the UN 2030 ≥70% target — does the committee want to set a Watch/Reserve review as the next audit-and-feedback cycle’s focus?";
   el.innerHTML=`<div class="panel noprint"><button class="btn" onclick="window.print()">Print / Save as PDF</button></div>
    <div class="panel" id="briefBody" style="max-width:190mm;margin:0 auto">
@@ -34420,21 +34708,34 @@ function renderBrief(){const el=$("#v-brief");if(!el)return;
     <h3 style="margin-bottom:4px">Data readiness</h3>
     <p style="margin:4px 0">${ready} of ${I.length} analyses are ready to show the committee as they stand; ${limited} are limited; ${no} are not yet possible.</p>
     <div class="notice good" style="margin-top:10px"><b>For the committee:</b> ${q}</div>
-    <p class="sub" style="margin-top:14px;font-size:11px">Based on the data loaded now. See Minimum Data for what this brief does not cover.</p>
+    <p class="sub" style="margin-top:14px;font-size:11px">Based on the data loaded now. See Data readiness for what this brief does not cover.</p>
    </div>`;
 }
 function renderMinData(){ const el=$("#v-mindata"); if(!el) return; const I=mdaCheck(), c=k=>I.filter(x=>x.st===k).length;
   const mapTable=f=>f.maps.map(([lab,fn])=>{ const A=fn(); return `<div class="hint" style="margin:8px 0 4px"><b>${lab}</b></div><div class="tablewrap"><table><thead><tr><th>Field</th><th>Headings recognised</th></tr></thead><tbody>${Object.entries(A).map(([k,v])=>`<tr data-cat="${f.cat}" data-field="${k}"><td>${esc(mdaFieldLabel(k))}</td><td style="font-family:monospace;font-size:11.5px;white-space:normal">${v.map(esc).join(", ")}</td></tr>`).join("")}</tbody></table></div>`; }).join("");
-  el.innerHTML=`<div class="panel" style="border-color:var(--accent)"><h2>Minimum Data</h2>
-    <div class="sub">What AMS Pro needs for each analysis, so you know before you start whether the results will stand. <b>Check my data</b> reads the data loaded now and says, analysis by analysis, what is ready, what is limited and what is missing. The same check is printed in the reports under <i>Challenges &amp; Data Gaps</i>.</div></div>
-  <div class="panel"><h2>Check my data</h2><div class="sub">${c("ready")} ready · ${c("limited")} limited · ${c("no")} not possible · ${c("optional")} optional${(DB.facility.wardScope||[]).length?" · within the ward scope set on Setup":""}</div>
-    <div class="tablewrap"><table><thead><tr><th>Analysis</th><th>Status</th><th>What the data give</th><th>What to add</th><th></th></tr></thead><tbody>
-    ${I.map(x=>`<tr data-md="${x.id}" data-st="${x.st}"><td style="white-space:normal"><b>${x.name}</b></td><td><span class="pill ${MDA_ST[x.st][1]}">${MDA_ST[x.st][0]}</span></td><td style="white-space:normal">${x.detail}</td><td style="white-space:normal">${x.todo}</td><td><button class="btn sm ghost" onclick="go('${x.page}')">Open &rarr;</button></td></tr>`).join("")}</tbody></table></div></div>
-  <div class="panel"><h2>1. The files AMS Pro reads</h2><div class="sub">Afya eHMS exports work as they are: CSV or Excel, title rows above the header are skipped, and several files can be dropped together. A heading is recognised when it contains one of the words below, in that order, without regard to capitals or punctuation (so <i>Patient ID Number</i> is read as <i>patient id</i>). The <b>most important rule</b>: ward names in the admissions file must be written exactly as the <i>Department</i> names in the dispensing file.</div>
+  const tag=x=>MDA_REPORT_IDS.indexOf(x.id)>=0?' <span class="pill unc">report or export</span>':"";
+  const open=k=>`<button class="btn sm ghost" onclick="go('${k}')">Open &rarr;</button>`;
+  const now=I.filter(x=>x.st==="ready"), more=I.filter(x=>x.st==="limited"||x.st==="no"), opt=I.filter(x=>x.st==="optional");
+  const row=(x,line)=>`<tr data-md="${x.id}" data-st="${x.st}"><td style="white-space:normal;min-width:180px"><b>${x.name}</b>${tag(x)}</td><td><span class="pill ${MDA_ST[x.st][1]}">${MDA_ST[x.st][0]}</span></td><td style="white-space:normal">${line}</td><td>${open(x.page)}</td></tr>`;
+  const profs=Object.entries(cmProfiles());
+  el.innerHTML=`<div class="panel" style="border-color:var(--accent)"><h2>Data readiness</h2>
+    <div class="sub">What AMS Pro can do with the data loaded now, and what one more field or file would add. There are two ways in. A file laid out like the <b>standard template</b> (section 1) is read with no questions. A file in any other layout is read through <b>Match your columns</b> on the Import Hub: AMS Pro shows the column it took for each field, you change any that are wrong, and the choice can be <b>saved as the hospital&rsquo;s profile</b> for the next file with the same headings. The reports print the same check under <i>Challenges &amp; Data Gaps</i>.</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" onclick="go('hub')">Import Hub &rarr;</button><button class="btn sm ghost" onclick="mdaTemplatesAll()">&darr; Download all standard templates</button></div></div>
+  <div class="panel"><h2>Check my data</h2><div class="sub">${c("ready")} ready · ${c("limited")} limited · ${c("no")} not yet · ${c("optional")} optional${(DB.facility.wardScope||[]).length?" · within the ward scope set on Setup":""}</div>
+    <h3 style="margin:12px 0 4px">What runs now</h3>
+    ${now.length?`<div class="tablewrap" style="max-height:none"><table><tbody>${now.map(x=>row(x,x.detail)).join("")}</tbody></table></div>`:`<div class="empty">Nothing yet: start with the pharmacy dispensing export.</div>`}
+    <h3 style="margin:16px 0 4px">What one more field or file would unlock</h3>
+    ${more.length?`<div class="tablewrap" style="max-height:none"><table><tbody>${more.map(x=>row(x,`<b>${x.todo}</b><div class="hint">${x.detail}</div>`)).join("")}</tbody></table></div>`:`<div class="notice good">Nothing is limited by the data loaded now.</div>`}
+    ${opt.length?`<h3 style="margin:16px 0 4px">Optional files</h3><div class="tablewrap" style="max-height:none"><table><tbody>${opt.map(x=>row(x,`${x.todo}<div class="hint">${x.detail}</div>`)).join("")}</tbody></table></div>`:""}</div>
+  <div class="panel"><h2>1. Standard templates and the minimum data set</h2><div class="sub">One standard template for each kind of file. A file with these headings (in any order, extra columns allowed) is read with no questions; <b>Required</b> fields are the minimum data set, <b>Recommended</b> ones unlock more. Afya eHMS, GoTHoMIS and other exports also work as they are: title rows above the header are skipped, headings in English or Kiswahili are read where they are common (for example <i>Jina la dawa</i>, <i>Idadi</i>, <i>Tarehe</i>, <i>Wodi</i>, <i>Namba ya mgonjwa</i>), and anything else is matched once on the Import Hub. The <b>most important rule</b>: ward names in the admissions file must be written exactly as the <i>Department</i> names in the dispensing file.</div>
+    <div class="row" style="margin-top:6px"><button class="btn sm ghost" onclick="mdaTemplatesAll()">&darr; Download all standard templates</button></div>
     ${MDA_FILES.map(f=>`<div class="ind-card" style="margin-top:12px" data-file="${f.cat}"><b>${f.name}</b> <span class="hint">${f.tag}</span>
-      <div style="margin-top:6px;line-height:1.6"><b>One row is</b> ${f.row}. <b>Recognised when</b>: ${f.when}<br><b>Essential</b>: ${f.need}. <b>Recommended</b>: ${f.rec}.</div>
-      <div class="row" style="margin-top:6px"><button class="btn sm ghost" onclick="mdaTemplate('${f.cat}')">↓ Blank template (CSV)</button><button class="btn sm ghost" onclick="go('hub')">Import Hub &rarr;</button></div>
+      <div style="margin-top:6px;line-height:1.6"><b>One row is</b> ${f.row}. <b>Recognised when</b>: ${f.when}</div>
+      ${mdaMinSet(f)}
+      <div class="row" style="margin-top:6px"><button class="btn sm ghost" onclick="mdaTemplate('${f.cat}')">&darr; Standard template (CSV)</button><button class="btn sm ghost" onclick="go('hub')">Import Hub &rarr;</button></div>
       <details style="margin-top:6px"><summary style="cursor:pointer">Headings recognised</summary>${mapTable(f)}</details></div>`).join("")}</div>
+  <div class="panel"><h2>Column choices saved as the hospital&rsquo;s profile</h2><div class="sub">Saved from Match your columns on the Import Hub. Each is used by itself when a file with the same headings is loaded, and is kept in backups and by Erase all.</div>
+    ${profs.length?`<div class="tablewrap"><table><thead><tr><th>Kind of file</th><th>Read as</th><th>Headings</th><th>Saved</th><th></th></tr></thead><tbody>${profs.map(([id,p])=>`<tr><td>${esc(CAT_LABEL[p.cat]||p.cat)}</td><td style="white-space:normal">${esc(CM_SPEC[p.key]?CM_SPEC[p.key].label:p.key)}</td><td class="hint" style="white-space:normal">${esc((p.names||[]).join(", "))}</td><td>${p.savedAt?amsStamp(p.savedAt):""}</td><td><button class="btn sm ghost" onclick="cmForget('${esc(id)}')">Forget</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">None saved yet.</div>`}</div>
   <div class="panel"><h2>2. What each analysis needs</h2><div class="tablewrap"><table><thead><tr><th>Analysis</th><th>Essential</th><th>Recommended, and what it adds</th><th>Minimum</th><th>Source</th></tr></thead><tbody>
     <tr><td><b>Dashboard, AWaRe shares, Consumption</b></td><td>Pharmacy dispensing: item name, quantity, date</td><td>Department (ward tables), patient number (patients on antibiotics)</td><td>–</td><td>WHO AWaRe; Tanzania STG/NEMLIT 7th Edition, 2026 (national targets: ${TZ_AWARE_TARGETS}); UN 2024 target ≥${WHO_ACCESS_TARGET_PCT}% Access</td></tr>
     <tr><td><b>DDD per 1,000 patient-days</b></td><td>Strength in the item name and quantity, for a drug with a WHO DDD</td><td>Bed-days: admissions with Ward and Date Admitted or Bed Days, or an estimate on Setup</td><td>–</td><td>WHO ATC/DDD index</td></tr>
@@ -34465,7 +34766,7 @@ function mdaReportLines(){ const tx=scopedPharmacyTx(), ab=tx.filter(t=>t.drugMa
   const L=mdaCheck().filter(x=>x.st==="limited"||x.st==="no").map(x=>`${x.name}: ${x.detail.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&")}`);
   return {sources:S,limits:L}; }
 function mdaReportHTML(){ const U=mdaReportLines();
-  return `<h3 id="mdaReport">Data used and its limits</h3><p class="tor-prose">${U.sources.map(esc).join("<br>")}</p>${U.limits.length?`<p class="tor-prose">Limits found by AMS Pro's data check (Minimum Data):</p><ul style="margin:8px 0 0;padding-left:18px">${U.limits.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join("")}</ul>`:`<p class="tor-prose">AMS Pro's data check found no limits.</p>`}`; }
+  return `<h3 id="mdaReport">Data used and its limits</h3><p class="tor-prose">${U.sources.map(esc).join("<br>")}</p>${U.limits.length?`<p class="tor-prose">Limits found by AMS Pro's data check (Data readiness):</p><ul style="margin:8px 0 0;padding-left:18px">${U.limits.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join("")}</ul>`:`<p class="tor-prose">AMS Pro's data check found no limits.</p>`}`; }
 /* ---------- text for the paper ---------- */
 function dwMethodsText(S,R){
   const M=DW_METRICS[S.metric], ward=S.ward||"all wards in scope", v=dwVersion();
@@ -34894,10 +35195,10 @@ try{ if(localStorage.getItem("odiemanpro_sidebar_collapsed")==="1") document.bod
      target:function(){var b=document.getElementById("dr-pptx-btn");return b?b.parentNode:V("reports");},
      caption:function(){return {text:"The committee report in Word, the full PowerPoint deck, or an 8-slide talk deck with the same figures, each in one click.",values:[]};},
      sowhat:"Hours of secretariat work become minutes."},
-    {title:"Minimum data: will the results stand?",go:function(){go("mindata");},
+    {title:"Data readiness: will the results stand?",go:function(){go("mindata");},
      target:function(){return panel("mindata",/^Check my data/);},
-     caption:function(){var t=txt(panel("mindata",/^Check my data/)),m=/(\d+) ready · (\d+) limited · (\d+) not possible/.exec(t);
-       return m?{text:"Check my data: "+m[1]+" analyses ready, "+m[2]+" limited and "+m[3]+" not possible with the data loaded, each with the reason.",values:[m[0]]}:{text:"",values:[]};},
+     caption:function(){var t=txt(panel("mindata",/^Check my data/)),m=/(\d+) ready · (\d+) limited · (\d+) not yet/.exec(t);
+       return m?{text:"Data readiness: "+m[1]+" analyses and reports ready, "+m[2]+" limited and "+m[3]+" not yet possible with the data loaded, each with what to add.",values:[m[0]]}:{text:"",values:[]};},
      sowhat:"Users know before they start whether each analysis will stand."}
   ];
 
@@ -35955,7 +36256,7 @@ ESAFE.main(()=>save());
   function tzs(n){return n==null?"—":"TZS "+fmt(n);}
 
   ODM_SHOW.init({
-    tool:"ams",name:"AMS Pro",version:"5.16",mark:"AMS",sampleTool:"ams",
+    tool:"ams",name:"AMS Pro",version:"5.17",mark:"AMS",sampleTool:"ams",
     accent:"#2f81f7",accent2:"#79b8ff",soft:"rgba(47,129,247,.20)",soft2:"rgba(47,129,247,.08)",
     kicker:"Antimicrobial stewardship",tagline:"Three years of a hospital's own exports, read in minutes: how much, which antibiotics, where, at what cost, and what the laboratory sees.",
     hospital:"Demo Regional Referral Hospital",layout:"Afya eHMS export layout",hospitalName:function(){return (DB.facility&&DB.facility.name)||"";},hasData:function(){return scopedPharmacyTx().length>0;},
@@ -36038,7 +36339,7 @@ ESAFE.main(()=>save());
    code is touched. Printing always shows every section. */
 (function(){
   if(window.__ofx)return; window.__ofx=1;
-  var CFG={"name": "AMS Pro", "accent": "#0B7A80", "containers": [".view.on"], "cardSel": ".card,.panel", "cardCls": "panel", "sampleId": "guide-sample", "what": "AMS Pro helps a hospital’s antimicrobial stewardship team see how antibiotics are used: how much, which ones, in which wards and for whom, and whether resistance and cost are changing. You bring the hospital’s own exports (or type records in), and it turns them into charts, indicators, ward projects and reports. It works offline and your data stays on this computer.", "steps": [{"t": "Look at an example first.", "d": "Open three years of simulated data from a fictional hospital.", "act": "sample", "label": "Try the sample hospital"}, {"t": "Put in your own data.", "d": "Import the hospital exports, or type records in one at a time.", "go": "hub", "label": "Import Hub"}, {"t": "Or type records in.", "d": "Pharmacy, laboratory and admission records, one at a time.", "go": "entry", "label": "Data Entry"}, {"t": "Check what the tool needs.", "d": "See the minimum data for a valid analysis and what you are missing.", "go": "mindata", "label": "Minimum Data"}, {"t": "Read the results.", "d": "Consumption, trends, indicators and ward projects.", "go": "dash", "label": "Dashboard"}, {"t": "Take it away.", "d": "Reports, presentations and exports.", "go": "reports", "label": "Reports"}], "note": "Tip: on every page, click a section title (or a button in the “Show” bar) to open only what you want to see."};
+  var CFG={"name": "AMS Pro", "accent": "#0B7A80", "containers": [".view.on"], "cardSel": ".card,.panel", "cardCls": "panel", "sampleId": "guide-sample", "what": "AMS Pro helps a hospital’s antimicrobial stewardship team see how antibiotics are used: how much, which ones, in which wards and for whom, and whether resistance and cost are changing. You bring the hospital’s own exports (or type records in), and it turns them into charts, indicators, ward projects and reports. It works offline and your data stays on this computer.", "steps": [{"t": "Look at an example first.", "d": "Open three years of simulated data from a fictional hospital.", "act": "sample", "label": "Try the sample hospital"}, {"t": "Put in your own data.", "d": "Import the hospital exports, or type records in one at a time.", "go": "hub", "label": "Import Hub"}, {"t": "Or type records in.", "d": "Pharmacy, laboratory and admission records, one at a time.", "go": "entry", "label": "Data Entry"}, {"t": "Check what the tool needs.", "d": "See what runs with your data, and what one more field or file would add.", "go": "mindata", "label": "Data readiness"}, {"t": "Read the results.", "d": "Consumption, trends, indicators and ward projects.", "go": "dash", "label": "Dashboard"}, {"t": "Take it away.", "d": "Reports, presentations and exports.", "go": "reports", "label": "Reports"}], "note": "Tip: on every page, click a section title (or a button in the “Show” bar) to open only what you want to see."};
   var state={}; var busy=false, timer=null;
   var css='\
 .ofx-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;margin:0 0 14px;padding:8px 10px;border:1px solid var(--line,#ccd);border-radius:10px;font-size:13px}\
