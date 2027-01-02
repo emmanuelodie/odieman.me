@@ -6,9 +6,20 @@
 <title>Thirty-three months — Odieman Health Tools</title>
 <meta name="author" content="Emmanuel Thomas">
 <meta name="description" content="A worked example: 33 months of a simulated hospital's antibiotic use, read by AMS Pro, PPS Pro and VigiWard.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Odieman Health Tools">
+<meta property="og:url" content="https://emmanuelodie.github.io/odieman.me/story.html">
+<meta property="og:title" content="Thirty-three months">
+<meta property="og:description" content="A worked example: 33 months of a simulated hospital's antibiotic use, read by AMS Pro, PPS Pro and VigiWard.">
+<meta property="og:image" content="https://emmanuelodie.github.io/odieman.me/img/share/story.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thirty-three months in the life of a hospital’s antibiotics">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#04241e">
 <link rel="preload" href="fonts/odieman-wide.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20270102">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20270102b">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -37,12 +48,12 @@
     <svg class="ridge" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9dcc6" stop-opacity=".42"/><stop offset="1" stop-color="#cfeadf" stop-opacity=".10"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1f7059"/><stop offset="1" stop-color="#5aa88f" stop-opacity=".25"/></linearGradient><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0a4537"/><stop offset=".62" stop-color="#17604e"/><stop offset="1" stop-color="#4b9a82" stop-opacity=".55"/></linearGradient></defs><path fill="url(#r1)" d="M0 300L0 257 12 256 24 254 36 254 48 254 60 254 72 253 84 255 96 256 108 255 120 254 132 252 144 249 156 244 168 243 180 240 192 238 204 236 216 236 228 236 240 236 252 235 264 233 276 229 288 228 300 226 312 227 324 226 336 227 348 227 360 228 372 230 384 234 396 238 408 241 420 242 432 243 444 243 456 245 468 245 480 245 492 243 504 242 516 240 528 237 540 233 552 232 564 230 576 228 588 226 600 223 612 221 624 217 636 215 648 215 660 215 672 216 684 217 696 218 708 219 720 221 732 222 744 223 756 224 768 223 780 223 792 224 804 225 816 226 828 226 840 224 852 221 864 219 876 217 888 212 900 207 912 202 924 202 936 203 948 204 960 205 972 204 984 199 996 196 1008 192 1020 188 1032 185 1044 184 1056 183 1068 181 1080 181 1092 180 1104 180 1116 182 1128 180 1140 173 1152 171 1164 168 1176 164 1188 160 1200 157 1212 157 1224 158 1236 162 1248 164 1260 164 1272 160 1284 159 1296 156 1308 155 1320 153 1332 149 1344 143 1356 142 1368 144 1380 145 1392 145 1404 149 1416 155 1428 165 1440 163 1452 165 1464 166 1476 168 1488 169 1500 171 1512 175 1524 179 1536 175 1548 172 1560 169 1572 164 1584 156 1596 154L1600 300Z"/><path fill="url(#r2)" d="M324 300L324 297 336 296 348 295 360 295 372 294 384 293 396 292 408 291 420 291 432 290 444 289 456 289 468 288 480 288 492 287 504 286 516 285 528 283 540 282 552 280 564 279 576 278 588 277 600 275 612 272 624 268 636 265 648 261 660 256 672 252 684 248 696 244 708 241 720 238 732 234 744 230 756 228 768 226 780 225 792 223 804 221 816 223 828 223 840 223 852 223 864 221 876 219 888 216 900 216 912 217 924 217 936 218 948 220 960 218 972 218 984 217 996 216 1008 214 1020 212 1032 209 1044 207 1056 206 1068 206 1080 205 1092 208 1104 207 1116 199 1128 192 1140 190 1152 188 1164 183 1176 186 1188 184 1200 188 1212 186 1224 181 1236 181 1248 178 1260 177 1272 177 1284 173 1296 171 1308 165 1320 163 1332 165 1344 162 1356 156 1368 148 1380 139 1392 137 1404 136 1416 129 1428 125 1440 129 1452 128 1464 125 1476 121 1488 114 1500 112 1512 108 1524 107 1536 102 1548 93 1560 94 1572 93 1584 89 1596 77L1600 300Z"/><path fill="url(#r3)" d="M1060 300L1060 299 1070 297 1080 294 1090 291 1100 288 1110 284 1120 281 1130 277 1140 274 1150 271 1160 268 1170 266 1180 264 1190 262 1200 258 1210 254 1220 250 1230 245 1240 240 1250 235 1260 230 1270 223 1280 218 1290 214 1300 211 1310 207 1320 205 1330 202 1340 199 1350 196 1360 193 1370 192 1380 190 1390 187 1400 185 1410 180 1420 177 1430 171 1440 166 1450 159 1460 156 1470 151 1480 146 1490 145 1500 142 1510 138 1520 132 1530 125 1540 114 1550 113 1560 110 1570 106 1580 104 1590 103 1600 99L1600 300Z"/></svg>
     <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / The story</p>
-    <span class="tag">A worked example &middot; about 10 minutes</span>
+    <span class="tag">A worked example&nbsp;&middot; about 10 minutes</span>
     <h1>Thirty-three months in the life of a hospital&rsquo;s antibiotics</h1>
     <p class="lede">Demo Regional Referral Hospital does not exist. Its admissions, dispensing records, laboratory results and ward surveys were simulated, and a stewardship programme that slowly gets better was written into them. What is real is everything below: every figure was produced by AMS Pro, PPS Pro and VigiWard reading those files, exactly as they would read yours.</p>
     <div class="honest"><b>Read this first.</b> Because the improvement was written into the data, this page cannot show that stewardship works. It shows what the tools see when it does and, twice, a number you should <i>not</i> believe. Each chapter ends with a link that opens the same figure in the live demo, so you can check it.</div>
 
-    <div class="stats" id="stats"></div>
+    <div class="stats" id="stats"><div class="stat"><div class="n">5,176</div><div class="l">admissions, Jan 2024 – Sep 2026</div></div><div class="stat"><div class="n">29,136</div><div class="l">patient-days</div></div><div class="stat"><div class="n">16,240</div><div class="l">antibiotic dispensing lines</div></div><div class="stat"><div class="n">5</div><div class="l">point prevalence surveys, 1,253 patients</div></div><div class="stat"><div class="n">974</div><div class="l">suspected drug reactions flagged</div></div></div>
     </div>
   </section>
 
@@ -65,7 +76,7 @@
   <section id="ch1">
     <p class="chap-no">Chapter 1</p>
     <h2>Less antibiotic, measured the standard way</h2>
-    <p class="claim" id="c1-claim"></p>
+    <p class="claim" id="c1-claim">Days of antibiotic therapy fell from 955 to 500 per 1,000 patient-days.</p>
     <figure class="chart" id="f1">
       <figcaption>Days of antibiotic therapy (DOT) per 1,000 patient-days, by quarter</figcaption>
       <p class="sub">Source: pharmacy dispensing and admissions register, read by AMS Pro</p>
@@ -73,7 +84,7 @@
     </figure>
     <div class="prose">
       <p>A day of therapy is one patient receiving one antibiotic for one day. Dividing by patient-days lets a busy quarter be compared fairly with a quiet one. AMS Pro reads the days from the dosage text that Afya eHMS already writes on every dispensing line (&ldquo;Duration: 5 /7&rdquo;), so nobody has to count anything by hand.</p>
-      <p id="c1-ddd"></p>
+      <p id="c1-ddd">The WHO measure, defined daily doses (DDD) per 1,000 patient-days, tells the same story: from 1,035 to 483. Across the whole period AMS Pro reports 737.5 days of therapy per 1,000 patient-days; the chart simply splits that figure by quarter.</p>
       <p class="small">The last point, Q3 2026, covers July to September; the exports end on 30 September 2026.</p>
     </div>
     <p class="check"><b>Check it yourself</b><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=consumption" target="_blank" rel="noopener">AMS Pro &rarr; Consumption</a><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=spc" target="_blank" rel="noopener">AMS Pro &rarr; Run charts</a></p>
@@ -93,16 +104,16 @@
     <div class="prose">
       <p>The WHO AWaRe classification asks that at least 60% of antibiotic use comes from the Access group: first-choice medicines such as amoxicillin, metronidazole and gentamicin. Watch antibiotics like ceftriaxone have a place, but a smaller one.</p>
       <p>The blue line comes from dispensing records, every line classified and weighted by its defined daily doses. The ochre points come from something else entirely: five ward surveys, each a single day on which every inpatient&rsquo;s treatment chart was read. They measure in different ways, so they never match exactly. What matters is that they move together. When two measurements made in different ways tell the same story, an AMS committee can trust it.</p>
-      <p class="small" id="c2-p"></p>
+      <p class="small" id="c2-p">On survey day, Access rose from 45.0% to 72.0% of prescriptions across the five surveys (trend test p &lt;0.001).</p>
     </div>
-    <p class="check"><b>Check it yourself</b><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=consumption" target="_blank" rel="noopener">AMS Pro &rarr; Consumption</a><a href="tools/Odieman_PPS_Pro.html?demo=1&amp;view=trends" target="_blank" rel="noopener">PPS Pro &rarr; Trends</a></p>
+    <p class="check"><b>Check it yourself</b><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=consumption" target="_blank" rel="noopener">AMS Pro &rarr; Consumption</a><a href="tools/Odieman_PPS_Pro.html?demo=1&amp;view=trends" target="_blank" rel="noopener">PPS Pro &rarr; Over time</a></p>
   </section>
 
   <!-- 3 -->
   <section id="ch3">
     <p class="chap-no">Chapter 3</p>
     <h2>Surgical prophylaxis: one dose, not five days</h2>
-    <p class="claim" id="c3-claim"></p>
+    <p class="claim" id="c3-claim">Operations with antibiotics continued past the first day fell from 80% to 37%.</p>
     <figure class="chart" id="f3">
       <figcaption>Operations with antibiotics continued beyond the first day (%)</figcaption>
       <p class="sub">Blue: operations with antibiotics still dispensed from day 2 after surgery (AMS Pro), by quarter. Ochre: surgical prophylaxis longer than one day on survey day (PPS Pro).</p>
@@ -111,17 +122,17 @@
     </figure>
     <div class="prose">
       <p>A single dose before the incision protects a surgical wound as well as a week of cover, and the extra days only add side-effects and resistance. AMS Pro joins the procedures report to the dispensing records and lists every patient still receiving antibiotics two days after an operation. PPS Pro asks the same question at the bedside on survey day.</p>
-      <p id="c3-ssi"></p>
+      <p id="c3-ssi">Did wound infections rise as prophylaxis got shorter? The admissions register records confirmed infections after caesarean section: 7 of 135 in 2024 (5.2%), 6 of 177 in 2025 (3.4%) and 7 of 139 in 2026 (5.0%). No rise. With only 20 infections in three years the numbers are too small to show a fall either, and this page will not pretend otherwise.</p>
       <div class="aside"><b>This chapter found a bug.</b> While building it, an operation recorded in both the procedures report and the admissions register was being counted twice, so every review prompt appeared twice. AMS Pro now counts each operation once (fixed in October 2026). A story that is checked number by number keeps the tools honest too.</div>
     </div>
-    <p class="check"><b>Check it yourself</b><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=timeout" target="_blank" rel="noopener">AMS Pro &rarr; Antibiotic Time-out</a><a href="tools/Odieman_PPS_Pro.html?demo=1&amp;view=trends" target="_blank" rel="noopener">PPS Pro &rarr; Trends</a></p>
+    <p class="check"><b>Check it yourself</b><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=timeout" target="_blank" rel="noopener">AMS Pro &rarr; Antibiotic Time-out</a><a href="tools/Odieman_PPS_Pro.html?demo=1&amp;view=trends" target="_blank" rel="noopener">PPS Pro &rarr; Over time</a></p>
   </section>
 
   <!-- 4 -->
   <section id="ch4">
     <p class="chap-no">Chapter 4</p>
     <h2>Injections that could be tablets</h2>
-    <p class="claim" id="c4-claim"></p>
+    <p class="claim" id="c4-claim">Among patients on antibiotics, those given the same injection for three or more days fell from 71% to about half.</p>
     <figure class="chart" id="f4">
       <figcaption>Patients on antibiotics with the same injection on 3 or more days (%)</figcaption>
       <p class="sub">Source: pharmacy dispensing, read by AMS Pro&rsquo;s Antibiotic Time-out rules, by quarter</p>
@@ -129,7 +140,7 @@
     </figure>
     <div class="prose">
       <p>Ward pharmacies issue injectables one day at a time, and Afya eHMS records each day as its own line. AMS Pro strings those days together. Three days of the same injection is a prompt to ask a simple question on the ward round: can this patient now take tablets? Switching saves money and nursing time and removes a drip that can itself become infected.</p>
-      <p id="c4-step"></p>
+      <p id="c4-step">Across the 33 months the same rules also counted 800 switches from an injection to the matching tablet: the good practice the list is there to encourage.</p>
       <p class="small">A prompt is not an error. Dispensing records cannot see fever, vomiting, sepsis or meningitis, which is why the Time-out list asks for review rather than giving a verdict, and why this line will never reach zero.</p>
     </div>
     <p class="check"><b>Check it yourself</b><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=timeout" target="_blank" rel="noopener">AMS Pro &rarr; Antibiotic Time-out</a></p>
@@ -139,17 +150,17 @@
   <section id="ch5">
     <p class="chap-no">Chapter 5</p>
     <h2>Evidence before prescribing</h2>
-    <p class="claim" id="c5-claim"></p>
+    <p class="claim" id="c5-claim">On survey day, treated infections with a culture taken rose from 9% to 47%.</p>
     <figure class="chart" id="f5">
-      <figcaption>Patients on antibiotics with a culture taken (%), on survey day</figcaption>
+      <figcaption>Treated infections with a culture taken (%), on survey day</figcaption>
       <p class="sub">Source: five point prevalence surveys, read by PPS Pro</p>
       <div class="plot"></div>
     </figure>
-    <div class="tiles" id="tiles5"></div>
+    <div class="tiles" id="tiles5"><div class="tile"><div class="v">55% <small>→</small> 91%</div><div class="l">Reason for the antibiotic written in the notes (surveys)</div></div><div class="tile"><div class="v">15% <small>→</small> 54%</div><div class="l">Stop or review date set (surveys)</div></div><div class="tile"><div class="v">58% <small>→</small> 82%</div><div class="l">Laboratory results reported within target time (Q1 2024 → Q3 2026)</div></div><div class="tile"><div class="v">18 <small>→</small> 30</div><div class="l">Cultures sent per 100 patients on antibiotics, per quarter</div></div></div>
     <div class="prose">
       <p>Better prescribing is mostly better information. A culture result only changes treatment if a sample was taken before the first dose and the result reaches the clinician while it still matters. The surveys show the habits forming: a reason written in the notes, a date set to stop or review, a sample sent to the laboratory. The dispensing and laboratory exports show the same change from the other side, with more cultures sent and more results reported within the target time.</p>
     </div>
-    <p class="check"><b>Check it yourself</b><a href="tools/Odieman_PPS_Pro.html?demo=1&amp;view=trends" target="_blank" rel="noopener">PPS Pro &rarr; Trends</a><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=indicators" target="_blank" rel="noopener">AMS Pro &rarr; Indicators</a></p>
+    <p class="check"><b>Check it yourself</b><a href="tools/Odieman_PPS_Pro.html?demo=1&amp;view=trends" target="_blank" rel="noopener">PPS Pro &rarr; Over time</a><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=indicators" target="_blank" rel="noopener">AMS Pro &rarr; Indicators</a></p>
   </section>
 
   <!-- 6 -->
@@ -157,20 +168,20 @@
     <p class="chap-no">Chapter 6</p>
     <h2>Resistance: the chapter where nothing happens</h2>
     <p class="claim">Resistance did not clearly change in 33 months, and the tools say why you should not expect it to.</p>
-    <table class="abg" id="abg"></table>
-    <p class="foot-note">Percentage of isolates resistant to ceftriaxone, first isolate per patient per organism each year. <span class="star">*</span> Fewer than 30 isolates: CLSI M39 advises against reporting a percentage on its own, and AMS Pro marks these cells.</p>
+    <table class="abg" id="abg"><thead><tr><th>Organism</th><th>2024</th><th>2025</th><th>2026 (Jan–Sep)</th></tr></thead><tbody><tr><td><i title="Escherichia coli">E. coli</i></td><td class="few">63% <small>(12/19)</small></td><td class="">74% <small>(34/46)</small></td><td class="">49% <small>(24/49)</small></td></tr><tr><td><i title="Klebsiella pneumoniae">K. pneumoniae</i></td><td class="few">69% <small>(18/26)</small></td><td class="">61% <small>(28/46)</small></td><td class="">59% <small>(23/39)</small></td></tr><tr><td><i title="Staphylococcus aureus">S. aureus</i></td><td class="">18% <small>(7/39)</small></td><td class="">19% <small>(11/59)</small></td><td class="">21% <small>(10/48)</small></td></tr></tbody></table>
+    <p class="foot-note">Percentage of isolates resistant to ceftriaxone, first isolate per patient per organism each year. <span class="star">*</span> Fewer than 30 isolates: CLSI M39 advises against reporting a percentage on its own, and AMS Pro marks these cells. For <i>S. aureus</i> the figure is read from cloxacillin, as CLSI M100 and EUCAST ask for staphylococci.</p>
     <div class="prose">
-      <p id="c6-ecoli"></p>
-      <p>Resistance moves over years, not quarters, and a regional hospital grows few isolates. So the honest summary is not a trend but a description: in this hospital about half to three quarters of <i>E. coli</i> and <i>Klebsiella</i> resist ceftriaxone, which is exactly why ceftriaxone should not be the automatic first choice, while carbapenems still work against almost every <i>E. coli</i>. That is worth protecting, and it is the reason chapters 1 to 4 matter.</p>
+      <p id="c6-ecoli">Look at <i>E. coli</i>: 63%, then 74%, then 49%. It is tempting to call the last number a success, and comparing 2026 with 2025 alone even passes a simple test (p&nbsp;=&nbsp;0.013). Yet 2025 had risen by 11 points before it fell, and the test for a trend across all three years (Cochran–Armitage) gives p&nbsp;=&nbsp;0.089: no clear direction. Each year rests on 49 isolates or fewer, so a few different patients move a year by several points. This is the first place on this page where a number should not be believed on its own; the cells marked with an asterisk are weaker still.</p>
+      <p>Resistance moves over years, not quarters, and a regional hospital grows few isolates. So the honest summary is not a trend but a description: in this hospital about half to three quarters of <i>E. coli</i> and <i>Klebsiella</i> resist ceftriaxone, which is exactly why ceftriaxone should not be the automatic first choice, while meropenem still works against nine in ten <i>E. coli</i>. That is worth protecting, and it is the reason chapters 1 to 4 matter.</p>
     </div>
-    <p class="check"><b>Check it yourself</b><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=antibiogram" target="_blank" rel="noopener">AMS Pro &rarr; Antibiogram</a><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=wrtrend" target="_blank" rel="noopener">AMS Pro &rarr; Resistance Trend</a></p>
+    <p class="check"><b>Check it yourself</b><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=antibiogram" target="_blank" rel="noopener">AMS Pro &rarr; Antibiogram</a><a href="tools/Odieman_AMS_Pro.html?demo=1&amp;view=spc" target="_blank" rel="noopener">AMS Pro &rarr; Run charts</a></p>
   </section>
 
   <!-- 7 -->
   <section id="ch7">
     <p class="chap-no">Chapter 7</p>
     <h2>The month the ceftriaxone changed</h2>
-    <p class="claim" id="c7-claim"></p>
+    <p class="claim" id="c7-claim">In August 2025, 4 of 48 patients given ceftriaxone were given adrenaline or hydrocortisone on the same day.</p>
     <figure class="chart" id="f7">
       <figcaption>Suspected allergic reactions per 1,000 patients given ceftriaxone, by month</figcaption>
       <p class="sub">Source: pharmacy dispensing, read by VigiWard (rescue medicines given the same day as the antibiotic)</p>
@@ -178,9 +189,9 @@
       <div class="plot"></div>
     </figure>
     <div class="prose">
-      <p id="c7-a"></p>
+      <p id="c7-a">VigiWard looks for rescue medicines (adrenaline, hydrocortisone, chlorphenamine) dispensed on the same day as an antibiotic. One such patient is a story. Four in one month, when the other 32 months predict 0.11, is a signal: 35.9 times the expected rate (exact Poisson test, p &lt; 0.0001, adjusted for the mix of wards).</p>
       <p>This alert was planted in the data: a simulated bad batch. In a real hospital the next steps would be the batch numbers and delivery dates for that month, quarantine of the remaining stock, and a report to TMDA.</p>
-      <div class="aside" id="c7-b"></div>
+      <div class="aside" id="c7-b"><b>The month nobody planted.</b> VigiWard also found reaction signals after enalapril in October 2025: 6 of 101 patients, p = 0.005. It was not written into the data. VigiWard ran 273 tests here, and about 3 of them are expected to reach p&nbsp;&lt;&nbsp;0.01 by chance alone. So an alert must also pass a false-discovery check across all the tests (Benjamini–Hochberg q below 0.05); this month does not (q = 0.68), and VigiWard lists it as likely chance. This is the second number on this page not to over-read. A spike is a reason to look, not a finding.</div>
     </div>
     <p class="check"><b>Check it yourself</b><a href="tools/VigiWard.html?demo=1&amp;view=spike" target="_blank" rel="noopener">VigiWard &rarr; Spike alerts</a><a href="tools/VigiWard.html?demo=1&amp;view=pv" target="_blank" rel="noopener">VigiWard &rarr; Signals</a></p>
   </section>
@@ -200,7 +211,7 @@
       <a href="index.html#download" class="btn ghost">Get the tools</a>
       <a href="methodology.html" class="btn ghost">Read the methodology</a>
     </div>
-    <p class="foot-note" id="howmade"></p>
+    <p class="foot-note" id="howmade"><b>How this page was made.</b> The figures were taken from the tools themselves (AMS Pro 5.19, PPS Pro 4.7 and VigiWard 3.23) reading the same sample files the live demos use. Each patient, antibiotic and day is counted once. Quarterly figures group dispensing by date and patient-days by admission date, which is why they add up to the tool’s overall 737.5 days of therapy per 1,000 patient-days. VigiWard counts only flags not dismissed after review, and the sample hospital includes simulated pharmacist reviews, so chapter 7 uses the same reviewed data the demo shows. If a number here cannot be reproduced in the demo, that is a bug, and I would like to hear about it.</p>
   </section>
   </div>
 </main>
@@ -244,15 +255,15 @@
       </div>
     </div>
     <div class="fline">
-      <span>&copy; 2026 Odieman Health Tools.</span>
+      <span>&copy; 2026&ndash;2027 Odieman Health Tools.</span>
       <span>No patient data is collected by this website; visits are counted anonymously, without cookies (GoatCounter). All data on this page is simulated.</span>
     </div>
   </div>
 </footer>
-<script src="site.js?v=20270102"></script>
+<script src="site.js?v=20270102b"></script>
 
 <script>
-const D={"dot":[["2024-02-15","Q1 2024",985],["2024-05-15","Q2 2024",948],["2024-08-15","Q3 2024",858],["2024-11-15","Q4 2024",847],["2025-02-15","Q1 2025",819],["2025-05-15","Q2 2025",745],["2025-08-15","Q3 2025",795],["2025-11-15","Q4 2025",687],["2026-02-15","Q1 2026",611],["2026-05-15","Q2 2026",540],["2026-08-15","Q3 2026",509]],"access":[["2024-02-15","Q1 2024",35.8],["2024-05-15","Q2 2024",39.6],["2024-08-15","Q3 2024",42.4],["2024-11-15","Q4 2024",38.4],["2025-02-15","Q1 2025",45.2],["2025-05-15","Q2 2025",44.3],["2025-08-15","Q3 2025",47.2],["2025-11-15","Q4 2025",49.1],["2026-02-15","Q1 2026",51.6],["2026-05-15","Q2 2026",60.9],["2026-08-15","Q3 2026",59.6]],"surg":[["2024-02-15","Q1 2024",79.7,98,123],["2024-05-15","Q2 2024",79.1,87,110],["2024-08-15","Q3 2024",64.8,70,108],["2024-11-15","Q4 2024",69.5,91,131],["2025-02-15","Q1 2025",62.2,97,156],["2025-05-15","Q2 2025",64.1,93,145],["2025-08-15","Q3 2025",53.3,72,135],["2025-11-15","Q4 2025",49.2,64,130],["2026-02-15","Q1 2026",48.0,60,125],["2026-05-15","Q2 2026",40.5,64,158],["2026-08-15","Q3 2026",36.7,44,120]],"iv":[["2024-02-15","Q1 2024",70.9,210,296],["2024-05-15","Q2 2024",68.7,213,310],["2024-08-15","Q3 2024",65.0,191,294],["2024-11-15","Q4 2024",62.2,186,299],["2025-02-15","Q1 2025",63.5,202,318],["2025-05-15","Q2 2025",56.8,180,317],["2025-08-15","Q3 2025",52.3,161,308],["2025-11-15","Q4 2025",51.2,148,289],["2026-02-15","Q1 2026",53.5,151,282],["2026-05-15","Q2 2026",45.5,141,310],["2026-08-15","Q3 2026",49.6,121,244]],"tat":[["2024-02-15","Q1 2024",58.2],["2024-05-15","Q2 2024",59.6],["2024-08-15","Q3 2024",64.3],["2024-11-15","Q4 2024",58.8],["2025-02-15","Q1 2025",66.5],["2025-05-15","Q2 2025",71.2],["2025-08-15","Q3 2025",72.9],["2025-11-15","Q4 2025",78.6],["2026-02-15","Q1 2026",81.3],["2026-05-15","Q2 2026",84.0],["2026-08-15","Q3 2026",82.4]],"cult":[["2024-02-15","Q1 2024",17.9],["2024-05-15","Q2 2024",16.1],["2024-08-15","Q3 2024",18.7],["2024-11-15","Q4 2024",22.1],["2025-02-15","Q1 2025",22.6],["2025-05-15","Q2 2025",26.8],["2025-08-15","Q3 2025",22.4],["2025-11-15","Q4 2025",25.3],["2026-02-15","Q1 2026",29.8],["2026-05-15","Q2 2026",26.5],["2026-08-15","Q3 2026",29.5]],"pps":{"Antimicrobial prevalence":{"pts":[["2024-03-19","Mar 2024",65.9],["2024-10-22","Oct 2024",60.9],["2025-05-13","May 2025",51.2],["2025-12-09","Dec 2025",47.4],["2026-07-21","Jul 2026",44.5]],"p":"<0.001"},"Access share":{"pts":[["2024-03-19","Mar 2024",45.0],["2024-10-22","Oct 2024",51.1],["2025-05-13","May 2025",56.3],["2025-12-09","Dec 2025",65.0],["2026-07-21","Jul 2026",72.0]],"p":"<0.001"},"Surgical prophylaxis >1 day":{"pts":[["2024-03-19","Mar 2024",82.1],["2024-10-22","Oct 2024",77.8],["2025-05-13","May 2025",62.9],["2025-12-09","Dec 2025",46.2],["2026-07-21","Jul 2026",30.0]],"p":"<0.001"},"Culture taken":{"pts":[["2024-03-19","Mar 2024",8.8],["2024-10-22","Oct 2024",18.4],["2025-05-13","May 2025",17.1],["2025-12-09","Dec 2025",37.0],["2026-07-21","Jul 2026",46.8]],"p":"<0.001"},"Reason in notes":{"pts":[["2024-03-19","Mar 2024",55.4],["2024-10-22","Oct 2024",72.1],["2025-05-13","May 2025",76.2],["2025-12-09","Dec 2025",83.8],["2026-07-21","Jul 2026",90.9]],"p":"<0.001"},"Stop/review date":{"pts":[["2024-03-19","Mar 2024",15.1],["2024-10-22","Oct 2024",30.5],["2025-05-13","May 2025",36.2],["2025-12-09","Dec 2025",44.4],["2026-07-21","Jul 2026",53.6]],"p":"<0.001"},"Guideline compliance":{"pts":[["2024-03-19","Mar 2024",44.7],["2024-10-22","Oct 2024",39.6],["2025-05-13","May 2025",44.2],["2025-12-09","Dec 2025",46.5],["2026-07-21","Jul 2026",52.1]],"p":"0.203"}},"ppsN":[252,253,254,247,247],"cs":{"2024":[7,135],"2025":[6,177],"2026":[7,139]},"ab":{"Escherichia coli":{"2024":{"n":19,"r":12},"2025":{"n":46,"r":34},"2026":{"n":49,"r":24}},"Klebsiella pneumoniae":{"2024":{"n":26,"r":18},"2025":{"n":46,"r":28},"2026":{"n":39,"r":23}},"Staphylococcus aureus":{"2024":{"n":39,"r":11},"2025":{"n":59,"r":19},"2026":{"n":48,"r":20}}},"spike":{"base":4.47,"O":8,"N":1789,"pts":[["2024-01",0,64,0],["2024-02",0,79,0],["2024-03",0,77,0],["2024-04",0,71,0],["2024-05",0,83,0],["2024-06",0,60,0],["2024-07",0,68,0],["2024-08",0,54,0],["2024-09",1,61,16.4],["2024-10",1,65,15.4],["2024-11",0,74,0],["2024-12",0,63,0],["2025-01",0,67,0],["2025-02",1,54,18.5],["2025-03",0,53,0],["2025-04",0,60,0],["2025-05",0,67,0],["2025-06",0,50,0],["2025-07",0,57,0],["2025-08",4,48,83.3],["2025-09",0,57,0],["2025-10",0,39,0],["2025-11",0,50,0],["2025-12",0,37,0],["2026-01",0,32,0],["2026-02",0,36,0],["2026-03",0,41,0],["2026-04",0,45,0],["2026-05",0,34,0],["2026-06",0,37,0],["2026-07",0,42,0],["2026-08",1,36,27.8],["2026-09",0,28,0]]},"alerts":[{"ing":"ceftriaxone sodium powder for injection","rx":"Anaphylactic reaction","p":"2025-08","obs":4,"n":48,"lam":0.11133807619430623,"rr":35.92661321917612,"pv":5.858049529794407e-06},{"ing":"enalapril maleate tablets","rx":"Cough (ACE-inhibitor associated)","p":"2025-10","obs":6,"n":101,"lam":1.4713896457765667,"rr":4.0777777777777775,"pv":0.004065310564634883}],"vw":{"signals":1070,"tests":269,"byType":{"Cascade":721,"Stop/switch":150,"Drug interaction":15,"Lab-supported":88,"Premedication":75,"Cluster":21}},"totals":{"admissions":5176,"abxLines":16240,"isolates":579,"stepdown":800,"bedDays":29136,"dot1000":755.5,"pps":5,"ppsPatients":1253},"ddd":[1033,993,890,888,821,733,772,680,587,518,479]};
+const D={"dot":[["2024-02-15","Q1 2024",955],["2024-05-15","Q2 2024",929],["2024-08-15","Q3 2024",828],["2024-11-15","Q4 2024",823],["2025-02-15","Q1 2025",806],["2025-05-15","Q2 2025",726],["2025-08-15","Q3 2025",772],["2025-11-15","Q4 2025",674],["2026-02-15","Q1 2026",601],["2026-05-15","Q2 2026",532],["2026-08-15","Q3 2026",500]],"access":[["2024-02-15","Q1 2024",35.8],["2024-05-15","Q2 2024",39.3],["2024-08-15","Q3 2024",42.1],["2024-11-15","Q4 2024",38.3],["2025-02-15","Q1 2025",44.8],["2025-05-15","Q2 2025",43.6],["2025-08-15","Q3 2025",46.6],["2025-11-15","Q4 2025",48.6],["2026-02-15","Q1 2026",51.4],["2026-05-15","Q2 2026",60.4],["2026-08-15","Q3 2026",59.2]],"surg":[["2024-02-15","Q1 2024",79.7,98,123],["2024-05-15","Q2 2024",79.1,87,110],["2024-08-15","Q3 2024",64.8,70,108],["2024-11-15","Q4 2024",69.5,91,131],["2025-02-15","Q1 2025",62.2,97,156],["2025-05-15","Q2 2025",64.1,93,145],["2025-08-15","Q3 2025",53.3,72,135],["2025-11-15","Q4 2025",49.2,64,130],["2026-02-15","Q1 2026",48.0,60,125],["2026-05-15","Q2 2026",40.5,64,158],["2026-08-15","Q3 2026",36.7,44,120]],"iv":[["2024-02-15","Q1 2024",70.9,210,296],["2024-05-15","Q2 2024",68.7,213,310],["2024-08-15","Q3 2024",65.0,191,294],["2024-11-15","Q4 2024",62.2,186,299],["2025-02-15","Q1 2025",63.5,202,318],["2025-05-15","Q2 2025",56.8,180,317],["2025-08-15","Q3 2025",52.3,161,308],["2025-11-15","Q4 2025",51.2,148,289],["2026-02-15","Q1 2026",53.5,151,282],["2026-05-15","Q2 2026",45.5,141,310],["2026-08-15","Q3 2026",49.6,121,244]],"tat":[["2024-02-15","Q1 2024",58.2],["2024-05-15","Q2 2024",59.6],["2024-08-15","Q3 2024",64.3],["2024-11-15","Q4 2024",58.8],["2025-02-15","Q1 2025",66.5],["2025-05-15","Q2 2025",71.2],["2025-08-15","Q3 2025",72.9],["2025-11-15","Q4 2025",78.6],["2026-02-15","Q1 2026",81.3],["2026-05-15","Q2 2026",84.0],["2026-08-15","Q3 2026",82.4]],"cult":[["2024-02-15","Q1 2024",17.9],["2024-05-15","Q2 2024",16.1],["2024-08-15","Q3 2024",18.7],["2024-11-15","Q4 2024",22.1],["2025-02-15","Q1 2025",22.6],["2025-05-15","Q2 2025",26.8],["2025-08-15","Q3 2025",22.4],["2025-11-15","Q4 2025",25.3],["2026-02-15","Q1 2026",29.8],["2026-05-15","Q2 2026",26.5],["2026-08-15","Q3 2026",29.5]],"pps":{"Antimicrobial prevalence":{"pts":[["2024-03-19","Mar 2024",65.9],["2024-10-22","Oct 2024",60.9],["2025-05-13","May 2025",51.2],["2025-12-09","Dec 2025",47.4],["2026-07-21","Jul 2026",44.5]],"p":"<0.001"},"Access share":{"pts":[["2024-03-19","Mar 2024",45.0],["2024-10-22","Oct 2024",51.1],["2025-05-13","May 2025",56.3],["2025-12-09","Dec 2025",65.0],["2026-07-21","Jul 2026",72.0]],"p":"<0.001"},"Surgical prophylaxis >1 day":{"pts":[["2024-03-19","Mar 2024",82.1],["2024-10-22","Oct 2024",77.8],["2025-05-13","May 2025",62.9],["2025-12-09","Dec 2025",46.2],["2026-07-21","Jul 2026",30.0]],"p":"<0.001"},"Culture taken":{"pts":[["2024-03-19","Mar 2024",8.8],["2024-10-22","Oct 2024",18.4],["2025-05-13","May 2025",17.1],["2025-12-09","Dec 2025",37.0],["2026-07-21","Jul 2026",46.8]],"p":"<0.001"},"Reason in notes":{"pts":[["2024-03-19","Mar 2024",55.4],["2024-10-22","Oct 2024",72.1],["2025-05-13","May 2025",76.2],["2025-12-09","Dec 2025",83.8],["2026-07-21","Jul 2026",90.9]],"p":"<0.001"},"Stop/review date":{"pts":[["2024-03-19","Mar 2024",15.1],["2024-10-22","Oct 2024",30.5],["2025-05-13","May 2025",36.2],["2025-12-09","Dec 2025",44.4],["2026-07-21","Jul 2026",53.6]],"p":"<0.001"},"Guideline compliance":{"pts":[["2024-03-19","Mar 2024",44.7],["2024-10-22","Oct 2024",39.6],["2025-05-13","May 2025",44.2],["2025-12-09","Dec 2025",46.5],["2026-07-21","Jul 2026",52.1]],"p":"0.203"}},"ppsN":[252,253,254,247,247],"cs":{"2024":[7,135],"2025":[6,177],"2026":[7,139]},"ab":{"Escherichia coli":{"2024":{"n":19,"r":12},"2025":{"n":46,"r":34},"2026":{"n":49,"r":24}},"Klebsiella pneumoniae":{"2024":{"n":26,"r":18},"2025":{"n":46,"r":28},"2026":{"n":39,"r":23}},"Staphylococcus aureus":{"2024":{"n":39,"r":7},"2025":{"n":59,"r":11},"2026":{"n":48,"r":10}}},"spike":{"base":4.47,"O":8,"N":1789,"pts":[["2024-01",0,64,0],["2024-02",0,79,0],["2024-03",0,77,0],["2024-04",0,71,0],["2024-05",0,83,0],["2024-06",0,60,0],["2024-07",0,68,0],["2024-08",0,54,0],["2024-09",1,61,16.4],["2024-10",1,65,15.4],["2024-11",0,74,0],["2024-12",0,63,0],["2025-01",0,67,0],["2025-02",1,54,18.5],["2025-03",0,53,0],["2025-04",0,60,0],["2025-05",0,67,0],["2025-06",0,50,0],["2025-07",0,57,0],["2025-08",4,48,83.3],["2025-09",0,57,0],["2025-10",0,39,0],["2025-11",0,50,0],["2025-12",0,37,0],["2026-01",0,32,0],["2026-02",0,36,0],["2026-03",0,41,0],["2026-04",0,45,0],["2026-05",0,34,0],["2026-06",0,37,0],["2026-07",0,42,0],["2026-08",1,36,27.8],["2026-09",0,28,0]]},"alerts":[{"ing":"ceftriaxone sodium powder for injection","rx":"Anaphylactic reaction","p":"2025-08","obs":4,"n":48,"lam":0.11133807619430623,"rr":35.92661321917612,"pv":5.858049529887895e-06},{"ing":"enalapril maleate tablets","rx":"Any reaction signal","p":"2025-10","obs":6,"n":101,"lam":1.5367847411444142,"rr":3.904255319148936,"pv":0.004998047464068867,"qv":0.6822334788454003}],"vw":{"signals":1049,"tests":273,"byType":{"Cascade":721,"Stop/switch":150,"Drug interaction":5,"Lab-supported":77,"Premedication":75,"Cluster":21}},"totals":{"admissions":5176,"abxLines":16240,"isolates":579,"stepdown":800,"bedDays":29136,"dot1000":737.5,"pps":5,"ppsPatients":1253},"ddd":[1035,1000,897,889,828,745,782,687,589,522,483]};
 const $=s=>document.querySelector(s);
 const fmt=(v,dp=0)=>v==null?"–":Number(v).toLocaleString("en-GB",{minimumFractionDigits:dp,maximumFractionDigits:dp});
 const first=a=>a[0],last=a=>a[a.length-1];
@@ -275,7 +286,7 @@ const IV=D.iv;
 $("#c4-claim").textContent=`Among patients on antibiotics, those given the same injection for three or more days fell from ${fmt(first(IV)[2])}% to about half.`;
 $("#c4-step").textContent=`Across the 33 months the same rules also counted ${fmt(T.stepdown)} switches from an injection to the matching tablet: the good practice the list is there to encourage.`;
 const cu=P["Culture taken"].pts;
-$("#c5-claim").textContent=`On survey day, patients on antibiotics with a culture taken rose from ${fmt(first(cu)[2])}% to ${fmt(last(cu)[2])}%.`;
+$("#c5-claim").textContent=`On survey day, treated infections with a culture taken rose from ${fmt(first(cu)[2])}% to ${fmt(last(cu)[2])}%.`;
 const tile=(a,b,l)=>`<div class="tile"><div class="v">${a} <small>&rarr;</small> ${b}</div><div class="l">${l}</div></div>`;
 $("#tiles5").innerHTML=
   tile(fmt(first(P["Reason in notes"].pts)[2])+"%",fmt(last(P["Reason in notes"].pts)[2])+"%","Reason for the antibiotic written in the notes (surveys)")+
@@ -309,8 +320,8 @@ const pv=p=>p<0.0001?"p < 0.0001":"p = "+Number(p.toPrecision(2));
 const mname=p=>new Date(p+"-15").toLocaleDateString("en-GB",{month:"long",year:"numeric"});
 $("#c7-claim").textContent=`In ${mname(A.p)}, ${A.obs} of ${A.n} patients given ceftriaxone were given adrenaline or hydrocortisone on the same day.`;
 $("#c7-a").textContent=`VigiWard looks for rescue medicines (adrenaline, hydrocortisone, chlorphenamine) dispensed on the same day as an antibiotic. One such patient is a story. ${["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"][A.obs]||A.obs} in one month, when the other 32 months predict ${fmt(A.lam,2)}, is a signal: ${fmt(A.rr,1)} times the expected rate (exact Poisson test, ${pv(A.pv)}, adjusted for the mix of wards).`;
-$("#c7-b").innerHTML=B?`<b>The month nobody planted.</b> VigiWard also found reaction signals after enalapril in ${mname(B.p)}: ${B.obs} of ${B.n} patients, ${pv(B.pv)}. It was not written into the data. VigiWard ran ${D.vw.tests} tests here, and about ${fmt(D.vw.tests*0.01,0)} of them are expected to reach p&nbsp;&lt;&nbsp;0.01 by chance alone. Version 3.14, which made these figures, called it an alert. Since version 3.20 an alert must also pass a false-discovery check across all the tests (Benjamini&ndash;Hochberg q below 0.05); this month does not (q = 0.68), so VigiWard lists it as likely chance. This is the second number on this page not to over-read. A spike is a reason to look, not a finding.`:"";
-$("#howmade").innerHTML=`<b>How this page was made.</b> The figures were taken from the tools themselves (AMS Pro 5.6, PPS Pro 3.9 and VigiWard 3.14) reading the same sample files the live demos use. Quarterly figures group dispensing by date and patient-days by admission date, which is why they add up to the tool&rsquo;s overall ${fmt(T.dot1000,1)} days of therapy per 1,000 patient-days. VigiWard counts only flags not dismissed after review, and the sample hospital includes simulated pharmacist reviews, so chapter 7 uses the same reviewed data the demo shows. If a number here cannot be reproduced in the demo, that is a bug, and I would like to hear about it.`;
+$("#c7-b").innerHTML=B?`<b>The month nobody planted.</b> VigiWard also found reaction signals after enalapril in ${mname(B.p)}: ${B.obs} of ${B.n} patients, ${pv(B.pv)}. It was not written into the data. VigiWard ran ${D.vw.tests} tests here, and about ${fmt(D.vw.tests*0.01,0)} of them are expected to reach p&nbsp;&lt;&nbsp;0.01 by chance alone. So an alert must also pass a false-discovery check across all the tests (Benjamini&ndash;Hochberg q below 0.05); this month does not (q = ${fmt(B.qv,2)}), and VigiWard lists it as likely chance. This is the second number on this page not to over-read. A spike is a reason to look, not a finding.`:"";
+$("#howmade").innerHTML=`<b>How this page was made.</b> The figures were taken from the tools themselves (AMS Pro 5.19, PPS Pro 4.7 and VigiWard 3.23) reading the same sample files the live demos use. Each patient, antibiotic and day is counted once. Quarterly figures group dispensing by date and patient-days by admission date, which is why they add up to the tool&rsquo;s overall ${fmt(T.dot1000,1)} days of therapy per 1,000 patient-days. VigiWard counts only flags not dismissed after review, and the sample hospital includes simulated pharmacist reviews, so chapter 7 uses the same reviewed data the demo shows. If a number here cannot be reproduced in the demo, that is a bug, and I would like to hear about it.`;
 
 /* ---------- charts: plain SVG, sized to the real width so text never shrinks ---------- */
 const X0=new Date("2024-01-01"),X1=new Date("2026-10-01");
@@ -329,7 +340,7 @@ function timeChart(fig,{series,yMax,yStep,unit="",target,endLabel=true}){
     const m={l:40,r:endLabel?48:14,t:14,b:28};
     const iw=W-m.l-m.r,ih=H-m.t-m.b;
     const xs=d=>m.l+(new Date(d)-X0)/(X1-X0)*iw, ys=v=>m.t+ih-v/yMax*ih;
-    const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:"img","aria-label":fig.querySelector("figcaption").textContent});
+    const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:"group","aria-label":fig.querySelector("figcaption").textContent});
     plot.insertBefore(svg,plot.firstChild);
     for(let v=0;v<=yMax+1e-9;v+=yStep){el("line",{x1:m.l,x2:W-m.r,y1:ys(v),y2:ys(v),stroke:v===0?"var(--axis)":"var(--grid)","stroke-width":1},svg);
       const t=el("text",{x:m.l-8,y:ys(v)+4,"text-anchor":"end"},svg);t.textContent=fmt(v)+unit;}
@@ -346,7 +357,7 @@ function timeChart(fig,{series,yMax,yStep,unit="",target,endLabel=true}){
       pts.push(...P);});
     // hit layer: nearest point, plus keyboard focus per point
     const g=el("g",{},svg);
-    pts.forEach(q=>{const c=el("circle",{cx:q.x,cy:q.y,r:13,class:"hit",tabindex:0,"aria-label":`${q.s.name}, ${q.p[1]}: ${fmt(q.p[2],1)}${unit}`},g);
+    pts.forEach(q=>{const c=el("circle",{cx:q.x,cy:q.y,r:13,class:"hit",role:"img",tabindex:0,"aria-label":`${q.s.name}, ${q.p[1]}: ${fmt(q.p[2],1)}${unit}`},g);
       c.addEventListener("focus",()=>showTip(plot,q.x,q.y,q.s.tip(q.p)));c.addEventListener("blur",()=>hideTip(plot));});
     const ov=el("rect",{x:m.l,y:0,width:iw,height:H,fill:"transparent"},svg);svg.insertBefore(ov,g);
     const cross=el("line",{y1:m.t,y2:m.t+ih,stroke:"var(--axis)","stroke-width":1,visibility:"hidden"},svg);svg.insertBefore(cross,g);
@@ -368,7 +379,7 @@ function columnChart(fig,{pts,base,alertP,yMax,yStep}){
     const W=Math.max(300,plot.clientWidth),H=W<520?230:270,m={l:40,r:14,t:24,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
     const n=pts.length,band=iw/n,bw=Math.min(24,Math.max(3,band-2));
     const ys=v=>m.t+ih-Math.min(v,yMax)/yMax*ih;
-    const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:"img","aria-label":fig.querySelector("figcaption").textContent});plot.insertBefore(svg,plot.firstChild);
+    const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:"group","aria-label":fig.querySelector("figcaption").textContent});plot.insertBefore(svg,plot.firstChild);
     for(let v=0;v<=yMax+1e-9;v+=yStep){el("line",{x1:m.l,x2:W-m.r,y1:ys(v),y2:ys(v),stroke:v===0?"var(--axis)":"var(--grid)"},svg);const t=el("text",{x:m.l-8,y:ys(v)+4,"text-anchor":"end"},svg);t.textContent=fmt(v);}
     pts.forEach((p,i)=>{if(p[0].endsWith("-01")){const x=m.l+i*band;el("line",{x1:x,x2:x,y1:m.t+ih,y2:m.t+ih+5,stroke:"var(--axis)"},svg);const t=el("text",{x:x+3,y:H-8},svg);t.textContent=p[0].slice(0,4);}});
     el("line",{x1:m.l,x2:W-m.r,y1:ys(base),y2:ys(base),stroke:"var(--muted)"},svg);
@@ -376,7 +387,7 @@ function columnChart(fig,{pts,base,alertP,yMax,yStep}){
       if(h>0){const r=Math.min(4,bw/2,h);el("path",{d:`M${x} ${m.t+ih}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+bw-r}Q${x+bw} ${y} ${x+bw} ${y+r}V${m.t+ih}Z`,fill:isA?"var(--alert)":"var(--s1)"},svg);}
       if(isA){const t=el("text",{x:x+bw+6,y:y+12,class:"lab"},svg);t.textContent=`${new Date(p[0]+"-15").toLocaleDateString("en-GB",{month:"short",year:"numeric"})}: ${p[1]} of ${p[2]} patients`;
         if(x+bw+6+t.getComputedTextLength()>W-2){t.setAttribute("x",x-6);t.setAttribute("text-anchor","end");}}
-      const hit=el("rect",{x:m.l+i*band,y:m.t,width:band,height:ih,class:"hit",tabindex:0,"aria-label":`${p[0]}: ${p[1]} of ${p[2]} patients, ${fmt(v,1)} per 1,000`},svg);
+      const hit=el("rect",{x:m.l+i*band,y:m.t,width:band,height:ih,class:"hit",role:"img",tabindex:0,"aria-label":`${p[0]}: ${p[1]} of ${p[2]} patients, ${fmt(v,1)} per 1,000`},svg);
       const tipHtml=`<b>${new Date(p[0]+"-15").toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</b><br>${p[1]} of ${p[2]} patients · ${fmt(v,1)} per 1,000${isA?"<br>Spike alert":""}`;
       const sh=()=>{const r=svg.getBoundingClientRect();showTip(plot,(x+bw/2)*r.width/W,Math.min(y,m.t+ih-6)*r.height/H,tipHtml);};
       hit.addEventListener("pointerenter",sh);hit.addEventListener("pointerdown",sh);hit.addEventListener("focus",sh);

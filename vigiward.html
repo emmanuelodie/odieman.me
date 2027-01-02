@@ -7,16 +7,19 @@
 <meta name="author" content="Emmanuel Thomas">
 <meta name="description" content="VigiWard: ward pharmacovigilance from routine pharmacy and lab data. Suspected-reaction signals, watch-list, spike alerts and TMDA and ICH E2B(R2) drafts, offline in one HTML file.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Odieman Health Tools">
 <meta property="og:url" content="https://emmanuelodie.github.io/odieman.me/vigiward.html">
 <meta property="og:title" content="VigiWard — ward pharmacovigilance, offline">
 <meta property="og:description" content="VigiWard: ward pharmacovigilance from routine pharmacy and lab data. Suspected-reaction signals, watch-list, spike alerts and TMDA and ICH E2B(R2) drafts, offline in one HTML file.">
-<meta property="og:image" content="https://emmanuelodie.github.io/odieman.me/videos/vigiward-3.17-showcase.jpg">
-<meta property="og:image:alt" content="A screen of the tool on simulated hospital data">
+<meta property="og:image" content="https://emmanuelodie.github.io/odieman.me/img/share/vigiward.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Did reactions to any medicine suddenly rise? 4 of 48 patients after ceftriaxone, from a simulated hospital">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://emmanuelodie.github.io/odieman.me/videos/vigiward-3.17-showcase.jpg">
 <meta name="theme-color" content="#04241e">
 <link rel="preload" href="fonts/odieman-wide.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20270102">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20270102b">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -44,8 +47,8 @@
     <div class="moon" aria-hidden="true"></div>
     <svg class="ridge" viewBox="0 0 1600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9dcc6" stop-opacity=".42"/><stop offset="1" stop-color="#cfeadf" stop-opacity=".10"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1f7059"/><stop offset="1" stop-color="#5aa88f" stop-opacity=".25"/></linearGradient><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0a4537"/><stop offset=".62" stop-color="#17604e"/><stop offset="1" stop-color="#4b9a82" stop-opacity=".55"/></linearGradient></defs><path fill="url(#r1)" d="M0 300L0 257 12 256 24 254 36 254 48 254 60 254 72 253 84 255 96 256 108 255 120 254 132 252 144 249 156 244 168 243 180 240 192 238 204 236 216 236 228 236 240 236 252 235 264 233 276 229 288 228 300 226 312 227 324 226 336 227 348 227 360 228 372 230 384 234 396 238 408 241 420 242 432 243 444 243 456 245 468 245 480 245 492 243 504 242 516 240 528 237 540 233 552 232 564 230 576 228 588 226 600 223 612 221 624 217 636 215 648 215 660 215 672 216 684 217 696 218 708 219 720 221 732 222 744 223 756 224 768 223 780 223 792 224 804 225 816 226 828 226 840 224 852 221 864 219 876 217 888 212 900 207 912 202 924 202 936 203 948 204 960 205 972 204 984 199 996 196 1008 192 1020 188 1032 185 1044 184 1056 183 1068 181 1080 181 1092 180 1104 180 1116 182 1128 180 1140 173 1152 171 1164 168 1176 164 1188 160 1200 157 1212 157 1224 158 1236 162 1248 164 1260 164 1272 160 1284 159 1296 156 1308 155 1320 153 1332 149 1344 143 1356 142 1368 144 1380 145 1392 145 1404 149 1416 155 1428 165 1440 163 1452 165 1464 166 1476 168 1488 169 1500 171 1512 175 1524 179 1536 175 1548 172 1560 169 1572 164 1584 156 1596 154L1600 300Z"/><path fill="url(#r2)" d="M324 300L324 297 336 296 348 295 360 295 372 294 384 293 396 292 408 291 420 291 432 290 444 289 456 289 468 288 480 288 492 287 504 286 516 285 528 283 540 282 552 280 564 279 576 278 588 277 600 275 612 272 624 268 636 265 648 261 660 256 672 252 684 248 696 244 708 241 720 238 732 234 744 230 756 228 768 226 780 225 792 223 804 221 816 223 828 223 840 223 852 223 864 221 876 219 888 216 900 216 912 217 924 217 936 218 948 220 960 218 972 218 984 217 996 216 1008 214 1020 212 1032 209 1044 207 1056 206 1068 206 1080 205 1092 208 1104 207 1116 199 1128 192 1140 190 1152 188 1164 183 1176 186 1188 184 1200 188 1212 186 1224 181 1236 181 1248 178 1260 177 1272 177 1284 173 1296 171 1308 165 1320 163 1332 165 1344 162 1356 156 1368 148 1380 139 1392 137 1404 136 1416 129 1428 125 1440 129 1452 128 1464 125 1476 121 1488 114 1500 112 1512 108 1524 107 1536 102 1548 93 1560 94 1572 93 1584 89 1596 77L1600 300Z"/><path fill="url(#r3)" d="M1060 300L1060 299 1070 297 1080 294 1090 291 1100 288 1110 284 1120 281 1130 277 1140 274 1150 271 1160 268 1170 266 1180 264 1190 262 1200 258 1210 254 1220 250 1230 245 1240 240 1250 235 1260 230 1270 223 1280 218 1290 214 1300 211 1310 207 1320 205 1330 202 1340 199 1350 196 1360 193 1370 192 1380 190 1390 187 1400 185 1410 180 1420 177 1430 171 1440 166 1450 159 1460 156 1470 151 1480 146 1490 145 1500 142 1510 138 1520 132 1530 125 1540 114 1550 113 1560 110 1570 106 1580 104 1590 103 1600 99L1600 300Z"/></svg>
     <div class="wrap">
-    <p class="crumb"><a href="index.html">Home</a> / Tools / VigiWard</p>
-    <span class="tag">v3.23 &middot; ~1.9 MB &middot; single file &middot; offline</span>
+    <p class="crumb"><a href="index.html">Home</a> / <a href="index.html#tools">Tools</a> / VigiWard</p>
+    <span class="tag">v3.23&nbsp;&middot; ~1.9 MB&nbsp;&middot; single file&nbsp;&middot; offline</span>
     <svg class="glyph vigi" viewBox="0 0 54 54" width="64" height="64" aria-hidden="true"><g stroke-width="5" stroke-linecap="round" stroke="#fff"><path d="M12 39v-3M19.500 39v-5M27 39v-2M42 39v-4"/><path d="M34.500 39V15" stroke="#ffd88f"/></g></svg>
     <h1>VigiWard</h1>
     <p class="lede">At one referral hospital, most adverse drug reaction forms came from a single window: the CTC pharmacy, where one pharmaceutical technician collected most of them. When that technician was busy, reporting stopped. The wards, where most reactions happen, sent very few.</p>
@@ -64,25 +67,25 @@
     <h2>See it work</h2>
     <p class="section-note">Recorded from the live demo. Every figure comes from the demo&rsquo;s simulated hospital, not a real one.</p>
     <figure class="video-featured">
-      <video controls playsinline preload="metadata" poster="videos/vigiward-3.17-showcase.jpg" aria-label="VigiWard 3.17: detect, prioritise, assess and report">
+      <video controls playsinline preload="none" poster="videos/vigiward-3.17-showcase.jpg" aria-label="VigiWard 3.17: detect, prioritise, assess and report">
         <source src="videos/vigiward-3.17-showcase.mp4" type="video/mp4">
       </video>
-      <figcaption><b>VigiWard 3.17: detect, prioritise, assess and report</b> &middot; 49 s &middot; captions, no sound</figcaption>
+      <figcaption><b>VigiWard 3.17: detect, prioritise, assess and report</b>&nbsp;&middot; 49 s&nbsp;&middot; captions, no sound</figcaption>
     </figure>
     <details class="more-videos">
       <summary>More short videos</summary>
       <div class="video-row">
         <figure>
-          <video controls preload="none" playsinline poster="videos/vw-who-first.jpg" aria-label="Who to look at first">
+          <video controls preload="none" playsinline data-poster="videos/vw-who-first.jpg" aria-label="Who to look at first">
             <source src="videos/vw-who-first.mp4" type="video/mp4">
           </video>
-          <figcaption><b>Who to look at first</b> &middot; 23 s</figcaption>
+          <figcaption><b>Who to look at first</b>&nbsp;&middot; 23 s</figcaption>
         </figure>
         <figure>
-          <video controls preload="none" playsinline poster="videos/vw-why-plausible.jpg" aria-label="Why this reaction makes sense">
+          <video controls preload="none" playsinline data-poster="videos/vw-why-plausible.jpg" aria-label="Why this reaction makes sense">
             <source src="videos/vw-why-plausible.mp4" type="video/mp4">
           </video>
-          <figcaption><b>Why this reaction makes sense</b> &middot; 32 s</figcaption>
+          <figcaption><b>Why this reaction makes sense</b>&nbsp;&middot; 32 s</figcaption>
         </figure>
       </div>
     </details>
@@ -102,31 +105,31 @@
   <section>
     <h2>What it does</h2>
     <div class="module-row">
-      <h4>Sequence symmetry analysis</h4>
+      <h3 class="h4">Sequence symmetry analysis</h3>
       <p>For drug pairs where one commonly follows the other as a treatment for a side effect (the classic example: a laxative prescribed shortly after starting an opioid), the tool counts how often the sequence runs forward versus backward and flags pairs where that imbalance is unlikely to be chance. Each ratio carries a confidence interval derived from the Wilson method, rather than a bare ratio.</p>
     </div>
     <div class="module-row">
-      <h4>Lab-anchored signal detection</h4>
+      <h3 class="h4">Lab-anchored signal detection</h3>
       <p>Lays pharmacy dispensing beside the timing of lab results and deaths, to find a medicine followed by a worrying result. Each one is labelled hypothesis-generating, never a causal finding: deciding cause needs a clinician&rsquo;s review of the chart, which VigiWard does not replace.</p>
     </div>
     <div class="module-row">
-      <h4>Watch-list &amp; ward huddle</h4>
+      <h3 class="h4">Watch-list &amp; ward huddle</h3>
       <p>Instead of thousands of dispensing lines, the team starts from a ranked list of the patients most likely to have had a reaction, and a printable ward huddle sheet (English or Kiswahili) of who is on a high-risk medicine today and what to watch for.</p>
     </div>
     <div class="module-row">
-      <h4>Spike alerts</h4>
+      <h3 class="h4">Spike alerts</h3>
       <p>A sudden rise in reactions to one medicine in one month, tested against the rest of the data with an exact Poisson test adjusted for department mix. It is the pattern a bad batch, a new supplier or a substandard product would leave.</p>
     </div>
     <div class="module-row">
-      <h4>NCD audit &amp; aDSM</h4>
+      <h3 class="h4">NCD audit &amp; aDSM</h3>
       <p>From the same dispensing feed: a cardiometabolic prescribing audit against WHO HEARTS, KDIGO and the national guideline, and active drug-safety monitoring for TB and HIV medicines: were the scheduled liver, blood-count and kidney tests actually done?</p>
     </div>
     <div class="module-row">
-      <h4>Case review in REDCap: how often is each rule right?</h4>
+      <h3 class="h4">Case review in REDCap: how often is each rule right?</h3>
       <p>A chosen set of flags, for example a random sample from each detection method, goes to REDCap as an ADR case-review form. Pharmacists record on chart review whether each flag was a real reaction, the WHO-UMC causality, the ten Naranjo questions, seriousness, outcome and the TMDA report. Brought back, the reviews give the share of each method's flags that were real reactions (positive predictive value) with a 95% interval: the evidence a committee needs before it trusts a rule.</p>
     </div>
     <div class="module-row">
-      <h4>TMDA-aligned draft reports</h4>
+      <h3 class="h4">TMDA-aligned draft reports</h3>
       <p>Flagged signals can be exported into a draft that follows the layout of TMDA's yellow form. It gives a head start to the person who still has to review the chart and make the clinical call. It does not replace them.</p>
     </div>
   </section>
@@ -135,31 +138,31 @@
     <h2>New in 3.23</h2>
     <p class="section-note">January 2027. Measured against TMDA&rsquo;s reporting, strong African programmes and WHO&rsquo;s global tools, then rebuilt where it fell short. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
     <div class="module-row">
-      <h4>Kidney and liver flags by the clinical definitions</h4>
+      <h3 class="h4">Kidney and liver flags by the clinical definitions</h3>
       <p>Kidney injury is graded by KDIGO against the patient&rsquo;s own earlier creatinine; liver injury by the international criteria, with Hy&rsquo;s law when bilirubin is there. One value with nothing to compare is a Moderate signal, not a Strong one, so on the sample hospital Strong signals fall from 79 to 57. Low sodium, anaemia, low platelets and statin muscle injury (by CK) are new.</p>
     </div>
     <div class="module-row">
-      <h4>Lab results in any layout, and the one result that decides</h4>
+      <h3 class="h4">Lab results in any layout, and the one result that decides</h3>
       <p>One test per row or one column per test, units converted, each result matched to a patient by ID with the unmatched IDs listed. On any flag a reviewer can enter the result from the chart: it supports or weakens the reaction, and never confirms it by itself.</p>
     </div>
     <div class="module-row">
-      <h4>Combinations that make treatment fail</h4>
+      <h3 class="h4">Combinations that make treatment fail</h3>
       <p>Rifampicin with dolutegravir, protease inhibitors or nevirapine; enzyme inducers with contraceptives; artemether-lumefantrine with efavirenz or rifampicin; dolutegravir with iron or antacids. Also co-trimoxazole with ACE inhibitors, more QT pairs, and six new prescribing cascades, among them amlodipine to furosemide and dolutegravir to a new diabetes medicine.</p>
     </div>
     <div class="module-row">
-      <h4>Case assessment and every kind of report</h4>
+      <h3 class="h4">Case assessment and every kind of report</h3>
       <p>WHO-UMC from its own criteria beside Naranjo, RUCAM for liver cases, ALDEN for SJS/TEN, preventability and severity. Each TMDA draft carries a completeness score, asks for what is missing and leaves &ldquo;serious&rdquo; blank until a person decides. Medication errors, product-quality problems and therapeutic failure have their own forms.</p>
     </div>
     <div class="module-row">
-      <h4>Statistics and WHO indicators</h4>
+      <h3 class="h4">Statistics and WHO indicators</h3>
       <p>A CUSUM watch on the newest months, time to onset by rule, an estimate of how many reactions go unreported, and WHO&rsquo;s indicators per 1,000 admissions with a ward funnel plot.</p>
     </div>
     <div class="module-row">
-      <h4>From the hospital to TMDA and the region</h4>
+      <h3 class="h4">From the hospital to TMDA and the region</h3>
       <p>A TMDA batch file, a duplicate check, and a de-identified hospital summary that a region can merge across hospitals. Sending stays with the reporter; a direct feed into TMDA&rsquo;s systems would need TMDA&rsquo;s agreement.</p>
     </div>
     <div class="module-row">
-      <h4>Any hospital&rsquo;s files, in layers, in Kiswahili</h4>
+      <h3 class="h4">Any hospital&rsquo;s files, in layers, in Kiswahili</h3>
       <p>Fill the standard template for each file and every analysis runs at once, or load the export as it is and VigiWard maps the columns; <i>Minimum data</i> shows what each missing piece would unlock. International references, a national pack (Tanzania, Kenya, Uganda or any country) and the hospital&rsquo;s own rules, each flag naming its layer. Menus in Kiswahili, the odieman mark, and a self-test.</p>
     </div>
   </section>
@@ -171,19 +174,19 @@
       <h2>New in 3.22</h2>
       <p class="section-note">December 2026. Every page was checked for figures that could mislead a ward, a committee or TMDA, and the look now matches PPS Pro. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
       <div class="module-row">
-        <h4>Safer files for TMDA</h4>
+        <h3 class="h4">Safer files for TMDA</h3>
         <p>One E2B draft export, which leaves out premedication patterns, writes patient initials only when you tick the box and never writes the hospital number. &ldquo;Serious&rdquo; is set only by a reviewer or by a death in the window, and the automatic strength reads Weak, Moderate or Strong, never a WHO-UMC causality word.</p>
       </div>
       <div class="module-row">
-        <h4>One way of counting</h4>
+        <h3 class="h4">One way of counting</h3>
         <p>Premedication patterns and dismissed signals are never counted, and routine co-prescribing is counted apart. On the sample hospital the committee report now reads 351 suspected reactions in 338 patients (62.5 per 1,000), the Watch-list says the same 338, and the action reads &ldquo;report the 16 confirmed&rdquo;. The ward huddle no longer calls an ACE-inhibitor cough an allergy.</p>
       </div>
       <div class="module-row">
-        <h4>Right dates and readings</h4>
+        <h3 class="h4">Right dates and readings</h3>
         <p>The deaths register is read by its column names, patients who died are marked on the Watch-list, interaction signals carry the date of their evidence, and NCD combination rules need the two medicines within 30 days (the triple whammy reads 30, as on the renal page). Each patient keeps the latest dated blood-pressure reading; the home-made risk score is gone.</p>
       </div>
       <div class="module-row">
-        <h4>Calmer pages, one look</h4>
+        <h3 class="h4">Calmer pages, one look</h3>
         <p>Settings folded on the Hub, one row of links in the Guide, all downloads on one card, and the light PPS Pro look with line icons instead of emoji. On a phone, one Menu button and a Watch-list of cards. Jade is still there as an option.</p>
       </div>
     </section>
@@ -191,7 +194,7 @@
       <h2>New in 3.21</h2>
       <p class="section-note">December 2026. A look you can choose. The calculations were not touched. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
       <div class="module-row">
-        <h4>An optional Jade look</h4>
+        <h3 class="h4">An optional Jade look</h3>
         <p>A small Jade button at the end of the top menu turns the screens a soft green with a fine grain, and turns them back. Jade is off unless you press it; the tool remembers your choice on that computer, and a link ending in <code>?theme=jade</code> opens it with Jade on.</p>
       </div>
     </section>
@@ -199,15 +202,15 @@
       <h2>New in 3.20</h2>
       <p class="section-note">December 2026. Fewer alarms raised by chance or by routine prescribing. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
       <div class="module-row">
-        <h4>Spike alerts that allow for many tests</h4>
+        <h3 class="h4">Spike alerts that allow for many tests</h3>
         <p>VigiWard tests about 270 medicine, reaction and month combinations on the sample hospital, so a few small p-values come by chance alone. An alert now also needs a Benjamini&ndash;Hochberg q below 0.05 across all of them. The planted bad batch of ceftriaxone is still caught. An enalapril month with p = 0.005 is now listed as likely chance, not as an alert: 1 alert where there were 2.</p>
       </div>
       <div class="module-row">
-        <h4>Hotspots without routine co-prescribing</h4>
+        <h3 class="h4">Hotspots without routine co-prescribing</h3>
         <p>A stomach protector after a painkiller and a laxative after an opioid no longer push the surgical and orthopaedic wards to the top of the hotspot lists. The signals stay on the list and in every other count.</p>
       </div>
       <div class="module-row">
-        <h4>NCD control shows its numbers</h4>
+        <h3 class="h4">NCD control shows its numbers</h3>
         <p>&ldquo;37 of 291 on blood-pressure medicines&rdquo;, not a bare percentage. Glucose at target counts only HbA1c or a fasting glucose; a random glucose no longer counts.</p>
       </div>
     </section>
@@ -215,31 +218,31 @@
       <h2>New in 3.19</h2>
       <p class="section-note">December 2026. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
       <div class="module-row">
-        <h4>Fewer routine signals</h4>
+        <h3 class="h4">Fewer routine signals</h3>
         <p>A stomach protector after a painkiller, and a laxative after an opioid, are often prescribed together on purpose, so these patterns are now always Weak. They stay on the list. On the sample hospital, 178 of the 974 suspected reactions are now Moderate or Strong, down from 774.</p>
       </div>
       <div class="module-row">
-        <h4>Opens on the Watch-list</h4>
+        <h3 class="h4">Opens on the Watch-list</h3>
         <p>Once data are in, VigiWard opens on the patients most likely to have had a reaction. The method panels and report downloads on the Overview are folded under one heading.</p>
       </div>
       <div class="module-row">
-        <h4>One drug list for all three tools</h4>
-        <p>WHO AWaRe 2025 &middot; Odieman list 2026.2 is now built in, the same list AMS Pro and PPS Pro carry. Streptomycin and kanamycin are Watch, ceftazidime-avibactam is Reserve, and brand names such as Augmentin and Septrin are recognised. Cases a reviewer has confirmed, or marked serious, stay in the E2B(R2) and VigiFlow drafts.</p>
+        <h3 class="h4">One drug list for all three tools</h3>
+        <p>WHO AWaRe 2025&nbsp;&middot; Odieman list 2026.2 is now built in, the same list AMS Pro and PPS Pro carry. Streptomycin and kanamycin are Watch, ceftazidime-avibactam is Reserve, and brand names such as Augmentin and Septrin are recognised. Cases a reviewer has confirmed, or marked serious, stay in the E2B(R2) and VigiFlow drafts.</p>
       </div>
     </section>
     <section id="new318">
       <h2>New in 3.18</h2>
       <p class="section-note">December 2026. 3.18 also carries every 3.17 fix. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
       <div class="module-row">
-        <h4>The live demo loads again</h4>
+        <h3 class="h4">The live demo loads again</h3>
         <p>The 33-month sample hospital opens in the browser again. If a file ever fails to load, the screen now names the file and the reason.</p>
       </div>
       <div class="module-row">
-        <h4>Evidence must come after the medicine</h4>
+        <h3 class="h4">Evidence must come after the medicine</h3>
         <p>A lab result or a rescue medicine supports a suspected reaction only when it comes after the medicine started, within the time window. The sample hospital now gives 974 suspected reactions (1,049 signals with the premedication patterns), down from 995.</p>
       </div>
       <div class="module-row">
-        <h4>Cleaner reports</h4>
+        <h3 class="h4">Cleaner reports</h3>
         <p>Fasting blood glucose is read as glucose; the TMDA draft writes &ldquo;died&rdquo; only for a death inside the outcome window; the ICH E2B(R2) draft marks a case serious whenever a seriousness criterion is set. The built-in AWaRe list moved to WHO AWaRe 2025 in 3.19.</p>
       </div>
     </section>
@@ -247,15 +250,15 @@
       <h2>New in 3.17</h2>
       <p class="section-note">December 2026. Corrections to the XML export, seriousness flags and spike alerts. All of it is in the live demo. <a href="checks.html">How every release is checked</a>.</p>
       <div class="module-row">
-        <h4>ICH E2B(R2) XML draft</h4>
+        <h3 class="h4">ICH E2B(R2) XML draft</h3>
         <p>The ICSR export is a well-formed ICH E2B(R2) v2.1 draft: the filename, labels and tags agree, seriousness sits on the safety report, and XML comments stay valid if a narrative contains <code>--</code>.</p>
       </div>
       <div class="module-row">
-        <h4>Seriousness and the death window</h4>
+        <h3 class="h4">Seriousness and the death window</h3>
         <p>Hospitalisation and other seriousness criteria are filled only from a reviewer&rsquo;s TMDA or REDCap assessment. A death is linked only when it falls inside the configured outcome window after the suspected reaction.</p>
       </div>
       <div class="module-row">
-        <h4>Spike alerts</h4>
+        <h3 class="h4">Spike alerts</h3>
         <p>The Poisson p-value is computed in log-space, so a large expected count no longer collapses to p&nbsp;=&nbsp;1. Each tested period also carries a Benjamini&ndash;Hochberg q-value, and the period is taken from the reaction date.</p>
       </div>
     </section>
@@ -264,31 +267,31 @@
       <h2>New in 3.10 to 3.16</h2>
       <p class="section-note">November 2026. Each version was checked against the one before it: every signal and figure the change was not meant to touch stays the same (<a href="checks.html">how</a>). All of it is in the live demo.</p>
       <div class="module-row">
-        <h4>Manual entry that saves as you type <span class="kv">(3.16)</span></h4>
+        <h3 class="h4">Manual entry that saves as you type <span class="kv">(3.16)</span></h3>
         <p>Every record on the manual entry list, and the one being typed, is kept on the computer within a second, and in the data folder when one is open, so nothing is lost to a closed tab, a crash or a power cut. Save now (Ctrl+S), save a copy as a file, open a saved copy, or start fresh. Switching form or loading another dictionary asks first and saves a copy before clearing anything.</p>
       </div>
       <div class="module-row">
-        <h4>Showcase <span class="kv">(3.15)</span></h4>
+        <h3 class="h4">Showcase <span class="kv">(3.15)</span></h3>
         <p>A stage for a talk (<b>&#9733; Showcase</b> in the top bar, in the live demo too). VigiWard opens empty; the sample hospital's exports go in one by one, dispensing, laboratory results, the deaths register, NCD readings and the pharmacist reviews, the counts rise on an assembly line, and a ledger shows that rows in = rows used + rows set aside. Each headline figure starts red, naming the file it still needs, and turns green when that file arrives. Then <i>Reports, one click</i> writes real files from the data just loaded: the TMDA ADR report and the printable Yellow Form, ICH E2B(R2) case reports, the WHO VigiFlow worksheet, the REDCap case review, the Stata data file, the signal line list and the facility PV report. It ends on decisions for the PV team and for management. Keys: &rarr; next, &larr; back, 1&ndash;8 the outputs, F full screen, Esc opens the tool; a presentation clicker works. It runs fully offline with <code>Odieman_Sample_Hospital.js</code> beside the tool, and in a full copy it can also run on the data loaded now (your own, nothing saved) or on files dragged onto the stage.</p>
       </div>
       <div class="module-row">
-        <h4>Pharmacology check <span class="kv">(3.15)</span></h4>
+        <h3 class="h4">Pharmacology check <span class="kv">(3.15)</span></h3>
         <p>On every flag, beside the card and on its own button: what the medicine is known to do (its labelled reactions, the Rawlins type, the mechanism), who is at higher risk of it, and what this patient's own record shows: age, sex, ward, and the creatinine with an eGFR (CKD-EPI 2021), potassium, ALT, glucose and neutrophils measured around the event. It ends in a plausibility reading for the reviewer. It is not a causality score: Naranjo and WHO-UMC remain the causality tools. Profiles are built in for about 71 medicines in common use, each reviewed against its sources: the WHO Model Formulary, the BNF, the medicines' SmPCs, KDIGO, the Tanzania STG/NEMLIT 2021 and the WHO TB, HIV and malaria guidelines.</p>
       </div>
       <div class="module-row">
-        <h4>REDCap &amp; Stata <span class="kv">(3.10)</span></h4>
+        <h3 class="h4">REDCap &amp; Stata <span class="kv">(3.10)</span></h3>
         <p>The case-review workflow above, on its own page in the Report menu, and the flags with their reviews as a labelled Stata file (.dta, Stata 14 or later). Its <a href="dictionary/VigiWard_3.14_REDCap_Case_Review_Dictionary.csv">REDCap data dictionary</a> is published here. Tested with simulated REDCap files; a test in a live REDCap project comes next.</p>
       </div>
       <div class="module-row">
-        <h4>Minimum data and Check my data <span class="kv">(3.11)</span></h4>
+        <h3 class="h4">Minimum data and Check my data <span class="kv">(3.11)</span></h3>
         <p>What VigiWard needs for each analysis, every heading the importer recognises, and blank templates. <i>Check my data</i> marks each analysis ready, limited or not possible with the data loaded. The committee report's <i>Method &amp; limitations</i> ends with the same check. No signal changed. <a href="minimum-data.html#vw">The minimum data for VigiWard</a>.</p>
       </div>
       <div class="module-row">
-        <h4>Sample hospital and Present <span class="kv">(3.12)</span></h4>
+        <h3 class="h4">Sample hospital and Present <span class="kv">(3.12)</span></h3>
         <p>One click opens 33 months of a simulated hospital in memory, including simulated pharmacist reviews. <i>Present</i> runs an eight-stop guided tour; every figure it says is read from the screen. Signals now counts suspected reactions on their own (995 in the sample hospital), with premedication patterns named beside them, and shows the top 50 first. With 3.15 the sample hospital file, <code>Odieman_Sample_Hospital.js</code>, carries the same pharmacist case reviews as the live demo on this website. From 3.15 the Showcase takes the place of <i>Present</i> on the top bar.</p>
       </div>
       <div class="module-row">
-        <h4>Manual entry and the decision brief <span class="kv">(3.13, 3.14)</span></h4>
+        <h3 class="h4">Manual entry and the decision brief <span class="kv">(3.13, 3.14)</span></h3>
         <p>Manual entry on VigiWard's own form or any REDCap project's form, sent to CSV, REDCap or Stata. The decision brief puts the suspected, serious, reviewed and confirmed reactions on one printable page, with a question for the committee to decide.</p>
       </div>
     </section>
@@ -297,7 +300,7 @@
       <h2>New in 3.9.1</h2>
       <p class="section-note">October 2026.</p>
       <div class="module-row">
-        <h4>Drop all your files at once</h4>
+        <h3 class="h4">Drop all your files at once</h3>
         <p>Choose the pharmacy dispensing, lab results, deaths register and NCD readings files together, in any order. Each file is recognised by its columns and goes to its place; several pharmacy files (for example one per year) are joined into one, and detection runs once. The four separate boxes are still there, and the same files give the same signals either way. In the live demo the sample files are already loaded.</p>
       </div>
     </section>
@@ -315,7 +318,8 @@
     </table></div>
   </section>
 
-  <a href="index.html" class="back-link">&larr; Back to home</a>
+  <div class="onward-tool"><p class="h4">See VigiWard on a simulated hospital, or ask for your own copy.</p><div class="cta-row"><a class="btn primary" href="tools/VigiWard.html?demo=1" target="_blank" rel="noopener">Open the live demo</a><a class="btn ghost" href="index.html#download">Request VigiWard</a></div></div>
+  <nav class="onward" aria-label="More pages"><a href="index.html" class="back-link">&larr; Back to home</a><span>The other two tools: <a href="ams-pro.html">AMS Pro</a> and <a href="pps-pro.html">PPS Pro</a></span></nav>
   </div>
 </main>
 
@@ -358,12 +362,12 @@
       </div>
     </div>
     <div class="fline">
-      <span>&copy; 2026 Odieman Health Tools.</span>
+      <span>&copy; 2026&ndash;2027 Odieman Health Tools.</span>
       <span>No patient data is collected by this website; visits are counted anonymously, without cookies (GoatCounter).</span>
     </div>
   </div>
 </footer>
-<script src="site.js?v=20270102"></script>
+<script src="site.js?v=20270102b"></script>
 
 <script>
 /* Visit counting: GoatCounter, no cookies, no personal data. Events record only which demo or tool was opened. */
