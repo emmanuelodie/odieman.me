@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#04241e">
 <link rel="preload" href="fonts/odieman-wide.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20270102b">
+<link rel="stylesheet" href="style.css?v=20270102c">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <noscript> <style> .lang-switch{display:none} .what-panel[hidden]{display:grid;margin-top:30px} </style> </noscript>
@@ -228,16 +228,31 @@
 
   <section id="demo" class="band mist">
     <div class="wrap">
-      <div class="film-row">
-        <figure class="video-featured home-trailer">
-          <video controls playsinline preload="none" poster="videos/home-three-tools.jpg" aria-label="Three tools in about a minute">
-            <source src="videos/home-three-tools.mp4" type="video/mp4">
-          </video>
-          <figcaption><b>Three tools in about a minute</b>&nbsp;&middot; 1 min 4 s&nbsp;&middot; simulated data</figcaption>
-        </figure>
+      <div class="film-row trio">
+        <div class="films">
+          <figure>
+            <video controls playsinline preload="none" poster="videos/site-row-the-boat.jpg" width="720" height="1280" aria-label="Film: would you buy a boat you have never rowed? The live demos on the new website">
+              <source src="videos/site-row-the-boat.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Row the boat first</b> Would you buy a boat you have never rowed?&nbsp;&middot; 25 s</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" poster="videos/site-every-line.jpg" width="720" height="1280" aria-label="Film: 268 simulated dispensing lines become 246.5 defined daily doses, then the lights on this page">
+              <source src="videos/site-every-line.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Every line of light is one record</b> How 268 dispensing lines become one number, and this page.&nbsp;&middot; 26 s</figcaption>
+          </figure>
+        </div>
         <div>
           <h2>Try them in your browser</h2>
           <p class="section-note">Each demo opens the real tool loaded with 33 months (January 2024 &ndash; September 2026) of simulated data from a fictional hospital. Explore every page; nothing is saved and nothing leaves your browser. On a laptop, press <b>&#9733; Showcase</b> to watch the tool start empty and build its figures and reports as the hospital's files go in, the way it is shown in a talk; it is not made for a phone screen.</p>
+          <p class="section-note films-more">Two films for each tool: <a href="ams-pro.html#watch">AMS Pro</a>, <a href="vigiward.html#watch">VigiWard</a> and <a href="pps-pro.html#watch">PPS Pro</a>.</p>
+          <figure class="video-featured home-trailer">
+            <video controls playsinline preload="none" poster="videos/home-three-tools.jpg" aria-label="Three tools in about a minute">
+              <source src="videos/home-three-tools.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Three tools in about a minute</b>&nbsp;&middot; 1 min 4 s&nbsp;&middot; simulated data</figcaption>
+          </figure>
         </div>
       </div>
       <div class="demo-grid">
@@ -464,7 +479,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=20270102b"></script>
+<script src="site.js?v=20270102c"></script>
 <script>
 (function(){
   var root=document.getElementById('what');

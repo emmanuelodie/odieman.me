@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#04241e">
 <link rel="preload" href="fonts/odieman-wide.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20270102b">
+<link rel="stylesheet" href="style.css?v=20270102c">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -65,16 +65,30 @@
 
   <section class="watch" id="watch">
     <h2>See it work</h2>
-    <p class="section-note">Recorded from the live demo. Every figure comes from the demo&rsquo;s simulated hospital, not a real one.</p>
-    <figure class="video-featured">
-      <video controls playsinline preload="none" poster="videos/vigiward-3.17-showcase.jpg" aria-label="VigiWard 3.17: detect, prioritise, assess and report">
-        <source src="videos/vigiward-3.17-showcase.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>VigiWard 3.17: detect, prioritise, assess and report</b>&nbsp;&middot; 49 s&nbsp;&middot; captions, no sound</figcaption>
-    </figure>
+    <p class="section-note">Two short films, with sound. The figures and the screens come from the live demo; its hospital is simulated, not a real one.</p>
+    <div class="films">
+      <figure>
+        <video controls playsinline preload="none" poster="videos/vw-water-rises.jpg" width="720" height="1280" aria-label="Film: a simulated patient whose creatinine rises from 59 to 225 while gentamicin goes on">
+          <source src="videos/vw-water-rises.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>The water rises</b> The laboratory knew, the pharmacy knew. Nobody put the two together.&nbsp;&middot; 27 s</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="videos/vw-two-lamps.jpg" width="720" height="1280" aria-label="Film: VigiWard finds 6 simulated patients who took both rifampicin and dolutegravir">
+          <source src="videos/vw-two-lamps.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Two right medicines, one silent problem</b> A search through 49,021 dispensing lines for patients on both rifampicin and dolutegravir.&nbsp;&middot; 27 s</figcaption>
+      </figure>
+    </div>
     <details class="more-videos">
       <summary>More short videos</summary>
       <div class="video-row">
+        <figure>
+          <video controls playsinline preload="none" data-poster="videos/vigiward-3.17-showcase.jpg" aria-label="VigiWard 3.17: detect, prioritise, assess and report">
+            <source src="videos/vigiward-3.17-showcase.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>VigiWard 3.17: detect, prioritise, assess and report</b>&nbsp;&middot; 49 s&nbsp;&middot; captions, no sound</figcaption>
+        </figure>
         <figure>
           <video controls preload="none" playsinline data-poster="videos/vw-who-first.jpg" aria-label="Who to look at first">
             <source src="videos/vw-who-first.mp4" type="video/mp4">
@@ -367,7 +381,7 @@
     </div>
   </div>
 </footer>
-<script src="site.js?v=20270102b"></script>
+<script src="site.js?v=20270102c"></script>
 
 <script>
 /* Visit counting: GoatCounter, no cookies, no personal data. Events record only which demo or tool was opened. */

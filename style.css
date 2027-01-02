@@ -355,7 +355,20 @@ figcaption{font-size:1rem;line-height:1.5;color:var(--ink-soft);margin-top:12px}
 figcaption b{color:var(--ink)}
 .film-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px clamp(28px,4vw,60px);align-items:center;margin-bottom:clamp(30px,4vw,56px)}
 .film-row video{box-shadow:0 26px 60px -24px var(--shade)}
-@media (max-width:900px){.film-row{grid-template-columns:minmax(0,1fr)}}
+/* upright films: a pair on a wide screen, a strip to slide on a phone */
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,330px));gap:clamp(20px,3vw,36px);align-items:start}
+.films video{aspect-ratio:9/16;height:auto;border-radius:22px;background:#06302a;box-shadow:0 26px 60px -24px var(--shade)}
+.films figcaption{margin-top:16px}
+.films figcaption b{display:block;font-size:1.0625rem;line-height:1.35;margin-bottom:3px}
+.film-row.trio{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start}
+.trio .films{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.trio .films-more{margin-bottom:26px}
+@media (max-width:900px){.film-row,.film-row.trio{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .films,.trio .films{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(72vw,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*clamp(18px,4vw,40px));padding:2px clamp(18px,4vw,40px) 14px;scroll-padding-inline:clamp(18px,4vw,40px)}
+  .films::-webkit-scrollbar{display:none}
+  .films figure{scroll-snap-align:start}
+}
 
 /* live demos, each with a finding from its own data */
 .demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}

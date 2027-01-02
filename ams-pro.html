@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#04241e">
 <link rel="preload" href="fonts/odieman-wide.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20270102b">
+<link rel="stylesheet" href="style.css?v=20270102c">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -64,16 +64,30 @@
 
   <section class="watch" id="watch">
     <h2>See it work</h2>
-    <p class="section-note">Recorded from the live demo. Every figure comes from the demo&rsquo;s simulated hospital, not a real one.</p>
-    <figure class="video-featured">
-      <video controls playsinline preload="none" poster="videos/ams-pro-5.11-showcase.jpg" aria-label="AMS Pro 5.11: offline antimicrobial stewardship">
-        <source src="videos/ams-pro-5.11-showcase.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>AMS Pro 5.11: offline antimicrobial stewardship</b>&nbsp;&middot; 49 s&nbsp;&middot; captions, no sound</figcaption>
-    </figure>
+    <p class="section-note">Two short films, with sound. The figures and the screens come from the live demo; its hospital is simulated, not a real one.</p>
+    <div class="films">
+      <figure>
+        <video controls playsinline preload="none" poster="videos/ams-first-antibiotic.jpg" width="720" height="1280" aria-label="Film: did the first antibiotic follow the guideline? 978 simulated admissions, 48 percent on the list">
+          <source src="videos/ams-first-antibiotic.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Did the first antibiotic follow the guideline?</b> 978 admissions pass through three guidelines and become one answer.&nbsp;&middot; 29 s</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="videos/ams-our-bacteria.jpg" width="720" height="1280" aria-label="Film: 58 simulated bacteria from urine; ceftriaxone works on 29 percent, nitrofurantoin on 60, amikacin on 82">
+          <source src="videos/ams-our-bacteria.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Does it work in your hospital?</b> Three antibiotics meet 58 bacteria from urine, under the water.&nbsp;&middot; 28 s</figcaption>
+      </figure>
+    </div>
     <details class="more-videos">
       <summary>More short videos</summary>
       <div class="video-row">
+        <figure>
+          <video controls playsinline preload="none" data-poster="videos/ams-pro-5.11-showcase.jpg" aria-label="AMS Pro 5.11: offline antimicrobial stewardship">
+            <source src="videos/ams-pro-5.11-showcase.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>AMS Pro 5.11: offline antimicrobial stewardship</b>&nbsp;&middot; 49 s&nbsp;&middot; captions, no sound</figcaption>
+        </figure>
         <figure>
           <video controls preload="none" playsinline data-poster="videos/ams-ask-anything.jpg" aria-label="Ask it anything: how much, where, when">
             <source src="videos/ams-ask-anything.mp4" type="video/mp4">
@@ -436,7 +450,7 @@
     </div>
   </div>
 </footer>
-<script src="site.js?v=20270102b"></script>
+<script src="site.js?v=20270102c"></script>
 
 <script>
 /* Visit counting: GoatCounter, no cookies, no personal data. Events record only which demo or tool was opened. */

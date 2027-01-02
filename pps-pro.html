@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#04241e">
 <link rel="preload" href="fonts/odieman-wide.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20270102b">
+<link rel="stylesheet" href="style.css?v=20270102c">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -64,16 +64,30 @@
 
   <section class="watch" id="watch">
     <h2>See it work</h2>
-    <p class="section-note">Recorded from the live demo. Every figure comes from the demo&rsquo;s simulated hospital, not a real one.</p>
-    <figure class="video-featured">
-      <video controls playsinline preload="none" poster="videos/pps-pro-4.1-showcase.jpg" aria-label="PPS Pro 4.1: from survey overview to ward feedback">
-        <source src="videos/pps-pro-4.1-showcase.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>PPS Pro 4.1: from survey overview to ward feedback</b>&nbsp;&middot; 50 s&nbsp;&middot; captions, no sound</figcaption>
-    </figure>
+    <p class="section-note">Two short films, with sound. The figures and the screens come from the live demo; its hospital is simulated, not a real one.</p>
+    <div class="films">
+      <figure>
+        <video controls playsinline preload="none" poster="videos/pps-file-checks-itself.jpg" width="720" height="1280" aria-label="Film: eight figures of a simulated survey, each counted again from the file; 8 of 8 agree">
+          <source src="videos/pps-file-checks-itself.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>The file leaves today. Who checked the numbers?</b> Every figure and its reflection: counted once, then again from the file.&nbsp;&middot; 25 s</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="videos/pps-boat-with-rules.jpg" width="720" height="1280" aria-label="Film: a country pack travels by flash drive; the bedside form in English, Kiswahili, French and Portuguese">
+          <source src="videos/pps-boat-with-rules.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Every country has its own guideline</b> The rules travel as one small file, and the bedside form speaks four languages.&nbsp;&middot; 27 s</figcaption>
+      </figure>
+    </div>
     <details class="more-videos">
       <summary>More short videos</summary>
       <div class="video-row">
+        <figure>
+          <video controls playsinline preload="none" data-poster="videos/pps-pro-4.1-showcase.jpg" aria-label="PPS Pro 4.1: from survey overview to ward feedback">
+            <source src="videos/pps-pro-4.1-showcase.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>PPS Pro 4.1: from survey overview to ward feedback</b>&nbsp;&middot; 50 s&nbsp;&middot; captions, no sound</figcaption>
+        </figure>
         <figure>
           <video controls preload="none" playsinline data-poster="videos/pps-trust-the-number.jpg" aria-label="A number you can trust">
             <source src="videos/pps-trust-the-number.mp4" type="video/mp4">
@@ -412,7 +426,7 @@
     </div>
   </div>
 </footer>
-<script src="site.js?v=20270102b"></script>
+<script src="site.js?v=20270102c"></script>
 
 <script>
 /* Visit counting: GoatCounter, no cookies, no personal data. Events record only which demo or tool was opened. */

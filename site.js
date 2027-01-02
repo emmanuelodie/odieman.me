@@ -138,6 +138,9 @@
   };
   reach();addEventListener('load',reach);addEventListener('resize',reach);doc.addEventListener('toggle',reach,true);
 
+  /* one film at a time */
+  doc.addEventListener('play',function(e){each(doc.querySelectorAll('video'),function(v){if(v!==e.target&&!v.paused)v.pause();});},true);
+
   /* the pictures of folded films load when the fold is opened */
   each(doc.querySelectorAll('details.more-videos'),function(d){
     d.addEventListener('toggle',function(){each(d.querySelectorAll('video[data-poster]'),function(v){v.poster=v.getAttribute('data-poster');v.removeAttribute('data-poster');});});
